@@ -17,6 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("ZAVQERA — Checklists with an owner and proof on every step"),
     // The same sentence as the home page's structured data (lib/site-schema.mjs).
     description: t("Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card."),
+    // Pinterest's site-ownership tag for the ZAVQERA Pinterest account
+    // (pinterest.com/zavqera). Public by design; it proves nothing else.
+    other: { "p:domain_verify": "297b39baa1561164ed71e7d087ba2416" },
   };
 }
 
