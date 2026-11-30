@@ -1,3 +1,4 @@
+import { madeWith, madeWithHtml } from "./share-links.mjs";
 // The email someone gets when a teammate gives them a step: the pure part.
 //
 // Sent by the owner route after the database has accepted the change, only
@@ -52,6 +53,8 @@ export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link }) 
     "When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.",
     "",
     "You get this email because you are a member of a ZAVQERA workspace.",
+    "",
+    `Made with ZAVQERA: turn any plan into a checklist with owners, due dates and proof. ${madeWith("step_owner")}`,
   ].join("\n");
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;color:#1a1a1a;line-height:1.5">
   <p style="font-size:18px;font-weight:bold;letter-spacing:2px;margin:0 0 24px">ZAVQERA</p>
@@ -61,6 +64,7 @@ export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link }) 
   <p style="margin:28px 0"><a href="${escapeHtml(link)}" style="background:#1a1a1a;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block">Open the step</a></p>
   <p style="font-size:14px">When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.</p>
   <p style="font-size:13px;color:#666">You get this email because you are a member of a ZAVQERA workspace.</p>
+  ${madeWithHtml("step_owner")}
 </div>`;
   return { subject, text, html };
 }

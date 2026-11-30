@@ -3,7 +3,7 @@ import Link from "next/link";
 import { GoalStarter } from "../../components/goal-starter";
 import { LocalizedText } from "../../components/localized-text";
 import { PendingSubmitButton } from "../../components/pending-submit-button";
-import { ShareTemplateButton } from "../../components/share-template-button";
+import { ShareRow } from "../../components/share-row";
 import { StartPlanFields, StartPlanPreview } from "../../components/start-plan-preview";
 import { readSignedIn } from "../../components/shell";
 import { fill } from "../../lib/i18n";
@@ -14,7 +14,7 @@ import { guidePath } from "../../lib/guides";
 import { savePlan } from "../app/start/actions";
 import { CountView } from "../../components/page-metrics";
 
-type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string };
+type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string; from?: string };
 
 // A goal typed here is matched to a guide, a template or the planner, never
 // to a checklist: checklists are saved from their own pages.
@@ -35,19 +35,24 @@ async function planFor(params: TrySearchParams) {
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<TrySearchParams> }): Promise<Metadata> {
   const t = await getTranslate();
-  const { plan } = await planFor(await searchParams);
+  const params = await searchParams;
+  const { plan } = await planFor(params);
   if (plan) {
+    // The preview card in a chat shows the plan itself (/api/og/plan).
+    const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+    const image = `/api/og/plan?${new URLSearchParams(Object.fromEntries(Object.entries({ plan: first(params.plan), goal: first(params.goal), lang: plan.request.lang }).filter(([, value]) => value)) as Record<string, string>).toString()}`;
     // A plan for one person's goal is worth sharing, not indexing: anyone can
     // type anything into the box, and none of it should become a search page.
     const title = `${plan.name} · ${t("Free plan|steps")} · Zavqera`;
     const description = t("A step-by-step plan for this goal, free and without an account. Save it to tick off each step and keep the proof.");
     return {
+      metadataBase: new URL("https://zavqera.com"),
       title,
       description,
       robots: { index: false, follow: true },
       alternates: { canonical: "/try" },
-      openGraph: { title, description, type: "website" },
-      twitter: { card: "summary", title, description },
+      openGraph: { title, description, type: "website", images: [{ url: image, width: 1200, height: 630, alt: plan.name }] },
+      twitter: { card: "summary_large_image", title, description, images: [image] },
     };
   }
   return {
@@ -66,9 +71,12 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
   const pastedTooShort = params.pasted === "too-short";
   const cut = Number(params.cut) > 0 ? Number(params.cut) : 0;
   const isPasted = plan?.basis.source === "pasted";
+  // Opened from a link someone shared: welcome them as a guest, and count it.
+  const shared = Boolean(plan) && params.from === "share";
 
   return <div className="container try-page">
-    {plan && <CountView path={isPasted ? "/try/pasted" : "/try/goal"} />}
+    {plan && <CountView path={shared ? "/try/shared" : isPasted ? "/try/pasted" : "/try/goal"} />}
+    {shared && <p className="shared-welcome" role="status"><LocalizedText en="Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free." /></p>}
     <section className="try-hero">
       <p className="eyebrow"><LocalizedText en="Free · no account needed" /></p>
       <h1>{plan ? plan.name : t("Turn any goal into a plan.")}</h1>
@@ -85,8 +93,8 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
       <form action={savePlan} className="try-save">
         <StartPlanFields plan={plan} />
         <PendingSubmitButton label={signedIn ? "Save to my workspace" : "Save this plan, free"} pendingLabel="Saving…" />
-        <ShareTemplateButton title={plan.name} label={isPasted ? "Copy a link to this plan" : "Share this plan"} />
       </form>
+      <ShareRow title={plan.name} text="a plan with owners, due dates and proof on every step, made with ZAVQERA" />
       <p className="try-save-note">
         {signedIn
           ? <LocalizedText en="It opens as a mission: tick off each step and keep the proof on it." />

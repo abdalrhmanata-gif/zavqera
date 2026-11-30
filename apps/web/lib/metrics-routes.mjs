@@ -64,6 +64,8 @@ export const COUNTED_ROUTES = [
   "/try/pasted",
   // Opened by the browser extension's button: one count per answer sent here.
   "/try/import",
+  // A plan opened from a link someone shared (?from=share).
+  "/try/shared",
   "/extension",
   "/prompts",
   ...PROMPT_SLUGS.map((slug) => `/prompts/${slug}`),

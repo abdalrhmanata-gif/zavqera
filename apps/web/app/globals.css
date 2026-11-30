@@ -2092,3 +2092,11 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .prompt-why ul { margin:0; padding-inline-start:20px; line-height:1.7; }
 .prompt-related { margin:14px 0; font-size:15px; }
 @media (max-width:640px) { .prompt-page .prompt-step, .prompt-page .prompt-example, .prompt-page .prompt-why { padding:18px; } .prompt-actions .button { flex:1; } }
+
+/* Share row: the ways to pass a plan on, every link tagged from=share. */
+.share-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0 4px; }
+.share-row-label { margin-inline-end:4px; font-size:13px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.share-chip { display:inline-flex; align-items:center; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:999px; background:var(--white); color:var(--ink); font:inherit; font-size:14px; font-weight:700; text-decoration:none; cursor:pointer; }
+.share-chip:hover { border-color:var(--teal); color:var(--teal); }
+.share-chip-whatsapp:hover { border-color:#25d366; color:#128c7e; }
+.shared-welcome { margin:0 0 16px; padding:12px 16px; border:1px solid rgba(11,143,134,.35); border-radius:12px; background:rgba(11,143,134,.07); font-size:15px; }

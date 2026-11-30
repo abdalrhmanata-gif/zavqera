@@ -8,6 +8,7 @@ import { getTranslate } from "../../../../lib/i18n-server";
 import { shareIdOrNull, type MissionShareSnapshot } from "../../../../lib/mission-share.mjs";
 import { isSupabaseConfigured } from "../../../../lib/supabase/config";
 import { LEGAL } from "../../../../lib/legal";
+import { ShareRow } from "../../../../components/share-row";
 import { createSupabaseServerClient } from "../../../../lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -141,6 +142,8 @@ export default async function SharedMissionPage({ params }: { params: Promise<{ 
             : <p className="detail-intent"><LocalizedText en="No steps yet" /></p>}
         </article>
       </section>
+
+      <ShareRow title={snapshot.name} text="a plan with owners, due dates and proof on every step, made with ZAVQERA" />
 
       <section className="landing-final-cta">
         <div>

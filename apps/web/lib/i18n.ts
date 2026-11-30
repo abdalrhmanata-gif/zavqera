@@ -27,6 +27,9 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "Share…": "Del…",
+  "a plan with owners, due dates and proof on every step, made with ZAVQERA": "en plan med ansvarlig, frist og bevis på hvert steg, laget med ZAVQERA",
+  "Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free.": "Noen delte denne planen med deg. Lagre din egen kopi for å gi hvert steg en ansvarlig, en frist og bevis, gratis.",
   "Free ChatGPT and Claude prompts that come back as a checklist": "Gratis ChatGPT- og Claude-prompter som kommer tilbake som en sjekkliste",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Hent den gratis utvidelsen: en sjekklisteknapp under hvert svar i ChatGPT, Claude og Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "En gratis nettleserutvidelse: ett klikk under et KI-svar gjør planen om til en sjekkliste med en ansvarlig, en frist og bevis på hvert steg.",
@@ -88,7 +91,6 @@ const NB: Record<string, string> = {
   "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.": "Dette er linjene du limte inn, renset for formatering og ingenting annet. ZAVQERA har ikke skrevet eller sjekket dem.",
   "We found fewer than two steps. Put each step on its own line, or paste a numbered list.": "Vi fant færre enn to steg. Sett hvert steg på en egen linje, eller lim inn en nummerert liste.",
   "Only the first {count} steps were kept. You can add the rest after saving.": "Bare de første {count} stegene ble beholdt. Du kan legge til resten etter at du har lagret.",
-  "Copy a link to this plan": "Kopier en lenke til denne planen",
   "Paste another plan": "Lim inn en annen plan",
   "Paste a plan from ChatGPT, Claude, a document or an email": "Lim inn en plan fra ChatGPT, Claude, et dokument eller en e-post",
   "1. Write a budget\n2. Check the permits\n3. Find a location\n…": "1. Skriv et budsjett\n2. Sjekk tillatelsene\n3. Finn et lokale\n…",
@@ -1132,6 +1134,9 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "Share…": "مشاركة…",
+  "a plan with owners, due dates and proof on every step, made with ZAVQERA": "خطة لكل خطوة فيها مسؤول وموعد وإثبات، صُنعت بـ ZAVQERA",
+  "Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free.": "شاركك أحدهم هذه الخطة. احفظ نسختك الخاصة لتعطي كل خطوة مسؤولاً وموعداً وإثباتاً، مجاناً.",
   "Free ChatGPT and Claude prompts that come back as a checklist": "أوامر مجانية لـ ChatGPT وClaude تعود إليك كقائمة مهام",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "احصل على الإضافة المجانية: زر قائمة مهام تحت كل إجابة في ChatGPT وClaude وGemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "إضافة مجانية للمتصفح: ضغطة واحدة تحت إجابة الذكاء الاصطناعي تحوّل خطتها إلى قائمة مهام لكل خطوة فيها مسؤول وموعد وإثبات.",
@@ -1193,7 +1198,6 @@ const AR: Record<string, string> = {
   "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.": "هذه هي الأسطر التي لصقتها، أزيل منها التنسيق فقط. لم يكتبها ZAVQERA ولم يتحقق منها.",
   "We found fewer than two steps. Put each step on its own line, or paste a numbered list.": "وجدنا أقل من خطوتين. ضع كل خطوة في سطر مستقل، أو الصق قائمة مرقّمة.",
   "Only the first {count} steps were kept. You can add the rest after saving.": "احتُفظ بأول {count} خطوة فقط. يمكنك إضافة الباقي بعد الحفظ.",
-  "Copy a link to this plan": "انسخ رابط هذه الخطة",
   "Paste another plan": "الصق خطة أخرى",
   "Paste a plan from ChatGPT, Claude, a document or an email": "الصق خطة من ChatGPT أو Claude أو مستند أو بريد",
   "1. Write a budget\n2. Check the permits\n3. Find a location\n…": "1. اكتب الميزانية\n2. تحقق من التصاريح\n3. اختر الموقع\n…",
@@ -2237,6 +2241,9 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "Share…": "Compartir…",
+  "a plan with owners, due dates and proof on every step, made with ZAVQERA": "un plan con responsable, fecha límite y prueba en cada paso, hecho con ZAVQERA",
+  "Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free.": "Alguien compartió este plan contigo. Guarda tu propia copia para dar a cada paso un responsable, una fecha límite y una prueba, gratis.",
   "Free ChatGPT and Claude prompts that come back as a checklist": "Prompts gratis para ChatGPT y Claude que vuelven como una checklist",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Consigue la extensión gratuita: un botón de checklist bajo cada respuesta de ChatGPT, Claude y Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Una extensión gratuita: un clic bajo una respuesta de IA convierte su plan en una checklist con responsable, fecha límite y prueba en cada paso.",
@@ -2298,7 +2305,6 @@ const ES: Record<string, string> = {
   "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.": "Estas son las líneas que pegaste, sin formato y nada más. ZAVQERA no las escribió ni las comprobó.",
   "We found fewer than two steps. Put each step on its own line, or paste a numbered list.": "Encontramos menos de dos pasos. Pon cada paso en su propia línea o pega una lista numerada.",
   "Only the first {count} steps were kept. You can add the rest after saving.": "Solo se conservaron los primeros {count} pasos. Puedes añadir el resto después de guardar.",
-  "Copy a link to this plan": "Copiar un enlace a este plan",
   "Paste another plan": "Pega otro plan",
   "Paste a plan from ChatGPT, Claude, a document or an email": "Pega un plan de ChatGPT, Claude, un documento o un correo",
   "1. Write a budget\n2. Check the permits\n3. Find a location\n…": "1. Haz un presupuesto\n2. Revisa los permisos\n3. Busca un local\n…",
@@ -3345,6 +3351,9 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "Share…": "Partager…",
+  "a plan with owners, due dates and proof on every step, made with ZAVQERA": "un plan avec un responsable, une échéance et une preuve à chaque étape, fait avec ZAVQERA",
+  "Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free.": "Quelqu'un a partagé ce plan avec vous. Enregistrez votre copie pour donner à chaque étape un responsable, une échéance et une preuve, gratuitement.",
   "Free ChatGPT and Claude prompts that come back as a checklist": "Des prompts gratuits pour ChatGPT et Claude qui reviennent sous forme de checklist",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Obtenez l'extension gratuite : un bouton checklist sous chaque réponse de ChatGPT, Claude et Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Une extension gratuite : un clic sous une réponse d'IA transforme son plan en checklist avec un responsable, une échéance et une preuve à chaque étape.",
@@ -3406,7 +3415,6 @@ const FR: Record<string, string> = {
   "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.": "Ce sont les lignes que vous avez collées, sans mise en forme et rien d'autre. ZAVQERA ne les a ni écrites ni vérifiées.",
   "We found fewer than two steps. Put each step on its own line, or paste a numbered list.": "Nous avons trouvé moins de deux étapes. Mettez chaque étape sur sa propre ligne, ou collez une liste numérotée.",
   "Only the first {count} steps were kept. You can add the rest after saving.": "Seules les {count} premières étapes ont été gardées. Vous pourrez ajouter le reste après l'enregistrement.",
-  "Copy a link to this plan": "Copier un lien vers ce plan",
   "Paste another plan": "Collez un autre plan",
   "Paste a plan from ChatGPT, Claude, a document or an email": "Collez un plan de ChatGPT, Claude, un document ou un e-mail",
   "1. Write a budget\n2. Check the permits\n3. Find a location\n…": "1. Écrire un budget\n2. Vérifier les autorisations\n3. Trouver un local\n…",
@@ -4453,6 +4461,9 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "Share…": "Teilen…",
+  "a plan with owners, due dates and proof on every step, made with ZAVQERA": "ein Plan mit Verantwortlichem, Frist und Nachweis bei jedem Schritt, gemacht mit ZAVQERA",
+  "Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free.": "Jemand hat diesen Plan mit dir geteilt. Speichere deine eigene Kopie, um jedem Schritt einen Verantwortlichen, eine Frist und einen Nachweis zu geben, kostenlos.",
   "Free ChatGPT and Claude prompts that come back as a checklist": "Kostenlose Prompts für ChatGPT und Claude, die als Checkliste zurückkommen",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Hol dir die kostenlose Erweiterung: ein Checklisten-Knopf unter jeder Antwort in ChatGPT, Claude und Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Eine kostenlose Browser-Erweiterung: Ein Klick unter einer KI-Antwort macht ihren Plan zur Checkliste mit Verantwortlichem, Frist und Nachweis bei jedem Schritt.",
@@ -4514,7 +4525,6 @@ const DE: Record<string, string> = {
   "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.": "Das sind die Zeilen, die du eingefügt hast, nur von Formatierung befreit. ZAVQERA hat sie weder geschrieben noch geprüft.",
   "We found fewer than two steps. Put each step on its own line, or paste a numbered list.": "Wir haben weniger als zwei Schritte gefunden. Schreib jeden Schritt in eine eigene Zeile oder füge eine nummerierte Liste ein.",
   "Only the first {count} steps were kept. You can add the rest after saving.": "Nur die ersten {count} Schritte wurden übernommen. Den Rest kannst du nach dem Speichern hinzufügen.",
-  "Copy a link to this plan": "Link zu diesem Plan kopieren",
   "Paste another plan": "Einen anderen Plan einfügen",
   "Paste a plan from ChatGPT, Claude, a document or an email": "Füge einen Plan aus ChatGPT, Claude, einem Dokument oder einer E-Mail ein",
   "1. Write a budget\n2. Check the permits\n3. Find a location\n…": "1. Budget schreiben\n2. Genehmigungen prüfen\n3. Standort finden\n…",
