@@ -2075,3 +2075,20 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .extension-demo-result li small { color:var(--muted); font-size:12px; }
 .extension-privacy { margin:28px 0; }
 @media (max-width:760px) { .extension-demo { grid-template-columns:1fr; } .extension-demo-arrow { transform:rotate(90deg); justify-self:center; } html[dir="rtl"] .extension-demo-arrow { transform:rotate(90deg); } }
+
+/* /prompts: a prompt builder, the paste box and an example answer. */
+.prompt-page .prompt-step, .prompt-page .prompt-example, .prompt-page .prompt-why { margin:28px 0; padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--white); }
+.prompt-page h2 { font-size:20px; margin:0 0 12px; }
+.prompt-fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+.prompt-field { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:700; color:var(--muted); }
+.prompt-field input { min-height:44px; padding:0 12px; border:1px solid var(--line); border-radius:9px; font:inherit; font-size:15px; font-weight:400; color:var(--ink); background:var(--white); }
+.prompt-field input:focus, .prompt-text:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(11,143,134,.14); outline:none; }
+.prompt-text { display:block; width:100%; padding:14px; border:1px solid var(--line); border-radius:10px; font:14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color:var(--ink); background:rgba(18,50,79,.03); resize:vertical; }
+.prompt-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.prompt-hint { margin:8px 0 0; font-size:13px; color:var(--muted); }
+.prompt-paste .goal-starter { margin-top:14px; }
+.prompt-example-answer { margin:14px 0 16px; padding:16px 18px; border-radius:12px; background:rgba(18,50,79,.04); font-size:15px; line-height:1.6; }
+.prompt-example-answer ol { margin:8px 0; padding-inline-start:24px; }
+.prompt-why ul { margin:0; padding-inline-start:20px; line-height:1.7; }
+.prompt-related { margin:14px 0; font-size:15px; }
+@media (max-width:640px) { .prompt-page .prompt-step, .prompt-page .prompt-example, .prompt-page .prompt-why { padding:18px; } .prompt-actions .button { flex:1; } }

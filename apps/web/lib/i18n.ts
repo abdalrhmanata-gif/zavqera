@@ -27,6 +27,7 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "Free ChatGPT and Claude prompts that come back as a checklist": "Gratis ChatGPT- og Claude-prompter som kommer tilbake som en sjekkliste",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Hent den gratis utvidelsen: en sjekklisteknapp under hvert svar i ChatGPT, Claude og Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "En gratis nettleserutvidelse: ett klikk under et KI-svar gjør planen om til en sjekkliste med en ansvarlig, en frist og bevis på hvert steg.",
   "Add to Chrome, free": "Legg til i Chrome, gratis",
@@ -1131,6 +1132,7 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "Free ChatGPT and Claude prompts that come back as a checklist": "أوامر مجانية لـ ChatGPT وClaude تعود إليك كقائمة مهام",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "احصل على الإضافة المجانية: زر قائمة مهام تحت كل إجابة في ChatGPT وClaude وGemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "إضافة مجانية للمتصفح: ضغطة واحدة تحت إجابة الذكاء الاصطناعي تحوّل خطتها إلى قائمة مهام لكل خطوة فيها مسؤول وموعد وإثبات.",
   "Add to Chrome, free": "أضفها إلى Chrome مجاناً",
@@ -2235,6 +2237,7 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "Free ChatGPT and Claude prompts that come back as a checklist": "Prompts gratis para ChatGPT y Claude que vuelven como una checklist",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Consigue la extensión gratuita: un botón de checklist bajo cada respuesta de ChatGPT, Claude y Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Una extensión gratuita: un clic bajo una respuesta de IA convierte su plan en una checklist con responsable, fecha límite y prueba en cada paso.",
   "Add to Chrome, free": "Añadir a Chrome, gratis",
@@ -3342,6 +3345,7 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "Free ChatGPT and Claude prompts that come back as a checklist": "Des prompts gratuits pour ChatGPT et Claude qui reviennent sous forme de checklist",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Obtenez l'extension gratuite : un bouton checklist sous chaque réponse de ChatGPT, Claude et Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Une extension gratuite : un clic sous une réponse d'IA transforme son plan en checklist avec un responsable, une échéance et une preuve à chaque étape.",
   "Add to Chrome, free": "Ajouter à Chrome, gratuit",
@@ -4449,6 +4453,7 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "Free ChatGPT and Claude prompts that come back as a checklist": "Kostenlose Prompts für ChatGPT und Claude, die als Checkliste zurückkommen",
   "Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer": "Hol dir die kostenlose Erweiterung: ein Checklisten-Knopf unter jeder Antwort in ChatGPT, Claude und Gemini",
   "A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.": "Eine kostenlose Browser-Erweiterung: Ein Klick unter einer KI-Antwort macht ihren Plan zur Checkliste mit Verantwortlichem, Frist und Nachweis bei jedem Schritt.",
   "Add to Chrome, free": "Zu Chrome hinzufügen, kostenlos",
