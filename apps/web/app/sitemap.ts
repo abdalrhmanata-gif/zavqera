@@ -5,6 +5,7 @@ import { COMPARE_PATH, compare } from "../lib/compare";
 import { CHECKLIST_LANGUAGES, checklistAlternates, checklistPath, checklistsIn } from "../lib/checklists.mjs";
 import { TASK_TRACKER_LANGUAGES, taskTrackerPath } from "../lib/task-tracker.mjs";
 import { TOOL_COMPARISONS, toolComparisonPath } from "../lib/compare-tools.mjs";
+import { PROMPTS_UPDATED, promptPath, prompts } from "../lib/prompts.mjs";
 
 // Public pages only. /app, /auth and /api are behind sign-in or are
 // machinery; shared Mission links are unlisted on purpose and stay out.
@@ -35,5 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...checklistsIn(lang).map((checklist) => ({ url: `${SITE_URL}${checklistPath(checklist.slug)}`, lastModified: checklist.updated, ...absolute(checklistAlternates(checklist)) })),
   ]);
   const trackerPages = TASK_TRACKER_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${taskTrackerPath(lang)}` }));
-  return [...fixed, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
+  const promptPages = [
+    { url: `${SITE_URL}${promptPath()}`, lastModified: PROMPTS_UPDATED },
+    ...prompts.map((prompt) => ({ url: `${SITE_URL}${promptPath(prompt.slug)}`, lastModified: PROMPTS_UPDATED })),
+  ];
+  return [...fixed, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
 }

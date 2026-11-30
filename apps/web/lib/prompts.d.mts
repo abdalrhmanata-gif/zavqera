@@ -1,0 +1,27 @@
+export type PromptField = { key: string; label: string; example: string };
+export type Prompt = {
+  slug: string;
+  title: string;
+  metaTitle: string;
+  description: string;
+  intro: string;
+  role: string;
+  situation: string;
+  task: string;
+  count: string;
+  fields: PromptField[];
+  example: { lead: string; steps: string[]; outro: string };
+  checklist: string | null;
+};
+export declare const PROMPTS_PATH: string;
+export declare const PROMPTS_UPDATED: string;
+export declare const PROMPTS_CHROME: Record<string, string> & { why: string[] };
+export declare const prompts: Prompt[];
+export declare const PROMPT_SLUGS: string[];
+export declare function promptRules(count: string): string;
+export declare function promptBySlug(slug: string): Prompt | null;
+export declare function promptPath(slug?: string): string;
+export declare function promptName(prompt: Prompt): string;
+export declare function buildPrompt(prompt: Prompt, values?: Record<string, string>): string;
+export declare function exampleAnswer(prompt: Prompt, options?: { heading?: boolean }): string;
+export declare function assistantUrl(assistant: "chatgpt" | "claude", text: string): string;

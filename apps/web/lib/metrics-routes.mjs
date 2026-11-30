@@ -1,3 +1,4 @@
+import { PROMPT_SLUGS } from "./prompts.mjs";
 // The set of pages worth counting, and nothing else.
 //
 // Normalising here rather than storing whatever a caller sends is what keeps
@@ -64,6 +65,8 @@ export const COUNTED_ROUTES = [
   // Opened by the browser extension's button: one count per answer sent here.
   "/try/import",
   "/extension",
+  "/prompts",
+  ...PROMPT_SLUGS.map((slug) => `/prompts/${slug}`),
   "/pricing",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),
