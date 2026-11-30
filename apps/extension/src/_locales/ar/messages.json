@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "ZAVQERA – حوّل خطط الذكاء الاصطناعي إلى قوائم مهام"
+  },
+  "extDescription": {
+    "message": "بضغطة واحدة تتحول خطة من ChatGPT أو Claude أو Gemini إلى قائمة مهام لكل خطوة فيها مسؤول وموعد وإثبات."
+  },
+  "actionTitle": {
+    "message": "حوّل النص المحدد إلى قائمة مهام في ZAVQERA"
+  },
+  "buttonLabel": {
+    "message": "حوّلها إلى قائمة مهام"
+  },
+  "buttonTitle": {
+    "message": "افتح هذه الإجابة في ZAVQERA كخطوات تُسندها وتُنجزها"
+  },
+  "menuTitle": {
+    "message": "حوّل النص المحدد إلى قائمة مهام في ZAVQERA"
+  }
+}

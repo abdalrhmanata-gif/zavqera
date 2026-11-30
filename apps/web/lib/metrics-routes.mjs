@@ -61,6 +61,9 @@ export const COUNTED_ROUTES = [
   // A plan shown on /try: from a typed goal, or from a pasted plan.
   "/try/goal",
   "/try/pasted",
+  // Opened by the browser extension's button: one count per answer sent here.
+  "/try/import",
+  "/extension",
   "/pricing",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),
