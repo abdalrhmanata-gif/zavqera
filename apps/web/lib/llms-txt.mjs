@@ -66,7 +66,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     {
       title: "ZAVQERA in ChatGPT, Claude and other AI assistants",
       url: "/ai",
-      description: `Connect ZAVQERA to an AI assistant through the Model Context Protocol (remote server: ${SITE_URL}/mcp). Plans made in a conversation become checklists with steps, proof and dates, and the assistant can tell you what is next.`,
+      description: `Connect ZAVQERA to an AI assistant through the Model Context Protocol (remote server: ${SITE_URL}/mcp). Plans made in a conversation become checklists with steps, proof and dates, and the assistant can tell you what is next. ZAVQERA is also listed in ChatGPT's app directory: https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b`,
     },
   ];
 

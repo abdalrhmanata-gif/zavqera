@@ -34,6 +34,9 @@ const ABILITIES = [
   "Create a public link to a Mission's result when you ask.",
 ];
 
+// ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).
+const CHATGPT_APP_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b";
+
 const ASSISTANTS = [
   { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "In ChatGPT on the web, add a custom MCP server from Plugins (or Apps) and paste the address." },
   { name: "Claude", href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", how: "In Claude, open Settings, then Connectors, add a custom connector and paste the address." },
@@ -46,6 +49,12 @@ export default async function AiAssistantsPage() {
     <p className="eyebrow"><LocalizedText en="ZAVQERA for AI assistants" /></p>
     <h1 className="detail-title"><LocalizedText en="Plan in your AI assistant. Keep it in ZAVQERA." /></h1>
     <p className="detail-intent"><LocalizedText en="Connect ZAVQERA to ChatGPT, Claude or Gemini. Plans you make in a conversation become Missions with steps, proof and dates, and the assistant can tell you what is next." /></p>
+
+    <section className="card" aria-labelledby="ai-chatgpt">
+      <h2 id="ai-chatgpt"><LocalizedText en="Now in the ChatGPT app directory" /></h2>
+      <p><LocalizedText en="Add ZAVQERA to ChatGPT in one click, then sign in to ZAVQERA and press Allow." /></p>
+      <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
+    </section>
 
     <section className="card" aria-labelledby="ai-examples">
       <h2 id="ai-examples"><LocalizedText en="Ask things like" /></h2>
