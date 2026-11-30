@@ -211,6 +211,24 @@ export default function PrivacyPage() {
     </section>
 
     <section>
+      <h2>6a. The ZAVQERA browser extension</h2>
+      <p>
+        The extension adds a &ldquo;Turn into checklist&rdquo; button under answers on chatgpt.com, claude.ai and
+        gemini.google.com, an item to the right-click menu, and a toolbar button. It reads the text of an answer, or
+        the text you selected, only when you press one of these, and only on that page. It then opens ZAVQERA in a new
+        tab with that text after &ldquo;#&rdquo; in the address, a part of the address that browsers do not send to
+        any server. The ZAVQERA page removes it from the address bar, reads it and shows it to you as steps; nothing is
+        stored on our side until you press Save, and then only as described for missions above.
+      </p>
+      <p>
+        The extension has no server of its own, sends nothing anywhere else, sets no cookie, keeps no history, and
+        stores nothing in your browser. It does not read your conversations at any other time, and it is not sold or
+        used for advertising. Its permissions are limited to the right-click menu and to reading a page when you use
+        the extension on it.
+      </p>
+    </section>
+
+    <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>
         Some suggestions, such as the review of what you have written and the starter plans, come from rules in our

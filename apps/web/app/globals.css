@@ -2054,3 +2054,24 @@ html[dir="rtl"] .try-more a span[aria-hidden="true"] { display:inline-block; tra
 .activation-metrics { margin-top:18px; }
 .activation-note { margin:14px 0 0; font-size:12px; color:var(--muted); }
 html[dir="rtl"] .activation-star { align-items:flex-start; }
+
+/* /extension: the browser extension's page. */
+.extension-hero h1 { max-width:820px; }
+.extension-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0 8px; }
+.extension-pending { padding:10px 14px; border:1px dashed rgba(11,143,134,.5); border-radius:10px; font-size:14px; color:var(--muted); }
+.extension-demo { display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; margin:28px 0; }
+.extension-demo-chat, .extension-demo-result { padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--white); box-shadow:0 8px 24px rgba(18,50,79,.06); }
+.extension-demo-question { margin:0 0 14px auto; max-width:80%; padding:9px 13px; border-radius:14px; background:rgba(18,50,79,.06); font-size:14px; width:fit-content; }
+.extension-demo-answer { font-size:14px; line-height:1.55; }
+.extension-demo-answer ol { margin:6px 0 12px; padding-inline-start:22px; }
+.extension-demo-button { display:inline-flex; align-items:center; gap:6px; padding:4px 11px 4px 8px; border:1px solid rgba(11,143,134,.45); border-radius:99px; color:var(--teal); background:rgba(11,143,134,.07); font-size:12.5px; font-weight:700; }
+.extension-demo-button span { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:5px; background:var(--teal); color:#fff; font-size:11px; }
+.extension-demo-arrow { font-size:28px; color:var(--teal); }
+html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
+.extension-demo-result strong { display:block; margin:0 0 10px; font-size:17px; }
+.extension-demo-result ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.extension-demo-result li { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; padding:9px 11px; border:1px solid var(--line); border-radius:10px; font-size:14px; }
+.extension-demo-result li span { grid-row:span 2; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; background:rgba(11,143,134,.12); color:var(--teal); font-weight:800; font-size:12px; }
+.extension-demo-result li small { color:var(--muted); font-size:12px; }
+.extension-privacy { margin:28px 0; }
+@media (max-width:760px) { .extension-demo { grid-template-columns:1fr; } .extension-demo-arrow { transform:rotate(90deg); justify-self:center; } html[dir="rtl"] .extension-demo-arrow { transform:rotate(90deg); } }

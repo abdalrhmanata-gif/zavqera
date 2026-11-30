@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "ZAVQERA – Gjør KI-planer om til sjekklister"
+  },
+  "extDescription": {
+    "message": "Ett klikk gjør en plan fra ChatGPT, Claude eller Gemini om til en sjekkliste med ansvarlig, frist og bevis på hvert steg."
+  },
+  "actionTitle": {
+    "message": "Gjør den markerte teksten om til en ZAVQERA-sjekkliste"
+  },
+  "buttonLabel": {
+    "message": "Gjør om til sjekkliste"
+  },
+  "buttonTitle": {
+    "message": "Åpne dette svaret i ZAVQERA som steg du kan fordele og krysse av"
+  },
+  "menuTitle": {
+    "message": "Gjør markeringen om til en ZAVQERA-sjekkliste"
+  }
+}

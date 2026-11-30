@@ -64,6 +64,7 @@ export default async function HomePage() {
         </div>
         <div className="landing-trust-line"><span aria-hidden="true">✓</span> <LocalizedText en="Free plan, no card. Your team joins free." /></div>
         <p className="landing-honesty"><LocalizedText en="AI drafts only when you ask, and never acts for you. You review every step before it counts." /></p>
+        <Link className="landing-template-link" href="/extension"><LocalizedText en="Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer" /> <span aria-hidden="true">→</span></Link>
         <Link className="landing-template-link" href="/compare"><LocalizedText en="Compare with Process Street, Trello and Manifestly" /> <span aria-hidden="true">→</span></Link>
         <Link className="landing-template-link" href="/compare/zavqera-vs-chatgpt-claude-gemini"><LocalizedText en="Compare with ChatGPT, Claude and Gemini" /> <span aria-hidden="true">→</span></Link>
         <Link className="landing-template-link" href={guidePath(language)}><LocalizedText en="Read the step-by-step guides, with official sources" /> <span aria-hidden="true">→</span></Link>

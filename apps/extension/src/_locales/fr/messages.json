@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "ZAVQERA – Transformez les plans d'IA en checklists"
+  },
+  "extDescription": {
+    "message": "Un clic transforme un plan de ChatGPT, Claude ou Gemini en checklist avec responsable, échéance et preuve à chaque étape."
+  },
+  "actionTitle": {
+    "message": "Transformer le texte sélectionné en checklist ZAVQERA"
+  },
+  "buttonLabel": {
+    "message": "Transformer en checklist"
+  },
+  "buttonTitle": {
+    "message": "Ouvrir cette réponse dans ZAVQERA en étapes à confier et à cocher"
+  },
+  "menuTitle": {
+    "message": "Transformer la sélection en checklist ZAVQERA"
+  }
+}

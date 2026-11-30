@@ -60,7 +60,8 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
   const product = [
     { title: "Home", url: "/", description: SITE_DESCRIPTION },
     { title: "Pricing", url: "/pricing", description: "Free, Plus, Pro and Scale, with what each plan adds." },
-    { title: "Try it without an account", url: "/try", description: "A step-by-step plan for a goal, free and without signing up." },
+    { title: "Try it without an account", url: "/try", description: "A step-by-step plan for a goal, or paste a plan from ChatGPT, Claude or Gemini and get it as steps. Free and without signing up." },
+    { title: "Browser extension", url: "/extension", description: "A free extension that adds \"Turn into checklist\" under ChatGPT, Claude and Gemini answers." },
     { title: "All checklists", url: "/checklists", description: "Ready-made checklists for people, clients, finance and property." },
     { title: "Templates", url: "/templates", description: "Plans for common goals, ready to copy into your account." },
     {
