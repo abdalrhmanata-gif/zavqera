@@ -12,8 +12,9 @@ import { PLAN_LIMITS } from "../../lib/billing-plans.mjs";
 import { buildStartPlan, readStartRequest, type StartPlan } from "../../lib/start-plan";
 import { guidePath } from "../../lib/guides";
 import { savePlan } from "../app/start/actions";
+import { CountView } from "../../components/page-metrics";
 
-type TrySearchParams = { goal?: string | string[] };
+type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string };
 
 // A goal typed here is matched to a guide, a template or the planner, never
 // to a checklist: checklists are saved from their own pages.
@@ -21,12 +22,14 @@ const HONESTY: Record<Exclude<StartPlan["basis"]["source"], "checklist">, string
   guide: "Built from the guide, with no AI. Rules and fees change: the guide links the official page for each one.",
   template: "Built from a template, with no AI. It states no rule, fee or deadline: confirm those at the official source.",
   planner: "A first structure built from the words you used, with no AI. It states no rule, price or deadline: check those at the official source.",
+  pasted: "These are the lines you pasted, cleaned of formatting and nothing else. ZAVQERA did not write or check them.",
 };
 
 async function planFor(params: TrySearchParams) {
   const goal = Array.isArray(params.goal) ? params.goal[0] : params.goal;
-  if (!goal) return { asked: false, plan: null };
-  const request = readStartRequest({ goal }, await getLanguage());
+  const pasted = Array.isArray(params.plan) ? params.plan[0] : params.plan;
+  if (!goal && !pasted) return { asked: false, plan: null };
+  const request = readStartRequest(pasted ? { plan: pasted, lang: params.lang } : { goal }, await getLanguage());
   return { asked: true, plan: request ? buildStartPlan(request) : null };
 }
 
@@ -59,23 +62,30 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
   const { asked, plan } = await planFor(await searchParams);
   const signedIn = await readSignedIn();
   const language = await getLanguage();
+  const params = await searchParams;
+  const pastedTooShort = params.pasted === "too-short";
+  const cut = Number(params.cut) > 0 ? Number(params.cut) : 0;
+  const isPasted = plan?.basis.source === "pasted";
 
   return <div className="container try-page">
+    {plan && <CountView path={isPasted ? "/try/pasted" : "/try/goal"} />}
     <section className="try-hero">
       <p className="eyebrow"><LocalizedText en="Free · no account needed" /></p>
       <h1>{plan ? plan.name : t("Turn any goal into a plan.")}</h1>
       {!plan && <p className="landing-lede"><LocalizedText en="Write what you want to get done. You see the steps in order and how you will know it worked, before you create anything." /></p>}
       {asked && !plan && <div className="field-error" role="alert"><LocalizedText en="Write a few more words about the goal." /></div>}
-      {!plan && <GoalStarter mode="preview" />}
+      {pastedTooShort && <div className="field-error" role="alert"><LocalizedText en="We found fewer than two steps. Put each step on its own line, or paste a numbered list." /></div>}
+      {!plan && <GoalStarter mode="preview" initialTab={pastedTooShort ? "paste" : "goal"} />}
     </section>
 
     {plan && <section className="card try-plan" aria-label={t("Your plan|steps")}>
       <StartPlanPreview plan={plan} />
+      {cut > 0 && <p className="try-honesty">{fill(t("Only the first {count} steps were kept. You can add the rest after saving."), { count: plan.actions.length })}</p>}
       {plan.basis.source !== "checklist" ? <p className="try-honesty">{t(HONESTY[plan.basis.source])}</p> : null}
       <form action={savePlan} className="try-save">
         <StartPlanFields plan={plan} />
         <PendingSubmitButton label={signedIn ? "Save to my workspace" : "Save this plan, free"} pendingLabel="Saving…" />
-        <ShareTemplateButton title={plan.name} label="Share this plan" />
+        <ShareTemplateButton title={plan.name} label={isPasted ? "Copy a link to this plan" : "Share this plan"} />
       </form>
       <p className="try-save-note">
         {signedIn
@@ -86,8 +96,8 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
     </section>}
 
     {plan && <section className="try-again">
-      <h2><LocalizedText en="Try another goal" /></h2>
-      <GoalStarter mode="preview" inputId="goal-again" />
+      <h2>{isPasted ? <LocalizedText en="Paste another plan" /> : <LocalizedText en="Try another goal" />}</h2>
+      <GoalStarter mode="preview" inputId="goal-again" initialTab={isPasted ? "paste" : "goal"} />
     </section>}
 
     <section className="try-more">

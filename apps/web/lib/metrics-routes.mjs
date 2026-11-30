@@ -58,6 +58,9 @@ const GUIDE_PREFIXES = ["", "/es", "/ar", "/fr", "/de", "/nb"];
 export const COUNTED_ROUTES = [
   "/",
   "/try",
+  // A plan shown on /try: from a typed goal, or from a pasted plan.
+  "/try/goal",
+  "/try/pasted",
   "/pricing",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),

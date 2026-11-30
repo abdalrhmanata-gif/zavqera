@@ -715,7 +715,7 @@ test("authenticated Opportunity Intelligence backup flow exports, imports, and r
 });
 
 
-// The way most people now arrive: a goal typed on the home page, a plan shown
+// A goal typed into the box on /try (one tab away on the home page), a plan shown
 // at once without an account, and one press that carries it through sign-up
 // into the workspace. The disposable stack confirms email addresses on sign-up,
 // so the press lands on the saved plan directly; the email-link route shares
@@ -738,8 +738,8 @@ test("a plan seen without an account is saved by one press through sign-up", asy
   const firstStep = "Identify the authority that licenses this kind of business, and record in writing exactly what it requires";
 
   try {
-    await test.step("the home page box shows a plan with no account", async () => {
-      await page.goto("/");
+    await test.step("the goal box shows a plan with no account", async () => {
+      await page.goto("/try");
       await page.getByLabel("What do you want to get done?").first().fill(goal);
       await page.getByRole("button", { name: /Get my plan/ }).first().click();
       await expect(page).toHaveURL(/\/try\?goal=/);
@@ -778,6 +778,69 @@ test("a plan seen without an account is saved by one press through sign-up", asy
       await expect(page.getByText("Saving your plan to your workspace…")).toHaveCount(0);
       await page.getByRole("button", { name: "Save this plan" }).click();
       await expect(page).toHaveURL(new RegExp(`/app/missions/${missionId}\\?welcome=1$`));
+    });
+
+    expect(blocked, "requests left the loopback allowlist").toEqual([]);
+  } finally {
+    await context.close();
+  }
+});
+
+
+// The home page now opens on "Paste a plan": a plan written by an assistant,
+// chatter included, becomes steps with no AI, travels in its link, and one
+// press carries it through sign-up into the workspace with the same steps.
+test("a pasted plan becomes steps and is saved by one press through sign-up", async ({ browser }) => {
+  assertRuntime();
+  const blocked = [];
+  const previousEntries = readLedgerFile(runtime.ledgerPath).entries ?? [];
+  const ledger = createFixtureLedger({
+    runId: runtime.runId,
+    onChange: (json) => writeLedgerFile(runtime.ledgerPath, { ...json, entries: [...previousEntries, ...json.entries] }),
+  });
+  const user = freshUser("paste-a-plan");
+  const context = await browser.newContext({ baseURL: runtime.baseURL });
+  await guardNetwork(context, blocked);
+  const page = await context.newPage();
+  page.setDefaultTimeout(15_000);
+  page.setDefaultNavigationTimeout(30_000);
+  const name = "Open a small coffee shop";
+  const firstStep = "Write a one-page budget with rent, equipment and three months of costs";
+
+  try {
+    await test.step("the home page turns a pasted plan into steps with no account", async () => {
+      await page.goto("/");
+      await page.getByRole("button", { name: "Try an example" }).click();
+      await expect(page.getByText("6 steps found")).toBeVisible();
+      await page.getByRole("button", { name: "Turn it into steps" }).click();
+      await expect(page).toHaveURL(/\/try\?plan=[A-Za-z0-9_-]+&lang=en/);
+      await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+      await expect(page.getByText(firstStep, { exact: true })).toBeVisible();
+      await expect(page.getByText("ZAVQERA did not write or check them.", { exact: false })).toBeVisible();
+    });
+
+    await test.step("saving goes through sign-up and lands on the plan with its own steps", async () => {
+      await page.getByRole("button", { name: "Save this plan, free" }).click();
+      await expect(page).toHaveURL(/\/auth\/sign-up\?next=%2Fapp%2Fstart%3Fplan%3D/);
+      await expect(page.getByText(`Your plan “${name}” is ready.`, { exact: false })).toBeVisible();
+      await page.getByLabel("Email", { exact: true }).fill(user.email);
+      await page.getByLabel("Password", { exact: true }).fill(user.password);
+      await formWith(page, page.getByLabel("Email", { exact: true })).locator('button[type="submit"]').click();
+      await expect(page).toHaveURL(/\/app\/missions\/[0-9a-f-]{36}\?welcome=1$/);
+      const missionId = /\/app\/missions\/([0-9a-f-]{36})/.exec(page.url())[1];
+      const owner = await ownerSession(user);
+      ledger.record("user", owner.userId);
+      await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+      const { data: actions, error } = await owner.client.from("mission_actions").select("title").eq("mission_id", missionId).order("position");
+      if (error) throw error;
+      expect(actions.map((row) => row.title)).toEqual([
+        firstStep,
+        "Check which permits your city requires",
+        "Shortlist three locations and visit each at rush hour",
+        "Get quotes from two equipment suppliers",
+        "Hire and train two baristas",
+        "Run a soft opening for friends and neighbours",
+      ]);
     });
 
     expect(blocked, "requests left the loopback allowlist").toEqual([]);
