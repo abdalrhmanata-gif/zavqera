@@ -1834,7 +1834,7 @@ html[dir="rtl"] .action-proof-text > * { unicode-bidi: normal; }
 .goal-starter-tabs { display:inline-flex; gap:4px; margin:0 0 12px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--white); }
 .goal-starter-tabs button { display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 14px; border:0; border-radius:9px; background:transparent; font:inherit; font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; }
 .goal-starter-tabs button:hover { color:var(--ink); }
-.goal-starter-tabs button.is-active { background:var(--ink); color:#fff; }
+.goal-starter-tabs button.is-active { background:var(--teal); color:#fff; }
 .goal-starter-new { padding:1px 7px; border-radius:99px; background:rgba(11,143,134,.14); color:var(--teal); font-size:11px; font-weight:800; letter-spacing:.02em; }
 .goal-starter-tabs button.is-active .goal-starter-new { background:rgba(255,255,255,.2); color:#fff; }
 .goal-starter-paste textarea { display:block; width:100%; min-height:168px; padding:13px 15px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:15px; line-height:1.55; color:var(--ink); background:var(--white); box-shadow:0 2px 8px rgba(18,50,79,.05); resize:vertical; }

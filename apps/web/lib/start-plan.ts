@@ -214,7 +214,7 @@ function pastedPlan(request: StartRequest, t: (en: string) => string): StartPlan
     basis: { source: "pasted", id: "pasted", label: t("Your pasted plan, turned into steps with no AI"), href: null },
     name,
     intent: t("Carry out this plan step by step, with an owner, a due date and proof on each step."),
-    headline: name,
+    headline: fill(t("{count} steps found"), { count: pasted.steps.length }),
     criteria: [t("Every step is done and has a note or a link that shows it")],
     actions: pasted.steps,
     licensed: false,
