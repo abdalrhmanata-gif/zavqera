@@ -6,15 +6,15 @@ import { readSignedIn } from "../components/shell";
 import { GoalStarter } from "../components/goal-starter";
 import { homeStructuredData, jsonLdScript } from "../lib/site-schema.mjs";
 
-// The home page says what ZAVQERA is for in one look: checklists for a small
-// team, where every step has an owner, a due date and proof. The same promise
-// as the search description (lib/site-schema.mjs) and the Peerlist page, so a
-// visitor who arrives from either finds what they were told.
+// The home page says what ZAVQERA is for in one look: an assistant can write
+// the plan, ZAVQERA makes sure it gets done, with an owner, a due date and
+// proof on every step. The first thing a visitor can do is paste a plan they
+// already have (most people arriving have one in a chat), or describe a goal.
 const capabilities = [
   {
     number: "01",
-    title: "Start from a ready-made checklist",
-    description: "Employee onboarding, month-end close, client handoffs and more, each step saying what proof to keep.",
+    title: "Bring any plan",
+    description: "Paste a plan from ChatGPT or Claude, start from a ready-made checklist, or describe your goal. Every line becomes a step.",
     icon: "steps",
     tone: "teal",
   },
@@ -50,13 +50,12 @@ export default async function HomePage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeStructuredData()) }} />
     <section className="landing-hero">
       <div className="landing-hero-copy">
-        <p className="eyebrow"><span className="landing-live-dot" aria-hidden="true" /> <LocalizedText en="Checklists for small teams" /></p>
-        <h1><LocalizedText en="Every step has an owner." /> <span><LocalizedText en="And proof when it is done." /></span></h1>
-        <p className="landing-lede"><LocalizedText en="Start from a ready-made checklist or describe your goal. Give each step to someone on your team with a due date, see what is late, and keep a note and a link that show the work was done." /></p>
-        {/* The first thing a visitor can do is see a plan for their own goal,
-            before any account. Sign-up used to be the only way in, and of
-            the visitors who reached it almost none came out with a mission. */}
-        <GoalStarter mode="preview" />
+        <Link className="eyebrow landing-chatgpt-badge" href="/ai"><span className="landing-live-dot" aria-hidden="true" /> <LocalizedText en="Now in the ChatGPT app directory" /> <span aria-hidden="true">→</span></Link>
+        <h1><LocalizedText en="ChatGPT can create the plan." /> <span><LocalizedText en="ZAVQERA makes sure the plan gets done." /></span></h1>
+        <p className="landing-lede"><LocalizedText en="Paste any plan, from ChatGPT, Claude, a document or your own notes. Every line becomes a step with an owner, a due date and proof when it is done." /></p>
+        {/* The first thing a visitor can do is bring the plan they already
+            have, before any account. Describing a goal is one tab away. */}
+        <GoalStarter mode="preview" initialTab="paste" />
         <div className="landing-hero-actions">
           {signedIn
             ? <Link className="button button-quiet" href="/app"><LocalizedText en="Open workspace" /> <span aria-hidden="true">→</span></Link>
@@ -101,7 +100,7 @@ export default async function HomePage() {
     <section className="landing-how">
       <div><p className="eyebrow"><LocalizedText en="How it works" /></p><h2><LocalizedText en="Three steps, then repeat." /></h2><p><LocalizedText en="Pick a checklist or describe your goal, share the work, and keep the record." /></p></div>
       <div className="landing-how-steps">
-        <div><span>1</span><strong><LocalizedText en="Pick" /></strong><p><LocalizedText en="Start from a ready-made checklist, or let AI draft the steps from your goal." /></p></div>
+        <div><span>1</span><strong><LocalizedText en="Pick" /></strong><p><LocalizedText en="Paste a plan you already have, start from a ready-made checklist, or describe your goal." /></p></div>
         <div><span>2</span><strong><LocalizedText en="Assign" /></strong><p><LocalizedText en="Give each step an owner and a due date. Invite your team for free." /></p></div>
         <div><span>3</span><strong><LocalizedText en="Prove" /></strong><p><LocalizedText en="Mark steps done with a note and a link. Late steps stand out." /></p></div>
       </div>

@@ -22,6 +22,23 @@ type SiteMetrics = {
   page_sources: Array<{ path: string; source: string; views: number; last_seen: string }>;
 };
 
+type ActivationWeek = {
+  week: string;
+  sign_ups: number;
+  first_missions: number;
+  first_steps_done: number;
+  active_people: number;
+  verified_missions: number;
+  plans_shared: number;
+  invites_accepted: number;
+  returned_week_2: number | null;
+  try_views: number;
+  goal_plans_shown: number;
+  pasted_plans_shown: number;
+  sign_up_views: number;
+};
+type ActivationMetrics = { weeks: ActivationWeek[]; people: number; paying: number; excluded: number };
+
 // Latin digits in every language, as the rest of the app shows them.
 function number(value: number | null | undefined) {
   return new Intl.NumberFormat("en-US").format(value ?? 0);
@@ -63,6 +80,12 @@ export default async function AnalyticsPage() {
   }
 
   const metrics = data as SiteMetrics;
+  // Activation is read separately, so the page still shows the counters if
+  // that function is missing on a database that has not been migrated yet.
+  const activationResult = await supabase.rpc("get_activation_metrics");
+  const activation = activationResult.error ? null : activationResult.data as ActivationMetrics;
+  const thisWeek = activation?.weeks[0];
+  const lastWeek = activation?.weeks[1];
   const totalViews = metrics.by_page.reduce((sum, item) => sum + item.views, 0);
   const pricingViews = metrics.by_page.find((item) => item.path === "/pricing")?.views ?? 0;
   const signupViews = metrics.by_page.find((item) => item.path === "/auth/sign-up")?.views ?? 0;
@@ -77,6 +100,64 @@ export default async function AnalyticsPage() {
           <p><LocalizedText en="Cookieless page-view analytics for the last 30 days. No third-party analytics script is required." /></p>
         </div>
       </section>
+
+      {activation && thisWeek && <section className="business-focus business-focus-planning activation-panel" aria-labelledby="activation-heading">
+        <div className="business-focus-heading">
+          <div>
+            <p className="eyebrow"><LocalizedText en="North star" /></p>
+            <h2 id="activation-heading"><LocalizedText en="Weekly Verified Missions" /></h2>
+            <p><LocalizedText en="Missions where a step was finished with proof, or the result was verified, this week. Your own accounts and the demo account are left out." /></p>
+          </div>
+          <div className="activation-star">
+            <strong>{number(thisWeek.verified_missions)}</strong>
+            <span>{fill(t("Last week: {count}"), { count: number(lastWeek?.verified_missions) })}</span>
+          </div>
+        </div>
+        <div className="business-metrics activation-metrics" aria-label={t("Activation this week")}>
+          <div className="business-metric"><span className="business-metric-copy"><strong>{number(thisWeek.pasted_plans_shown + thisWeek.goal_plans_shown)}</strong><span><LocalizedText en="Plans shown on /try" /></span></span></div>
+          <div className="business-metric"><span className="business-metric-copy"><strong>{number(thisWeek.sign_ups)}</strong><span><LocalizedText en="Sign-ups" /></span></span></div>
+          <div className="business-metric"><span className="business-metric-copy"><strong>{number(thisWeek.first_missions)}</strong><span><LocalizedText en="First missions" /></span></span></div>
+          <div className="business-metric"><span className="business-metric-copy"><strong>{number(thisWeek.active_people)}</strong><span><LocalizedText en="Active people" /></span></span></div>
+          <div className="business-metric"><span className="business-metric-copy"><strong>{number(activation.paying)}</strong><span><LocalizedText en="Paying now" /></span></span></div>
+        </div>
+        <div style={{ overflowX: "auto", marginTop: 20 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 900 }}>
+            <thead>
+              <tr>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Week of" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Goal plans shown" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Pasted plans shown" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Sign-ups" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="First missions" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="First step done" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Verified missions" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Active people" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Came back in week 2" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Plans shared" /></th>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "1px solid var(--border-color, #ddd)", fontSize: 13 }}><LocalizedText en="Invites accepted" /></th>
+              </tr>
+            </thead>
+            <tbody>
+              {activation.weeks.map((row) => (
+                <tr key={row.week}>
+                  <td style={{ padding: "10px 12px" }}>{date(row.week, language)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.goal_plans_shown)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.pasted_plans_shown)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.sign_ups)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.first_missions)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.first_steps_done)}</td>
+                  <td style={{ padding: "10px 12px" }}><strong>{number(row.verified_missions)}</strong></td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.active_people)}</td>
+                  <td style={{ padding: "10px 12px" }}>{row.returned_week_2 == null ? "—" : `${number(row.returned_week_2)} / ${number(row.sign_ups)}`}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.plans_shared)}</td>
+                  <td style={{ padding: "10px 12px" }}>{number(row.invites_accepted)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="activation-note">{fill(t("{people} people counted, {excluded} of your own accounts left out. Read from the product's own records: nothing new is tracked."), { people: number(activation.people), excluded: number(activation.excluded) })}</p>
+      </section>}
 
       <section className="business-metrics" aria-label={t("Website analytics metrics")}>
         <div className="business-metric business-metric-total">

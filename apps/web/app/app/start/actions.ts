@@ -9,6 +9,9 @@ import { createSupabaseServerClient } from "../../../lib/supabase/server";
 import { createSupabaseMissionRepository } from "../../../lib/supabase/mission-repository";
 import { buildStartPlan, readStartRequest, startPath, startQuery } from "../../../lib/start-plan";
 import { START_COOKIE, startCookieOptions, startToken } from "../../../lib/start-plan-token";
+import { parsePastedPlan } from "../../../lib/pasted-plan.mjs";
+import { encodePlan } from "../../../lib/pasted-plan-codec.mjs";
+import { isSupportedLanguage } from "../../../lib/i18n";
 
 const field = (formData: FormData, name: string) => {
   const value = formData.get(name);
@@ -27,6 +30,7 @@ export async function savePlan(formData: FormData) {
     template: field(formData, "template"),
     guide: field(formData, "guide"),
     checklist: field(formData, "checklist"),
+    plan: field(formData, "plan"),
     lang: field(formData, "lang"),
   }, await getLanguage());
   if (!request) redirect("/try");
@@ -61,4 +65,18 @@ export async function savePlan(formData: FormData) {
   store.delete(START_COOKIE);
   if (!missionId) redirect(`/app/start?${startQuery(request)}&error=save`);
   redirect(`/app/missions/${missionId}?welcome=1`);
+}
+
+/**
+ * "Turn it into steps": the pasted text is read here, once, and the visitor
+ * lands on /try with the plan in the link. Nothing is stored: the link is
+ * the plan, so it can be shared, and it survives a sign-up.
+ */
+export async function previewPastedPlan(formData: FormData) {
+  const requested = field(formData, "lang");
+  const lang = isSupportedLanguage(requested) ? requested : await getLanguage();
+  const parsed = parsePastedPlan(field(formData, "pasted"));
+  const code = parsed ? encodePlan(parsed) : null;
+  if (!code) redirect(`/try?pasted=too-short&lang=${lang}`);
+  redirect(`/try?${new URLSearchParams({ plan: code, lang }).toString()}${parsed!.dropped ? `&cut=${parsed!.dropped}` : ""}`);
 }

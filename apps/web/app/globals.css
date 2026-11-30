@@ -1830,6 +1830,28 @@ html[dir="rtl"] .action-proof-text > * { unicode-bidi: normal; }
 .goal-starter-examples a { padding:5px 10px; border:1px solid var(--line); border-radius:99px; color:var(--ink); background:var(--white); }
 .goal-starter-examples a:hover { border-color:var(--teal); color:var(--teal); }
 .goal-starter-note { margin:10px 0 0; font-size:13px; color:var(--muted); }
+/* Two ways in: describe a goal, or paste a plan that already exists. */
+.goal-starter-tabs { display:inline-flex; gap:4px; margin:0 0 12px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--white); }
+.goal-starter-tabs button { display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 14px; border:0; border-radius:9px; background:transparent; font:inherit; font-size:14px; font-weight:700; color:var(--muted); cursor:pointer; }
+.goal-starter-tabs button:hover { color:var(--ink); }
+.goal-starter-tabs button.is-active { background:var(--ink); color:#fff; }
+.goal-starter-new { padding:1px 7px; border-radius:99px; background:rgba(11,143,134,.14); color:var(--teal); font-size:11px; font-weight:800; letter-spacing:.02em; }
+.goal-starter-tabs button.is-active .goal-starter-new { background:rgba(255,255,255,.2); color:#fff; }
+.goal-starter-paste textarea { display:block; width:100%; min-height:168px; padding:13px 15px; border:1px solid var(--line); border-radius:10px; font:inherit; font-size:15px; line-height:1.55; color:var(--ink); background:var(--white); box-shadow:0 2px 8px rgba(18,50,79,.05); resize:vertical; }
+.goal-starter-paste textarea:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(11,143,134,.14); outline:none; }
+.goal-starter-paste-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+.goal-starter-paste-row .button { min-height:48px; border-radius:10px; }
+.goal-starter-paste-row .button:not(.button-quiet) { padding:0 20px; font-size:15px; }
+.goal-starter-found { flex:1; min-width:120px; font-size:13px; font-weight:700; color:var(--teal); }
+.landing-chatgpt-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid rgba(11,143,134,.3); border-radius:99px; background:rgba(11,143,134,.07); text-decoration:none; }
+.landing-chatgpt-badge:hover { background:rgba(11,143,134,.13); }
+html[dir="rtl"] .landing-chatgpt-badge span[aria-hidden="true"]:last-child { transform:scaleX(-1); }
+@media (max-width:640px) {
+  .goal-starter-tabs { display:flex; }
+  .goal-starter-tabs button { flex:1; justify-content:center; padding:0 8px; }
+  .goal-starter-paste-row .button { flex:1; }
+  .goal-starter-found { flex-basis:100%; }
+}
 .empty-state-start { text-align:start; }
 .empty-state-start .goal-starter { margin:18px 0 8px; max-width:none; }
 @media (max-width:560px) {
@@ -2022,3 +2044,13 @@ html[dir="rtl"] .try-more a span[aria-hidden="true"] { display:inline-block; tra
 /* The checklist's PDF, under its save button. */
 .checklist-pdf-link { display:inline-block; margin-top:12px; font-weight:700; color:var(--teal); }
 .checklist-pin-link { display:inline-block; margin-top:10px; font-size:14px; color:var(--muted); text-decoration:underline; }
+
+/* /app/analytics: the north star and the weekly activation table. */
+.activation-panel { margin-bottom:24px; }
+.activation-panel .business-focus-heading { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+.activation-star { display:flex; flex-direction:column; align-items:flex-end; min-width:140px; }
+.activation-star strong { font-size:56px; line-height:1; color:var(--teal); }
+.activation-star span { margin-top:6px; font-size:13px; color:var(--muted); }
+.activation-metrics { margin-top:18px; }
+.activation-note { margin:14px 0 0; font-size:12px; color:var(--muted); }
+html[dir="rtl"] .activation-star { align-items:flex-start; }

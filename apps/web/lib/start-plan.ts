@@ -1,8 +1,11 @@
-// One plan, three ways in: a goal typed into the box on the home page, a
-// mission template, or a guide. Each is described by a short request
+// One plan, several ways in: a goal typed into the box on the home page, a
+// mission template, a guide, a checklist, or a plan pasted from elsewhere. Each is described by a short request
 // (?goal=, ?template= or ?guide=, plus ?lang=) and the plan is always rebuilt
 // from that request on the server. Steps are never taken from a browser, so a
-// crafted link can name a goal but cannot write the plan's text.
+// crafted link can name a goal but cannot write the plan's text. The one
+// exception is a pasted plan (?plan=), whose text is the visitor's own: it is
+// re-checked on the way in (lib/pasted-plan-codec.mjs), shown as plain text,
+// labelled as pasted, and saved only by the person who pressed Save.
 
 import { fill, isSupportedLanguage, translate, type AppLanguage } from "./i18n";
 import { missionTemplateById } from "./mission-templates";
@@ -10,17 +13,19 @@ import { guideBySlug, guidePath } from "./guides";
 import { checklistBySlug, checklistLanguage, checklistMission, checklistPath, checklistsIn } from "./checklists.mjs";
 import { planHeadline, planOfKind } from "./mission-planner.mjs";
 import { GOAL_MIN_LENGTH, goalTitle, matchGoal, normaliseGoal, type GoalMatch } from "./goal-plan.mjs";
+import { decodePlan } from "./pasted-plan-codec.mjs";
 
 export type StartRequest =
   | { kind: "goal"; value: string; lang: AppLanguage }
   | { kind: "template"; value: string; lang: AppLanguage }
   | { kind: "guide"; value: string; lang: AppLanguage }
-  | { kind: "checklist"; value: string; lang: AppLanguage };
+  | { kind: "checklist"; value: string; lang: AppLanguage }
+  | { kind: "plan"; value: string; lang: AppLanguage };
 
 export type StartPlan = {
   request: StartRequest;
   /** Where the plan comes from, for the line above it and its link. */
-  basis: { source: "guide" | "template" | "checklist" | "planner"; id: string; label: string; href: string | null };
+  basis: { source: "guide" | "template" | "checklist" | "planner" | "pasted"; id: string; label: string; href: string | null };
   name: string;
   intent: string;
   headline: string;
@@ -136,6 +141,8 @@ export function readStartRequest(params: Params, fallbackLanguage: AppLanguage):
   if (template) return missionTemplateById(template) ? { kind: "template", value: template, lang } : null;
   const guide = first(params.guide);
   if (guide) return guideBySlug(guide, "en") ? { kind: "guide", value: guide, lang } : null;
+  const pasted = first(params.plan);
+  if (pasted) return decodePlan(pasted) ? { kind: "plan", value: pasted, lang } : null;
   const checklist = first(params.checklist);
   if (checklist) return checklistBySlug(checklist) ? { kind: "checklist", value: checklist, lang } : null;
   const goal = normaliseGoal(first(params.goal));
@@ -158,6 +165,7 @@ export function buildStartPlan(request: StartRequest): StartPlan {
   if (request.kind === "template") return templatePlan(request, request.value, null, t);
   if (request.kind === "guide") return guidePlan(request, request.value, null, t);
   if (request.kind === "checklist") return checklistPlan(request, request.value, null, t);
+  if (request.kind === "plan") return pastedPlan(request, t);
   const match: GoalMatch = matchGoal(request.value) ?? { source: "planner", id: "generic", licensed: false };
   const title = goalTitle(request.value);
   if (match.source === "checklist") {
@@ -194,6 +202,22 @@ export function buildStartPlan(request: StartRequest): StartPlan {
     criteria: plan.criteria.map(t),
     actions: plan.steps.map(t),
     licensed: plan.licensed,
+  };
+}
+
+/** A plan pasted from elsewhere: its own steps, a name and a plain aim. */
+function pastedPlan(request: StartRequest, t: (en: string) => string): StartPlan {
+  const pasted = decodePlan(request.value)!;
+  const name = pasted.title || t("My plan");
+  return {
+    request,
+    basis: { source: "pasted", id: "pasted", label: t("Your pasted plan, turned into steps with no AI"), href: null },
+    name,
+    intent: t("Carry out this plan step by step, with an owner, a due date and proof on each step."),
+    headline: name,
+    criteria: [t("Every step is done and has a note or a link that shows it")],
+    actions: pasted.steps,
+    licensed: false,
   };
 }
 
