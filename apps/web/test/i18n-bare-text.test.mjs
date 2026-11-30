@@ -39,7 +39,9 @@ const webRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
  * crawler, which has no reader language, and its built-in font draws Latin
  * text only.
  */
-const ENGLISH_ON_PURPOSE = new Set(["app/privacy/page.tsx", "app/terms/page.tsx", "app/share/m/[id]/opengraph-image.tsx"]);
+const ENGLISH_ON_PURPOSE = new Set(["app/privacy/page.tsx", "app/terms/page.tsx", "app/share/m/[id]/opengraph-image.tsx",
+  // Preview cards are drawn with a font that only covers Latin text.
+  "app/api/og/plan/route.tsx"]);
 
 /** Attribute values that are machinery, not words anyone reads. */
 const MACHINE_ATTRIBUTE =
