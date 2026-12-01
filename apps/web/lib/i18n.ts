@@ -27,6 +27,9 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "See ZAVQERA on Glama": "Se ZAVQERA på Glama",
+  "Checked by Glama": "Kontrollert av Glama",
+  "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama tester ZAVQERA-koblingen hver dag og gir hvert verktøy en karakter. Se resultatene, eller prøv den i nettleseren.",
   "New checklist": "Ny sjekkliste",
   "Create a checklist": "Lag en sjekkliste",
   "Open checklist": "Åpne sjekklisten",
@@ -1217,6 +1220,9 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "See ZAVQERA on Glama": "شاهد ZAVQERA على Glama",
+  "Checked by Glama": "تفحصه Glama",
+  "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "تختبر Glama موصّل ZAVQERA كل يوم وتقيّم كل أداة فيه. اطّلع على النتائج أو جرّبه في متصفحك.",
   "New checklist": "قائمة جديدة",
   "Create a checklist": "أنشئ قائمة",
   "Open checklist": "افتح القائمة",
@@ -2407,6 +2413,9 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "See ZAVQERA on Glama": "Ver ZAVQERA en Glama",
+  "Checked by Glama": "Verificado por Glama",
+  "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama prueba el conector de ZAVQERA cada día y puntúa cada una de sus herramientas. Mira los resultados o pruébalo en tu navegador.",
   "New checklist": "Nueva lista",
   "Create a checklist": "Crea una lista",
   "Open checklist": "Abrir lista",
@@ -3600,6 +3609,9 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "See ZAVQERA on Glama": "Voir ZAVQERA sur Glama",
+  "Checked by Glama": "Vérifié par Glama",
+  "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama teste chaque jour le connecteur ZAVQERA et note chacun de ses outils. Consultez les résultats ou essayez-le dans votre navigateur.",
   "New checklist": "Nouvelle checklist",
   "Create a checklist": "Créer une checklist",
   "Open checklist": "Ouvrir la checklist",
@@ -4793,6 +4805,9 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "See ZAVQERA on Glama": "ZAVQERA auf Glama ansehen",
+  "Checked by Glama": "Geprüft von Glama",
+  "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama testet den ZAVQERA-Connector jeden Tag und bewertet jedes seiner Werkzeuge. Sieh dir die Ergebnisse an oder probiere ihn im Browser aus.",
   "New checklist": "Neue Checkliste",
   "Create a checklist": "Checkliste erstellen",
   "Open checklist": "Checkliste öffnen",
