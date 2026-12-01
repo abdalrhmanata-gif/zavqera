@@ -1,4 +1,4 @@
-import { PROMPT_SLUGS } from "./prompts.mjs";
+import { PROMPT_ROUTES } from "./prompts.mjs";
 // The set of pages worth counting, and nothing else.
 //
 // Normalising here rather than storing whatever a caller sends is what keeps
@@ -67,8 +67,7 @@ export const COUNTED_ROUTES = [
   // A plan opened from a link someone shared (?from=share).
   "/try/shared",
   "/extension",
-  "/prompts",
-  ...PROMPT_SLUGS.map((slug) => `/prompts/${slug}`),
+  ...PROMPT_ROUTES,
   "/pricing",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),
