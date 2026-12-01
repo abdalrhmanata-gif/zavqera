@@ -185,7 +185,7 @@ test("owners are read beside the page's other reads and never break it", () => {
   const bell = read("app/api/notifications/route.ts");
   assert.match(bell, /await Promise\.all\(\[repository\.listMissions\(\), readStepsAssignedToYou\(\)\]\)/);
   assert.match(bell, /count: waiting \+ followUps \+ unplanned \+ yours/);
-  assert.match(bell, /!followUpSteps\.has\(step\.actionId\)/, "a step is counted once");
+  assert.match(bell, /!counted\.has\(step\.actionId\)/, "a step is counted once, whether due, followed up or yours");
   const repository = read("lib/supabase/step-owner-repository.ts");
   assert.match(repository, /rpc\("mission_step_owners"/);
   assert.match(repository, /rpc\("set_mission_action_assignee"/);

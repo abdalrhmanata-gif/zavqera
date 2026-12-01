@@ -47,8 +47,8 @@ const EN = {
       name: "ZAVQERA", url: "https://zavqera.com", sources: SOURCES.zavqera,
       bestFor: "Turning an assistant's plan into owned steps with proof, free for the whole team",
       price: `Free plan, no card. Paid $${Plus}, $${Pro} or $${Scale} a month for one person; teammates join free`,
-      proof: "A note and a link on each finished step (no file uploads)",
-      body: "Built for this exact job. Paste any plan from ChatGPT, Claude or Gemini and each line becomes a step; or add ZAVQERA inside ChatGPT (its app directory) or Claude (through MCP) and save the plan from the chat. Each step gets an owner and a due date, late steps stand out, and a step is closed with a note and a link as proof. Gaps: no file uploads, no approval workflow and no Zapier or Slack integration.",
+      proof: "A note, a link and a photo on each finished step; the owner can mark it done from the email",
+      body: "Built for this exact job. Paste any plan from ChatGPT, Claude or Gemini and each line becomes a step; or add ZAVQERA inside ChatGPT (its app directory) or Claude (through MCP) and save the plan from the chat. Each step gets an owner and a due date, late steps stand out, and the person given a step can mark it done straight from the email, with a note, a link or a photo from the phone as proof. Gaps: photos are the only uploads, no approval workflow and no Zapier or Slack integration.",
     },
     {
       name: "Process Street", url: "https://www.process.st", sources: SOURCES.processStreet,
@@ -102,7 +102,7 @@ const EN = {
   faqTitle: "Questions",
   faq: [
     { q: "Can I paste a ChatGPT answer straight into a checklist?", a: "Yes. In ZAVQERA you paste the whole answer at zavqera.com/try and each line becomes a step, with no account needed to see it. In ClickUp, Asana and Trello you paste it in and split it into tasks yourself." },
-    { q: "Which app records proof that a step was done?", a: "ZAVQERA keeps a note and a link on each finished step. Whale has timestamped e-signatures on its Advance plan. Other apps rely on attachments and comments." },
+    { q: "Which app records proof that a step was done?", a: "ZAVQERA keeps a note, a link and a photo on each finished step. Whale has timestamped e-signatures on its Advance plan. Other apps rely on attachments and comments." },
     { q: "Is there a free option for a team of 5?", a: "ZAVQERA (the whole team joins free), Whale (1 creator, up to 10 members), Connecteam (up to 10 users), ClickUp and Trello (up to 10 collaborators) have free plans. Asana's free plan stops at 2 users; Process Street has no free plan." },
   ],
   sourcesTitle: "Sources",
@@ -136,8 +136,8 @@ const AR = {
       name: "ZAVQERA", url: "https://zavqera.com", sources: SOURCES.zavqera,
       bestFor: "تحويل خطة المساعد إلى خطوات لها مسؤول وإثبات، مجاناً للفريق كله",
       price: `خطة مجانية بلا بطاقة. المدفوعة ${Plus} أو ${Pro} أو ${Scale} دولاراً شهرياً لشخص واحد، والفريق ينضم مجاناً`,
-      proof: "ملاحظة ورابط على كل خطوة منجزة (بلا رفع ملفات)",
-      body: "مصمم لهذه المهمة بالذات. الصق أي خطة من ChatGPT أو Claude أو Gemini فيصبح كل سطر خطوة، أو أضف ZAVQERA داخل ChatGPT (دليل التطبيقات) أو Claude (عبر MCP) واحفظ الخطة من المحادثة. لكل خطوة مسؤول وموعد، والمتأخر يظهر بوضوح، وتُغلق الخطوة بملاحظة ورابط كإثبات. نقاط الضعف: لا رفع للملفات، ولا مسار موافقات، ولا ربط مع Zapier أو Slack.",
+      proof: "ملاحظة ورابط وصورة على كل خطوة منجزة، ويُنجزها المسؤول من الإيميل مباشرة",
+      body: "مصمم لهذه المهمة بالذات. الصق أي خطة من ChatGPT أو Claude أو Gemini فيصبح كل سطر خطوة، أو أضف ZAVQERA داخل ChatGPT (دليل التطبيقات) أو Claude (عبر MCP) واحفظ الخطة من المحادثة. لكل خطوة مسؤول وموعد، والمتأخر يظهر بوضوح، ويستطيع المسؤول إنجاز خطوته من الإيميل مباشرة مع ملاحظة أو رابط أو صورة من الجوال كإثبات. نقاط الضعف: الصور هي الملفات الوحيدة التي تُرفع، ولا مسار موافقات، ولا ربط مع Zapier أو Slack.",
     },
     {
       name: "Process Street", url: "https://www.process.st", sources: SOURCES.processStreet,
@@ -191,7 +191,7 @@ const AR = {
   faqTitle: "أسئلة",
   faq: [
     { q: "هل أستطيع لصق إجابة ChatGPT مباشرة في قائمة مهام؟", a: "نعم. في ZAVQERA تلصق الإجابة كاملة في zavqera.com/try فيصبح كل سطر خطوة، دون حساب لرؤيتها. في ClickUp وAsana وTrello تلصقها ثم تقسمها إلى مهام بنفسك." },
-    { q: "أي تطبيق يسجل إثبات تنفيذ الخطوة؟", a: "ZAVQERA يحفظ ملاحظة ورابطاً على كل خطوة منجزة. وWhale فيه توقيع إلكتروني بختم زمني في خطة Advance. والتطبيقات الأخرى تعتمد على المرفقات والتعليقات." },
+    { q: "أي تطبيق يسجل إثبات تنفيذ الخطوة؟", a: "ZAVQERA يحفظ ملاحظة ورابطاً وصورة على كل خطوة منجزة. وWhale فيه توقيع إلكتروني بختم زمني في خطة Advance. والتطبيقات الأخرى تعتمد على المرفقات والتعليقات." },
     { q: "هل يوجد خيار مجاني لفريق من 5 أشخاص؟", a: "نعم: ZAVQERA (الفريق كله ينضم مجاناً)، وWhale (منشئ واحد وحتى 10 أعضاء)، وConnecteam (حتى 10 مستخدمين)، وClickUp وTrello (حتى 10 متعاونين). خطة Asana المجانية تتوقف عند مستخدمَين، وProcess Street بلا خطة مجانية." },
   ],
   sourcesTitle: "المصادر",

@@ -4,6 +4,30 @@ import { createSupabaseMissionRepository } from "../../../../../../lib/supabase/
 import type { ActionStatus } from "../../../../../../lib/view-models";
 import { normaliseProof } from "../../../../../../lib/step-proof.mjs";
 import { isTerminalMissionStatus } from "../../../../../../lib/mission-content.mjs";
+import { setStepPhoto, StepPhotoError } from "../../../../../../lib/supabase/step-photo-repository";
+import { isPhotoPath } from "../../../../../../lib/step-photo.mjs";
+import type { MissionAction } from "../../../../../../lib/view-models";
+
+/** photoPath from the body: undefined (none sent), or a path from the photo route. */
+function readPhotoPath(body: Record<string, unknown>): { ok: true; path: string | null } | { ok: false } {
+  if (body.photoPath === undefined || body.photoPath === null || body.photoPath === "") return { ok: true, path: null };
+  return isPhotoPath(body.photoPath) ? { ok: true, path: body.photoPath } : { ok: false };
+}
+
+/**
+ * Puts the photo on a step that is now done. The step stays done if this
+ * fails; the answer then says why, so the page can offer to try again.
+ */
+async function withPhoto(action: MissionAction, path: string | null) {
+  if (!path) return NextResponse.json({ action });
+  try {
+    const photo = await setStepPhoto({ actionId: action.id, expectedVersion: action.version, path });
+    return NextResponse.json({ action: { ...action, version: photo.version, evidencePhotoPath: photo.evidencePhotoPath } });
+  } catch (error) {
+    const message = error instanceof StepPhotoError ? error.message : "The photo could not be saved. Try again.";
+    return NextResponse.json({ action, photoError: message });
+  }
+}
 
 const statuses = new Set<ActionStatus>(["PENDING", "RUNNING", "COMPLETED", "BLOCKED", "CANCELLED"]);
 
@@ -47,13 +71,15 @@ export async function PATCH(
       if (setFollowUp) return NextResponse.json({ error: "A follow-up date can only be set while an action is Waiting." }, { status: 400 });
       const proof = normaliseProof({ note: body.evidenceNote, url: body.evidenceUrl });
       if (!proof.ok) return NextResponse.json({ error: proof.error }, { status: 400 });
+      const photo = readPhotoPath(body);
+      if (!photo.ok) return NextResponse.json({ error: "This photo can no longer be added. Choose it again." }, { status: 400 });
       const action = await repository.completeAction!({
         actionId,
         expectedVersion: body.expectedVersion,
         evidenceNote: proof.note,
         evidenceUrl: proof.url,
       });
-      return NextResponse.json({ action });
+      return withPhoto(action, photo.path);
     }
     const action = await repository.updateAction!({
       actionId,
@@ -83,6 +109,8 @@ export async function PUT(
     }
     const proof = normaliseProof({ note: body.evidenceNote, url: body.evidenceUrl });
     if (!proof.ok) return NextResponse.json({ error: proof.error }, { status: 400 });
+    const photo = readPhotoPath(body);
+    if (!photo.ok) return NextResponse.json({ error: "This photo can no longer be added. Choose it again." }, { status: 400 });
     const { id, actionId } = await params;
     const repository = await createSupabaseMissionRepository();
     const mission = await repository.getMission(id);
@@ -99,7 +127,7 @@ export async function PUT(
       evidenceNote: proof.note,
       evidenceUrl: proof.url,
     });
-    return NextResponse.json({ action });
+    return withPhoto(action, photo.path);
   } catch (error) {
     return mutationFailure(error);
   }

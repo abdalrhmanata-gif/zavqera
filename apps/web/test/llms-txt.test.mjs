@@ -39,7 +39,7 @@ test("every feature, profile and checklist is there, with absolute links", () =>
 
 test("it says what ZAVQERA does not do, and has no empty sections", () => {
   assert.match(sample, /does not browse the web and never acts for the user/);
-  assert.match(sample, /not a file upload/);
+  assert.match(sample, /Photos are the only file uploads/);
   assert.doesNotMatch(sample, /## Guides/, "an empty list leaves its section out");
   assert.match(sample, /## Comparisons\n\n- \[ZAVQERA vs Trello\]/);
 });

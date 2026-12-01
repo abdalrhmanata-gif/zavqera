@@ -37,7 +37,12 @@ export function stepOwnerLink(origin, missionId) {
   return `${String(origin).replace(/\/+$/, "")}/app/open/${encodeURIComponent(missionId)}`;
 }
 
-export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link }) {
+/**
+ * doneLink, when given, is the /done/<token> page: the step's owner can mark
+ * it done there with a note, link or photo, without signing in. It becomes
+ * the main button; "Open the step" stays for everything else.
+ */
+export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link, doneLink = null }) {
   const title = oneLine(stepTitle, MAX_TITLE) || "A step";
   const mission = oneLine(missionName, 140);
   const who = oneLine(assignerEmail, 120) || "A teammate";
@@ -48,9 +53,12 @@ export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link }) 
     `Step: ${title}`,
     ...(mission ? [`Mission: ${mission}`] : []),
     "",
+    ...(doneLink ? [`Mark it done (no sign-in needed): ${doneLink}`, ""] : []),
     `Open it: ${link}`,
     "",
-    "When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.",
+    doneLink
+      ? "When it is done, press Mark it done and add the proof if you have it: a note, a link or a photo."
+      : "When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.",
     "",
     "You get this email because you are a member of a ZAVQERA workspace.",
     "",
@@ -61,8 +69,12 @@ export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link }) 
   <p>${escapeHtml(who)} gave you a step in ZAVQERA.</p>
   <p style="margin:18px 0 4px;font-size:17px;font-weight:bold">${escapeHtml(title)}</p>
   ${mission ? `<p style="margin:0;color:#555">${escapeHtml(mission)}</p>` : ""}
-  <p style="margin:28px 0"><a href="${escapeHtml(link)}" style="background:#1a1a1a;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block">Open the step</a></p>
-  <p style="font-size:14px">When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.</p>
+  ${doneLink
+    ? `<p style="margin:28px 0 10px"><a href="${escapeHtml(doneLink)}" style="background:#0b8f86;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:bold">&#10003; Mark it done</a></p>
+  <p style="margin:0 0 24px;font-size:14px"><a href="${escapeHtml(link)}" style="color:#1a1a1a">Open the step in ZAVQERA</a></p>
+  <p style="font-size:14px">When it is done, press Mark it done and add the proof if you have it: a note, a link or a photo. No sign-in needed.</p>`
+    : `<p style="margin:28px 0"><a href="${escapeHtml(link)}" style="background:#1a1a1a;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block">Open the step</a></p>
+  <p style="font-size:14px">When it is done, mark it done there and keep the proof: a receipt, a reference number or a link.</p>`}
   <p style="font-size:13px;color:#666">You get this email because you are a member of a ZAVQERA workspace.</p>
   ${madeWithHtml("step_owner")}
 </div>`;

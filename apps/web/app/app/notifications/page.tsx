@@ -4,12 +4,25 @@ import { createSupabaseMissionRepository } from "../../../lib/supabase/mission-r
 import { localMockMissionRepository } from "../../../lib/local-mock-repository";
 import { LocalizedDateTime, LocalizedText } from "../../../components/localized-text";
 import { planIsThin } from "../../../lib/mission-critique.mjs";
+import { readDueDatesUntil } from "../../../lib/supabase/plan-dates-repository";
+import { readStepsAssignedToYou } from "../../../lib/supabase/mission-repository";
+import { dueHorizon, dueSoonSteps, utcToday } from "../../../lib/due-soon.mjs";
+import { PlanDay } from "../../../components/plan-dates-client";
+
+const DUE_LABELS = { overdue: "Overdue", today: "Due today", tomorrow: "Due tomorrow", soon: "Due within 7 days" } as const;
 
 export default async function NotificationsPage() {
   const repository = isSupabaseConfigured()
     ? await createSupabaseMissionRepository()
     : localMockMissionRepository;
-  const missions = await repository.listMissions();
+  const today = utcToday();
+  const [missions, assigned, dueDates] = await Promise.all([
+    repository.listMissions(),
+    readStepsAssignedToYou(),
+    isSupabaseConfigured() ? readDueDatesUntil(dueHorizon(today)) : Promise.resolve([]),
+  ]);
+  const assignedIds = new Set(assigned.map((step) => step.actionId));
+  const dueSteps = dueSoonSteps({ missions, dueDates, assignedIds, today });
   const waiting = missions.filter((mission) => mission.status === "WAITING");
   const now = Date.now();
   const dueWindow = now + 7 * 24 * 60 * 60 * 1000;
@@ -37,7 +50,7 @@ export default async function NotificationsPage() {
         <h1><LocalizedText en="Notifications" /></h1>
         <p><LocalizedText en="Missions and follow-ups that need your attention." /></p>
       </div>
-      <span className="notification-summary"><strong>{waiting.length + followUps.length + unplanned.length}</strong> <LocalizedText en="need attention" /></span>
+      <span className="notification-summary"><strong>{waiting.length + followUps.length + dueSteps.filter((step) => !followUps.some((item) => item.id === step.id)).length + unplanned.length}</strong> <LocalizedText en="need attention" /></span>
     </section>
 
     <section className="card notification-section">
@@ -49,6 +62,19 @@ export default async function NotificationsPage() {
           <Link className="button button-small" href={`/app/missions/${mission.id}`}><LocalizedText en="Review mission" /></Link>
         </div>
       </li>)}</ul> : <p className="detail-intent"><LocalizedText en="No missions are waiting for your input." /></p>}
+    </section>
+
+    <section className="card notification-section">
+      <p className="eyebrow"><LocalizedText en="Due dates" /></p>
+      <h2><LocalizedText en="Steps due soon" /></h2>
+      {dueSteps.length ? <ul className="list">{dueSteps.map((step) => <li key={step.id}>
+        <div className="notification-item">
+          <div><strong>{step.title}</strong><p className="action-hint">{step.missionName}</p>
+            <p className="action-hint"><span className={step.when === "overdue" ? "status status-waiting" : "status status-active"}><LocalizedText en={DUE_LABELS[step.when]} /></span> · <PlanDay value={step.dueOn} />{step.yours && <> · <strong><LocalizedText en="Yours" /></strong></>}</p>
+          </div>
+          <Link className="button button-small" href={`/app/missions/${step.missionId}`}><LocalizedText en="Open task" /></Link>
+        </div>
+      </li>)}</ul> : <p className="detail-intent"><LocalizedText en="No step is due in the next 7 days." /></p>}
     </section>
 
     <section className="card notification-section">

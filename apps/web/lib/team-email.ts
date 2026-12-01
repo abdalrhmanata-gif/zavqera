@@ -34,10 +34,10 @@ export async function sendInvitationEmail(input: { to: string; inviterEmail: str
  * fail-quietly rule as invitations: without RESEND_API_KEY, or if Resend is
  * down, nothing is sent and the step is still theirs on the page.
  */
-export async function sendStepOwnerEmail(input: { to: string; assignerEmail: string; stepTitle: string; missionName: string; link: string; idempotencyKey: string }): Promise<boolean> {
+export async function sendStepOwnerEmail(input: { to: string; assignerEmail: string; stepTitle: string; missionName: string; link: string; doneLink?: string | null; idempotencyKey: string }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key || !input.to) return false;
-  const { subject, html, text } = stepOwnerEmail({ assignerEmail: input.assignerEmail, stepTitle: input.stepTitle, missionName: input.missionName, link: input.link });
+  const { subject, html, text } = stepOwnerEmail({ assignerEmail: input.assignerEmail, stepTitle: input.stepTitle, missionName: input.missionName, link: input.link, doneLink: input.doneLink ?? null });
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",

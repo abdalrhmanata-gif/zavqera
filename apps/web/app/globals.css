@@ -2122,3 +2122,21 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .best-cta span { flex:1; min-width:200px; color:var(--muted); }
 .best-faq h3 { font-size:17px; margin:16px 0 4px; }
 .best-sources ul { font-size:13px; word-break:break-all; }
+
+/* Photo proof on a step, and the /done page behind the email link. */
+.photo-proof { margin-top:6px; }
+.photo-proof-add { cursor:pointer; }
+.photo-proof-add.is-disabled { opacity:.6; pointer-events:none; }
+.photo-proof-chosen { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.photo-proof-chosen img { width:96px; height:72px; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
+.action-proof-photo { display:inline-block; margin-top:6px; }
+.action-proof-photo img { width:120px; height:90px; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
+.done-page { max-width:560px; padding-top:32px; padding-bottom:48px; }
+.done-card { padding:24px; }
+.done-card h1 { font-size:24px; margin:4px 0 10px; }
+.done-step-title { font-weight:800; }
+.done-form { display:grid; gap:10px; margin-top:16px; }
+.done-form input { width:100%; }
+.done-submit { width:100%; justify-content:center; font-size:17px; padding:14px; }
+.done-finished { margin-top:16px; display:grid; gap:12px; }
+.done-finished-mark { font-size:18px; font-weight:800; color:var(--teal); margin:0; }

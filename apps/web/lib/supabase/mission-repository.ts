@@ -492,3 +492,24 @@ export async function readMissionWorkspaceId(missionId: string): Promise<string 
     return null;
   }
 }
+
+/**
+ * Proof photo paths for a Mission's steps, read apart from the steps so that
+ * what assistants connected over MCP see does not change. Row level security
+ * decides; an empty map if they cannot be read.
+ */
+export async function readStepPhotoPaths(missionId: string): Promise<Map<string, string>> {
+  const paths = new Map<string, string>();
+  if (!isSupabaseConfigured()) return paths;
+  try {
+    const supabase = await createSupabaseServerClient();
+    const found = await supabase.from("mission_actions").select("id, evidence_photo_path").eq("mission_id", missionId).not("evidence_photo_path", "is", null);
+    if (found.error) return paths;
+    for (const row of (found.data ?? []) as { id: string; evidence_photo_path: string | null }[]) {
+      if (row.evidence_photo_path) paths.set(row.id, row.evidence_photo_path);
+    }
+    return paths;
+  } catch {
+    return paths;
+  }
+}

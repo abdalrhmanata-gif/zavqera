@@ -28,7 +28,7 @@ const capabilities = [
   {
     number: "03",
     title: "Keep the proof",
-    description: "When a step is done, save a note and a link, so anyone can check the work later.",
+    description: "When a step is done, save a note, a link or a photo, so anyone can check the work later.",
     icon: "evidence",
     tone: "amber",
   },
@@ -86,7 +86,7 @@ export default async function HomePage() {
     <section className="landing-proof-strip" aria-label={t("Product principles")}>
       <div><span className="landing-proof-icon">01</span><span><strong><LocalizedText en="An owner on every step" /></strong><small><LocalizedText en="Everyone sees what is theirs" /></small></span></div>
       <div><span className="landing-proof-icon">02</span><span><strong><LocalizedText en="A due date on every step" /></strong><small><LocalizedText en="Late steps stand out" /></small></span></div>
-      <div><span className="landing-proof-icon">03</span><span><strong><LocalizedText en="Proof when it is done" /></strong><small><LocalizedText en="A note and a link anyone can check" /></small></span></div>
+      <div><span className="landing-proof-icon">03</span><span><strong><LocalizedText en="Proof when it is done" /></strong><small><LocalizedText en="A note, a link or a photo anyone can check" /></small></span></div>
     </section>
 
     <section className="landing-capabilities">
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <div className="landing-how-steps">
         <div><span>1</span><strong><LocalizedText en="Pick" /></strong><p><LocalizedText en="Paste a plan you already have, start from a ready-made checklist, or describe your goal." /></p></div>
         <div><span>2</span><strong><LocalizedText en="Assign" /></strong><p><LocalizedText en="Give each step an owner and a due date. Invite your team for free." /></p></div>
-        <div><span>3</span><strong><LocalizedText en="Prove" /></strong><p><LocalizedText en="Mark steps done with a note and a link. Late steps stand out." /></p></div>
+        <div><span>3</span><strong><LocalizedText en="Prove" /></strong><p><LocalizedText en="Mark steps done with a note, a link or a photo. Late steps stand out." /></p></div>
       </div>
     </section>
 
