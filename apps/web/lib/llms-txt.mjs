@@ -61,6 +61,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     { title: "Home", url: "/", description: SITE_DESCRIPTION },
     { title: "Pricing", url: "/pricing", description: "Free, Plus, Pro and Scale, with what each plan adds." },
     { title: "Try it without an account", url: "/try", description: "A step-by-step plan for a goal, or paste a plan from ChatGPT, Claude or Gemini and get it as steps. Free and without signing up." },
+    { title: "Best apps to turn a ChatGPT plan into a team checklist", url: "/best/apps-to-turn-chatgpt-plans-into-team-checklists", description: "ZAVQERA, Process Street, Whale, Connecteam, ClickUp, Asana and Trello compared on owners, due dates, proof and price, with sources (checked 1 Dec 2026)." },
     { title: "Free ChatGPT and Claude prompts", url: "/prompts", description: "Prompts for restaurant openings, onboarding, month-end close, launches and more that return a clean step-by-step plan, ready to paste into ZAVQERA as a checklist." },
     { title: "Browser extension", url: "/extension", description: "A free extension that adds \"Turn into checklist\" under ChatGPT, Claude and Gemini answers." },
     { title: "All checklists", url: "/checklists", description: "Ready-made checklists for people, clients, finance and property." },

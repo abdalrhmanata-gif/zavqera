@@ -2101,3 +2101,24 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .share-chip-whatsapp:hover { border-color:#25d366; color:#128c7e; }
 .shared-welcome { margin:0 0 16px; padding:12px 16px; border:1px solid rgba(11,143,134,.35); border-radius:12px; background:rgba(11,143,134,.07); font-size:15px; }
 .prompt-languages { margin:0 0 8px; font-size:14px; } .prompt-languages a { font-weight:700; }
+
+/* /best: "best apps for …" lists. */
+.best-disclosure { margin:14px 0 6px; padding:12px 16px; border-inline-start:4px solid var(--teal); border-radius:8px; background:rgba(11,143,134,.07); font-size:15px; }
+.best-section, .best-entry { margin:28px 0; }
+.best-section h2, .best-entry h2 { font-size:22px; margin:0 0 10px; }
+.best-section ul { padding-inline-start:20px; line-height:1.7; }
+.best-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+.best-table { width:100%; min-width:760px; border-collapse:collapse; font-size:14px; }
+.best-table th, .best-table td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:start; vertical-align:top; }
+.best-table thead th { font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.best-table tbody tr:first-child { background:rgba(11,143,134,.06); }
+.best-entry { padding:20px 22px; border:1px solid var(--line); border-radius:14px; background:var(--white); }
+.best-entry-for { margin:0 0 8px; font-weight:700; color:var(--teal); }
+.best-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:12px 0 6px; }
+.best-facts dt { font-size:12px; font-weight:800; color:var(--muted); }
+.best-facts dd { margin:2px 0 0; }
+.best-site { margin:6px 0 0; font-size:14px; }
+.best-cta { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-top:16px; padding:18px; border-radius:14px; background:rgba(11,143,134,.08); }
+.best-cta span { flex:1; min-width:200px; color:var(--muted); }
+.best-faq h3 { font-size:17px; margin:16px 0 4px; }
+.best-sources ul { font-size:13px; word-break:break-all; }
