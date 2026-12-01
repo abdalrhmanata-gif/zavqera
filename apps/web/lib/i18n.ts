@@ -27,6 +27,8 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "Take a photo": "Ta et bilde",
+  "Choose from gallery": "Velg fra galleriet",
   "Due today": "Forfaller i dag",
   "Due tomorrow": "Forfaller i morgen",
   "Due dates": "Frister",
@@ -1167,6 +1169,8 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "Take a photo": "التقط صورة",
+  "Choose from gallery": "اختر من المعرض",
   "Due today": "مستحقة اليوم",
   "Due tomorrow": "مستحقة غداً",
   "Due dates": "المواعيد",
@@ -2307,6 +2311,8 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "Take a photo": "Hacer una foto",
+  "Choose from gallery": "Elegir de la galería",
   "Due today": "Vence hoy",
   "Due tomorrow": "Vence mañana",
   "Due dates": "Fechas límite",
@@ -3450,6 +3456,8 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "Take a photo": "Prendre une photo",
+  "Choose from gallery": "Choisir dans la galerie",
   "Due today": "À faire aujourd’hui",
   "Due tomorrow": "À faire demain",
   "Due dates": "Échéances",
@@ -4593,6 +4601,8 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "Take a photo": "Foto aufnehmen",
+  "Choose from gallery": "Aus der Galerie wählen",
   "Due today": "Heute fällig",
   "Due tomorrow": "Morgen fällig",
   "Due dates": "Fristen",

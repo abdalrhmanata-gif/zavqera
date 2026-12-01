@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslate } from "./localized-text";
 import { PHOTO_QUALITY, fitWithin } from "../lib/step-photo.mjs";
+import { isPhone } from "../lib/share-links.mjs";
 
 /**
  * Pick a photo as proof (a receipt, the finished job, a signed paper). On a
@@ -18,11 +19,20 @@ export function PhotoProofPicker({ uploadUrl, disabled, onChange }: {
 }) {
   const t = useTranslate();
   const input = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  // Some phones (seen 1 Dec 2026 on a Samsung) open only the gallery for a
+  // plain image field, so a phone also gets a button that opens the camera.
+  const [phone, setPhone] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+  useEffect(() => {
+    const reported = (navigator as Navigator & { userAgentData?: { mobile?: boolean } }).userAgentData?.mobile;
+    const iPad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+    setPhone(isPhone(navigator.userAgent, reported) || iPad);
+  }, []);
 
   async function choose(file: File | undefined) {
     if (!file) return;
@@ -48,6 +58,7 @@ export function PhotoProofPicker({ uploadUrl, disabled, onChange }: {
     } finally {
       setBusy(false);
       if (input.current) input.current.value = "";
+      if (camera.current) camera.current.value = "";
     }
   }
 
@@ -64,10 +75,18 @@ export function PhotoProofPicker({ uploadUrl, disabled, onChange }: {
         <img src={preview} alt={t("Photo proof")} />
         <button className="button button-small button-quiet" type="button" disabled={disabled} onClick={remove}>{t("Remove photo")}</button>
       </div>
-      : <label className={`button button-small button-quiet photo-proof-add${disabled || busy ? " is-disabled" : ""}`}>
-        <span aria-hidden="true">📷 </span>{busy ? t("Adding photo…") : t("Add a photo (optional)")}
-        <input ref={input} className="visually-hidden" type="file" accept="image/*" disabled={disabled || busy} onChange={(event) => void choose(event.target.files?.[0])} />
-      </label>}
+      : busy
+        ? <span className="button button-small button-quiet photo-proof-add is-disabled" role="status">{t("Adding photo…")}</span>
+        : <span className="photo-proof-buttons">
+          {phone && <label className={`button button-small button-quiet photo-proof-add${disabled ? " is-disabled" : ""}`}>
+            <span aria-hidden="true">📷 </span>{t("Take a photo")}
+            <input ref={camera} className="visually-hidden" type="file" accept="image/*" capture="environment" disabled={disabled} onChange={(event) => void choose(event.target.files?.[0])} />
+          </label>}
+          <label className={`button button-small button-quiet photo-proof-add${disabled ? " is-disabled" : ""}`}>
+            <span aria-hidden="true">{phone ? "🖼️ " : "📷 "}</span>{phone ? t("Choose from gallery") : t("Add a photo (optional)")}
+            <input ref={input} className="visually-hidden" type="file" accept="image/*" disabled={disabled} onChange={(event) => void choose(event.target.files?.[0])} />
+          </label>
+        </span>}
     {error && <p className="field-error" role="alert">{error}</p>}
   </div>;
 }
