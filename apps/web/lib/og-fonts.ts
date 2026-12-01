@@ -6,6 +6,15 @@ import { hasArabic } from "./arabic-shape.mjs";
 // the card. If Google Fonts does not answer quickly, the card is drawn
 // without the Arabic lines rather than failing.
 
+const OLD_SAFARI = "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; en-us) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1";
+
+/** TrueType (00 01 00 00, "true") or OpenType ("OTTO"), by the file's first four bytes. */
+export function isSfnt(data: ArrayBuffer) {
+  if (data.byteLength < 4) return false;
+  const tag = new DataView(data).getUint32(0);
+  return tag === 0x00010000 || tag === 0x74727565 || tag === 0x4f54544f;
+}
+
 type CardFont = { name: string; data: ArrayBuffer; weight: 400; style: "normal" };
 
 export async function cardFonts(text: string): Promise<CardFont[] | null> {
@@ -13,9 +22,10 @@ export async function cardFonts(text: string): Promise<CardFont[] | null> {
   const chars = Array.from(new Set(Array.from(`${text}0123456789 ·`))).join("");
   const url = `https://fonts.googleapis.com/css2?family=Noto+Sans&family=Noto+Sans+Arabic&text=${encodeURIComponent(chars)}`;
   try {
-    // Without a browser's user agent, Google answers with TrueType files,
-    // which the renderer reads (it does not read WOFF2).
-    const css = await fetch(url, { signal: AbortSignal.timeout(3000) }).then((response) => (response.ok ? response.text() : ""));
+    // Google picks the font format from the browser named in the request.
+    // An old Safari is answered with TrueType, which the renderer reads; it
+    // cannot read the WOFF2 that current browsers get.
+    const css = await fetch(url, { headers: { "User-Agent": OLD_SAFARI }, signal: AbortSignal.timeout(3000) }).then((response) => (response.ok ? response.text() : ""));
     const faces = Array.from(css.matchAll(/font-family:\s*'([^']+)'[\s\S]*?src:\s*url\(([^)]+)\)/g));
     const fonts = await Promise.all(faces.map(async ([, name, src]) => ({
       name,
@@ -23,7 +33,9 @@ export async function cardFonts(text: string): Promise<CardFont[] | null> {
       weight: 400 as const,
       style: "normal" as const,
     })));
-    return fonts.some((font) => font.name.includes("Arabic")) ? fonts : null;
+    // Anything but TrueType or OpenType would make the card fail to draw.
+    const readable = fonts.filter((font) => isSfnt(font.data));
+    return readable.length === fonts.length && readable.some((font) => font.name.includes("Arabic")) ? readable : null;
   } catch {
     return null;
   }
