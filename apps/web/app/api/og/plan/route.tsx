@@ -51,11 +51,12 @@ export async function GET(request: Request) {
   const steps = rtl ? arabicSteps : plan ? plan.actions.filter((step) => LATIN.test(step)).slice(0, 4).map((step) => clip(step, 62)) : [];
   const countLabel = rtl ? arabicCount : stepsLabel(count, false);
   const footer = rtl ? arabicFooter : FOOTER;
-  const family = rtl ? "Noto Sans Arabic, Noto Sans" : undefined;
+  // Satori fails on an empty fontFamily, so it is only set for Arabic.
+  const family = rtl ? "Noto Sans Arabic, Noto Sans" : "";
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: rtl ? "flex-end" : "flex-start", padding: "56px 72px", background: "#0d1b26", color: "#e9f3f2", fontFamily: family }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: rtl ? "flex-end" : "flex-start", padding: "56px 72px", background: "#0d1b26", color: "#e9f3f2", ...(family ? { fontFamily: family } : {}) }}>
         <div style={{ display: "flex", width: "100%", alignItems: "center", justifyContent: "space-between", flexDirection: rtl ? "row-reverse" : "row" }}>
           <div style={{ display: "flex", fontSize: 30, letterSpacing: 8, color: "#9fe3da" }}>ZAVQERA</div>
           {count > 0 && <div style={{ display: "flex", fontSize: 28, padding: "8px 20px", borderRadius: 999, background: "rgba(79,209,197,0.16)", color: "#4fd1c5" }}>{countLabel}</div>}
