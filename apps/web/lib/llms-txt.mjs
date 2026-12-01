@@ -103,5 +103,8 @@ function profileName(url) {
   if (host === "youtube.com") return "YouTube channel";
   if (host === "g2.com") return "Reviews on G2";
   if (host === "crunchbase.com") return "Company profile on Crunchbase";
+  if (host === "saashub.com") return "Listing on SaaSHub (approved)";
+  if (host === "pinterest.com") return "Printable checklists on Pinterest";
+  if (host === "poe.com") return "ZAVQERA-Checklist bot on Poe: turns a goal into a checklist with proof for each step";
   return host;
 }

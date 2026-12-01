@@ -24,6 +24,9 @@ test("the home page tells engines what ZAVQERA is, with facts only", () => {
     "https://www.youtube.com/@ZAVQERA",
     "https://www.g2.com/products/zavqera/reviews",
     "https://www.crunchbase.com/organization/zavqera",
+    "https://www.saashub.com/zavqera",
+    "https://www.pinterest.com/zavqera",
+    "https://poe.com/ZAVQERA-Checklist",
   ], "only profiles the company runs, each checked by the owner");
   assert.deepEqual(organization.founder, { "@type": "Person", name: "Abd Ata", sameAs: ["https://peerlist.io/zavqera"] }, "the founder as he names himself publicly");
   assert.ok(!organization.sameAs.includes("https://peerlist.io/zavqera"), "a person's profile is not the company's");

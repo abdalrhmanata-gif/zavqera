@@ -27,6 +27,9 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "On Poe too": "Også på Poe",
+  "Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner.": "Fortell ZAVQERA-Checklist-boten et mål og få en sjekkliste med bevis for hvert steg, og lim den inn i ZAVQERA for å gi hvert steg en ansvarlig.",
+  "Open the bot on Poe": "Åpne boten på Poe",
   "This proof link does not work": "Denne bevislenken virker ikke",
   "It may have been stopped by the sender, or copied only in part. Ask them for a new link.": "Avsenderen kan ha stoppet den, eller bare en del av den ble kopiert. Be om en ny lenke.",
   "All steps done": "Alle steg er fullført",
@@ -1200,6 +1203,9 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "On Poe too": "على Poe أيضاً",
+  "Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner.": "أخبر بوت ZAVQERA-Checklist بهدفك واحصل على قائمة فيها إثبات لكل خطوة، ثم الصقها في ZAVQERA لتعطي كل خطوة مسؤولاً.",
+  "Open the bot on Poe": "افتح البوت على Poe",
   "This proof link does not work": "رابط الإثبات هذا لا يعمل",
   "It may have been stopped by the sender, or copied only in part. Ask them for a new link.": "ربما أوقفه المرسل، أو نُسخ جزء منه فقط. اطلب منه رابطاً جديداً.",
   "All steps done": "كل الخطوات منجزة",
@@ -2373,6 +2379,9 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "On Poe too": "También en Poe",
+  "Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner.": "Cuéntale un objetivo al bot ZAVQERA-Checklist y obtén una lista con prueba para cada paso; luego pégala en ZAVQERA para asignar un responsable a cada paso.",
+  "Open the bot on Poe": "Abrir el bot en Poe",
   "This proof link does not work": "Este enlace de prueba no funciona",
   "It may have been stopped by the sender, or copied only in part. Ask them for a new link.": "Puede que el remitente lo haya detenido o que solo se copiara en parte. Pide un enlace nuevo.",
   "All steps done": "Todos los pasos hechos",
@@ -3549,6 +3558,9 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "On Poe too": "Aussi sur Poe",
+  "Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner.": "Donnez un objectif au bot ZAVQERA-Checklist et recevez une checklist avec une preuve pour chaque étape, puis collez-la dans ZAVQERA pour attribuer chaque étape.",
+  "Open the bot on Poe": "Ouvrir le bot sur Poe",
   "This proof link does not work": "Ce lien de preuve ne fonctionne pas",
   "It may have been stopped by the sender, or copied only in part. Ask them for a new link.": "L’expéditeur l’a peut-être arrêté, ou il n’a été copié qu’en partie. Demandez un nouveau lien.",
   "All steps done": "Toutes les étapes sont faites",
@@ -4725,6 +4737,9 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "On Poe too": "Auch auf Poe",
+  "Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner.": "Nenne dem ZAVQERA-Checklist-Bot ein Ziel und erhalte eine Checkliste mit Nachweis für jeden Schritt; füge sie dann in ZAVQERA ein, um jedem Schritt eine verantwortliche Person zu geben.",
+  "Open the bot on Poe": "Bot auf Poe öffnen",
   "This proof link does not work": "Dieser Nachweis-Link funktioniert nicht",
   "It may have been stopped by the sender, or copied only in part. Ask them for a new link.": "Der Absender hat ihn vielleicht gestoppt, oder er wurde nur teilweise kopiert. Bitte um einen neuen Link.",
   "All steps done": "Alle Schritte erledigt",
