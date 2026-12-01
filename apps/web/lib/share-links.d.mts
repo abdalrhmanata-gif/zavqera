@@ -4,3 +4,4 @@ export declare function shareTargetUrl(target: string, url: string, text: string
 export declare const MADE_WITH_URL: string;
 export declare function madeWith(source: string): string;
 export declare function madeWithHtml(source: string): string;
+export declare function isPhone(userAgent?: string, reportedMobile?: boolean): boolean;

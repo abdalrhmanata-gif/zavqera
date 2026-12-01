@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { shareMessage, shareTargets } from "../lib/mission-share.mjs";
+import { isPhone } from "../lib/share-links.mjs";
 import { LocalizedFill, LocalizedText } from "./localized-text";
 
 export type MissionShareStatus = { views: number; remixes: number } | null;
@@ -18,6 +19,16 @@ export function ShareMissionButton({ missionId, shared }: { missionId: string; s
   const [state, setState] = useState<"idle" | "busy" | "copied" | "stopped">("idle");
   const [error, setError] = useState("");
   const [link, setLink] = useState<{ url: string; name: string } | null>(null);
+  // On a phone the device's own share sheet comes first, and email goes
+  // through mailto, which mail apps open with the subject and link filled in.
+  const [phone, setPhone] = useState(false);
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => {
+    const reported = (navigator as Navigator & { userAgentData?: { mobile?: boolean } }).userAgentData?.mobile;
+    const iPad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+    setPhone(isPhone(navigator.userAgent, reported) || iPad);
+    setCanShare(typeof navigator.share === "function");
+  }, []);
 
   async function share() {
     setError(""); setState("busy");
@@ -55,7 +66,8 @@ export function ShareMissionButton({ missionId, shared }: { missionId: string; s
 
   async function more() {
     if (!link || !navigator.share) return;
-    await navigator.share({ title: link.name, text: link.name, url: link.url }).catch(() => undefined);
+    // The text carries the link too: some mail apps keep only the text.
+    await navigator.share({ title: link.name, text: shareMessage(link.name, link.url), url: link.url }).catch(() => undefined);
   }
 
   async function stop() {
@@ -78,10 +90,13 @@ export function ShareMissionButton({ missionId, shared }: { missionId: string; s
           <button className="button button-small" type="button" onClick={copy}>
             {state === "copied" ? <LocalizedText en="Copied" /> : <LocalizedText en="Copy link" />}
           </button>
-          {shareTargets(link.name, link.url).map((target) => (
-            <a key={target.id} className="button button-small button-quiet" href={target.href} target={target.id === "email" ? undefined : "_blank"} rel="noopener noreferrer">{target.id === "email" ? <LocalizedText en="Email app" /> : target.label}</a>
+          {phone && canShare && (
+            <button className="button button-small" type="button" onClick={more}><LocalizedText en="Share…" /></button>
+          )}
+          {shareTargets(link.name, link.url, { phone }).map((target) => (
+            <a key={target.id} className="button button-small button-quiet" href={target.href} target={target.id === "email" ? undefined : "_blank"} rel="noopener noreferrer">{target.id === "email" ? (phone ? <LocalizedText en="Email" /> : <LocalizedText en="Email app" />) : target.label}</a>
           ))}
-          {typeof navigator !== "undefined" && "share" in navigator && (
+          {!phone && canShare && (
             <button className="button button-small button-quiet" type="button" onClick={more}><LocalizedText en="More" /></button>
           )}
           <button className="button button-small button-quiet" type="button" onClick={() => setLink(null)}><LocalizedText en="Close" /></button>

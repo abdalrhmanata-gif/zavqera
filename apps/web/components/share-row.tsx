@@ -48,7 +48,7 @@ export function ShareRow({ title, text }: { title: string; text: string }) {
     <span className="share-row-label"><LocalizedText en="Share this plan" /></span>
     {native && <button type="button" className="share-chip" onClick={shareNative}><LocalizedText en="Share…" /></button>}
     {SHARE_TARGETS.map((target) => (
-      <a key={target} className={`share-chip share-chip-${target}`} href={shareTargetUrl(target, url, message)} target="_blank" rel="noopener noreferrer">{LABELS[target] === "Email" ? t("Email") : LABELS[target]}</a>
+      <a key={target} className={`share-chip share-chip-${target}`} href={shareTargetUrl(target, url, message)} target={target === "email" ? undefined : "_blank"} rel="noopener noreferrer">{LABELS[target] === "Email" ? t("Email") : LABELS[target]}</a>
     ))}
     <button type="button" className="share-chip" onClick={copy}>{copied ? <LocalizedText en="Copied" /> : <LocalizedText en="Copy link" />}</button>
   </div>;

@@ -147,6 +147,25 @@ test("each share target carries the Mission name and the link, encoded", () => {
   for (const id of ["gmail", "outlook", "whatsapp", "x", "linkedin", "facebook"]) assert.equal(targets[id].protocol, "https:");
 });
 
+test("on a phone, email goes through mailto: the Gmail app drops a web compose link's subject and body", async () => {
+  const url = "https://zavqera.com/share/m/abc";
+  const phone = Object.fromEntries(shareTargets("Fornye pass & visum", url, { phone: true }).map((target) => [target.id, new URL(target.href)]));
+  assert.deepEqual(Object.keys(phone), ["email", "whatsapp", "x", "linkedin", "facebook"], "no mail.google.com or outlook.live.com on a phone");
+  assert.equal(phone.email.protocol, "mailto:");
+  assert.equal(phone.email.searchParams.get("subject"), "Fornye pass & visum");
+  assert.equal(phone.email.searchParams.get("body"), `Fornye pass & visum\n${url}`);
+  const { isPhone } = await import("../lib/share-links.mjs");
+  assert.ok(isPhone("Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"), "Samsung Galaxy");
+  assert.ok(isPhone("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"));
+  assert.ok(isPhone("", true));
+  assert.ok(!isPhone("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36"));
+  const button = readFileSync(new URL("../components/share-mission-button.tsx", import.meta.url), "utf8");
+  assert.match(button, /shareTargets\(link\.name, link\.url, \{ phone \}\)/);
+  assert.match(button, /text: shareMessage\(link\.name, link\.url\)/, "the shared text carries the link as well");
+  const row = readFileSync(new URL("../components/share-row.tsx", import.meta.url), "utf8");
+  assert.match(row, /target=\{target === "email" \? undefined : "_blank"\}/, "mailto never opens an empty tab");
+});
+
 test("a shared checklist keeps all its steps, and always fits what the database stores", async () => {
   const { MAX_SHARED_STEPS } = await import("../lib/mission-share.mjs");
   const eleven = publicMissionSnapshot({ ...mission, completedSteps: Array.from({ length: 7 }, (_, i) => `done ${i}`), plannedSteps: Array.from({ length: 4 }, (_, i) => `todo ${i}`) });
