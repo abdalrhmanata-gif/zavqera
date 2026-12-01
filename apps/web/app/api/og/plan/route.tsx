@@ -76,7 +76,9 @@ export async function GET(request: Request) {
       { ...size, ...(rtl && fonts ? { fonts } : {}) },
     );
   };
-  const headers = { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400, immutable" };
+  // Each card depends on its query, so the CDN must key on it (Netlify leaves
+  // the query out of the cache key unless told otherwise).
+  const headers = { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400", "Netlify-Vary": "query" };
   // Drawing happens while the image is read, so a font the renderer cannot
   // use fails here; the card is then drawn again without the Arabic lines.
   if (!fonts) return new Response(await card(false).arrayBuffer(), { headers });
