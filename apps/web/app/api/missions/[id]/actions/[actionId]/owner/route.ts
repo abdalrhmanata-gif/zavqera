@@ -3,6 +3,8 @@ import { readStepOwners, setStepOwner, StepOwnerError } from "../../../../../../
 import { sendStepOwnerEmail } from "../../../../../../../lib/team-email";
 import { shouldEmailStepOwner, stepOwnerIdempotencyKey, stepOwnerLink } from "../../../../../../../lib/step-owner-email.mjs";
 import { parseMissionObjective } from "../../../../../../../lib/mission-content.mjs";
+import { createDoneLink } from "../../../../../../../lib/supabase/done-link-repository";
+import { doneLinkUrl } from "../../../../../../../lib/done-link.mjs";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -40,12 +42,16 @@ export async function PUT(
         const access = await readStepOwners(missionId);
         const assignee = access?.editors.find((editor) => editor.id === action.assigneeId);
         if (!access || !assignee?.email) return;
+        // A link that marks this one step done without signing in. Without
+        // it (the database said no) the email still opens the step.
+        const token = await createDoneLink(action.id);
         await sendStepOwnerEmail({
           to: assignee.email,
           assignerEmail: action.actorEmail,
           stepTitle: action.title,
           missionName: parseMissionObjective(access.missionObjective).name,
           link: stepOwnerLink(origin, missionId),
+          doneLink: token ? doneLinkUrl(origin, token) : null,
           idempotencyKey: stepOwnerIdempotencyKey(action.id, assignee.id),
         });
       });

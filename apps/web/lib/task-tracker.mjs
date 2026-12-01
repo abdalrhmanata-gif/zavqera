@@ -5,8 +5,8 @@
 // country: no country is named.
 //
 // Every claim is one the product keeps today (test/checklists-ar.test.mjs):
-// the Free plan's limits come from lib/billing-plans.mjs, proof is a note and
-// a link (no uploads), there is no mobile app (it runs in the browser), and
+// the Free plan's limits come from lib/billing-plans.mjs, proof is a note,
+// a link and a photo (photos are the only uploads), there is no mobile app (it runs in the browser), and
 // emails are not promised in Arabic.
 
 import { PLAN_LIMITS } from "./billing-plans.mjs";
@@ -67,7 +67,7 @@ export const TASK_TRACKER_AR = {
     { question: "هل أدفع عن كل موظف؟", answer: "لا. أعضاء الفريق ينضمون مجانًا. الاشتراك المدفوع لمن يريد مسودات أكثر بالذكاء الاصطناعي أو قوالبه الخاصة." },
     { question: "هل أحتاج إلى تثبيت شيء؟", answer: "لا. يعمل من المتصفح على الكمبيوتر والجوال. لا يوجد تطبيق جوال منفصل حتى الآن." },
     { question: "هل الواجهة بالعربية؟", answer: "نعم، الواجهة متاحة بالعربية من اليمين إلى اليسار، ويمكنك تغيير اللغة من القائمة في أي وقت." },
-    { question: "هل أستطيع رفع الملفات والصور؟", answer: "الإثبات على الخطوة ملاحظة ورابط. احفظ الملف في Google Drive أو OneDrive أو أي مكان تستخدمه، وضع رابطه على الخطوة." },
+    { question: "هل أستطيع رفع الملفات والصور؟", answer: "الصور نعم: الإثبات على الخطوة ملاحظة ورابط وصورة تلتقطها أو تختارها من الجوال. أما الملفات الأخرى فاحفظها في Google Drive أو OneDrive أو أي مكان تستخدمه، وضع رابطها على الخطوة." },
     { question: "أين تُحفظ بياناتي؟", answer: "في الاتحاد الأوروبي، على خوادم في أيرلندا. وZAVQERA يُدار من النرويج، وصفحة الخصوصية تذكر كل جهة تعالج البيانات." },
   ],
   finalTitle: "جرّبه اليوم مع فريقك",

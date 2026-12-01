@@ -44,7 +44,7 @@ export function normaliseProof(input = {}) {
 }
 
 export function hasProof(action) {
-  return Boolean(action && (action.evidenceNote || action.evidenceUrl));
+  return Boolean(action && (action.evidenceNote || action.evidenceUrl || action.evidencePhotoPath));
 }
 
 /** The short host shown instead of a long link, e.g. "stripe.com". */

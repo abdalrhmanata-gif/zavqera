@@ -9,7 +9,7 @@
 //   source is a page on that company's own website;
 // - the date the sources were read is recorded, and the page shows it;
 // - nothing claims ZAVQERA does something it does not do. What it lacks is
-//   listed on the page: no file uploads, no approvals, no automatic
+//   listed on the page: photos are the only uploads, no approvals, no automatic
 //   recurrence, no Zapier or Slack;
 // - ZAVQERA's prices come from the same data as /pricing.
 //
@@ -27,11 +27,11 @@ export const ZAVQERA_FACTS = Object.freeze({
   price: `Free plan with no card. Paid plans are ${PAID}, shown on the pricing page.`,
   team: "Invite your team on any plan, the Free plan included. A paid plan belongs to one person and adds AI drafts and, from Pro, your own templates; teammates do not need one.",
   owners: "One owner from your team and a due date on each step. The new owner gets an email, late steps are marked, and everyone sees what is assigned to them.",
-  proof: "A short note and a link on each step, saved when it is marked done. No file uploads: link to the file where you already keep it.",
+  proof: "A short note, a link and a photo on each step, saved when it is marked done. The person given a step can mark it done from the email, without signing in. Photos are the only uploads: link to other files where you already keep them.",
   checklists: `${checklists.length} ready-made checklists, such as employee onboarding, month-end close and quarterly access reviews. Every step says what proof to keep.`,
   ai: "Works inside AI assistants through the Model Context Protocol, so a plan made in a chat becomes a checklist. Its own AI drafts steps only when you ask.",
   gaps: [
-    "No file uploads. Proof is a note and a link.",
+    "Photos are the only file uploads. Proof is a note, a link and a photo; other files are linked.",
     "No approval workflow.",
     "No automatic recurrence. From the Pro plan you save a finished checklist as your own template and start the next run in one click.",
     "No Zapier, Slack or Microsoft Teams integration.",
@@ -75,7 +75,7 @@ export const TOOL_COMPARISONS = [
     faqs: [
       { question: "Is ZAVQERA a Process Street alternative?", answer: "For a small team that needs owners, due dates and proof on each step, yes. If you rely on approvals, form fields, file uploads or automations, Process Street does those and ZAVQERA does not." },
       { question: "Can my whole team use ZAVQERA for free?", answer: "Yes. Invite your team on the Free plan. A paid plan adds AI drafts for the person who has it; checklists, owners, due dates and proof are on every plan." },
-      { question: "Does ZAVQERA store files?", answer: "No. Proof on a step is a short note and a link, so you link to the file where you already keep it, for example in Google Drive or SharePoint." },
+      { question: "Does ZAVQERA store files?", answer: "Photos only. Proof on a step is a short note, a link and a photo taken or chosen on the phone. Other files you link to where you already keep them, for example in Google Drive or SharePoint." },
     ],
   },
   {
@@ -151,7 +151,7 @@ export const TOOL_COMPARISONS = [
     faqs: [
       { question: "Is ZAVQERA cheaper than Manifestly?", answer: `For a team, usually. Manifestly's Business plan is $10 per user a month. ZAVQERA's checklists, owners, due dates and proof are free for the whole team; paid plans are ${PAID} for one person and add AI drafts and, from Pro, your own templates.` },
       { question: "Can ZAVQERA run a checklist every month on its own?", answer: "No. There is no automatic recurrence. From the Pro plan you save a finished checklist as your own template and start the next run in one click." },
-      { question: "Does ZAVQERA collect files on a step?", answer: "No. Proof is a short note and a link, so you link to the file where you already keep it." },
+      { question: "Does ZAVQERA collect files on a step?", answer: "Photos, yes: proof is a short note, a link and a photo. Other files you link to where you already keep them." },
     ],
   },
 ];

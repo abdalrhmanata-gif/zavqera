@@ -25,7 +25,7 @@ test("ZAVQERA discloses itself, lists its gaps and uses the real prices", () => 
     assert.ok(ours, list.lang);
     for (const price of [Plus, Pro, Scale]) assert.ok(ours.price.includes(String(price)), `${list.lang}: ${price}`);
     assert.ok(list.disclosure.length > 40, list.lang);
-    assert.ok(/no file uploads|لا رفع للملفات/i.test(ours.body), list.lang);
+    assert.ok(/photos are the only uploads|الصور هي الملفات الوحيدة/i.test(ours.body), list.lang);
   }
 });
 

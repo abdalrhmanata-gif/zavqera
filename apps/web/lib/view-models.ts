@@ -14,6 +14,10 @@ export type MissionAction = {
   /** What the user recorded as proof when the step was done. */
   evidenceNote?: string | null;
   evidenceUrl?: string | null;
+  /** Path of a proof photo in the private step-proof bucket. */
+  evidencePhotoPath?: string | null;
+  /** A short-lived signed URL for that photo, added by the page that shows it. */
+  evidencePhotoUrl?: string | null;
 };
 
 export type MissionActivity = {

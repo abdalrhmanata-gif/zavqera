@@ -180,3 +180,19 @@ export async function recordCalendarFetch(token: string, client: string): Promis
     // The calendar still gets its feed.
   }
 }
+
+/**
+ * Step due dates up to a day (the past included), for the bell and the
+ * notifications page. Row level security limits them to Missions the reader
+ * can see. Never fatal: no dates means nothing extra in the bell.
+ */
+export async function readDueDatesUntil(lastDay: string): Promise<{ actionId: string; dueOn: string }[]> {
+  try {
+    const supabase = await createSupabaseServerClient();
+    const found = await supabase.from("action_due_dates").select("action_id, due_on").lte("due_on", lastDay).order("due_on").limit(300);
+    if (found.error) return [];
+    return ((found.data ?? []) as { action_id: string; due_on: string }[]).map((row) => ({ actionId: row.action_id, dueOn: row.due_on }));
+  } catch {
+    return [];
+  }
+}

@@ -16,6 +16,7 @@ import { StatusPill } from "../../../../components/shell";
 import { VerificationControls } from "../../../../components/verification-controls";
 import { MissionMutationControls } from "../../../../components/mission-mutation-controls";
 import { ActionMutationControls } from "../../../../components/action-mutation-controls";
+import { withPhotoLinks } from "../../../../lib/supabase/step-photo-repository";
 import { evidenceFromProof, proofCitation } from "../../../../lib/step-proof.mjs";
 import { AddActionForm } from "../../../../components/add-action-form";
 import { missionIntelligenceFor } from "../../../../lib/mission-intelligence.mjs";
@@ -85,7 +86,9 @@ export default async function MissionDetailPage({
   const t = await getTranslate();
   const language = await getLanguage();
   const repository = isSupabaseConfigured() ? await createSupabaseMissionRepository() : localMockMissionRepository;
-  const mission = await repository.getMission((await params).id);
+  const found = await repository.getMission((await params).id);
+  // Proof photos are private; each gets a link that works for an hour.
+  const mission = found ? { ...found, actions: await withPhotoLinks(found.id, found.actions) } : null;
   if (!mission) return <div className="container"><p className="eyebrow"><LocalizedText en="Mission unavailable" /></p><h1 className="detail-title"><LocalizedText en="We could not find that mission." /></h1><p className="detail-intent"><LocalizedText en="It may have been deleted, or it belongs to another workspace." /></p><Link className="button" href="/app"><LocalizedText en="Back to workspace" /></Link></div>;
 
   const next = nextStepFor(mission, t, language);

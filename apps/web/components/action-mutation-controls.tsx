@@ -12,6 +12,7 @@ import {
   supportsFollowUp,
 } from "../lib/mission-content.mjs";
 import { PROOF_NOTE_MAX, hasProof, proofLinkLabel } from "../lib/step-proof.mjs";
+import { PhotoProofPicker } from "./photo-proof-picker";
 
 /**
  * Controls for one step. "Mark done" is the main path: one tap from any open
@@ -27,6 +28,8 @@ export function ActionMutationControls({ missionId, action, closed = false }: { 
   const [proofOpen, setProofOpen] = useState(false);
   const [note, setNote] = useState(action.evidenceNote ?? "");
   const [link, setLink] = useState(action.evidenceUrl ?? "");
+  const [photoPath, setPhotoPath] = useState<string | null>(null);
+  const [photoBusy, setPhotoBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [saved, setSaved] = useState(false);
@@ -35,18 +38,21 @@ export function ActionMutationControls({ missionId, action, closed = false }: { 
   // rest of the page still shows it open.
   const [refreshing, startRefresh] = useTransition();
   const working = busy || refreshing;
+  // A photo still on its way keeps the save buttons waiting for it.
+  const saving = working || photoBusy;
 
   useEffect(() => {
     setStatus(action.status);
     setFollowUp(followUpInputValue(action.followUpAt));
     setNote(action.evidenceNote ?? "");
     setLink(action.evidenceUrl ?? "");
+    setPhotoPath(null);
     setProofOpen(false);
     // The fresh state on screen is the confirmation now; an old "saved" line
     // under every step read as noise.
     setMessage("");
     setSaved(false);
-  }, [action.id, action.status, action.followUpAt, action.version, action.evidenceNote, action.evidenceUrl]);
+  }, [action.id, action.status, action.followUpAt, action.version, action.evidenceNote, action.evidenceUrl, action.evidencePhotoPath]);
 
   async function send(method: "PATCH" | "PUT", body: Record<string, unknown>, done: string) {
     setBusy(true);
@@ -66,6 +72,14 @@ export function ActionMutationControls({ missionId, action, closed = false }: { 
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
         setMessage(payload.error ? t(payload.error) : t("Action update was not accepted."));
+        return;
+      }
+      // The step is saved; only its photo was refused. Say so and keep the
+      // step's new state on screen.
+      const payload = await response.json().catch(() => ({})) as { photoError?: string };
+      if (payload.photoError) {
+        setMessage(t(payload.photoError));
+        startRefresh(() => { router.refresh(); });
         return;
       }
       // The form stays as it is, its button saying "Saving…", until the
@@ -107,25 +121,35 @@ export function ActionMutationControls({ missionId, action, closed = false }: { 
       placeholder={t("Link to a receipt, page or file (optional)")}
       onChange={(event) => setLink(event.target.value)}
     />
+    <PhotoProofPicker
+      key={`${action.id}-${action.version}`}
+      uploadUrl={`/api/missions/${missionId}/actions/${action.id}/photo`}
+      disabled={working}
+      onChange={(path, uploading) => { setPhotoPath(path); setPhotoBusy(uploading); }}
+    />
   </>;
 
   if (action.status === "COMPLETED") {
     const proven = hasProof(action);
     return <div className="action-control-group action-proof">
-      {proven && <p className="action-proof-text">
+      {(action.evidenceNote || action.evidenceUrl) && <p className="action-proof-text">
         <span className="action-proof-label">{t("Proof:")}</span>{" "}
         {action.evidenceNote && <span>{action.evidenceNote}</span>}
         {action.evidenceNote && action.evidenceUrl && " · "}
         {action.evidenceUrl && <a href={action.evidenceUrl} target="_blank" rel="noopener noreferrer nofollow ugc">{proofLinkLabel(action.evidenceUrl)}</a>}
       </p>}
+      {action.evidencePhotoUrl && <a className="action-proof-photo" href={action.evidencePhotoUrl} target="_blank" rel="noopener noreferrer">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={action.evidencePhotoUrl} alt={fill(t("Photo proof for {title}"), { title: action.title })} loading="lazy" />
+      </a>}
       {closed ? null : proofOpen
         ? <form className="proof-form" onSubmit={(event) => {
           event.preventDefault();
-          void send("PUT", { evidenceNote: note, evidenceUrl: link }, t("Proof saved."));
+          void send("PUT", { evidenceNote: note, evidenceUrl: link, photoPath }, t("Proof saved."));
         }}>
           {proofFields}
           <div className="proof-actions">
-            <button className="button button-small" type="submit" disabled={working}>{working ? t("Saving…") : t("Save proof")}</button>
+            <button className="button button-small" type="submit" disabled={saving}>{working ? t("Saving…") : t("Save proof")}</button>
             <button className="button button-small button-quiet" type="button" disabled={working} onClick={() => setProofOpen(false)}>{t("Cancel")}</button>
           </div>
         </form>
@@ -187,11 +211,11 @@ export function ActionMutationControls({ missionId, action, closed = false }: { 
     </div>
     {proofOpen && <form className="proof-form" onSubmit={(event) => {
       event.preventDefault();
-      void send("PATCH", { status: "COMPLETED", evidenceNote: note, evidenceUrl: link }, t("Step marked done."));
+      void send("PATCH", { status: "COMPLETED", evidenceNote: note, evidenceUrl: link, photoPath }, t("Step marked done."));
     }}>
       {proofFields}
       <div className="proof-actions">
-        <button className="button button-small" type="submit" disabled={working}>{working ? t("Saving…") : t("Save as done")}</button>
+        <button className="button button-small" type="submit" disabled={saving}>{working ? t("Saving…") : t("Save as done")}</button>
         <button className="button button-small button-quiet" type="button" disabled={working} onClick={() => setProofOpen(false)}>{t("Cancel")}</button>
       </div>
     </form>}
