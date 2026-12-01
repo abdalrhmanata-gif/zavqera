@@ -38,8 +38,11 @@ export async function cardFonts(text: string, arabicFamily = ARABIC_FAMILY): Pro
     })));
     // Anything but TrueType or OpenType would make the card fail to draw.
     const readable = fonts.filter((font) => isSfnt(font.data));
-    return readable.length === fonts.length && readable.some((font) => font.name === arabicFamily) ? readable : null;
-  } catch {
+    if (readable.length === fonts.length && readable.some((font) => font.name === arabicFamily)) return readable;
+    console.warn("Card fonts unusable", JSON.stringify(fonts.map((font) => ({ name: font.name, bytes: font.data.byteLength, sfnt: isSfnt(font.data) }))), css.length);
+    return null;
+  } catch (error) {
+    console.warn("Card fonts not fetched", String(error));
     return null;
   }
 }
