@@ -24,5 +24,8 @@ test("an Arabic line is drawn right to left, with Latin words kept in their orde
   assert.ok(line.indexOf("ChatGPT") > 0);
   assert.equal([...line].pop(), shapeArabic("أمر")[0]);
   assert.equal(visualLine("Open a shop"), "Open a shop");
+  // A number at the start does not make an Arabic line left to right.
+  const count = visualLine("6 خطوات");
+  assert.ok(count.endsWith("6"), count);
   assert.ok(hasArabic("خطة") && !hasArabic("plan"));
 });

@@ -44,7 +44,7 @@ export async function GET(request: Request) {
   const arabicSteps = arabicPlan ? plan!.actions.slice(0, 4).map((step) => visualLine(clip(step, 50))) : [];
   const arabicCount = visualLine(stepsLabel(count, true));
   const arabicFooter = visualLine(FOOTER_AR);
-  const arabicFamily = params.font || ARABIC_FAMILY;
+  const arabicFamily = ARABIC_FAMILY;
   const fonts = arabicPlan ? await cardFonts([arabicName, ...arabicSteps, arabicCount, arabicFooter, FALLBACK_NAME, "ZAVQERA"].join(" "), arabicFamily) : null;
 
   const card = (rtl: boolean) => {

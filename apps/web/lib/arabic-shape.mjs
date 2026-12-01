@@ -27,6 +27,8 @@ const TATWEEL = "ـ";
 const MARKS = /[ؐ-ًؚ-ٰٟۖ-ۭ]/g;
 const RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/;
 const LTR = /[A-Za-z0-9À-ɏ]/;
+// Digits run left to right but do not decide a line's direction: "6 خطوات" is Arabic.
+const STRONG_LTR = /[A-Za-z\u00c0-\u024f]/;
 
 export function hasArabic(text) {
   return /[؀-ۿ]/.test(String(text ?? ""));
@@ -69,7 +71,7 @@ export function shapeArabic(text) {
  */
 export function visualLine(text) {
   const shaped = shapeArabic(text);
-  const first = [...shaped].find((char) => RTL.test(char) || LTR.test(char));
+  const first = [...shaped].find((char) => RTL.test(char) || STRONG_LTR.test(char));
   if (!first || !RTL.test(first)) return shaped;
   const runs = [];
   for (const char of shaped) {
