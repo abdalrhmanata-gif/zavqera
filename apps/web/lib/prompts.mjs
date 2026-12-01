@@ -13,7 +13,10 @@
 // mostly search in English. The prompts themselves ask for the answer in
 // the language the details were written in.
 
+import { PROMPTS_CHROME_AR, RULES_AR, promptsAr } from "./prompts-ar.mjs";
+
 export const PROMPTS_PATH = "/prompts";
+export const PROMPT_LANGUAGES = ["en", "ar"];
 export const PROMPTS_UPDATED = "2026-11-30";
 
 const RULES = [
@@ -24,9 +27,9 @@ const RULES = [
   "- Answer in the language I used for the details above.",
 ].join("\n");
 
-/** The rules every prompt ends with, for a list of `count` steps. */
-export function promptRules(count) {
-  return RULES.replace("{count}", count);
+/** The rules every prompt ends with, for a list of `count` steps, in the prompt's language. */
+export function promptRules(count, lang = "en") {
+  return (lang === "ar" ? RULES_AR : RULES).replace("{count}", count);
 }
 
 export const PROMPTS_CHROME = {
@@ -534,15 +537,32 @@ export const prompts = [
   },
 ];
 
+for (const prompt of prompts) prompt.lang = "en";
+for (const prompt of promptsAr) prompt.lang = "ar";
+
 export const PROMPT_SLUGS = prompts.map((prompt) => prompt.slug);
 
-export function promptBySlug(slug) {
-  return prompts.find((prompt) => prompt.slug === slug) ?? null;
+/** The prompts written in one language. */
+export function promptsIn(lang = "en") {
+  return lang === "ar" ? promptsAr : lang === "en" ? prompts : [];
 }
 
-export function promptPath(slug) {
-  return slug ? `${PROMPTS_PATH}/${slug}` : PROMPTS_PATH;
+/** The page text around the prompts, in one language. */
+export function promptChrome(lang = "en") {
+  return lang === "ar" ? PROMPTS_CHROME_AR : PROMPTS_CHROME;
 }
+
+export function promptBySlug(slug, lang = "en") {
+  return promptsIn(lang).find((prompt) => prompt.slug === slug) ?? null;
+}
+
+export function promptPath(slug, lang = "en") {
+  const base = lang === "en" ? PROMPTS_PATH : `/${lang}${PROMPTS_PATH}`;
+  return slug ? `${base}/${slug}` : base;
+}
+
+/** Every counted page: /prompts, /ar/prompts and each prompt in each language. */
+export const PROMPT_ROUTES = PROMPT_LANGUAGES.flatMap((lang) => [promptPath(undefined, lang), ...promptsIn(lang).map((prompt) => promptPath(prompt.slug, lang))]);
 
 /**
  * The full prompt with the visitor's details. An empty detail stays a
@@ -555,7 +575,7 @@ export function buildPrompt(prompt, values = {}) {
     const value = String(values[key] ?? "").trim();
     return value || `[${field.label.toLowerCase()}]`;
   });
-  return [fill(prompt.role), "", fill(prompt.situation), "", fill(prompt.task), "", promptRules(prompt.count)].join("\n");
+  return [fill(prompt.role), "", fill(prompt.situation), "", fill(prompt.task), "", promptRules(prompt.count, prompt.lang)].join("\n");
 }
 
 /** "Plan a restaurant opening": the page title after "ChatGPT prompt:". */
