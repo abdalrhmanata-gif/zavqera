@@ -1,3 +1,4 @@
+import { BEST_ROUTES } from "./best-lists.mjs";
 import { PROMPT_ROUTES } from "./prompts.mjs";
 // The set of pages worth counting, and nothing else.
 //
@@ -68,6 +69,7 @@ export const COUNTED_ROUTES = [
   "/try/shared",
   "/extension",
   ...PROMPT_ROUTES,
+  ...BEST_ROUTES,
   "/pricing",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),
