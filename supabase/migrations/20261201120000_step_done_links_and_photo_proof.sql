@@ -85,13 +85,17 @@ $$;
 
 -- 3. Helpers --------------------------------------------------------------------
 
+-- plpgsql, not sql: its body is checked when it runs, so plain Postgres
+-- without pgcrypto (the CI harnesses) can still apply this migration.
 create or replace function private.step_link_hash(p_token text)
 returns bytea
-language sql
+language plpgsql
 immutable
 set search_path = pg_catalog
 as $$
-  select extensions.digest(convert_to(p_token, 'UTF8'), 'sha256');
+begin
+  return extensions.digest(convert_to(p_token, 'UTF8'), 'sha256');
+end;
 $$;
 
 -- The link, its step and its Mission, or nothing. state says why not:
