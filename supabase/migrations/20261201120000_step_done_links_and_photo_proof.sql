@@ -70,10 +70,18 @@ revoke all on private.step_photo_slots from public, anon, authenticated;
 
 -- 2. Bucket ---------------------------------------------------------------------
 
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('step-proof', 'step-proof', false, 5242880, array['image/jpeg'])
-on conflict (id) do update
-  set public = false, file_size_limit = 5242880, allowed_mime_types = array['image/jpeg'];
+-- Plain Postgres (the CI isolation harnesses) has no storage schema; there
+-- the bucket and its policies are skipped and everything else still applies.
+do $$
+begin
+  if to_regclass('storage.buckets') is not null then
+    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+    values ('step-proof', 'step-proof', false, 5242880, array['image/jpeg'])
+    on conflict (id) do update
+      set public = false, file_size_limit = 5242880, allowed_mime_types = array['image/jpeg'];
+  end if;
+end;
+$$;
 
 -- 3. Helpers --------------------------------------------------------------------
 
@@ -426,15 +434,21 @@ as $$
   );
 $$;
 
-drop policy if exists "step proof: upload into an open slot" on storage.objects;
-create policy "step proof: upload into an open slot" on storage.objects
-  for insert to anon, authenticated
-  with check (bucket_id = 'step-proof' and public.step_photo_slot_is_open(name));
+do $$
+begin
+  if to_regclass('storage.objects') is not null then
+    drop policy if exists "step proof: upload into an open slot" on storage.objects;
+    create policy "step proof: upload into an open slot" on storage.objects
+      for insert to anon, authenticated
+      with check (bucket_id = 'step-proof' and public.step_photo_slot_is_open(name));
 
-drop policy if exists "step proof: read with the mission" on storage.objects;
-create policy "step proof: read with the mission" on storage.objects
-  for select to authenticated
-  using (bucket_id = 'step-proof' and public.can_view_step_photo(name));
+    drop policy if exists "step proof: read with the mission" on storage.objects;
+    create policy "step proof: read with the mission" on storage.objects
+      for select to authenticated
+      using (bucket_id = 'step-proof' and public.can_view_step_photo(name));
+  end if;
+end;
+$$;
 
 -- 7. Privileges ----------------------------------------------------------------------
 
