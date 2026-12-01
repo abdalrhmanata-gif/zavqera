@@ -99,10 +99,23 @@ export function shareMessage(name, url) {
  * the service's own public share link; nothing is sent until the person
  * confirms there.
  */
-export function shareTargets(name, url) {
+export function shareTargets(name, url, { phone = false } = {}) {
   const title = typeof name === "string" ? name.trim() : "";
   const message = shareMessage(title, url);
   const q = (fields) => Object.entries(fields).map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
+  if (phone) {
+    // On a phone the Gmail and Outlook apps catch their web addresses and
+    // open the inbox, dropping the subject and the link (seen 1 Dec 2026 on
+    // a Samsung with Gmail). A mailto link opens the mail app the person
+    // picks with both filled in, so it replaces them there.
+    return [
+      { id: "email", label: "Email", href: `mailto:?${q({ subject: title || "Zavqera", body: message })}` },
+      { id: "whatsapp", label: "WhatsApp", href: `https://wa.me/?${q({ text: message })}` },
+      { id: "x", label: "X", href: `https://x.com/intent/post?${q({ text: title, url })}` },
+      { id: "linkedin", label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?${q({ url })}` },
+      { id: "facebook", label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?${q({ u: url })}` },
+    ];
+  }
   return [
     // Web mail first: a mailto link asks the computer which app to use, and
     // many have none set up.

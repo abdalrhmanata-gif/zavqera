@@ -36,3 +36,12 @@ export function madeWith(source) {
 export function madeWithHtml(source) {
   return `<p style="margin-top:32px;padding-top:14px;border-top:1px solid #eee;font-size:12px;color:#888">Made with <a href="${madeWith(source)}" style="color:#0b8f86;text-decoration:none;font-weight:bold">ZAVQERA</a>: turn any plan into a checklist with owners, due dates and proof.</p>`;
 }
+
+/**
+ * A phone or tablet, where mail apps catch web mail links and the device has
+ * its own share sheet. Read from the browser's own report where it gives one.
+ */
+export function isPhone(userAgent = "", reportedMobile = undefined) {
+  if (typeof reportedMobile === "boolean" && reportedMobile) return true;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(String(userAgent));
+}
