@@ -67,6 +67,8 @@ export const COUNTED_ROUTES = [
   "/try/import",
   // A plan opened from a link someone shared (?from=share).
   "/try/shared",
+  // A client opened a proof report (/proof/<token>; the token is never stored).
+  "/proof/opened",
   "/extension",
   ...PROMPT_ROUTES,
   ...BEST_ROUTES,

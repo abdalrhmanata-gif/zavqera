@@ -80,3 +80,37 @@ export function stepOwnerEmail({ assignerEmail, stepTitle, missionName, link, do
 </div>`;
   return { subject, text, html };
 }
+
+/**
+ * The email for someone outside the team who was given a step (a cleaner, a
+ * contractor). They have no account, so there is one link: Mark it done.
+ * The footer says what ZAVQERA is, for someone who has never heard of it.
+ */
+export function guestStepEmail({ assignerEmail, guestName = null, stepTitle, missionName, doneLink }) {
+  const who = assignerEmail || "Someone";
+  const hello = guestName ? `Hi ${guestName},` : "Hi,";
+  const subject = `${who} asked you to do: ${stepTitle}`.slice(0, 180);
+  const text = [
+    hello,
+    "",
+    `${who} asked you to do this step${missionName ? ` for "${missionName}"` : ""}:`,
+    "",
+    stepTitle,
+    "",
+    `When it is done, mark it done here (no account needed): ${doneLink}`,
+    "",
+    "You can add a note, a link or a photo as proof. It takes a few seconds.",
+    "",
+    "--",
+    "Sent with ZAVQERA, checklists where every step has an owner and proof: https://zavqera.com/?utm_source=email&utm_medium=guest_step",
+  ].join("\n");
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;max-width:520px;line-height:1.5">
+  <p>${escapeHtml(hello)}</p>
+  <p>${escapeHtml(who)} asked you to do this step${missionName ? ` for <strong>${escapeHtml(missionName)}</strong>` : ""}:</p>
+  <p style="font-size:18px;font-weight:bold;margin:16px 0">${escapeHtml(stepTitle)}</p>
+  <p style="margin:24px 0 10px"><a href="${escapeHtml(doneLink)}" style="background:#0b8f86;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;display:inline-block;font-weight:bold">&#10003; Mark it done</a></p>
+  <p style="font-size:14px">When it is done, press the button and add a note, a link or a photo as proof. No account needed.</p>
+  <p style="font-size:12px;color:#777;margin-top:32px">Sent with <a href="https://zavqera.com/?utm_source=email&amp;utm_medium=guest_step" style="color:#777">ZAVQERA</a>: checklists where every step has an owner and proof.</p>
+</div>`;
+  return { subject, html, text };
+}
