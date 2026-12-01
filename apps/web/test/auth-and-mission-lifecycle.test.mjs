@@ -128,7 +128,7 @@ test("confirmation endpoints redirect through the resolved request origin", asyn
 test("workspace mission cards expose an explicit route into the mission detail page", async () => {
   const card = await source("components/mission-card.tsx");
   assert.match(card, /href=\{`\/app\/missions\/\$\{mission\.id\}`\}/);
-  assert.match(card, /Open mission/);
+  assert.match(card, /Open checklist/);
 });
 
 test("mission detail page loads through the authorized repository boundary", async () => {

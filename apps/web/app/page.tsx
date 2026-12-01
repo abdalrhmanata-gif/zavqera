@@ -63,13 +63,6 @@ export default async function HomePage() {
           <Link className="button button-quiet" href="/checklists"><LocalizedText en="Browse the checklists" /></Link>
         </div>
         <div className="landing-trust-line"><span aria-hidden="true">✓</span> <LocalizedText en="Free plan, no card. Your team joins free." /></div>
-        <p className="landing-honesty"><LocalizedText en="AI drafts only when you ask, and never acts for you. You review every step before it counts." /></p>
-        <Link className="landing-template-link" href={language === "ar" ? "/ar/prompts" : "/prompts"}><LocalizedText en="Free ChatGPT and Claude prompts that come back as a checklist" /> <span aria-hidden="true">→</span></Link>
-        <Link className="landing-template-link" href="/extension"><LocalizedText en="Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer" /> <span aria-hidden="true">→</span></Link>
-        <Link className="landing-template-link" href="/compare"><LocalizedText en="Compare with Process Street, Trello and Manifestly" /> <span aria-hidden="true">→</span></Link>
-        <Link className="landing-template-link" href="/compare/zavqera-vs-chatgpt-claude-gemini"><LocalizedText en="Compare with ChatGPT, Claude and Gemini" /> <span aria-hidden="true">→</span></Link>
-        <Link className="landing-template-link" href={guidePath(language)}><LocalizedText en="Read the step-by-step guides, with official sources" /> <span aria-hidden="true">→</span></Link>
-        <Link className="landing-template-link" href="/templates"><LocalizedText en="Plans for other goals" /> <span aria-hidden="true">→</span></Link>
       </div>
       <div className="landing-visual" role="group" aria-label={t("Illustrative view of a team checklist")}>
         <div className="landing-visual-top"><span className="landing-window-dots"><i/><i/><i/></span><span><LocalizedText en="TEAM CHECKLIST" /></span><span className="landing-preview-tag"><LocalizedText en="Illustrative view" /></span></div>
@@ -83,12 +76,6 @@ export default async function HomePage() {
       </div>
     </section>
 
-    <section className="landing-proof-strip" aria-label={t("Product principles")}>
-      <div><span className="landing-proof-icon">01</span><span><strong><LocalizedText en="An owner on every step" /></strong><small><LocalizedText en="Everyone sees what is theirs" /></small></span></div>
-      <div><span className="landing-proof-icon">02</span><span><strong><LocalizedText en="A due date on every step" /></strong><small><LocalizedText en="Late steps stand out" /></small></span></div>
-      <div><span className="landing-proof-icon">03</span><span><strong><LocalizedText en="Proof when it is done" /></strong><small><LocalizedText en="A note, a link or a photo anyone can check" /></small></span></div>
-    </section>
-
     <section className="landing-capabilities">
       <div className="landing-section-heading"><div><p className="eyebrow"><LocalizedText en="Built for the work you repeat" /></p><h2><LocalizedText en="Onboarding, month-end, handoffs. Done the same way every time." /></h2></div><p><LocalizedText en="ZAVQERA turns the processes a small team repeats into checklists everyone can follow, with the proof kept in one place." /></p></div>
       <div className="landing-capability-grid">{capabilities.map((item) => <article className="landing-capability-card" key={item.number}>
@@ -99,12 +86,30 @@ export default async function HomePage() {
       </article>)}</div>
     </section>
 
-    <section className="landing-how">
-      <div><p className="eyebrow"><LocalizedText en="How it works" /></p><h2><LocalizedText en="Three steps, then repeat." /></h2><p><LocalizedText en="Pick a checklist or describe your goal, share the work, and keep the record." /></p></div>
+    {/* What sets ZAVQERA apart for a service business: the client sees the
+        proof, and helpers outside the team finish their steps from an email. */}
+    <section className="landing-how landing-client-proof">
+      <div><p className="eyebrow"><LocalizedText en="For work done for clients" /></p><h2><LocalizedText en="Send your client proof of every step." /></h2><p><LocalizedText en="When the work is done, send one link: each step, when it was done, and the photos. Your team's names stay private." /></p></div>
       <div className="landing-how-steps">
-        <div><span>1</span><strong><LocalizedText en="Pick" /></strong><p><LocalizedText en="Paste a plan you already have, start from a ready-made checklist, or describe your goal." /></p></div>
-        <div><span>2</span><strong><LocalizedText en="Assign" /></strong><p><LocalizedText en="Give each step an owner and a due date. Invite your team for free." /></p></div>
-        <div><span>3</span><strong><LocalizedText en="Prove" /></strong><p><LocalizedText en="Mark steps done with a note, a link or a photo. Late steps stand out." /></p></div>
+        <div><span>1</span><strong><LocalizedText en="Give a step to anyone" /></strong><p><LocalizedText en="A cleaner or a contractor gets an email and marks the step done from their phone. No account needed." /></p></div>
+        <div><span>2</span><strong><LocalizedText en="Proof with a photo" /></strong><p><LocalizedText en="Each finished step keeps a note, a link or a photo taken on the spot." /></p></div>
+        <div><span>3</span><strong><LocalizedText en="One link for the client" /></strong><p><LocalizedText en="Your client opens the report and sees what was done and when, with nothing to install." /></p></div>
+      </div>
+    </section>
+
+    {/* Everything else a visitor might look for, in one calm place below the
+        fold instead of a stack of links under the first box. */}
+    <section className="landing-explore" aria-labelledby="landing-explore-title">
+      <h2 id="landing-explore-title"><LocalizedText en="More ways to start" /></h2>
+      <div className="landing-explore-grid">
+        <Link href="/checklists"><LocalizedText en="Browse the checklists" /> <span aria-hidden="true">→</span></Link>
+        <Link href={language === "ar" ? "/ar/prompts" : "/prompts"}><LocalizedText en="Free ChatGPT and Claude prompts that come back as a checklist" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/extension"><LocalizedText en="Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/ai"><LocalizedText en="AI assistants" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/compare"><LocalizedText en="Compare with Process Street, Trello and Manifestly" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/compare/zavqera-vs-chatgpt-claude-gemini"><LocalizedText en="Compare with ChatGPT, Claude and Gemini" /> <span aria-hidden="true">→</span></Link>
+        <Link href={guidePath(language)}><LocalizedText en="Read the step-by-step guides, with official sources" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/templates"><LocalizedText en="Plans for other goals" /> <span aria-hidden="true">→</span></Link>
       </div>
     </section>
 

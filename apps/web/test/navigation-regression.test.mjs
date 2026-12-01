@@ -30,7 +30,7 @@ test("global navigation and auth cross-links do not prefetch unopened pages", ()
 
 test("primary navigation restores the key destinations and keeps Opportunity Intelligence", () => {
   const shell = read("components/shell.tsx");
-  for (const label of ["Search", "New mission", "Business", "Templates", "Pricing", "Opportunity Intelligence"]) {
+  for (const label of ["Search", "New checklist", "Business", "Templates", "Pricing", "Opportunity Intelligence"]) {
     assert.ok(shell.includes(`en="${label}"`), `missing ${label} from primary navigation`);
   }
   for (const route of ["/app#mission-search", "/app/missions/new", "/app/business", "/templates", "/pricing", "/app/opportunities"]) {

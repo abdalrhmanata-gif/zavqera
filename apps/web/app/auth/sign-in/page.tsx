@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthForm } from "../../../components/auth-form";
 import { LocalizedText } from "../../../components/localized-text";
 import { safeNextPath } from "../../../lib/auth/redirect.mjs";
 import { googleSignInEnabled } from "../../../lib/auth/providers";
+
+export const metadata: Metadata = {
+  title: { absolute: "Sign in · Zavqera" },
+  description: "Sign in to your ZAVQERA workspace.",
+  alternates: { canonical: "https://zavqera.com/auth/sign-in" },
+};
 
 // Name the destination instead of dropping the visitor on an unexplained form.
 // The header links every workspace area for a signed-out visitor too, each

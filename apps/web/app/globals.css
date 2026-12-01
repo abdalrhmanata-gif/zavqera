@@ -2166,3 +2166,16 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .step-guest-open { margin:4px 0; }
 .step-guest-form { display:grid; gap:8px; margin:8px 0; max-width:420px; }
 .step-guest-actions { display:flex; gap:8px; }
+
+/* 1 Dec 2026 calm pass. */
+/* Home: everything else a visitor might look for, in one quiet grid. */
+.landing-explore { max-width:1120px; margin:0 auto; padding:24px 20px 8px; }
+.landing-explore h2 { font-size:20px; margin:0 0 14px; }
+.landing-explore-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+.landing-explore-grid a { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:14px 16px; border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; font-size:15px; line-height:1.4; }
+.landing-explore-grid a:hover { border-color:var(--teal); }
+.landing-explore-grid a span { color:var(--teal); flex:none; }
+/* The checklist page: actions in one row of small buttons, not a stack. */
+.mission-toolbar { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; margin:0 0 16px; }
+.mission-toolbar .button { padding:8px 14px; font-size:14px; width:auto; }
+.mission-toolbar .share-panel { flex-basis:100%; }
