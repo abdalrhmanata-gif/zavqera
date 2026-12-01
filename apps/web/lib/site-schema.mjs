@@ -13,6 +13,9 @@ export const PROFILES = Object.freeze([
   "https://www.youtube.com/@ZAVQERA",
   "https://www.g2.com/products/zavqera/reviews",
   "https://www.crunchbase.com/organization/zavqera",
+  "https://www.saashub.com/zavqera",
+  "https://www.pinterest.com/zavqera",
+  "https://poe.com/ZAVQERA-Checklist",
 ]);
 
 /** The founder, as he names himself on his public profile. */

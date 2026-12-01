@@ -36,6 +36,7 @@ const ABILITIES = [
 
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).
 const CHATGPT_APP_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b";
+const POE_BOT_URL = "https://poe.com/ZAVQERA-Checklist";
 
 const ASSISTANTS = [
   { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "In ChatGPT on the web, add a custom MCP server from Plugins (or Apps) and paste the address." },
@@ -54,6 +55,12 @@ export default async function AiAssistantsPage() {
       <h2 id="ai-chatgpt"><LocalizedText en="Now in the ChatGPT app directory" /></h2>
       <p><LocalizedText en="Add ZAVQERA to ChatGPT in one click, then sign in to ZAVQERA and press Allow." /></p>
       <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
+    </section>
+
+    <section className="card" aria-labelledby="ai-poe">
+      <h2 id="ai-poe"><LocalizedText en="On Poe too" /></h2>
+      <p><LocalizedText en="Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner." /></p>
+      <a className="button button-quiet" href={POE_BOT_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Open the bot on Poe" /></a>
     </section>
 
     <section className="card" aria-labelledby="ai-examples">
