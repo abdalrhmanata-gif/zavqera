@@ -44,6 +44,8 @@ export function DoneStepForm({ token }: { token: string }) {
     return <div className="done-finished" role="status">
       <p className="done-finished-mark"><span aria-hidden="true">✓ </span><LocalizedText en="Done. Your team can see it now." /></p>
       <Link className="button button-quiet" href="/app"><LocalizedText en="Open ZAVQERA" /></Link>
+      {/* Often the person finishing is a guest who has never used ZAVQERA. */}
+      <Link className="action-hint" href="/?utm_source=done_link&utm_medium=finished"><LocalizedText en="What is ZAVQERA?" /></Link>
     </div>;
   }
 

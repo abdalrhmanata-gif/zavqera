@@ -1,5 +1,5 @@
 import { invitationEmail } from "./team-invitations.mjs";
-import { stepOwnerEmail } from "./step-owner-email.mjs";
+import { stepOwnerEmail, guestStepEmail } from "./step-owner-email.mjs";
 
 // Sends an invitation through Resend's HTTP API, from the same verified
 // subdomain as the account emails. RESEND_API_KEY is set in Netlify by the
@@ -46,6 +46,28 @@ export async function sendStepOwnerEmail(input: { to: string; assignerEmail: str
         "Content-Type": "application/json",
         "Idempotency-Key": input.idempotencyKey,
       },
+      body: JSON.stringify({ from: FROM, to: [input.to], subject, html, text }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The email for someone outside the team who was given a step. Same quiet
+ * failure as the others: without RESEND_API_KEY or if Resend refuses, the
+ * step is still given and the page says the email was not sent.
+ */
+export async function sendGuestStepEmail(input: { to: string; assignerEmail: string; guestName: string | null; stepTitle: string; missionName: string; doneLink: string; idempotencyKey: string }): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !input.to) return false;
+  const { subject, html, text } = guestStepEmail({ assignerEmail: input.assignerEmail, guestName: input.guestName, stepTitle: input.stepTitle, missionName: input.missionName, doneLink: input.doneLink });
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": input.idempotencyKey },
       body: JSON.stringify({ from: FROM, to: [input.to], subject, html, text }),
       signal: AbortSignal.timeout(10_000),
     });

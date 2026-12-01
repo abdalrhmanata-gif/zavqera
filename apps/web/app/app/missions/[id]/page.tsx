@@ -35,6 +35,12 @@ import { calendarConnections, calendarLimit, subscribeLinks, todayIn } from "../
 import { createPlanDatesRepository, readMissionDates, type MissionDates } from "../../../../lib/supabase/plan-dates-repository";
 import { readStepOwners } from "../../../../lib/supabase/step-owner-repository";
 import { StepOwnerPicker } from "../../../../components/step-owner-picker";
+import { ProofReportButton } from "../../../../components/proof-report-button";
+import { GuestStepControl } from "../../../../components/guest-step-control";
+import { readProofReportStatus } from "../../../../lib/supabase/proof-report-repository";
+import { readStepGuests } from "../../../../lib/supabase/step-guest-repository";
+import { proofReportUrl } from "../../../../lib/proof-report.mjs";
+import { headers } from "next/headers";
 import { creatorName, missionPermissions, ownersInUse, stepTakesOwner } from "../../../../lib/step-owners.mjs";
 
 /** Whether this reader can get an AI plan here; then the keyword plan is noise. */
@@ -98,7 +104,7 @@ export default async function MissionDetailPage({
   // These reads do not depend on each other, so they run together rather
   // than one after another: each is a round trip to the database, and in a
   // row they made the page (and every refresh after a change) take seconds.
-  const [shareStatus, aiReady, plan, dates, calendarRead, stepOwners, repeat, repeatsUsed] = await Promise.all([
+  const [shareStatus, aiReady, plan, dates, calendarRead, stepOwners, repeat, repeatsUsed, proofReport, guests, requestHeaders] = await Promise.all([
     readMissionShareStatus(mission.id),
     thin ? aiPlanReady() : Promise.resolve(true),
     // Own templates need the database; the local preview has none.
@@ -112,7 +118,12 @@ export default async function MissionDetailPage({
     // Whether this checklist repeats, and how many repeats the person runs.
     isSupabaseConfigured() ? readRepeatFor(mission.id) : Promise.resolve(null),
     isSupabaseConfigured() ? countOwnRepeats() : Promise.resolve(0),
+    // The client proof link, and steps given to people outside the team.
+    readProofReportStatus(mission.id),
+    readStepGuests(mission.id),
+    headers(),
   ]);
+  const origin = `${requestHeaders.get("x-forwarded-proto") ?? "https"}://${requestHeaders.get("host") ?? "zavqera.com"}`;
   const closed = isTerminalMissionStatus(mission.lifecycleStatus);
   const teamOwners = ownersInUse(stepOwners);
   // What this reader may do here. Unknown access shows everything, as before;
@@ -168,6 +179,11 @@ export default async function MissionDetailPage({
     <div className="landing-final-actions no-print">
       <DownloadPdfLink href={`/app/missions/${mission.id}/pdf`} />
       {can.canEdit && <ShareMissionButton missionId={mission.id} shared={shareStatus} />}
+      {can.canEdit && isSupabaseConfigured() && <ProofReportButton
+        missionId={mission.id}
+        missionName={mission.name}
+        live={proofReport ? { url: proofReportUrl(origin, proofReport.token), views: proofReport.views } : null}
+      />}
     </div>
     {/* Arriving from "Save this plan": say it worked and what to do first,
         once, where the person is looking. */}
@@ -278,6 +294,12 @@ export default async function MissionDetailPage({
                     editors={stepOwners.editors}
                     ownerId={stepOwners.owners[action.id] ?? null}
                     editable={stepOwners.canAssign && !closed && stepTakesOwner(action.status)}
+                  />}
+                  {isSupabaseConfigured() && (guests[action.id] || (can.canEdit && !closed && stepTakesOwner(action.status))) && <GuestStepControl
+                    missionId={mission.id}
+                    actionId={action.id}
+                    guest={guests[action.id] ?? null}
+                    editable={can.canEdit && !closed && stepTakesOwner(action.status)}
                   />}
                   <small className="action-hint">{actionStatusHint(action.status, t)}</small>
                 </div>

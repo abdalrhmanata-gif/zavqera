@@ -2141,3 +2141,28 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .done-finished { margin-top:16px; display:grid; gap:12px; }
 .done-finished-mark { font-size:18px; font-weight:800; color:var(--teal); margin:0; }
 .photo-proof-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+
+/* /proof: the report a business sends its client. */
+.proof-page { max-width:720px; padding-top:28px; padding-bottom:48px; display:grid; gap:14px; }
+.proof-header h1 { font-size:26px; margin:4px 0 8px; }
+.proof-progress { height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+.proof-progress span { display:block; height:100%; background:var(--teal); }
+.proof-all-done { color:var(--teal); }
+.proof-steps { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.proof-step { padding:16px 18px; }
+.proof-step-head { display:flex; gap:12px; align-items:flex-start; }
+.proof-step-head p { margin:2px 0 0; }
+.proof-step-mark { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; border:2px solid var(--line); color:var(--muted); font-size:14px; }
+.proof-step.is-done .proof-step-mark { background:var(--teal); border-color:var(--teal); color:#fff; }
+.proof-step-note { margin:10px 0 0 40px; }
+.proof-step-photo { display:block; margin:10px 0 0 40px; }
+.proof-step-photo img { max-width:100%; width:320px; border-radius:10px; border:1px solid var(--line); }
+.proof-footer { text-align:center; }
+.proof-footer-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:12px 0 8px; }
+.proof-report-intro { flex-basis:100%; color:var(--muted); }
+.step-guest { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; margin:4px 0; }
+.step-guest-chip { font-size:13px; padding:3px 10px; border-radius:99px; border:1px solid var(--line); }
+.step-guest-link { display:grid; gap:4px; width:100%; }
+.step-guest-open { margin:4px 0; }
+.step-guest-form { display:grid; gap:8px; margin:8px 0; max-width:420px; }
+.step-guest-actions { display:flex; gap:8px; }

@@ -5,6 +5,7 @@ import { shouldEmailStepOwner, stepOwnerIdempotencyKey, stepOwnerLink } from "..
 import { parseMissionObjective } from "../../../../../../../lib/mission-content.mjs";
 import { createDoneLink } from "../../../../../../../lib/supabase/done-link-repository";
 import { doneLinkUrl } from "../../../../../../../lib/done-link.mjs";
+import { clearStepGuest } from "../../../../../../../lib/supabase/step-guest-repository";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -32,6 +33,9 @@ export async function PUT(
     const { id, actionId } = await params;
     if (!UUID.test(actionId)) return NextResponse.json({ error: "Action not found." }, { status: 404 });
     const action = await setStepOwner({ actionId, expectedVersion: body.expectedVersion, assigneeId: body.assigneeId });
+    // A team member now owns it: a guest who had it stops, and their link
+    // with them. Never fatal; most steps have no guest.
+    if (action.assigneeId) await clearStepGuest(action.id).catch(() => undefined);
     // Tell the new owner, after the answer has gone back: the picker does
     // not wait for an email. Only someone else, and only what the database
     // accepted: the address comes from the workspace's editors.
