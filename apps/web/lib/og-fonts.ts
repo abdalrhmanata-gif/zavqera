@@ -20,7 +20,11 @@ export function isSfnt(data: ArrayBuffer) {
 
 type CardFont = { name: string; data: ArrayBuffer; weight: 400; style: "normal" };
 
+/** Why the last call gave no fonts, for the card's X-Card-Fonts header. */
+export let lastFontProblem = "";
+
 export async function cardFonts(text: string, arabicFamily = ARABIC_FAMILY): Promise<CardFont[] | null> {
+  lastFontProblem = "";
   if (!hasArabic(text) && !/[ﭐ-﷿ﹰ-﻿]/.test(text)) return null;
   const chars = Array.from(new Set(Array.from(`${text}0123456789 ·`))).join("");
   const url = `https://fonts.googleapis.com/css2?family=Noto+Sans&family=${encodeURIComponent(arabicFamily).replace(/%20/g, "+")}&text=${encodeURIComponent(chars)}`;
@@ -39,10 +43,10 @@ export async function cardFonts(text: string, arabicFamily = ARABIC_FAMILY): Pro
     // Anything but TrueType or OpenType would make the card fail to draw.
     const readable = fonts.filter((font) => isSfnt(font.data));
     if (readable.length === fonts.length && readable.some((font) => font.name === arabicFamily)) return readable;
-    console.warn("Card fonts unusable", JSON.stringify(fonts.map((font) => ({ name: font.name, bytes: font.data.byteLength, sfnt: isSfnt(font.data) }))), css.length);
+    lastFontProblem = `unusable ${css.length} ${JSON.stringify(fonts.map((font) => [font.name, font.data.byteLength, isSfnt(font.data)]))}`;
     return null;
   } catch (error) {
-    console.warn("Card fonts not fetched", String(error));
+    lastFontProblem = `fetch ${String(error).slice(0, 120)}`;
     return null;
   }
 }

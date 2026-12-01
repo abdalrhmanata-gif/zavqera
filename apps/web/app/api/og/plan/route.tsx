@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readStartRequest, buildStartPlan } from "../../../../lib/start-plan";
 import { isSupportedLanguage } from "../../../../lib/i18n";
 import { hasArabic, visualLine } from "../../../../lib/arabic-shape.mjs";
-import { ARABIC_FAMILY, cardFonts } from "../../../../lib/og-fonts";
+import { ARABIC_FAMILY, cardFonts, lastFontProblem } from "../../../../lib/og-fonts";
 
 // The picture a shared /try link shows in WhatsApp, LinkedIn, X or Slack:
 // the plan's name and its first steps, so the link is worth opening, and
@@ -81,11 +81,11 @@ export async function GET(request: Request) {
   const headers = { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400", "Netlify-Vary": "query" };
   // Drawing happens while the image is read, so a font the renderer cannot
   // use fails here; the card is then drawn again without the Arabic lines.
-  if (!fonts) return new Response(await card(false).arrayBuffer(), { headers });
+  if (!fonts) return new Response(await card(false).arrayBuffer(), { headers: { ...headers, "X-Card-Fonts": arabicPlan ? lastFontProblem || "none" : "latin" } });
   try {
     return new Response(await card(true).arrayBuffer(), { headers });
   } catch (error) {
     console.error("Arabic preview card failed, drawn without Arabic", error);
-    return new Response(await card(false).arrayBuffer(), { headers });
+    return new Response(await card(false).arrayBuffer(), { headers: { ...headers, "X-Card-Fonts": `render ${String(error).slice(0, 160)}` } });
   }
 }
