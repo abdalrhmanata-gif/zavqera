@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthForm } from "../../../components/auth-form";
@@ -7,6 +8,12 @@ import { googleSignInEnabled } from "../../../lib/auth/providers";
 import { getLanguage, getTranslate } from "../../../lib/i18n-server";
 import { fill } from "../../../lib/i18n";
 import { buildStartPlan, readStartRequest } from "../../../lib/start-plan";
+
+export const metadata: Metadata = {
+  title: { absolute: "Start free · Zavqera" },
+  description: "Create a free ZAVQERA account: checklists with an owner, a due date and proof on every step. No card needed.",
+  alternates: { canonical: "https://zavqera.com/auth/sign-up" },
+};
 
 /** The plan this sign-up will save, when it was reached from "Save this plan". */
 async function pendingPlanName(next: string) {

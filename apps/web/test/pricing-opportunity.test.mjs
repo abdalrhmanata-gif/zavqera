@@ -130,7 +130,7 @@ test("the pricing grid does not hard-code a column count", () => {
 
 test("every 'unlimited' on the pricing page is true: no feature is gated by plan, and the AI is the only allowance", () => {
   const pricing = read("app/pricing/page.tsx");
-  assert.match(pricing, /Unlimited Missions and plans/);
+  assert.match(pricing, /Unlimited checklists and plans/);
   // Opportunities have a storage cap per account (1000), so they are never sold as unlimited.
   assert.doesNotMatch(pricing, /Unlimited (opportunit|evidence|AI)/i);
   // Nothing outside checkout asks which plan a person is on, so Free really has every feature.

@@ -12,13 +12,14 @@ import { ThemeSwitcher } from "./theme-switcher";
 import { isSupabaseConfigured } from "../lib/supabase/config";
 import { createSupabaseServerClient, getAuthenticatedUser, readBillingOverview } from "../lib/supabase/server";
 
-function NavIcon({ name }: { name: "search" | "plus" | "business" | "templates" | "pricing" | "workspace" | "opportunities" | "analytics" | "calendar" | "assistant" }) {
+function NavIcon({ name }: { name: "steps" | "search" | "plus" | "business" | "templates" | "pricing" | "workspace" | "opportunities" | "analytics" | "calendar" | "assistant" }) {
   const common = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   switch (name) {
     case "search": return <svg {...common}><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>;
     case "plus": return <svg {...common}><path d="M12 5v14M5 12h14" /></svg>;
     case "business": return <svg {...common}><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V4h8v3M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01" /></svg>;
     case "templates": return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>;
+    case "steps": return <svg {...common}><path d="m4 7 2 2 3-3M4 17l2 2 3-3M12 8h8M12 18h8" /></svg>;
     case "calendar": return <svg {...common}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
     case "pricing": return <svg {...common}><path d="M12 3v18M17 7.5c0-1.7-2.1-3-5-3s-5 1.2-5 3 1.7 2.6 5 3 5 1.3 5 3.1-2 3.4-5 3.4-5-1.3-5-3" /></svg>;
     case "workspace": return <svg {...common}><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z" /></svg>;
@@ -144,20 +145,24 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
         </Link>
         <MobileNavToggle />
         <nav id="primary-nav" className="primary-nav" aria-label={navLabel}>
-          {/* The whole product is on show to a first-time visitor, because a
-              half-empty header makes the product look smaller than it is. The
-              workspace links still need a session, so for a signed-out visitor
-              they carry ?next= and the sign-in page names where they were
-              heading, instead of dropping them on an unexplained form. */}
-          <Link className="nav-link nav-search" href={signedIn ? "/app#mission-search" : "/auth/sign-in?next=%2Fapp"} prefetch={false}><NavIcon name="search" /><LocalizedText en="Search" /></Link>
-          <Link className="nav-link nav-new-mission" href={signedIn ? "/app/missions/new" : "/auth/sign-in?next=%2Fapp%2Fmissions%2Fnew"} prefetch={false}><NavIcon name="plus" /><LocalizedText en="New mission" /></Link>
-          <NavLink className="nav-link nav-business" href={signedIn ? "/app/business" : "/auth/sign-in?next=%2Fapp%2Fbusiness"}><NavIcon name="business" /><LocalizedText en="Business" /></NavLink>
-          <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
-          <NavLink className="nav-link nav-pricing" href="/pricing"><NavIcon name="pricing" /><LocalizedText en="Pricing" /></NavLink>
-          {signedIn
-            ? <WorkspaceNavLink />
-            : <Link className="nav-link workspace-nav" href="/auth/sign-in?next=%2Fapp" prefetch={false}><NavIcon name="workspace" /><LocalizedText en="Workspace" /></Link>}
-          <NavLink href={signedIn ? "/app/opportunities" : "/auth/sign-in?next=%2Fapp%2Fopportunities"} className="nav-link nav-opportunities"><NavIcon name="opportunities" /><LocalizedText en="Opportunity Intelligence" /></NavLink>
+          {/* 1 Dec 2026: a visitor saw nine workspace links that each sent
+              them to the sign-in form, which read as a broken site. Visitors
+              now get the public pages and one clear way in; the workspace
+              links are for people who are signed in. */}
+          {signedIn ? <>
+            <Link className="nav-link nav-search" href="/app#mission-search" prefetch={false}><NavIcon name="search" /><LocalizedText en="Search" /></Link>
+            <Link className="nav-link nav-new-mission" href="/app/missions/new" prefetch={false}><NavIcon name="plus" /><LocalizedText en="New checklist" /></Link>
+            <NavLink className="nav-link nav-business" href="/app/business"><NavIcon name="business" /><LocalizedText en="Business" /></NavLink>
+            <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
+            <NavLink className="nav-link nav-pricing" href="/pricing"><NavIcon name="pricing" /><LocalizedText en="Pricing" /></NavLink>
+            <WorkspaceNavLink />
+            <NavLink href="/app/opportunities" className="nav-link nav-opportunities"><NavIcon name="opportunities" /><LocalizedText en="Opportunity Intelligence" /></NavLink>
+          </> : <>
+            <NavLink className="nav-link nav-checklists" href="/checklists"><NavIcon name="steps" /><LocalizedText en="Checklists" /></NavLink>
+            <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
+            <NavLink className="nav-link nav-ai" href="/ai"><NavIcon name="assistant" /><LocalizedText en="AI assistants" /></NavLink>
+            <NavLink className="nav-link nav-pricing" href="/pricing"><NavIcon name="pricing" /><LocalizedText en="Pricing" /></NavLink>
+          </>}
           {signedIn && <NotificationBell />}
           <LanguageSwitcher />
           <ThemeSwitcher />

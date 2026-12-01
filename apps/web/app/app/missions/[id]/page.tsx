@@ -175,8 +175,10 @@ export default async function MissionDetailPage({
   const today = todayIn("UTC");
 
   return <div className="container">
-    <p className="eyebrow no-print"><Link href="/app"><LocalizedText en="Workspace" /></Link> <LocalizedText en="/ Mission detail" /></p>
-    <div className="landing-final-actions no-print">
+    <p className="eyebrow no-print"><Link href="/app"><LocalizedText en="Workspace" /></Link> <LocalizedText en="/ Checklist" /></p>
+    {/* One quiet row of actions, so the checklist itself is the first
+        thing on the page, on a phone too. */}
+    <div className="mission-toolbar no-print">
       <DownloadPdfLink href={`/app/missions/${mission.id}/pdf`} />
       {can.canEdit && <ShareMissionButton missionId={mission.id} shared={shareStatus} />}
       {can.canEdit && isSupabaseConfigured() && <ProofReportButton

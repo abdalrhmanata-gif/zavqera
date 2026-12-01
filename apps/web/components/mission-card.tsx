@@ -25,7 +25,7 @@ export function MissionCard({ mission, progressLabel }: { mission: Mission; prog
       <div className="progress mission-progress" role="progressbar" aria-label={progressLabel ?? `Mission progress for ${mission.name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={mission.progress}><span style={{ width: `${mission.progress}%` }} /></div>
       <div className="card-meta"><span><LocalizedText en="Updated" /> <LocalizedDateTime value={mission.updated} /></span></div>
       <Link className="button button-small mission-open" href={`/app/missions/${mission.id}`}>
-        <LocalizedText en="Open mission" /> <span aria-hidden="true">→</span><span className="visually-hidden">: {mission.name}</span>
+        <LocalizedText en="Open checklist" /> <span aria-hidden="true">→</span><span className="visually-hidden">: {mission.name}</span>
       </Link>
     </article>
   );

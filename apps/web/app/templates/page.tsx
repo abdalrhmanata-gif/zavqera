@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { getLanguage, getTranslate } from "../../lib/i18n-server";
 import { missionTemplates } from "../../lib/mission-templates";
 import { PendingSubmitButton } from "../../components/pending-submit-button";
 import { savePlan } from "../app/start/actions";
+
+export const metadata: Metadata = {
+  title: { absolute: "Plan templates for common goals · Zavqera" },
+  description: "Ready-made plans with steps you can open, adapt and give to your team, each step with an owner, a due date and proof.",
+  alternates: { canonical: "https://zavqera.com/templates" },
+};
 
 function TemplateIcon({ id }: { id: string }) {
   if (id === "business-opportunity-scan") return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4M8 11h6M11 8v6" /></svg>;
@@ -34,7 +41,7 @@ export default async function TemplatesPage() {
         <p><LocalizedText en={template.description} /></p>
         <ul className="template-criteria">{template.criteria.map((criterion) => <li key={criterion}><LocalizedText en={criterion} /></li>)}</ul>
         <div className="template-card-actions">
-          <Link className="button" href={`/templates/${template.id}`}><LocalizedText en="Open mission" /></Link>
+          <Link className="button" href={`/templates/${template.id}`}><LocalizedText en="Open template" /></Link>
           {/* One press saves it, signed in or not: without an account the
               press goes through sign-up and the plan is saved after it. */}
           <form action={savePlan}>

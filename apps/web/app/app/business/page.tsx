@@ -30,7 +30,7 @@ export default async function BusinessWorkspacePage() {
         <p><LocalizedText en="A clear view of active work, decisions that need you, and the next best action." /></p>
         <SavePdfButton title={t("Business overview")} />
       </div>
-      <Link className="button business-primary-cta" href="/app/missions/new"><span aria-hidden="true">＋</span> <LocalizedText en="New mission" /></Link>
+      <Link className="button business-primary-cta" href="/app/missions/new"><span aria-hidden="true">＋</span> <LocalizedText en="New checklist" /></Link>
     </section>
 
     <section className="business-metrics" aria-label={t("Business workspace metrics")}>
@@ -90,7 +90,7 @@ export default async function BusinessWorkspacePage() {
       <div className="business-shortcut-grid">
         <Link className="business-shortcut" href="/app/missions/new">
           <span className="business-shortcut-icon shortcut-navy" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
-          <span><strong><LocalizedText en="Create a mission" /></strong><small><LocalizedText en="Start with a clear outcome" /></small></span><span className="business-shortcut-arrow">→</span>
+          <span><strong><LocalizedText en="Create a checklist" /></strong><small><LocalizedText en="Start with a clear outcome" /></small></span><span className="business-shortcut-arrow">→</span>
         </Link>
         <Link className="business-shortcut" href="/templates">
           <span className="business-shortcut-icon shortcut-teal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>

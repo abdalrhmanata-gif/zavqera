@@ -56,10 +56,10 @@ export default async function WorkspacePage({
       <div>
         <p className="eyebrow"><LocalizedText en="Workspace" /></p>
         <h1><LocalizedText en="What needs your attention" /></h1>
-        <p><LocalizedText en="Every mission below is a stated outcome and the work required to reach it." /></p>
+        <p><LocalizedText en="Your checklists: what is due, what is late and what to do next." /></p>
         <SavePdfButton title={t("Workspace overview")} />
       </div>
-      <Link className="button" href="/app/missions/new"><LocalizedText en="New mission" /></Link>
+      <Link className="button" href="/app/missions/new"><LocalizedText en="New checklist" /></Link>
     </div>
 
     {missions.length > 0 && <section className="attention-panel" aria-labelledby="attention-heading">
@@ -76,7 +76,7 @@ export default async function WorkspacePage({
           {t(ranked.length === 2 ? "other mission also needs you." : "other missions also need you.")}
         </p>}
       </div>
-      {attention && <Link className="button button-quiet" href={`/app/missions/${attention.mission.id}`}><LocalizedText en="Open mission" /></Link>}
+      {attention && <Link className="button button-quiet" href={`/app/missions/${attention.mission.id}`}><LocalizedText en="Open checklist" /></Link>}
     </section>}
 
     {assigned.length > 0 && <section className="card assigned-to-you" aria-labelledby="assigned-heading">
@@ -96,7 +96,7 @@ export default async function WorkspacePage({
     <section className="workspace-quick-actions" aria-label={t("Quick actions")}>
       <Link className="workspace-quick-action" href="/app/missions/new">
         <span className="workspace-quick-icon quick-icon-create" aria-hidden="true">＋</span>
-        <span><strong><LocalizedText en="Create a mission" /></strong><small><LocalizedText en="Start with a concrete outcome" /></small></span>
+        <span><strong><LocalizedText en="Create a checklist" /></strong><small><LocalizedText en="Paste a plan or describe a goal" /></small></span>
         <span className="workspace-quick-arrow" aria-hidden="true">→</span>
       </Link>
       <Link className="workspace-quick-action" href="/templates">

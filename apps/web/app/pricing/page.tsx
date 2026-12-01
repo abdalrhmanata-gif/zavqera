@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedFill, LocalizedText } from "../../components/localized-text";
 import { PlanInterest } from "../../components/plan-interest";
 import { billingConfigured } from "../../lib/stripe-client";
 import { PLAN_LIMITS, managedPaymentsEnabled, pricePerDraft } from "../../lib/billing-plans.mjs";
+
+export const metadata: Metadata = {
+  title: { absolute: "ZAVQERA pricing: free plan, no card, team joins free" },
+  description: "Unlimited checklists on every plan, with an owner, a due date and photo proof on each step. Free plan with no card; paid plans from $19 a month add more AI drafts.",
+  alternates: { canonical: "https://zavqera.com/pricing" },
+};
 
 // Read per request: whether billing is open depends on the deployment's key.
 export const dynamic = "force-dynamic";
@@ -25,11 +32,12 @@ const plans = [
     className: "",
     cta: true,
     features: [
-      "Unlimited Missions and plans",
+      "Unlimited checklists and plans",
+      "Proof on each step: a note, a link or a photo",
+      "Send your client a proof report",
+      "Steps for people outside the team, no account needed",
+      "Team invites, share links and Save as PDF",
       "All templates and step-by-step guides",
-      "Proof for each step, and Save as PDF",
-      "Opportunity score and evidence ledger",
-      "Share links and team invites",
       "Six languages, including Arabic",
       "Plan dates, countdown and legal deadlines with their source",
       "Your plan in Google, Apple or Outlook calendar: 1 Mission",
@@ -72,17 +80,9 @@ const plans = [
   },
 ];
 
-/** Features shipped in November 2026, marked "New" on the cards. */
-const NEW_FEATURES = new Set([
-  "Your own templates: save any Mission, reuse it in one press",
-  "Plan dates, countdown and legal deadlines with their source",
-  "Your plan in Google, Apple or Outlook calendar: 1 Mission",
-  "Your calendar: 3 Missions",
-  "Your calendar: every Mission",
-  "Repeating checklists: 1",
-  "Repeating checklists: 3",
-  "Repeating checklists: up to 100",
-]);
+/** Features marked "New" on the cards. Empty: on 1 Dec 2026 the badges were
+ * removed, because every card had several and they made the page noisy. */
+const NEW_FEATURES = new Set<string>();
 
 const questions = [
   {
@@ -132,7 +132,7 @@ export default function PricingPage() {
   return <div className="container">
     <section className="pricing-hero">
       <p className="eyebrow"><LocalizedText en="Pricing" /></p>
-      <h1><LocalizedText en="Unlimited Missions on every plan. Pay only for more AI." /></h1>
+      <h1><LocalizedText en="Unlimited checklists on every plan. Pay only for more AI." /></h1>
       <p><LocalizedText en="Templates, guides, proof for each step and sharing are included free. Paid plans add more AI drafts each month." /></p>
       {billing && <p className="pricing-status">{managedPaymentsEnabled(process.env)
         ? <LocalizedText en="Prices include VAT or sales tax where it applies. Billed monthly by Link (Stripe) and shown on your card statement as LINK.COM* ZAVQERA. Cancel any time; your plan lasts until the end of the period you paid for." />
