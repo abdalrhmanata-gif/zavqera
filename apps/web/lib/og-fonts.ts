@@ -6,6 +6,9 @@ import { hasArabic } from "./arabic-shape.mjs";
 // the card. If Google Fonts does not answer quickly, the card is drawn
 // without the Arabic lines rather than failing.
 
+/** The Arabic face: one whose tables the card renderer can read. */
+export const ARABIC_FAMILY = "Cairo";
+
 const OLD_SAFARI = "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; en-us) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1";
 
 /** TrueType (00 01 00 00, "true") or OpenType ("OTTO"), by the file's first four bytes. */
@@ -17,10 +20,10 @@ export function isSfnt(data: ArrayBuffer) {
 
 type CardFont = { name: string; data: ArrayBuffer; weight: 400; style: "normal" };
 
-export async function cardFonts(text: string): Promise<CardFont[] | null> {
+export async function cardFonts(text: string, arabicFamily = ARABIC_FAMILY): Promise<CardFont[] | null> {
   if (!hasArabic(text) && !/[ﭐ-﷿ﹰ-﻿]/.test(text)) return null;
   const chars = Array.from(new Set(Array.from(`${text}0123456789 ·`))).join("");
-  const url = `https://fonts.googleapis.com/css2?family=Noto+Sans&family=Noto+Sans+Arabic&text=${encodeURIComponent(chars)}`;
+  const url = `https://fonts.googleapis.com/css2?family=Noto+Sans&family=${encodeURIComponent(arabicFamily).replace(/%20/g, "+")}&text=${encodeURIComponent(chars)}`;
   try {
     // Google picks the font format from the browser named in the request.
     // An old Safari is answered with TrueType, which the renderer reads; it
@@ -35,7 +38,7 @@ export async function cardFonts(text: string): Promise<CardFont[] | null> {
     })));
     // Anything but TrueType or OpenType would make the card fail to draw.
     const readable = fonts.filter((font) => isSfnt(font.data));
-    return readable.length === fonts.length && readable.some((font) => font.name.includes("Arabic")) ? readable : null;
+    return readable.length === fonts.length && readable.some((font) => font.name === arabicFamily) ? readable : null;
   } catch {
     return null;
   }
