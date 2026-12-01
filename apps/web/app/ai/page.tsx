@@ -37,6 +37,9 @@ const ABILITIES = [
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).
 const CHATGPT_APP_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b";
 const POE_BOT_URL = "https://poe.com/ZAVQERA-Checklist";
+/** Our remote MCP connector on Glama. awesome-remote-mcp-servers only lists
+ * servers whose own website links back to this page, so keep the link. */
+const GLAMA_CONNECTOR_URL = "https://glama.ai/mcp/connectors/io.github.abdalrhmanata-gif/zavqera";
 
 const ASSISTANTS = [
   { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "In ChatGPT on the web, add a custom MCP server from Plugins (or Apps) and paste the address." },
@@ -61,6 +64,15 @@ export default async function AiAssistantsPage() {
       <h2 id="ai-poe"><LocalizedText en="On Poe too" /></h2>
       <p><LocalizedText en="Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner." /></p>
       <a className="button button-quiet" href={POE_BOT_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Open the bot on Poe" /></a>
+    </section>
+
+    <section className="card" aria-labelledby="ai-glama">
+      <h2 id="ai-glama"><LocalizedText en="Checked by Glama" /></h2>
+      <p><LocalizedText en="Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser." /></p>
+      <a className="button button-quiet" href={GLAMA_CONNECTOR_URL} target="_blank" rel="noopener noreferrer">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${GLAMA_CONNECTOR_URL}/badges/score.svg`} alt="" height={20} loading="lazy" /> <LocalizedText en="See ZAVQERA on Glama" />
+      </a>
     </section>
 
     <section className="card" aria-labelledby="ai-examples">
