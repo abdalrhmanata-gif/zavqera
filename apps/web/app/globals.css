@@ -2140,3 +2140,4 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .done-submit { width:100%; justify-content:center; font-size:17px; padding:14px; }
 .done-finished { margin-top:16px; display:grid; gap:12px; }
 .done-finished-mark { font-size:18px; font-weight:800; color:var(--teal); margin:0; }
+.photo-proof-buttons { display:flex; flex-wrap:wrap; gap:8px; }

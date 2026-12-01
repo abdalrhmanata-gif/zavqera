@@ -109,3 +109,10 @@ test("proof photos stay out of what assistants see and out of shared pages", () 
   for (const path of ["lib/mcp/data.ts", "lib/mcp/tools.mjs", "lib/mcp/format.mjs"]) assert.ok(!/photo/i.test(read(path)), path);
   assert.ok(!/photo/i.test(read("app/share/m/[id]/page.tsx")), "a shared checklist shows no photos");
 });
+
+test("a phone gets a camera button as well as the gallery", () => {
+  const picker = read("components/photo-proof-picker.tsx");
+  assert.match(picker, /capture="environment"/, "opens the back camera directly");
+  assert.match(picker, /\{phone && <label/, "only on a phone, where capture means something");
+  assert.equal((picker.match(/type="file" accept="image\/\*"/g) ?? []).length, 2, "gallery stays available");
+});
