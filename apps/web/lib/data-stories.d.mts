@@ -14,3 +14,7 @@ export declare const dataStories: DataStory[];
 export declare const STORY_ROUTES: string[];
 export declare function dataStoryBySlug(slug: string): DataStory | null;
 export declare const STORY_LABELS: { key: string; method: string; reuseTitle: string; reuse: string; faq: string; sources: string };
+export declare const PROOF_GAP_RULE: string;
+export declare const FDA: Record<string, any>;
+export declare const SEC: Record<string, any>;
+export declare const AI_TEST: Record<string, any>;
