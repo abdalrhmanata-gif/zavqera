@@ -7,6 +7,7 @@ import { TASK_TRACKER_LANGUAGES, taskTrackerPath } from "../lib/task-tracker.mjs
 import { TOOL_COMPARISONS, toolComparisonPath } from "../lib/compare-tools.mjs";
 import { PROMPTS_UPDATED, PROMPT_ROUTES } from "../lib/prompts.mjs";
 import { BEST_CHECKED, BEST_ROUTES } from "../lib/best-lists.mjs";
+import { SMILEFJES_DOWNLOADED, dataReportPath, dataReports } from "../lib/data-reports.mjs";
 
 // Public pages only. /app, /auth and /api are behind sign-in or are
 // machinery; shared Mission links are unlisted on purpose and stay out.
@@ -41,5 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PROMPT_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: PROMPTS_UPDATED })),
     ...BEST_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: BEST_CHECKED })),
   ];
-  return [...fixed, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
+  const dataLanguages = Object.fromEntries(dataReports.map((report) => [report.lang, `${SITE_URL}${dataReportPath(report)}`]));
+  const dataPages = dataReports.map((report) => ({ url: `${SITE_URL}${dataReportPath(report)}`, lastModified: SMILEFJES_DOWNLOADED, alternates: { languages: dataLanguages } }));
+  return [...fixed, ...dataPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
 }

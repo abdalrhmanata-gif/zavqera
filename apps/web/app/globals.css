@@ -2179,3 +2179,14 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .mission-toolbar { display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px; margin:0 0 16px; }
 .mission-toolbar .button { padding:8px 14px; font-size:14px; width:auto; }
 .mission-toolbar .share-panel { flex-basis:100%; }
+/* Data reports (/nb/data/…, /data/…): key figures and plain bar tables. */
+.data-key { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px; }
+.data-key-item { margin:0; padding:16px 18px; border:1px solid var(--line); border-inline-start:4px solid var(--teal); border-radius:10px; background:var(--white); display:flex; flex-direction:column; gap:6px; }
+.data-key-item strong { font-size:30px; line-height:1.1; color:var(--ink); }
+.data-key-item span { color:var(--muted); font-size:14px; line-height:1.5; }
+.best-table.data-table { min-width:0; }
+.data-table td { white-space:nowrap; }
+.data-value { display:inline-block; min-width:56px; font-variant-numeric:tabular-nums; color:var(--ink); }
+.data-bar { display:inline-block; vertical-align:middle; width:120px; height:8px; margin-inline-start:8px; border-radius:4px; background:var(--line); overflow:hidden; }
+.data-bar > span { display:block; height:100%; background:var(--teal); border-radius:4px; }
+@media (max-width:560px) { .data-bar { width:56px; } }
