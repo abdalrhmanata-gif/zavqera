@@ -119,6 +119,226 @@ const SOURCES = {
   ],
 };
 
+
+// FDA Inspection Citations, "Entire Citations Dataset" from the FDA Data
+// Dashboard (datadashboard.fda.gov), read on 2 Dec 2026: 284,168 citations
+// from 2008 to 2026. We count citations whose inspection ended in 2021–2025.
+// A citation is a "proof gap" when its Short Description matches this rule,
+// fixed before counting:
+//   /\b(procedures?|written|records?|documented|documentation|documents?|SOPs?|logs?)\b/i
+export const PROOF_GAP_RULE = "\\b(procedures?|written|records?|documented|documentation|documents?|SOPs?|logs?)\\b";
+export const FDA = {
+  citationsAll: 284168,
+  citations: 57808,
+  proofGap: 18922,
+  proofGapShare: 32.7,
+  inspections: 19161,
+  inspectionsWithGap: 8806,
+  inspectionShare: 46.0,
+  byYear: [[2021, 8278, 33.9], [2022, 11407, 33.0], [2023, 12247, 32.1], [2024, 11952, 31.7], [2025, 13924, 33.3]],
+  byProgram: [
+    ["Medical devices", 9659, 66.1],
+    ["Biologics", 577, 44.0],
+    ["Drugs", 9427, 41.0],
+    ["Human tissue for transplantation", 1188, 34.0],
+    ["Clinical research (bioresearch monitoring)", 1232, 27.4],
+    ["Foods", 33073, 21.9],
+    ["Veterinary medicine", 2065, 20.2],
+  ],
+  topGaps: [
+    ["21 CFR 820.100(a)", "Lack of or inadequate procedures (corrective and preventive action, devices)", 985],
+    ["21 CFR 820.198(a)", "Lack of or inadequate complaint procedures (devices)", 744],
+    ["21 CFR 211.22(d)", "Procedures not in writing, fully followed (drugs)", 735],
+    ["21 CFR 1.506(b)", "Supplier verification: establish written procedures (food imports)", 467],
+  ],
+};
+
+// SEC EDGAR full-text search (efts.sec.gov), annual reports on Form 10-K
+// filed in calendar 2025, original 10-K only, one count per company (CIK).
+// "Not effective" means the filing contains both exact phrases "internal
+// control over financial reporting was not effective" and "material weakness".
+export const SEC = {
+  companies: 558,
+  filings: 646,
+  terms: [
+    ["\"segregation of duties\"", 304, 54.5],
+    ["\"accounting personnel\"", 102, 18.3],
+    ["\"information technology general controls\"", 83, 14.9],
+    ["\"review controls\"", 77, 13.8],
+  ],
+};
+
+// AI plans test, run on 2 Dec 2026 from Norway in the web apps, each prompt in
+// a new temporary or incognito chat (no memory, no custom instructions):
+// ChatGPT (chatgpt.com, default model), Claude (claude.ai, Opus 4.6 as set in
+// the account), Gemini (gemini.google.com, "Adaptive" mode).
+// Scoring code (the same for every answer): table cells are joined into rows,
+// then an answer has a field when a table header (a row with 2+ columns under
+// 120 characters) names it, or when 2+ lines start with its label:
+//   owner: who | owner | responsible | responsibility | assigned to | accountable
+//   due:   when | due | due time | deadline | timing (headers also: day)
+//   proof: proof | proof of completion | proof completed | evidence | verification | how to verify | done when
+export const AI_TEST = {
+  date: "2026-12-02",
+  tasks: [
+    "opening and closing our restaurant each day",
+    "onboarding a new employee in their first week",
+    "our month-end close at a small company",
+  ],
+  plainPrompt: "Give me a step-by-step plan for {task}.",
+  explicitSuffix: " For every step, say who is responsible, when it is due, and what proof shows it was done.",
+  // [assistant, task 1..3] → [owner, due, proof] for the plain prompt, then the explicit prompt.
+  plain: {
+    ChatGPT: [[true, false, false], [false, false, false], [true, true, false]],
+    Claude: [[false, false, false], [false, false, false], [false, false, false]],
+    Gemini: [[false, false, false], [false, false, false], [false, true, false]],
+  },
+  explicit: {
+    ChatGPT: [[true, true, true], [true, true, true], [true, true, true]],
+    Claude: [[true, true, true], [true, true, true], [true, true, true]],
+    Gemini: [[true, true, true], [true, true, true], [true, true, true]],
+  },
+};
+
+const proofGapStory = {
+  slug: "proof-gap-report-2026",
+  eyebrow: "Data · The Proof Gap Report 2026",
+  title: "The Proof Gap: a third of FDA inspection findings are missing procedures or records",
+  metaTitle: "The Proof Gap Report 2026: FDA, SEC and OSHA data",
+  metaDescription: "32.7% of FDA inspection citations in 2021–2025 were about missing procedures or records. 558 US companies reported ineffective internal controls in 2025.",
+  lead: [
+    "When regulators find a problem, it is often not that the work was never done, but that nobody can show it was: no written procedure, no record, no owner. We measured how often that happens, using three public US datasets and a rule we fixed before counting.",
+  ],
+  key: [
+    { figure: "32.7%", text: "of FDA inspection citations from 2021 to 2025 were about written procedures, records or documentation (18,922 of 57,808)." },
+    { figure: "46%", text: "of FDA inspections with citations had at least one such finding. For medical device makers, 66.1% of citations were of this kind." },
+    { figure: "558", text: "US public companies filed a 2025 annual report stating that their internal control over financial reporting was not effective." },
+    { figure: "54.5%", text: "of those reports mention segregation of duties: one person doing what two should check." },
+  ],
+  sections: [
+    {
+      title: "FDA: what inspectors write down",
+      text: [
+        "The FDA publishes every citation from its electronic inspection tools. We counted citations from inspections that ended between 2021 and 2025, and marked a citation as a proof gap when its short description mentions procedures, written, records, documented, documentation, documents, SOPs or logs.",
+        "The rule is deliberately narrow. It leaves out citations such as \"Develop FSVP\", a required written plan, so the true share is likely higher.",
+      ],
+      table: {
+        columns: ["Program area", "Citations 2021–2025", "Proof gap share"],
+        rows: FDA.byProgram.map(([p, n, s]) => [p, n.toLocaleString("en-US"), `${s}%`]),
+      },
+      after: ["The share has been steady: 33.9% in 2021, 33.0% in 2022, 32.1% in 2023, 31.7% in 2024 and 33.3% in 2025."],
+    },
+    {
+      title: "The most common proof gaps",
+      table: {
+        columns: ["Regulation", "Short description", "Citations 2021–2025"],
+        rows: FDA.topGaps.map(([c, d, n]) => [c, d, n.toLocaleString("en-US")]),
+      },
+    },
+    {
+      title: "SEC: companies that said their controls did not work",
+      text: [
+        `We searched every annual report on Form 10-K filed in 2025 with the SEC's full-text search. ${SEC.companies} companies' reports contain both "internal control over financial reporting was not effective" and "material weakness", the wording management uses when it concludes its controls failed.`,
+        "Among them, these control terms appear in the report. A term appearing does not prove it was the cause, but these words are rarely used outside a discussion of controls.",
+      ],
+      table: {
+        columns: ["Term in the report", "Companies", "Share of the 558"],
+        rows: SEC.terms.map(([t, n, s]) => [t, String(n), `${s}%`]),
+      },
+    },
+    {
+      title: "Workplace safety",
+      text: ["In our analysis of OSHA's severe injury reports, only a third (33.4%) led to an onsite inspection; for most of the rest, OSHA asked the employer to investigate itself and report back. Whether a business can show what it checked, and who checked it, matters most when nobody comes to look."],
+    },
+  ],
+  meaningTitle: "What this means for a business",
+  meaning: [
+    "The cheapest fix in all three datasets is the same: write the procedure down, give every step one owner, and keep a record that it was done. It costs minutes per task, and it is exactly what inspectors and auditors ask for.",
+  ],
+  cta: { title: "Free month-end close checklist", text: "Every step has an owner, a due date and the proof to keep, from bank reconciliation to sign-off.", button: "Open the checklist", href: "/checklists/month-end-close-checklist" },
+  method: [
+    "FDA: Inspection Citations, entire dataset from the FDA Data Dashboard, read on 2 December 2026. Citations from manually prepared Form 483s are not in it, and the FDA notes that posted descriptions may differ from final classification letters.",
+    "Proof gap rule, fixed before counting and applied to the short description: \\b(procedures?|written|records?|documented|documentation|documents?|SOPs?|logs?)\\b, case-insensitive.",
+    "SEC: EDGAR full-text search, Form 10-K filed 1 January to 31 December 2025, original 10-K documents only, counted once per company. Exhibits and amendments are left out.",
+    "A word appearing in a 10-K does not show why a control failed. We report the terms as context, not as causes. We left out the word \"documentation\" because it is too common in annual reports to mean anything here.",
+    "OSHA: see our separate report on severe injury reports from 2015 to 2025.",
+    "We name no company or facility.",
+  ],
+  faq: [
+    { q: "What share of FDA inspection findings are about documentation?", a: "In our count of FDA inspection citations from 2021 to 2025, 32.7% had a short description about procedures, written instructions, records or documentation. For medical devices it was 66.1%." },
+    { q: "How many US companies reported ineffective internal controls in 2025?", a: "558 companies filed a 2025 Form 10-K containing both \"internal control over financial reporting was not effective\" and \"material weakness\", according to the SEC's full-text search." },
+    { q: "What is a proof gap?", a: "Work that may have been done but cannot be shown: no written procedure, no record, no named owner. Regulators usually treat it the same as work that was not done." },
+  ],
+  sources: [
+    ["FDA Data Dashboard: inspections and citations", "https://datadashboard.fda.gov/oii/cd/inspections.htm"],
+    ["FDA: inspection citation data", "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-references/inspection-citation"],
+    ["SEC EDGAR full-text search", "https://efts.sec.gov/LATEST/search-index?q=%22internal%20control%20over%20financial%20reporting%20was%20not%20effective%22%20%22material%20weakness%22&forms=10-K&dateRange=custom&startdt=2025-01-01&enddt=2025-12-31"],
+    ["OSHA: Severe Injury Reports", "https://www.osha.gov/severe-injury-reports"],
+  ],
+  checkedLabel: "Data read",
+};
+
+const yes = (v) => (v ? "Yes" : "No");
+const aiRows = (round) => Object.entries(AI_TEST[round]).flatMap(([assistant, tasks]) => tasks.map((flags, i) => [`${assistant}: ${["Restaurant open/close", "Employee onboarding", "Month-end close"][i]}`, ...flags.map(yes)]));
+const countFlag = (round, index) => Object.values(AI_TEST[round]).flat().filter((flags) => flags[index]).length;
+
+const aiStory = {
+  slug: "ai-plans-accountability-test",
+  eyebrow: "Data · AI plans test",
+  title: "We asked ChatGPT, Claude and Gemini for business plans. None said how to prove a step was done.",
+  metaTitle: "AI plans test: 0 of 9 say how to prove a step was done",
+  metaDescription: "ChatGPT, Claude and Gemini wrote 9 plans for real business tasks. 0 of 9 said how to prove each step was done. When asked, all 9 did. Prompts and code inside.",
+  lead: [
+    "People now ask AI assistants to plan real work: opening a restaurant, onboarding a hire, closing the books. We asked ChatGPT, Claude and Gemini the same three questions on 2 December 2026, then asked again with one extra sentence, and scored every answer with the same code.",
+  ],
+  key: [
+    { figure: `${countFlag("plain", 2)} of 9`, text: "plans had a field for proof on each step when we asked the plain question." },
+    { figure: `${countFlag("plain", 0)} of 9`, text: "named an owner for each step. Two of 9 gave every step a time or day." },
+    { figure: "9 of 9", text: "had an owner, a due time and proof on every step once we asked for them in one sentence." },
+    { figure: "1 sentence", text: "is the whole difference. The assistants can write accountable plans; by default, they do not." },
+  ],
+  sections: [
+    {
+      title: "The prompts",
+      text: [
+        "Plain: \"Give me a step-by-step plan for {task}.\" Explicit: the same, followed by \"For every step, say who is responsible, when it is due, and what proof shows it was done.\"",
+        `Tasks: ${AI_TEST.tasks.join("; ")}. Each prompt was sent once, in a new temporary or incognito chat, so no memory or custom instructions were used.`,
+      ],
+    },
+    {
+      title: "Plain question: what each plan contained",
+      table: { columns: ["Assistant and task", "Owner per step", "Due per step", "Proof per step"], rows: aiRows("plain") },
+      after: ["Several plain answers mention logs or sign-offs in passing, but none gives each step its own proof."],
+    },
+    {
+      title: "With one more sentence",
+      table: { columns: ["Assistant and task", "Owner per step", "Due per step", "Proof per step"], rows: aiRows("explicit") },
+    },
+  ],
+  meaningTitle: "What this means if you plan work with AI",
+  meaning: [
+    "An AI plan is a good first draft of what to do. It is not yet a plan anyone can be held to. Add the sentence above to your prompt, then put the steps somewhere that keeps the owner, the date and the proof together, so the plan survives the chat.",
+  ],
+  cta: { title: "Turn an AI plan into steps with an owner and proof", text: "Paste a plan from ChatGPT, Claude or Gemini. Free, without an account.", button: "Try it", href: "/try" },
+  method: [
+    "Run on 2 December 2026 from Norway, in each assistant's web app: ChatGPT (chatgpt.com, temporary chat, the default model), Claude (claude.ai, incognito chat, Opus 4.6 as set in the account), Gemini (gemini.google.com, temporary chat, Adaptive mode). Answers can differ from run to run and between versions.",
+    "Scoring code, the same for every answer: table cells are joined into rows; an answer has a field when a table header row names it, or when two or more lines start with its label. Owner: who, owner, responsible, responsibility, assigned to, accountable. Due: when, due, due time, deadline, timing (in table headers also: day). Proof: proof, proof of completion, proof completed, evidence, verification, how to verify, done when.",
+    "During checking we found that the first version of the code missed tables split across lines, so we fixed it and re-ran the same code on all 18 answers. The results above use the fixed version.",
+    "This is a small test: three tasks, one run each. It shows what the default answers look like, not how often each assistant does it.",
+    "ZAVQERA, which made this test, sells a tool for this problem, and this page was prepared with help from Claude, one of the assistants tested. Copy the prompts and run them yourself.",
+  ],
+  faq: [
+    { q: "Do AI assistants include accountability in their plans?", a: "In our test on 2 December 2026, none of 9 plans from ChatGPT, Claude and Gemini gave each step a way to prove it was done when asked a plain question. All 9 did when the prompt asked for an owner, a due time and proof." },
+    { q: "How do I get ChatGPT, Claude or Gemini to write an accountable plan?", a: "Add: \"For every step, say who is responsible, when it is due, and what proof shows it was done.\" In our test that one sentence was enough for all three assistants." },
+  ],
+  sources: [
+    ["ChatGPT", "https://chatgpt.com/"],
+    ["Claude", "https://claude.ai/"],
+    ["Gemini", "https://gemini.google.com/"],
+  ],
+  checkedLabel: "Test run",
+};
+
 const DISCLOSURE = "ZAVQERA makes checklists with an owner and proof on every step. The numbers below come straight from the public data linked at the bottom and stand on their own. We name no business.";
 
 const nycStory = {
@@ -317,7 +537,8 @@ const oshaStory = {
   checkedLabel: "Data read",
 };
 
-for (const story of [nycStory, chicagoStory, oshaStory]) story.disclosure = DISCLOSURE;
+for (const story of [nycStory, chicagoStory, oshaStory, proofGapStory]) story.disclosure = DISCLOSURE;
+aiStory.disclosure = "ZAVQERA makes checklists with an owner and proof on every step, so we have an interest in this question. That is why the prompts, the dates and the scoring code are all on this page.";
 
 // Headings shared by every story; the stories are English-only pages.
 export const STORY_LABELS = {
@@ -329,7 +550,7 @@ export const STORY_LABELS = {
   sources: "Sources",
 };
 
-export const dataStories = [nycStory, chicagoStory, oshaStory];
+export const dataStories = [proofGapStory, aiStory, nycStory, chicagoStory, oshaStory];
 export const STORY_ROUTES = dataStories.map((story) => `/data/${story.slug}`);
 
 export function dataStoryBySlug(slug) {
