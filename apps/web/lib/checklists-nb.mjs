@@ -9,8 +9,8 @@ export const CHECKLIST_CHROME_NB = {
   dir: "ltr",
   indexTitle: "Sjekklister for arbeidet du gjentar",
   indexMetaTitle: "Gratis sjekklister for bedrifter, med bevis på hvert steg",
-  indexMetaDescription: "Gratis sjekklister for åpning og stenging av restaurant, renholdsplan og vask av utleiebolig mellom gjester, med bevis på hvert steg.",
-  indexLead: "Åpning og stenging, renholdsplanen, utleieboligen mellom to gjester: de samme stegene hver gang, og noen kommer til å spørre om de ble gjort. Hver sjekkliste sier hvilket bevis du tar vare på i hvert steg. Lagre den med ett klikk, kryss av med bevis og behold oversikten.",
+  indexMetaDescription: "Gratis sjekklister for internkontroll og HMS, IK-mat og smilefjes, renhold, kjøp av renhold og restaurantdrift, med bevis på hvert steg.",
+  indexLead: "Internkontrollen, IK-mat, renholdsplanen, åpning og stenging: de samme stegene hver gang, og noen kommer til å spørre om de ble gjort. Hver sjekkliste sier hvilket bevis du tar vare på i hvert steg. Lagre den med ett klikk, kryss av med bevis og behold oversikten.",
   indexNote: "Gratis. Uten kort. Laget for små team som gjør dette selv.",
   checklistsLabel: "Sjekklister",
   groupHeading: { operations: "Daglig drift", people: "Ansatte", clients: "Kunder og prosjekter", finance: "Økonomi og leverandører", property: "Eiendom" },
@@ -26,7 +26,7 @@ export const CHECKLIST_CHROME_NB = {
   onThisPage: "På denne siden",
   open: "Åpne sjekklisten",
   ctaTitle: "Følg denne sjekklisten med bevis på hvert steg",
-  ctaBody: "Lagre den med ett klikk. Gi hvert steg til en i teamet, kryss av med et notat eller en lenke som bevis, se hva som er forsinket, og ha oversikten klar når noen spør.",
+  ctaBody: "Lagre den med ett klikk. Gi hvert steg til en i teamet, kryss av med et bilde, et notat eller en lenke som bevis, se hva som er forsinket, og send én lenke med bevisene til kunden eller tilsynet.",
   ctaButton: "Bruk denne sjekklisten",
   ctaEdit: "Endre stegene først",
   ctaFree: "Gratis plan, uten kort. Teamet ditt blir med gratis.",
@@ -47,6 +47,19 @@ export const CHECKLIST_CHROME_NB = {
 };
 
 const UPDATED = "2026-11-27";
+const CHECKED_DEC = "2026-12-02";
+
+// Official sources for the steps that state a rule (checked 2 Dec 2026).
+const IK_FORSKRIFT = { label: "Lovdata: Internkontrollforskriften § 5", url: "https://lovdata.no/dokument/SF/forskrift/1996-12-06-1127" };
+const AT_INTERNKONTROLL = { label: "Arbeidstilsynet: Internkontroll", url: "https://www.arbeidstilsynet.no/hms/internkontroll/" };
+const AT_VERNEOMBUD = { label: "Arbeidstilsynet: Verneombud", url: "https://www.arbeidstilsynet.no/hms/roller-i-hms-arbeidet/verneombud/" };
+const AT_RISIKO = { label: "Arbeidstilsynet: Risikovurdering", url: "https://www.arbeidstilsynet.no/hms/risikovurdering/" };
+const AT_AVVIK = { label: "Arbeidstilsynet: Avvik og avvikshandtering", url: "https://www.arbeidstilsynet.no/hms/avvik-og-avvikshandtering/" };
+const MT_SMILEFJES = { label: "Mattilsynet: Dette ser vi etter på smilefjestilsyn", url: "https://www.mattilsynet.no/mat-og-drikke/matservering/smilefjes-tilsyn" };
+const MT_IK = { label: "Mattilsynet: Internkontroll", url: "https://www.mattilsynet.no/mat-og-drikke/matservering/internkontroll" };
+const MT_HACCP = { label: "Mattilsynet: Innføring i HACCP", url: "https://mattilsynet.no/mat-og-drikke/matservering/internkontroll/innforing-i-haccp" };
+const AT_RENHOLDSREGISTERET = { label: "Arbeidstilsynet: Renholdsregisteret", url: "https://www.arbeidstilsynet.no/godkjenninger/renholdsregisteret/" };
+const AT_RENHOLDSKJOPER = { label: "Arbeidstilsynet: Renholdskjøpers plikter", url: "https://www.arbeidstilsynet.no/godkjenninger/renholdsregisteret/godkjenningsordning-for-renholdsvirksomheter/renholdskjopers-plikter/" };
 
 /** @type {import("./checklists.d.mts").Checklist[]} */
 export const checklistsNb = [
@@ -82,7 +95,7 @@ export const checklistsNb = [
       { question: "Trenger jeg egne sjekklister for åpning og stenging?", answer: "For de fleste små steder holder én liste i to deler: morgenskiftet krysser av den første, kveldsskiftet den andre. Hvert steg kan gis til den som jobber det skiftet." },
       { question: "Kan den starte på nytt hver dag av seg selv?", answer: "Ja. Sett den til å gjentas hver dag, eller bare på dager dere har åpent, så dukker en ny kopi opp hver dag med de samme stegene og de samme personene. Gratisplanen har én gjentakende sjekkliste." },
       { question: "Hvor kaldt skal kjøleskapene være?", answer: "Det følger av reglene for mattrygghet og internkontrollen din. Skriv området inn i steget, så alle måler mot de samme tallene." },
-      { question: "Teller bilder som bevis?", answer: "Ja, som lenke: legg bildet i en delt mappe eller teamchatten, og lim inn lenken på steget med et kort notat." },
+      { question: "Teller bilder som bevis?", answer: "Ja. Ta bildet rett fra telefonen når du krysser av steget, så ligger det på steget med tid og navn." },
     ],
     criteria: [
       "Hvert steg ved åpning og stenging ble gjort av en navngitt person",
@@ -173,5 +186,164 @@ export const checklistsNb = [
     ],
     intent: "Gjøre utleieboligen klar til neste gjest etter hvert opphold, med bilder og en rapport verten kan stole på.",
     related: ["sjekkliste-apning-stenging-restaurant", "renholdsplan-kjokken-toalett"],
+  },
+  {
+    lang: "nb",
+    slug: "internkontroll-hms-sjekkliste",
+    group: "people",
+    title: "Sjekkliste for internkontroll og HMS i små bedrifter",
+    short: "Internkontroll og HMS",
+    metaTitle: "Internkontroll HMS sjekkliste for små bedrifter (gratis)",
+    metaDescription: "Gratis sjekkliste for internkontroll og systematisk HMS-arbeid etter internkontrollforskriften: mål, ansvar, risikovurdering, avvik og gjennomgang.",
+    updated: CHECKED_DEC,
+    audience: "Eiere og daglige ledere i små bedrifter med ansatte: butikker, verksteder, kontorer, håndverkere, renhold og servering.",
+    when: "Når dere starter, og deretter ved hver gjennomgang av internkontrollen. Mange gjør den én gang i året.",
+    intro: [
+      "Internkontrollforskriften krever at virksomheter jobber systematisk med helse, miljø og sikkerhet, og at mål, ansvar, risikovurdering, avviksrutiner og gjennomgang er skriftlig dokumentert. Hvor mye som trengs, skal tilpasses virksomhetens art, aktiviteter, risiko og størrelse.",
+      "Denne sjekklisten følger de åtte punktene i forskriften, i den rekkefølgen en liten bedrift kan gjøre dem. Hvert steg sier hva du tar vare på som bevis, så du kan vise et tilsyn hva som er gjort, og når.",
+    ],
+    steps: [
+      { heading: "Finn reglene som gjelder for dere", detail: "Gjør HMS-regelverket tilgjengelig, og skriv ned hvilke krav som er viktigst for akkurat deres virksomhet og bransje.", proof: "En liste over de viktigste kravene, med lenke til hvor de ligger.", source: IK_FORSKRIFT },
+      { heading: "Skriv ned målene for helse, miljø og sikkerhet", detail: "Korte, konkrete mål som passer virksomheten, for eksempel færre skader, lavere sykefravær eller ryddige arbeidsplasser. Målene skal være skriftlige.", proof: "Lenke til de skriftlige HMS-målene og datoen de ble satt.", source: IK_FORSKRIFT },
+      { heading: "Skriv ned hvem som har ansvar for hva", detail: "Hvordan virksomheten er organisert, og hvem som har ansvar, oppgaver og myndighet i HMS-arbeidet. Dette skal være skriftlig.", proof: "En oversikt over roller og ansvar, med dato.", source: IK_FORSKRIFT },
+      { heading: "Velg verneombud, eller lag en skriftlig avtale", detail: "Hovedregelen er at alle virksomheter skal ha minst ett verneombud. Med færre enn fem ansatte kan arbeidsgiver og ansatte avtale en annen ordning, skriftlig og signert av alle.", proof: "Navnet på verneombudet, eller den signerte avtalen med dato.", source: AT_VERNEOMBUD },
+      { heading: "Kartlegg farer og vurder risikoen", detail: "Gå gjennom arbeidsplassen og arbeidsoppgavene sammen med de ansatte: hva kan gå galt, hvor sannsynlig er det, og hvor alvorlig blir det. Kartleggingen skal være skriftlig.", proof: "Den skriftlige risikovurderingen med dato, og hvem som var med.", source: AT_RISIKO },
+      { heading: "Lag en handlingsplan for tiltakene", detail: "For hver risiko som må ned: hvilket tiltak, hvem som gjør det, og innen når. Planene skal være skriftlige.", proof: "Handlingsplanen med ansvarlig og frist for hvert tiltak.", source: IK_FORSKRIFT },
+      { heading: "Lag en rutine for avvik", detail: "Hvordan ansatte melder fra om feil, skader og nestenulykker, hvem som retter dem opp, og hvordan dere hindrer at det skjer igjen. Rutinen skal være skriftlig.", proof: "Lenke til den skriftlige avviksrutinen.", source: AT_AVVIK },
+      { heading: "Gi de ansatte opplæring og ta dem med", detail: "Sørg for at alle kjenner rutinene og risikoene i jobben sin, og at de får vite om endringer. De ansatte skal medvirke i arbeidet.", proof: "Hvem som fikk hvilken opplæring, og når.", source: IK_FORSKRIFT },
+      { heading: "Følg opp tiltakene i handlingsplanen", detail: "Sjekk at hvert tiltak faktisk ble gjort innen fristen, og flytt det som gjenstår til neste plan.", proof: "Hvert tiltak markert som gjort, med dato eller et bilde.", },
+      { heading: "Gå gjennom internkontrollen og skriv ned resultatet", detail: "Sjekk jevnlig at systemet virker: er målene nådd, ble avvikene lukket, stemmer risikovurderingen fortsatt? Gjennomgangen skal være skriftlig dokumentert.", proof: "Et kort referat fra gjennomgangen med dato og nye tiltak.", source: AT_INTERNKONTROLL },
+    ],
+    faqs: [
+      { question: "Gjelder internkontroll også for oss med bare to ansatte?", answer: "Ja, kravet om systematisk HMS-arbeid gjelder virksomheter med ansatte. Omfanget av dokumentasjonen skal tilpasses størrelsen og risikoen, så for en liten bedrift kan det være få og korte dokumenter." },
+      { question: "Hva må være skriftlig?", answer: "Etter internkontrollforskriften § 5 skal mål, organisering og ansvar, kartlegging og risikovurdering med planer, rutiner for avvik og gjennomgangen av internkontrollen være skriftlig dokumentert." },
+      { question: "Hvor ofte skal vi gå gjennom internkontrollen?", answer: "Forskriften sier systematisk og jevnlig, uten en fast frekvens. Mange små bedrifter gjør det én gang i året, og oftere når noe endrer seg." },
+      { question: "Kan sjekklisten gjentas hvert år?", answer: "Ja. Sett den til å gjentas, så dukker en ny kopi opp med de samme stegene og de samme ansvarlige, og fjorårets bevis ligger igjen på den gamle." },
+    ],
+    criteria: [
+      "Mål, ansvar, risikovurdering og avviksrutine er skriftlig dokumentert",
+      "Hvert tiltak i handlingsplanen har en ansvarlig og en frist",
+      "Gjennomgangen av internkontrollen er skrevet ned med dato",
+    ],
+    intent: "Få på plass internkontroll og systematisk HMS-arbeid som kan vises til et tilsyn, med bevis på hvert steg.",
+    related: ["ik-mat-sjekkliste-smilefjes", "sjekkliste-kjop-av-renhold"],
+  },
+  {
+    lang: "nb",
+    slug: "ik-mat-sjekkliste-smilefjes",
+    group: "operations",
+    title: "Sjekkliste for IK-mat og smilefjestilsyn på restaurant og kafé",
+    short: "IK-mat og smilefjes",
+    metaTitle: "IK-mat sjekkliste for smilefjestilsyn (gratis)",
+    metaDescription: "Gratis IK-mat-sjekkliste for restaurant og kafé, bygget på de fire områdene Mattilsynet sjekker på smilefjestilsyn, med beviset du tar vare på.",
+    updated: CHECKED_DEC,
+    audience: "Eiere, daglige ledere og kjøkkensjefer på restauranter, kafeer, gatekjøkken og kantiner.",
+    when: "Når dere setter opp internkontrollen, og som en gjennomgang før og mellom tilsyn.",
+    intro: [
+      "På smilefjestilsyn sjekker Mattilsynet fire hovedområder: rutiner og ledelse, lokaler og utstyr, mathåndtering og tilberedning, og sporbarhet og merking. Hvilket smilefjes du får, bestemmes av den dårligste karakteren på kravpunktene som ble kontrollert.",
+      "Denne sjekklisten går gjennom de fire områdene, og hvert steg sier hvilket bevis du tar vare på. Mattilsynet nevner selv sjekklister og registreringsskjema som måter å dokumentere internkontrollen på.",
+    ],
+    steps: [
+      { heading: "Meld virksomheten og navngi den driftsansvarlige", detail: "Virksomheten skal være meldt til Mattilsynet, og alle skal vite hvem som har det daglige ansvaret på stedet.", proof: "Bekreftelsen på meldingen og navnet på driftsansvarlig.", source: MT_SMILEFJES },
+      { heading: "Heng opp smilefjesrapporten synlig", detail: "Den siste smilefjesrapporten skal henge der gjestene ser den.", proof: "Et bilde av rapporten der den henger.", source: MT_SMILEFJES },
+      { heading: "Ha en skriftlig internkontroll med avviksrutine", detail: "Rutinene dere følger for trygg mat, og en skriftlig rutine for hva dere gjør når noe går galt og hvordan dere hindrer at det skjer igjen.", proof: "Lenke til rutinene og avviksskjemaet.", source: MT_IK },
+      { heading: "Gjør en farevurdering og bestem styringstiltak", detail: "Finn ut hvor maten kan bli utrygg på deres kjøkken, og hva dere gjør for å styre det, for eksempel temperaturer og tider.", proof: "Farevurderingen med dato.", source: MT_HACCP },
+      { heading: "Lær opp de ansatte i hygiene og rutiner", detail: "Alle som håndterer mat skal kjenne rutinene for hygiene, temperaturer og allergener.", proof: "Hvem som fikk opplæring, og når.", source: MT_SMILEFJES },
+      { heading: "Hold lokaler og utstyr rene og vedlikeholdt", detail: "Følg renholdsplanen for kjøkken, lager og toaletter, og meld fra om det som må repareres.", proof: "Signert renholdsplan for perioden, eller bilder av ferdig renhold.", source: MT_SMILEFJES },
+      { heading: "Sjekk skadedyr, avfall og håndvask", detail: "Ingen tegn til skadedyr, avfall håndtert og fjernet, og såpe og papir ved alle håndvasker og på personaltoalettet.", proof: "Dato for sjekken og et bilde ved avvik.", source: MT_SMILEFJES },
+      { heading: "Les av temperaturen i kjøle- og fryserom", detail: "Kjølekjeden er et av punktene på tilsynet. Mål hvert kjøleskap og hver fryser, og gjør noe med målinger utenfor området i internkontrollen.", proof: "Hver måling med klokkeslett, eller et bilde av displayet.", source: MT_SMILEFJES },
+      { heading: "Følg rutinene for varmebehandling, nedkjøling og tining", detail: "Steking, oppvarming, nedkjøling og tining slik internkontrollen deres beskriver, med målinger der rutinen krever det.", proof: "Målingene eller notatet for dagens produksjon.", source: MT_SMILEFJES },
+      { heading: "Ha kontroll på sporbarhet og allergenmerking", detail: "Vit hvor råvarene kommer fra, og kunne fortelle gjestene hvilke allergener som er i rettene.", proof: "Leverandørlisten og allergenoversikten, med dato for siste oppdatering.", source: MT_SMILEFJES },
+    ],
+    faqs: [
+      { question: "Hva skjer på et smilefjestilsyn?", answer: "Inspektørene sjekker fire hovedområder: rutiner og ledelse, lokaler og utstyr, mathåndtering og tilberedning, og sporbarhet og merking. Resultatet publiseres på Mattilsynets nettsider." },
+      { question: "Godtar Mattilsynet digitale sjekklister?", answer: "Mattilsynet sier at internkontroll kan dokumenteres med prosedyrer og rutiner, registreringsskjema, avviksmeldinger og sjekklister, og at det viktigste er at dokumentasjonen er kjent, tilgjengelig og brukes i det daglige." },
+      { question: "Kan hver ansatt krysse av sine egne punkter?", answer: "Ja. Gi hvert steg til den som har ansvaret, så krysser de av fra telefonen og tar bildet på stedet." },
+      { question: "Er dette en komplett internkontroll?", answer: "Nei. Det er en sjekkliste over hovedområdene. Internkontrollen deres må tilpasses kjøkkenet, menyen og risikoene hos dere." },
+    ],
+    criteria: [
+      "Internkontrollen og avviksrutinen er skriftlig og kjent for de ansatte",
+      "Temperaturer og renhold er dokumentert for perioden",
+      "Allergener og leverandører har en oppdatert oversikt",
+    ],
+    intent: "Være klar for smilefjestilsyn med IK-mat som er dokumentert, med bevis på hvert steg.",
+    related: ["sjekkliste-apning-stenging-restaurant", "renholdsplan-kjokken-toalett"],
+  },
+  {
+    lang: "nb",
+    slug: "sjekkliste-kjop-av-renhold",
+    group: "finance",
+    title: "Sjekkliste ved kjøp av renhold: påseplikt og HMS-kort",
+    short: "Kjøp av renhold",
+    metaTitle: "Påseplikt ved kjøp av renhold: sjekkliste (gratis)",
+    metaDescription: "Gratis sjekkliste for bedrifter som kjøper renhold: renholdsregisteret, kontraktskrav, HMS-kort og oppfølging, med beviset du tar vare på.",
+    updated: CHECKED_DEC,
+    audience: "Daglige ledere, kontorledere og innkjøpere i bedrifter som kjøper renholdstjenester.",
+    when: "Før du inngår en renholdsavtale, og deretter jevnlig så lenge avtalen varer.",
+    intro: [
+      "Det er ulovlig å kjøpe renhold fra virksomheter som ikke er godkjent av Arbeidstilsynet. Bedrifter som kjøper renhold har i tillegg en påseplikt: de skal påse at leverandøren følger reglene for lønn og arbeidsvilkår.",
+      "Denne sjekklisten samler det du gjør før avtalen og underveis, og hvert steg sier hva du tar vare på, så du kan vise at du har gjort jobben din som kjøper.",
+    ],
+    steps: [
+      { heading: "Sjekk at leverandøren står i renholdsregisteret", detail: "Søk på navn eller organisasjonsnummer. Du kan kjøpe fra virksomheter som er godkjent eller har søknad under behandling, ikke fra de som er merket ikke godkjent eller mangler.", proof: "Et skjermbilde av registeret med dato.", source: AT_RENHOLDSREGISTERET },
+      { heading: "Ta inn krav om dokumentasjon i kontrakten", detail: "Kontrakten skal gi deg tilgang til dokumentasjon om lønn og arbeidsvilkår for de som gjør renholdet hos deg.", proof: "Lenke til kontrakten med punktet markert.", source: AT_RENHOLDSKJOPER },
+      { heading: "Krev at alle renholdere har gyldig HMS-kort", detail: "Arbeidstilsynet anbefaler at kontrakten sier at alle renholdere skal ha gyldig HMS-kort for renhold.", proof: "Kontraktspunktet om HMS-kort.", source: AT_RENHOLDSKJOPER },
+      { heading: "Avtal at leverandøren varsler om endringer", detail: "Leverandøren bør varsle deg hvis de mister godkjenningen eller bytter underleverandør.", proof: "Kontraktspunktet om varsling.", source: AT_RENHOLDSKJOPER },
+      { heading: "Kontroller HMS-kortene på arbeidsstedet", detail: "Se kortene til de som faktisk gjør renholdet hos deg, og sjekk navn og gyldighet.", proof: "Dato for kontrollen, hvem som ble kontrollert og resultatet." },
+      { heading: "Gå gjennom dokumentasjonen om lønn og arbeidsvilkår", detail: "Be om dokumentasjonen kontrakten gir deg rett til, og sjekk at den er i orden.", proof: "Hva du fikk, og datoen du gikk gjennom det.", source: AT_RENHOLDSKJOPER },
+      { heading: "Følg opp avvik", detail: "Hvis noe ikke stemmer, ta det opp skriftlig med leverandøren og sett en frist. Kontrakten kan gi rett til å holde tilbake betaling eller heve avtalen.", proof: "Meldingen til leverandøren og svaret.", source: AT_RENHOLDSKJOPER },
+      { heading: "Gjenta kontrollen jevnlig", detail: "Sjekk registeret og HMS-kortene på nytt med faste mellomrom så lenge avtalen varer, for eksempel én gang i året.", proof: "Dato for siste kontroll og resultatet." },
+    ],
+    faqs: [
+      { question: "Gjelder påseplikten for alle som kjøper renhold?", answer: "Påseplikten gjelder virksomheter som kjøper renhold i næringsvirksomhet. Kravet om å kjøpe fra en godkjent virksomhet gjelder også privatpersoner." },
+      { question: "Hvor ofte bør vi kontrollere HMS-kortene?", answer: "Gjør det før avtalen starter og deretter jevnlig, og oftere hvis renholderne byttes ut. Sett sjekklisten til å gjentas, så glemmer dere det ikke." },
+      { question: "Hvem tar kontrollen?", answer: "Gi hvert steg til en person, for eksempel kontorlederen, så står navnet og datoen på hver kontroll." },
+    ],
+    criteria: [
+      "Leverandøren er sjekket i renholdsregisteret med dato",
+      "Kontrakten har punkter om dokumentasjon, HMS-kort og varsling",
+      "HMS-kortene er kontrollert på stedet, og avvik er fulgt opp skriftlig",
+    ],
+    intent: "Kjøpe renhold lovlig og kunne vise at påseplikten er fulgt, med bevis på hvert steg.",
+    related: ["kvalitetskontroll-renhold-med-bilder", "internkontroll-hms-sjekkliste"],
+  },
+  {
+    lang: "nb",
+    slug: "kvalitetskontroll-renhold-med-bilder",
+    group: "clients",
+    title: "Kvalitetskontroll av renhold med bildedokumentasjon",
+    short: "Kvalitetskontroll renhold",
+    metaTitle: "Kvalitetskontroll renhold: sjekkliste med bilder (gratis)",
+    metaDescription: "Gratis sjekkliste for renholdsbedrifter: avtalt renhold per rom, bilder som bevis, kontrollrunde og rapport til kunden etter hvert oppdrag.",
+    updated: CHECKED_DEC,
+    audience: "Eiere og driftsledere i renholdsbedrifter, og vaktmestere og driftsteam som gjør renhold for andre.",
+    when: "På hvert oppdrag, og som en kontrollrunde fra lederen med faste mellomrom.",
+    intro: [
+      "I renhold er det ord mot ord når kunden klager: var det vasket eller ikke? Bilder tatt på stedet, med tid og navn, gjør klagen til en kort samtale i stedet for en tapt kunde.",
+      "Denne sjekklisten følger ett oppdrag fra start til rapport, og hvert steg sier hvilket bevis du tar vare på, så kunden kan se hva som ble gjort, av hvem og når.",
+    ],
+    steps: [
+      { heading: "Gå gjennom avtalt renhold for kunden", detail: "Hvilke rom, hvilke oppgaver og hvor ofte, slik det står i avtalen eller renholdsplanen.", proof: "Lenke til renholdsplanen for kunden." },
+      { heading: "Sjekk at hver renholder har HMS-kort med seg", detail: "Alle ansatte i godkjente renholdsvirksomheter skal ha HMS-kort.", proof: "Hvem som var på oppdraget.", source: AT_RENHOLDSREGISTERET },
+      { heading: "Ta bilde av avvik før dere starter", detail: "Skader, flekker eller ting som er ødelagt fra før, så dere ikke får skylden senere.", proof: "Et bilde av hvert avvik, eller et notat om at det ikke var noen." },
+      { heading: "Gjør renholdet rom for rom", detail: "Følg planen for hvert rom: flater, gulv, toaletter, kjøkken og avfall.", proof: "Hvem som tok hvilket rom." },
+      { heading: "Ta et bilde av ferdig resultat i hvert rom", detail: "Samme vinkel hver gang, så forskjeller er lette å se fra gang til gang.", proof: "Et bilde av hvert rom etter renhold." },
+      { heading: "Fyll på forbruksmateriell", detail: "Såpe, papir, søppelsekker og det som ellers står i avtalen.", proof: "Hva som ble fylt på, og hva som snart går tomt." },
+      { heading: "Kontrollrunde fra leder", detail: "Lederen går en runde med jevne mellomrom og sjekker resultatet mot planen.", proof: "Dato for runden og et bilde ved avvik." },
+      { heading: "Meld fra om skader og behov til kunden", detail: "Det som må repareres eller kjøpes inn før neste gang.", proof: "Meldingen til kunden." },
+      { heading: "Send kunden rapporten", detail: "Hva som ble gjort, når og av hvem, med bildene.", proof: "Lenke til rapporten og datoen den ble sendt." },
+    ],
+    faqs: [
+      { question: "Hvorfor bilder av hvert rom?", answer: "De viser kunden at jobben er gjort, og de viser tilstanden hvis noen senere sier at noe var skittent eller ødelagt." },
+      { question: "Kan renholderne krysse av fra telefonen?", answer: "Ja. I ZAVQERA får hver renholder stegene sine, krysser av og tar bildet rett fra telefonen. En renholder utenfor teamet kan få et steg på e-post og krysse av uten konto." },
+      { question: "Kan kunden se resultatet uten å logge inn?", answer: "Ja. Send kunden én lenke med hvert steg, når det ble gjort, og bildene. Navnene i teamet ditt holdes skjult." },
+    ],
+    criteria: [
+      "Hvert rom i avtalen har et bilde etter renhold",
+      "Avvik og skader er fotografert og meldt til kunden",
+      "Kunden har fått rapporten for oppdraget",
+    ],
+    intent: "Levere renhold kunden kan se dokumentert, med bilder og navn på hvert steg.",
+    related: ["sjekkliste-kjop-av-renhold", "renholdsplan-kjokken-toalett"],
   },
 ];
