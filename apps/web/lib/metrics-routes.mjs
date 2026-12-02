@@ -52,7 +52,7 @@ export const CHECKLIST_SLUGS_BY_LANG = {
   es: ["checklist-apertura-cierre-restaurante", "plan-de-limpieza-cocina-banos", "checklist-limpieza-apartamento-turistico"],
   fr: ["checklist-ouverture-fermeture-restaurant", "plan-de-nettoyage-cuisine-sanitaires", "checklist-menage-location-saisonniere"],
   de: ["checkliste-oeffnen-schliessen-restaurant", "reinigungsplan-kueche-sanitaer", "checkliste-reinigung-ferienwohnung"],
-  nb: ["sjekkliste-apning-stenging-restaurant", "renholdsplan-kjokken-toalett", "sjekkliste-vask-utleiebolig"],
+  nb: ["sjekkliste-apning-stenging-restaurant", "renholdsplan-kjokken-toalett", "sjekkliste-vask-utleiebolig", "internkontroll-hms-sjekkliste", "ik-mat-sjekkliste-smilefjes", "sjekkliste-kjop-av-renhold", "kvalitetskontroll-renhold-med-bilder"],
 };
 export const CHECKLIST_SLUGS_AR = CHECKLIST_SLUGS_BY_LANG.ar;
 const GUIDE_PREFIXES = ["", "/es", "/ar", "/fr", "/de", "/nb"];
