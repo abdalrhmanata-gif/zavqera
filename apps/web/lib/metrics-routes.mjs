@@ -1,5 +1,6 @@
 import { BEST_ROUTES } from "./best-lists.mjs";
 import { PROMPT_ROUTES } from "./prompts.mjs";
+import { DATA_ROUTES } from "./data-reports.mjs";
 // The set of pages worth counting, and nothing else.
 //
 // Normalising here rather than storing whatever a caller sends is what keeps
@@ -81,6 +82,7 @@ export const COUNTED_ROUTES = [
   ...Object.entries(CHECKLIST_SLUGS_BY_LANG).flatMap(([lang, slugs]) => [`/${lang}/checklists`, ...slugs.map((slug) => `/${lang}/checklists/${slug}`)]),
   "/ar/employee-task-tracker",
   "/compare/zavqera-vs-chatgpt-claude-gemini",
+  ...DATA_ROUTES,
   "/privacy",
   "/terms",
   "/auth/sign-in",
