@@ -5,6 +5,7 @@ import { previewPastedPlan } from "../app/app/start/actions";
 import { PASTE_MAX_LENGTH } from "../lib/pasted-plan.mjs";
 import { GoalStarter } from "./goal-starter";
 import { LocalizedText, useLanguage } from "./localized-text";
+import { EXTENSION_KEYS } from "../lib/extension.mjs";
 
 /** "t=<base64url UTF-8>" from the fragment, or "" when there is none. */
 function textFromHash(hash: string) {
@@ -32,6 +33,14 @@ export function ImportPlan() {
 
   useEffect(() => {
     const found = textFromHash(window.location.hash);
+    // Arriving from the extension means it is installed: stop offering it,
+    // and count uses for the one-time review note. Kept in this browser only.
+    if (found && new URLSearchParams(window.location.search).get("utm_source") === "extension") {
+      try {
+        window.localStorage.setItem(EXTENSION_KEYS.installed, "1");
+        window.localStorage.setItem(EXTENSION_KEYS.uses, String(Number(window.localStorage.getItem(EXTENSION_KEYS.uses) || "0") + 1));
+      } catch { /* private mode */ }
+    }
     if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
     setText(found);
   }, []);

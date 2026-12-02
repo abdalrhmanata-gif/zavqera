@@ -13,6 +13,7 @@ import { buildStartPlan, readStartRequest, type StartPlan } from "../../lib/star
 import { guidePath } from "../../lib/guides";
 import { savePlan } from "../app/start/actions";
 import { CountView } from "../../components/page-metrics";
+import { ExtensionNote } from "../../components/extension-note";
 
 type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string; from?: string };
 
@@ -88,6 +89,7 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
 
     {plan && <section className="card try-plan" aria-label={t("Your plan|steps")}>
       <StartPlanPreview plan={plan} />
+      <ExtensionNote />
       {cut > 0 && <p className="try-honesty">{fill(t("Only the first {count} steps were kept. You can add the rest after saving."), { count: plan.actions.length })}</p>}
       {plan.basis.source !== "checklist" ? <p className="try-honesty">{t(HONESTY[plan.basis.source])}</p> : null}
       <form action={savePlan} className="try-save">
