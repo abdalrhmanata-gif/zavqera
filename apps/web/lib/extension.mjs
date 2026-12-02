@@ -1,4 +1,35 @@
-// The ZAVQERA browser extension (apps/extension). Its store pages, once they
-// are live; null until the store has approved it, and the page says so.
-export const CHROME_STORE_URL = null;
+// The ZAVQERA browser extension (apps/extension). Its store pages; null for a
+// store that has not listed it yet, and the pages say so.
+// Chrome: approved and live since 1 Dec 2026 (item ljhcgepihnadgoihfacefknmcoonencn).
+export const CHROME_STORE_URL = "https://chromewebstore.google.com/detail/ljhcgepihnadgoihfacefknmcoonencn";
 export const EDGE_STORE_URL = null;
+
+// Where the store shows its reviews, for the one-time "a review helps" note.
+export const CHROME_REVIEWS_URL = `${CHROME_STORE_URL}/reviews`;
+
+// Browser storage keys used by the install note. Nothing leaves the browser.
+export const EXTENSION_KEYS = {
+  installed: "zq-ext-installed",
+  uses: "zq-ext-uses",
+  dismissed: "zq-ext-note-dismissed",
+  reviewAsked: "zq-ext-review-asked",
+};
+
+// The review note shows once, after this many plans sent by the extension.
+export const REVIEW_AFTER_USES = 3;
+
+/**
+ * Whether to show the "add the extension" note: only on desktop Chrome or
+ * Edge (where the Chrome Web Store installs it), only when it is not known to
+ * be installed, and only until the person says "Not now".
+ */
+export function shouldOfferExtension({ userAgent = "", mobile = false, installed = false, dismissed = false } = {}) {
+  if (!CHROME_STORE_URL || mobile || installed || dismissed) return false;
+  if (/Android|iPhone|iPad|Mobile/i.test(userAgent)) return false;
+  return /Chrome\/|Edg\//.test(userAgent) && !/OPR\/|SamsungBrowser/.test(userAgent);
+}
+
+/** Whether to show the one-time review note to someone who uses the extension. */
+export function shouldAskForReview({ installed = false, uses = 0, asked = false } = {}) {
+  return Boolean(CHROME_STORE_URL) && installed && !asked && uses >= REVIEW_AFTER_USES;
+}

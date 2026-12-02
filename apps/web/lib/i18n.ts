@@ -27,6 +27,11 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "Finding the extension useful? A short review in the Chrome Web Store helps other people find it.": "Er utvidelsen nyttig? En kort anmeldelse i Chrome Nettmarked hjelper andre å finne den.",
+  "Write a review": "Skriv en anmeldelse",
+  "Not now": "Ikke nå",
+  "Next time, skip the copy and paste.": "Neste gang slipper du å kopiere og lime inn.",
+  "The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer.": "Den gratis ZAVQERA-utvidelsen legger en «Gjør om til sjekkliste»-knapp under hvert svar i ChatGPT, Claude og Gemini.",
   "See ZAVQERA on Glama": "Se ZAVQERA på Glama",
   "Checked by Glama": "Kontrollert av Glama",
   "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama tester ZAVQERA-koblingen hver dag og gir hvert verktøy en karakter. Se resultatene, eller prøv den i nettleseren.",
@@ -1220,6 +1225,11 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "Finding the extension useful? A short review in the Chrome Web Store helps other people find it.": "هل تجد الإضافة مفيدة؟ مراجعة قصيرة في سوق Chrome الإلكتروني تساعد الآخرين على العثور عليها.",
+  "Write a review": "اكتب مراجعة",
+  "Not now": "ليس الآن",
+  "Next time, skip the copy and paste.": "في المرة القادمة، استغنِ عن النسخ واللصق.",
+  "The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer.": "إضافة ZAVQERA المجانية تضع زر «حوّلها إلى قائمة مهام» تحت كل إجابة في ChatGPT وClaude وGemini.",
   "See ZAVQERA on Glama": "شاهد ZAVQERA على Glama",
   "Checked by Glama": "تفحصه Glama",
   "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "تختبر Glama موصّل ZAVQERA كل يوم وتقيّم كل أداة فيه. اطّلع على النتائج أو جرّبه في متصفحك.",
@@ -2413,6 +2423,11 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "Finding the extension useful? A short review in the Chrome Web Store helps other people find it.": "¿Te resulta útil la extensión? Una reseña breve en Chrome Web Store ayuda a que otras personas la encuentren.",
+  "Write a review": "Escribir una reseña",
+  "Not now": "Ahora no",
+  "Next time, skip the copy and paste.": "La próxima vez, sáltate el copiar y pegar.",
+  "The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer.": "La extensión gratuita de ZAVQERA añade un botón «Convertir en checklist» bajo cada respuesta de ChatGPT, Claude y Gemini.",
   "See ZAVQERA on Glama": "Ver ZAVQERA en Glama",
   "Checked by Glama": "Verificado por Glama",
   "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama prueba el conector de ZAVQERA cada día y puntúa cada una de sus herramientas. Mira los resultados o pruébalo en tu navegador.",
@@ -3609,6 +3624,11 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "Finding the extension useful? A short review in the Chrome Web Store helps other people find it.": "L’extension vous est utile ? Un court avis sur le Chrome Web Store aide d’autres personnes à la trouver.",
+  "Write a review": "Écrire un avis",
+  "Not now": "Pas maintenant",
+  "Next time, skip the copy and paste.": "La prochaine fois, évitez le copier-coller.",
+  "The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer.": "L’extension gratuite ZAVQERA ajoute un bouton « Transformer en checklist » sous chaque réponse de ChatGPT, Claude et Gemini.",
   "See ZAVQERA on Glama": "Voir ZAVQERA sur Glama",
   "Checked by Glama": "Vérifié par Glama",
   "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama teste chaque jour le connecteur ZAVQERA et note chacun de ses outils. Consultez les résultats ou essayez-le dans votre navigateur.",
@@ -4805,6 +4825,11 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "Finding the extension useful? A short review in the Chrome Web Store helps other people find it.": "Ist die Erweiterung hilfreich? Eine kurze Bewertung im Chrome Web Store hilft anderen, sie zu finden.",
+  "Write a review": "Bewertung schreiben",
+  "Not now": "Nicht jetzt",
+  "Next time, skip the copy and paste.": "Spar dir beim nächsten Mal das Kopieren und Einfügen.",
+  "The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer.": "Die kostenlose ZAVQERA-Erweiterung fügt unter jeder Antwort von ChatGPT, Claude und Gemini einen Button „In Checkliste verwandeln“ hinzu.",
   "See ZAVQERA on Glama": "ZAVQERA auf Glama ansehen",
   "Checked by Glama": "Geprüft von Glama",
   "Glama tests the ZAVQERA connector every day and scores each of its tools. See the results, or try it in your browser.": "Glama testet den ZAVQERA-Connector jeden Tag und bewertet jedes seiner Werkzeuge. Sieh dir die Ergebnisse an oder probiere ihn im Browser aus.",

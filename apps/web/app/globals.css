@@ -2190,3 +2190,10 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .data-bar { display:inline-block; vertical-align:middle; width:120px; height:8px; margin-inline-start:8px; border-radius:4px; background:var(--line); overflow:hidden; }
 .data-bar > span { display:block; height:100%; background:var(--teal); border-radius:4px; }
 @media (max-width:560px) { .data-bar { width:56px; } }
+
+/* The quiet "add the extension" note under a plan on /try (components/extension-note.tsx). */
+.extension-note { margin:16px 0; padding:14px 16px; border:1px solid var(--line); border-inline-start:4px solid var(--teal); border-radius:10px; background:var(--white); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+.extension-note p { margin:0; flex:1 1 280px; color:var(--muted); line-height:1.5; }
+.extension-note p strong { color:var(--ink); }
+.extension-note-actions { display:flex; align-items:center; gap:12px; }
+.link-button { background:none; border:0; padding:4px; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; }
