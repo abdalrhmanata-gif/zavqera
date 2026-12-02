@@ -1,6 +1,7 @@
 import { BEST_ROUTES } from "./best-lists.mjs";
 import { PROMPT_ROUTES } from "./prompts.mjs";
 import { DATA_ROUTES } from "./data-reports.mjs";
+import { STORY_ROUTES } from "./data-stories.mjs";
 // The set of pages worth counting, and nothing else.
 //
 // Normalising here rather than storing whatever a caller sends is what keeps
@@ -83,6 +84,7 @@ export const COUNTED_ROUTES = [
   "/ar/employee-task-tracker",
   "/compare/zavqera-vs-chatgpt-claude-gemini",
   ...DATA_ROUTES,
+  ...STORY_ROUTES,
   "/privacy",
   "/terms",
   "/auth/sign-in",
