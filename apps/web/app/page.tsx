@@ -76,6 +76,11 @@ export default async function HomePage() {
       </div>
     </section>
 
+    <section className="landing-featured" aria-label={t("Featured in")}>
+      <span><LocalizedText en="Featured in" /></span>
+      <a href="https://startupvalley.news/de/zavqera-ki-checklisten/" target="_blank" rel="noopener noreferrer"><img src="/press/startupvalley.png" alt="StartupValley" width={140} height={58} loading="lazy" /></a>
+    </section>
+
     <section className="landing-capabilities">
       <div className="landing-section-heading"><div><p className="eyebrow"><LocalizedText en="Built for the work you repeat" /></p><h2><LocalizedText en="Onboarding, month-end, handoffs. Done the same way every time." /></h2></div><p><LocalizedText en="ZAVQERA turns the processes a small team repeats into checklists everyone can follow, with the proof kept in one place." /></p></div>
       <div className="landing-capability-grid">{capabilities.map((item) => <article className="landing-capability-card" key={item.number}>
