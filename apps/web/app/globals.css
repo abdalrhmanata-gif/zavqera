@@ -2197,3 +2197,7 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .extension-note p strong { color:var(--ink); }
 .extension-note-actions { display:flex; align-items:center; gap:12px; }
 .link-button { background:none; border:0; padding:4px; color:var(--muted); text-decoration:underline; cursor:pointer; font:inherit; }
+
+.landing-featured { display:flex; align-items:center; justify-content:center; gap:16px; padding:8px 16px 24px; color:var(--muted, #6b7280); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; }
+.landing-featured img { height:32px; width:auto; opacity:.75; filter:grayscale(1); transition:opacity .2s, filter .2s; }
+.landing-featured a:hover img { opacity:1; filter:none; }
