@@ -57,6 +57,9 @@ export type ChecklistChrome = {
   steps: string;
   proofLabel: string;
   pdfButton: string;
+  sheetButton: string;
+  sheetHeaders: string[];
+  sheetFooter: string;
   pdfNote: string;
   /** Link text for saving the checklist's tall image on Pinterest. */
   pinButton: string;
