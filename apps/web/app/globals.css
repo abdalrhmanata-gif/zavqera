@@ -2264,3 +2264,9 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .handover-section > span { display:block; font-weight:600; margin-bottom:6px; }
 .handover-section textarea { width:100%; }
 .work-report .handover-sign { margin-top:20px; white-space:pre-wrap; }
+
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; margin:24px 0 48px; }
+.tools-card { display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; }
+.tools-card h2 { font-size:18px; margin:0; }
+.tools-card p { margin:0; flex:1; }
+.tools-card .tools-open { font-weight:600; color:var(--teal, #0b8f86); }
