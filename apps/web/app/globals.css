@@ -2279,3 +2279,4 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .work-report-tool > * { min-width:0; }
 .work-report-form textarea, .work-report-form input:not([type="checkbox"]):not([type="radio"]) { max-width:100%; box-sizing:border-box; }
 .work-report-form textarea { width:100%; }
+.rota-inputs > *, .work-report-fields > * { min-width:0; }
