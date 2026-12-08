@@ -80,7 +80,7 @@ export function WorkReportTool() {
     <ReportView report={shared} />
     <div className="goal-starter-paste-row work-report-actions">
       <button className="button button-quiet" type="button" onClick={() => window.print()}><LocalizedText en="Print or save as PDF" /></button>
-      <a className="button" href="/work-completion-report"><LocalizedText en="Make your own report, free" /></a>
+      <button className="button" type="button" onClick={() => { window.history.replaceState(null, "", window.location.pathname); setShared(null); }}><LocalizedText en="Make your own report, free" /></button>
     </div>
   </div>;
 
