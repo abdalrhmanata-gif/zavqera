@@ -2210,3 +2210,25 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .meeting-table tr:last-child td { border-bottom:0; }
 .meeting-missing { color:#b45309; font-weight:600; }
 .meeting-result form { display:inline; }
+
+.work-report-tool { display:grid; gap:22px; }
+.work-report-fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:14px; }
+.work-report-form label { display:block; font-weight:600; margin:10px 0 6px; }
+.work-report-fields label { margin:0; }
+.work-report-fields label span { display:block; font-size:13px; margin-bottom:4px; }
+.work-report-fields input { width:100%; min-height:42px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--white); }
+.goal-starter-paste textarea.work-report-note-input { min-height:80px; }
+.work-report { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:24px; }
+.work-report header h2 { margin:4px 0 12px; }
+.work-report dl { display:flex; flex-wrap:wrap; gap:8px 24px; margin:0 0 16px; }
+.work-report dl div { display:flex; gap:6px; }
+.work-report dt { color:var(--muted, #6b7280); }
+.work-report dd { margin:0; font-weight:600; }
+.work-report-note { margin-top:14px; }
+.work-report footer { margin-top:18px; font-size:12px; color:var(--muted, #6b7280); }
+.work-report-actions form { display:inline; }
+@media print {
+  body * { visibility:hidden; }
+  .work-report, .work-report * { visibility:visible; }
+  .work-report { position:absolute; inset:0 auto auto 0; width:100%; border:0; }
+}
