@@ -27,6 +27,7 @@ export function isSupportedLanguage(value: string | null | undefined): value is 
 }
 
 const NB: Record<string, string> = {
+  "Promise Tracker":"Løftesporing", "Promise Tracker: did big companies ship on the date they promised?":"Løftesporing: leverte store selskaper på datoen de lovet?",
   "MENA Startup Digest":"MENA Startup Digest",
   "Finding the extension useful? A short review in the Microsoft Edge Add-ons store helps other people find it.":"Er utvidelsen nyttig? En kort anmeldelse i Microsoft Edge Add-ons hjelper andre å finne den.", "Add to Edge, free":"Legg til i Edge, gratis", "Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers.":"Finnes i Chrome Web Store og Microsoft Edge Add-ons. Fungerer i Chrome, Edge, Brave og andre Chromium-nettlesere.",
   "Free tools: duty rota, RACI matrix, handover template, onboarding plan and more":"Gratis verktøy: vaktliste, RACI-matrise, overleveringsmal, onboardingplan og mer",
@@ -1241,6 +1242,7 @@ const NB: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Sjekklister og planer for små team: gi hvert steg en ansvarlig, ta vare på beviset når det er gjort, og se hva som er forsinket. Gratisplan, uten kort.",
 };
 const AR: Record<string, string> = {
+  "Promise Tracker":"متعقّب الوعود", "Promise Tracker: did big companies ship on the date they promised?":"متعقّب الوعود: هل سلّمت الشركات الكبرى في الموعد الذي وعدت به؟",
   "MENA Startup Digest":"MENA Startup Digest",
   "Finding the extension useful? A short review in the Microsoft Edge Add-ons store helps other people find it.":"هل تجد الإضافة مفيدة؟ مراجعة قصيرة في متجر إضافات Microsoft Edge تساعد الآخرين على إيجادها.", "Add to Edge, free":"أضفها إلى Edge مجانًا", "Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers.":"متوفرة في Chrome Web Store وفي متجر إضافات Microsoft Edge. تعمل في Chrome وEdge وBrave وغيرها من متصفحات Chromium.",
   "Free tools: duty rota, RACI matrix, handover template, onboarding plan and more":"أدوات مجانية: جدول المناوبات، مصفوفة RACI، قالب التسليم، خطة الاستقبال وغيرها",
@@ -2455,6 +2457,7 @@ const AR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"قوائم مهام وخطط للفرق الصغيرة: لكل خطوة مسؤول، واحفظ الإثبات عند إنجازها، واعرف ما تأخّر. خطة مجانية دون بطاقة.",
 };
 const ES: Record<string, string> = {
+  "Promise Tracker":"Rastreador de promesas", "Promise Tracker: did big companies ship on the date they promised?":"Rastreador de promesas: ¿cumplieron las grandes empresas la fecha que prometieron?",
   "MENA Startup Digest":"MENA Startup Digest",
   "Finding the extension useful? A short review in the Microsoft Edge Add-ons store helps other people find it.":"¿Te resulta útil la extensión? Una breve reseña en Microsoft Edge Add-ons ayuda a que otros la encuentren.", "Add to Edge, free":"Añadir a Edge, gratis", "Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers.":"Disponible en Chrome Web Store y en Microsoft Edge Add-ons. Funciona en Chrome, Edge, Brave y otros navegadores Chromium.",
   "Free tools: duty rota, RACI matrix, handover template, onboarding plan and more":"Herramientas gratis: turnos, matriz RACI, plantilla de traspaso, plan de incorporación y más",
@@ -3672,6 +3675,7 @@ const ES: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Listas de verificación y planes para equipos pequeños: un responsable en cada paso, la prueba guardada al terminarlo y lo que va con retraso a la vista. Plan gratuito, sin tarjeta.",
 };
 const FR: Record<string, string> = {
+  "Promise Tracker":"Suivi des promesses", "Promise Tracker: did big companies ship on the date they promised?":"Suivi des promesses : les grandes entreprises ont-elles livré à la date promise ?",
   "MENA Startup Digest":"MENA Startup Digest",
   "Finding the extension useful? A short review in the Microsoft Edge Add-ons store helps other people find it.":"L'extension vous est utile ? Un court avis sur Microsoft Edge Add-ons aide d'autres personnes à la trouver.", "Add to Edge, free":"Ajouter à Edge, gratuit", "Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers.":"Disponible sur le Chrome Web Store et Microsoft Edge Add-ons. Fonctionne dans Chrome, Edge, Brave et les autres navigateurs Chromium.",
   "Free tools: duty rota, RACI matrix, handover template, onboarding plan and more":"Outils gratuits : planning de permanences, matrice RACI, modèle de passation, plan d'intégration et plus",
@@ -4889,6 +4893,7 @@ const FR: Record<string, string> = {
   "Checklists and plans for small teams: give every step an owner, keep proof when it is done, and see what is late. Free plan, no card.":"Checklists et plans pour petites équipes : un responsable pour chaque étape, la preuve gardée une fois faite et les retards visibles. Offre gratuite, sans carte.",
 };
 const DE: Record<string, string> = {
+  "Promise Tracker":"Versprechen-Tracker", "Promise Tracker: did big companies ship on the date they promised?":"Versprechen-Tracker: Haben große Firmen zum versprochenen Termin geliefert?",
   "MENA Startup Digest":"MENA Startup Digest",
   "Finding the extension useful? A short review in the Microsoft Edge Add-ons store helps other people find it.":"Ist die Erweiterung nützlich? Eine kurze Bewertung bei Microsoft Edge Add-ons hilft anderen, sie zu finden.", "Add to Edge, free":"Zu Edge hinzufügen, kostenlos", "Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers.":"Im Chrome Web Store und bei Microsoft Edge Add-ons verfügbar. Funktioniert in Chrome, Edge, Brave und anderen Chromium-Browsern.",
   "Free tools: duty rota, RACI matrix, handover template, onboarding plan and more":"Kostenlose Tools: Dienstplan, RACI-Matrix, Übergabevorlage, Onboardingplan und mehr",

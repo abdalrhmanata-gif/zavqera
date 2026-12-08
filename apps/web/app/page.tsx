@@ -108,6 +108,7 @@ export default async function HomePage() {
     <section className="landing-explore" aria-labelledby="landing-explore-title">
       <h2 id="landing-explore-title"><LocalizedText en="More ways to start" /></h2>
       <div className="landing-explore-grid">
+        <Link href="/promises"><LocalizedText en="Promise Tracker: did big companies ship on the date they promised?" /> <span aria-hidden="true">→</span></Link>
         <Link href="/checklists"><LocalizedText en="Browse the checklists" /> <span aria-hidden="true">→</span></Link>
         <Link href="/tools"><LocalizedText en="Free tools: duty rota, RACI matrix, handover template, onboarding plan and more" /> <span aria-hidden="true">→</span></Link>
         <Link href={language === "ar" ? "/ar/prompts" : "/prompts"}><LocalizedText en="Free ChatGPT and Claude prompts that come back as a checklist" /> <span aria-hidden="true">→</span></Link>
