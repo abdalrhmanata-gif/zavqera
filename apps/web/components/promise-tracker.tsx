@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PROMISE_LABELS as L, PROMISE_STATUSES, daysLate, daysLeft, promiseCounts, trackedPromises } from "../lib/promises.mjs";
+import { PROMISE_LABELS as L, PROMISE_STATUSES, daysLate, daysLeft, promiseCounts, promiseSummary, sortedPromises, trackedPromises } from "../lib/promises.mjs";
 import type { PromiseStatus, TrackedPromise } from "../lib/promises.mjs";
 
 // The interactive part of /promises: the scoreboard doubles as a filter, and
@@ -29,11 +29,13 @@ function CopyLink({ id }: { id: string }) {
 export function PromiseTracker() {
   const [filter, setFilter] = useState<PromiseStatus | "all">("all");
   const counts = promiseCounts();
-  const shown = filter === "all" ? trackedPromises : trackedPromises.filter((entry) => entry.status === filter);
+  const sorted = sortedPromises();
+  const shown = filter === "all" ? sorted : sorted.filter((entry) => entry.status === filter);
 
   return <>
     <section className="best-section" aria-labelledby="promise-score">
       <h2 id="promise-score">{L.scoreboard}</h2>
+      <p className="promise-summary" suppressHydrationWarning>{L.summary(promiseSummary())}</p>
       <div className="promise-score" role="group" aria-label={L.filterLabel}>
         <button type="button" className="promise-chip" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
           <strong>{trackedPromises.length}</strong><span>{L.filterAll}</span>

@@ -2322,3 +2322,4 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 :root[data-theme="dark"] .promise-chip, :root[data-theme="dark"] .promise-copy { background:transparent; color:inherit; }
 :root[data-theme="dark"] .promise-lesson { background:rgba(11,143,134,.12); }
 @media (max-width: 560px) { .promise-score { grid-template-columns:repeat(2, 1fr); } .promise-facts { grid-template-columns:1fr; } }
+.promise-summary { margin:0 0 14px; font-size:17px; line-height:1.5; max-width:820px; }

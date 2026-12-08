@@ -39,3 +39,11 @@ test("day counts are computed, not typed", () => {
   const counts = promiseCounts();
   assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), trackedPromises.length);
 });
+
+test("the headline numbers add up", async () => {
+  const { promiseSummary, sortedPromises } = await import("../lib/promises.mjs");
+  const s = promiseSummary(trackedPromises, new Date("2026-12-08T12:00:00Z"));
+  assert.equal(s.onTime + s.lateShipped + s.notShipped, s.decided);
+  assert.equal(s.decided + s.open, trackedPromises.length);
+  assert.equal(sortedPromises()[0].status, "open");
+});
