@@ -7,7 +7,7 @@ test("lines lose bullets, numbers and checkboxes", () => {
 });
 
 test("open items become steps for the person taking over", () => {
-  assert.equal(handoverAsPlan({ title: "Handover", to: "Omar", open: "- Call the supplier\nReorder gloves", confirm: "Confirm the handover" }), "Handover\n- Call the supplier (Omar)\n- Reorder gloves (Omar)\n- Confirm the handover (Omar)");
+  assert.equal(handoverAsPlan({ title: "Handover", to: "Omar", open: "- Call the supplier\nReorder gloves", confirm: "Confirm the handover" }), "# Handover\n- Call the supplier (Omar)\n- Reorder gloves (Omar)\n- Confirm the handover (Omar)");
   assert.equal(handoverAsPlan({ open: "x" }), "- x");
 });
 

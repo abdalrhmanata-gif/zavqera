@@ -1,6 +1,7 @@
 // A handover note for a shift or a project: what was done, what is still open,
 // what to watch. Open items become steps the next person owns.
 
+import { planHeading } from "./plan-heading.mjs";
 export const HANDOVER_SECTIONS = Object.freeze({
   shift: Object.freeze(["done", "open", "watch", "contacts"]),
   project: Object.freeze(["status", "open", "decisions", "risks", "access", "contacts"]),
@@ -23,5 +24,5 @@ export function handoverAsPlan({ title = "", to = "", open = "", confirm = "" } 
   const tag = who ? ` (${who})` : "";
   const steps = handoverLines(open).map((line) => `- ${line}${tag}`);
   if (confirm) steps.push(`- ${confirm}${tag}`);
-  return [String(title).trim(), ...steps].filter(Boolean).join("\n");
+  return [planHeading(title), ...steps].filter(Boolean).join("\n");
 }

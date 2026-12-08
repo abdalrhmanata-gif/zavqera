@@ -3,6 +3,7 @@
 // same task every time. Rules only, no AI; dates are plain ISO strings so
 // the page can name them in the reader's language.
 
+import { planHeading } from "./plan-heading.mjs";
 import { cleanStep } from "./pasted-plan.mjs";
 import { addDays } from "./plan-dates.mjs";
 
@@ -51,7 +52,7 @@ export function buildRota({ tasks, people, start, every = "day", periods = 7 }) 
 
 /** The rota as steps for ZAVQERA: one step per task, with this period's person. */
 export function rotaAsPlan(rota, title = "") {
-  return [title, ...rota.rows.map((row) => `- ${row.task}${row.cells[0] ? ` (${row.cells[0]})` : ""}`)].filter(Boolean).join("\n");
+  return [planHeading(title), ...rota.rows.map((row) => `- ${row.task}${row.cells[0] ? ` (${row.cells[0]})` : ""}`)].filter(Boolean).join("\n");
 }
 
 export const ROTA_EXAMPLE = {

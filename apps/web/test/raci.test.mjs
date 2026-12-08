@@ -32,5 +32,5 @@ test("resizing keeps roles for names that stay and drops the rest", () => {
 
 test("the plan for ZAVQERA names the accountable person", () => {
   const grid = resizeGrid(tasks, people, RACI_EXAMPLE.grid);
-  assert.match(raciAsPlan(grid, tasks, people, "RACI"), /^RACI\n- Approve the budget \(Finance\)/);
+  assert.match(raciAsPlan(grid, tasks, people, "RACI"), /^# RACI\n- Approve the budget \(Finance\)/);
 });

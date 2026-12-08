@@ -4,6 +4,7 @@
 // carries the report in the address fragment (after "#"), which browsers
 // never send to a server.
 
+import { planHeading } from "./plan-heading.mjs";
 import { cleanStep } from "./pasted-plan.mjs";
 
 export const REPORT_LIMITS = Object.freeze({ field: 120, note: 600, items: 30, item: 140, proof: 160 });
@@ -89,7 +90,7 @@ export function decodeReport(code) {
 export function reportAsPlan(report) {
   const clean = cleanReport(report);
   const title = [clean.job, clean.client].filter(Boolean).join(" – ");
-  return [title, ...clean.items.map((item) => `- ${item.task}${item.proof ? ` (proof: ${item.proof})` : ""}`)].filter(Boolean).join("\n");
+  return [planHeading(title), ...clean.items.map((item) => `- ${item.task}${item.proof ? ` (proof: ${item.proof})` : ""}`)].filter(Boolean).join("\n");
 }
 
 export const REPORT_EXAMPLE = {

@@ -33,5 +33,5 @@ test("fields are trimmed to their limits and bad dates dropped", () => {
 });
 
 test("the plan for ZAVQERA keeps the proof", () => {
-  assert.equal(reportAsPlan({ job: "Deep clean", client: "Acme", items: [{ task: "Windows", proof: "photo" }] }), "Deep clean – Acme\n- Windows (proof: photo)");
+  assert.equal(reportAsPlan({ job: "Deep clean", client: "Acme", items: [{ task: "Windows", proof: "photo" }] }), "# Deep clean – Acme\n- Windows (proof: photo)");
 });

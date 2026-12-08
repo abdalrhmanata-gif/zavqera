@@ -32,5 +32,5 @@ test("no people gives empty cells, a bad date gives no dates", () => {
   const rota = buildRota({ tasks: ["A"], people: [], start: "soon", periods: 2 });
   assert.deepEqual(rota.rows[0].cells, ["", ""]);
   assert.deepEqual(rota.dates, ["", ""]);
-  assert.equal(rotaAsPlan(buildRota({ tasks: ["A", "B"], people: ["X"], periods: 1 }), "Week"), "Week\n- A (X)\n- B (X)");
+  assert.equal(rotaAsPlan(buildRota({ tasks: ["A", "B"], people: ["X"], periods: 1 }), "Week"), "# Week\n- A (X)\n- B (X)");
 });

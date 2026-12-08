@@ -3,6 +3,7 @@
 // skipped; public holidays differ by country, so the page asks people to move
 // a step by hand when one falls on a holiday instead of guessing them.
 
+import { planHeading } from "./plan-heading.mjs";
 import { addDays } from "./plan-dates.mjs";
 import { foldLine, icsText } from "./plan-dates.mjs";
 
@@ -68,5 +69,5 @@ export function closeCalendarIcs(schedule, { month, now = new Date() } = {}) {
 
 /** The schedule as steps for ZAVQERA's paste flow, the date kept in the text. */
 export function closeAsPlan(schedule, title = "") {
-  return [title, ...schedule.map((item) => `- ${item.step} – ${item.date}`)].filter(Boolean).join("\n");
+  return [planHeading(title), ...schedule.map((item) => `- ${item.step} – ${item.date}`)].filter(Boolean).join("\n");
 }
