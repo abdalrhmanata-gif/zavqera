@@ -108,6 +108,7 @@ export default async function HomePage() {
       <h2 id="landing-explore-title"><LocalizedText en="More ways to start" /></h2>
       <div className="landing-explore-grid">
         <Link href="/checklists"><LocalizedText en="Browse the checklists" /> <span aria-hidden="true">→</span></Link>
+        <Link href="/tools"><LocalizedText en="Free tools: duty rota, RACI matrix, handover template, onboarding plan and more" /> <span aria-hidden="true">→</span></Link>
         <Link href={language === "ar" ? "/ar/prompts" : "/prompts"}><LocalizedText en="Free ChatGPT and Claude prompts that come back as a checklist" /> <span aria-hidden="true">→</span></Link>
         <Link href="/extension"><LocalizedText en="Get the free extension: a checklist button under every ChatGPT, Claude and Gemini answer" /> <span aria-hidden="true">→</span></Link>
         <Link href="/ai"><LocalizedText en="AI assistants" /> <span aria-hidden="true">→</span></Link>
