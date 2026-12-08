@@ -2201,3 +2201,12 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .landing-featured { display:flex; align-items:center; justify-content:center; gap:16px; padding:8px 16px 24px; color:var(--muted, #6b7280); font-size:.8rem; letter-spacing:.06em; text-transform:uppercase; }
 .landing-featured img { height:32px; width:auto; opacity:.75; filter:grayscale(1); transition:opacity .2s, filter .2s; }
 .landing-featured a:hover img { opacity:1; filter:none; }
+
+.meeting-tool label { display:block; font-weight:600; margin-bottom:6px; }
+.meeting-result { margin-top:18px; }
+.meeting-table { width:100%; border-collapse:collapse; font-size:14px; background:var(--white); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+.meeting-table th, .meeting-table td { text-align:start; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+.meeting-table th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted, #6b7280); }
+.meeting-table tr:last-child td { border-bottom:0; }
+.meeting-missing { color:#b45309; font-weight:600; }
+.meeting-result form { display:inline; }
