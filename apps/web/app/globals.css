@@ -2252,3 +2252,6 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 
 .sheet-file { position:relative; overflow:hidden; cursor:pointer; }
 .sheet-file input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+
+.onboarding-phase { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--teal, #0b8f86); }
+.onboarding-phase-start td { border-top:2px solid var(--line); }
