@@ -16,6 +16,7 @@ import { taskTrackerPath } from "../lib/task-tracker.mjs";
 import { checklistPdfPath } from "../lib/checklist-pdf.mjs";
 import { checklistSheetPath } from "../lib/checklist-sheet.mjs";
 import { checklistPinterestUrl } from "../lib/checklist-pins.mjs";
+import { checklistTool } from "../lib/checklist-tools.mjs";
 
 // Every visible word comes from the checklist data: lib/checklists.mjs in
 // English, lib/checklists-ar.mjs in Arabic. A checklist carries its own
@@ -93,6 +94,7 @@ export function ChecklistArticle({ slug }: { slug: string }) {
   const lang = checklistLanguage(checklist);
   const chrome = checklistChrome(lang);
   const url = `${SITE_URL}${checklistPath(slug)}`;
+  const tool = checklistTool(checklist, lang);
   const related = checklist.related
     .map((item) => checklistBySlug(item))
     .filter((item): item is NonNullable<typeof item> => item !== null);
@@ -199,6 +201,19 @@ export function ChecklistArticle({ slug }: { slug: string }) {
           <SaveChecklist slug={slug} compact />
         </aside>
       </div>
+
+      {tool ? (
+        <section className="guide-related checklist-tool" aria-labelledby="free-tool">
+          <h2 id="free-tool">{tool.heading}</h2>
+          <div className="guide-cards">
+            <Link className="guide-card" href={tool.href}>
+              <strong>{tool.name}</strong>
+              <span>{tool.pitch}</span>
+              <span className="checklist-tool-open">{tool.open} <span aria-hidden="true">{chrome.dir === "rtl" ? "←" : "→"}</span></span>
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       {related.length ? (
         <section className="guide-related" aria-labelledby="related">

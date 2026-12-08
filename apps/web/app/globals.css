@@ -2283,3 +2283,5 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 /* A wide result table scrolls inside its card instead of being cut off on a phone. */
 .work-report { overflow-x:auto; }
 .work-report .meeting-table td { overflow-wrap:anywhere; }
+
+.checklist-tool .checklist-tool-open { font-weight:600; color:var(--teal, #0b8f86); }
