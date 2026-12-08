@@ -2285,3 +2285,6 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .work-report .meeting-table td { overflow-wrap:anywhere; }
 
 .checklist-tool .checklist-tool-open { font-weight:600; color:var(--teal, #0b8f86); }
+.landing-featured { flex-wrap:wrap; }
+.landing-featured-name { font-family:Georgia, "Times New Roman", serif; font-size:1.05rem; font-weight:700; letter-spacing:0; text-transform:none; color:inherit; opacity:.8; text-decoration:none; }
+.landing-featured-name:hover { opacity:1; }
