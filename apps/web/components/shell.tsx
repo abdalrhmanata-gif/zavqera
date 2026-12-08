@@ -190,6 +190,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href={guidesHref} prefetch={false}><LocalizedText en="Guides" /></Link>
           <Link href="/checklists" prefetch={false}><LocalizedText en="Checklists" /></Link>
           <Link href="/tools" prefetch={false}><LocalizedText en="Free tools" /></Link>
+          <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
           <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>
           <Link href="/privacy" prefetch={false}><LocalizedText en="Privacy" /></Link>
           <Link href="/terms" prefetch={false}><LocalizedText en="Terms" /></Link>
