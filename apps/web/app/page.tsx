@@ -79,7 +79,7 @@ export default async function HomePage() {
     <section className="landing-featured" aria-label={t("Featured in")}>
       <span><LocalizedText en="Featured in" /></span>
       <a href="https://startupvalley.news/de/zavqera-ki-checklisten/" target="_blank" rel="noopener noreferrer"><img src="/press/startupvalley.png" alt="StartupValley" width={140} height={58} loading="lazy" /></a>
-      <a className="landing-featured-name" href="https://menastartupdigest.com/norways-zavqera-launches-free-arabic-task-tracker-for-small-businesses/" target="_blank" rel="noopener noreferrer">{"MENA Startup Digest"}</a>
+      <a className="landing-featured-name" href="https://menastartupdigest.com/norways-zavqera-launches-free-arabic-task-tracker-for-small-businesses/" target="_blank" rel="noopener noreferrer"><LocalizedText en="MENA Startup Digest" /></a>
     </section>
 
     <section className="landing-capabilities">
