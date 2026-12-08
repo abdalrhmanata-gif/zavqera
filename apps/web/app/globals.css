@@ -2232,3 +2232,11 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
   .work-report, .work-report * { visibility:visible; }
   .work-report { position:absolute; inset:0 auto auto 0; width:100%; border:0; }
 }
+
+.rota-inputs { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px; }
+.rota-inputs label { display:block; font-weight:600; margin-bottom:6px; }
+.goal-starter-paste .rota-inputs textarea { min-height:140px; }
+.work-report-fields select { width:100%; min-height:42px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--white); }
+.rota-scroll { overflow-x:auto; }
+.rota-sheet .meeting-table th[scope="row"] { font-weight:600; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); }
+@media print { .rota-scroll { overflow:visible; } }
