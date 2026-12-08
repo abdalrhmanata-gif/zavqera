@@ -2275,3 +2275,7 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .work-report-actions > form { display:flex; flex:1 1 280px; }
 .work-report-actions > form .button { flex:1; }
 .work-report-actions > .button-quiet { flex:1 1 160px; }
+/* Grid children default to min-width:auto, so a wide textarea or table pushed the form past a phone screen. */
+.work-report-tool > * { min-width:0; }
+.work-report-form textarea, .work-report-form input:not([type="checkbox"]):not([type="radio"]) { max-width:100%; box-sizing:border-box; }
+.work-report-form textarea { width:100%; }
