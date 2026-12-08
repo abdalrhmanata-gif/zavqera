@@ -2249,3 +2249,6 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .raci-cell.raci-I { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
 .raci-ok { color:#0b8f86; font-weight:700; }
 @media print { .raci-cell { border:0; background:none !important; color:#000 !important; } }
+
+.sheet-file { position:relative; overflow:hidden; cursor:pointer; }
+.sheet-file input { position:absolute; inset:0; opacity:0; cursor:pointer; }
