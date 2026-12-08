@@ -1,5 +1,9 @@
 # ZAVQERA browser extension: store listing (Chrome Web Store and Edge Add-ons)
 
+Live:
+- Chrome Web Store (since 1 Dec 2026): https://chromewebstore.google.com/detail/ljhcgepihnadgoihfacefknmcoonencn
+- Microsoft Edge Add-ons (since 8 Dec 2026): https://microsoftedge.microsoft.com/addons/detail/anbapenbophbpeedjlfehhjbedmmfglh
+
 Upload `apps/extension/dist/zavqera-extension-<version>.zip` (built by `apps/extension/build.sh`).
 
 ## Listing
