@@ -2258,3 +2258,9 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 
 .missed-cost-big { font-size:clamp(28px,5vw,44px); margin:0 0 12px; }
 .missed-cost-result ul { margin:0 0 12px; padding-inline-start:18px; line-height:1.7; }
+
+.handover-kind { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.handover-section { display:block; margin-top:12px; }
+.handover-section > span { display:block; font-weight:600; margin-bottom:6px; }
+.handover-section textarea { width:100%; }
+.work-report .handover-sign { margin-top:20px; white-space:pre-wrap; }
