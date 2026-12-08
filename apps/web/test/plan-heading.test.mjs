@@ -29,3 +29,8 @@ test("every free tool's title survives the paste flow", () => {
   const report = reportAsPlan({ job: "Boiler service", client: "Acme", items: [{ task: "Bleed the radiators" }, { task: "Check the pressure" }] });
   assert.equal(parsePastedPlan(report)?.title, "Boiler service – Acme");
 });
+
+test("a step that starts with a number word keeps it", () => {
+  const plan = parsePastedPlan("- 30-day check-in with the manager\n- 60-day review against the goals\n1- Call the bank\n2. Send the invoice");
+  assert.deepEqual(plan.steps.map((s) => s.text ?? s), ["30-day check-in with the manager", "60-day review against the goals", "Call the bank", "Send the invoice"]);
+});

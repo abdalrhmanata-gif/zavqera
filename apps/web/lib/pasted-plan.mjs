@@ -24,7 +24,7 @@ const DIGITS = "0-9٠-٩۰-۹";
 const STEP_WORDS = "step|schritt|étape|etape|paso|steg|الخطوة|خطوة";
 const TIME_WORDS = "phase|stage|day|week|month|tag|woche|monat|semaine|jour|mois|día|dia|semana|mes|fase|dag|uke|måned|المرحلة|مرحلة|اليوم|يوم|الأسبوع|أسبوع|الشهر|شهر";
 const BULLET = /^([-*+•·▪▫◦‣⁃–—»►▶✓✔☐☑✅⬜🔲]|\[[ xX✓]?\])\s+/u;
-const NUMBERED = new RegExp(`^(\\(?[${DIGITS}]{1,3}[.)\\-:،]|\\(?[a-zA-Z][.)]|[①-⑳]|(?:${STEP_WORDS})\\s*[${DIGITS}]{1,3}\\s*[:.)\\-–—]?)\\s*`, "iu");
+const NUMBERED = new RegExp(`^(\\(?[${DIGITS}]{1,3}(?:[.):،]|-(?=\\s))|\\(?[a-zA-Z][.)]|[①-⑳]|(?:${STEP_WORDS})\\s*[${DIGITS}]{1,3}\\s*[:.)\\-–—]?)\\s*`, "iu");
 const TIMED = new RegExp(`^(?:${TIME_WORDS})\\s*[${DIGITS}]{1,3}\\b`, "iu");
 const HEADING = /^#{1,6}\s+/;
 const CHATTER = /^(sure|certainly|absolutely|of course|great|here('s| is| are)|below is|i hope|hope this|let me know|if you('d| would)? like|would you like|feel free|good luck|note:|tip:|بالتأكيد|بالطبع|إليك|اليك|هذه خطة|أتمنى|اتمنى|هل تريد|هل ترغب|إذا أردت|اذا أردت|بالتوفيق|claro|aquí|aqui|espero|por supuesto|bien sûr|voici|j'espère|n'hésitez|gerne|hier ist|ich hoffe|viel erfolg|selvfølgelig|her er|håper|lykke til)(?=[\s!,.:،؛]|$)/iu;
