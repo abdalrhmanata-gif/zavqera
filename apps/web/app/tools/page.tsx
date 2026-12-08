@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LocalizedText } from "../../components/localized-text";
+import { getTranslate } from "../../lib/i18n-server";
+
+// The hub of ZAVQERA's free tools: each works without an account and without AI.
+const TOOLS = [
+  { href: "/sop-generator", name: "SOP generator", text: "Paste how a job is done and get a clear step-by-step procedure." },
+  { href: "/meeting-notes-to-action-items", name: "Meeting notes to action items", text: "Paste meeting notes and get each action with its owner and due date." },
+  { href: "/work-completion-report", name: "Work completion report", text: "List what was done, with proof, and share or print a clean report." },
+  { href: "/duty-rota-generator", name: "Duty rota generator", text: "Tasks and people in, a fair rotating rota out." },
+  { href: "/raci-matrix-generator", name: "RACI matrix generator", text: "Set who is responsible and accountable, and spot gaps at once." },
+  { href: "/month-end-close-calendar", name: "Month-end close calendar", text: "Every close step dated by working day, ready for your calendar." },
+  { href: "/excel-to-checklist", name: "Excel to checklist", text: "Paste rows from a spreadsheet and get a checklist with owners and dates." },
+  { href: "/30-60-90-onboarding-plan", name: "30-60-90 day onboarding plan", text: "A start date in, a dated onboarding plan with owners out." },
+  { href: "/cost-of-missed-tasks-calculator", name: "Cost of missed tasks calculator", text: "See what forgotten and late work costs per year, from your own numbers." },
+  { href: "/handover-template", name: "Handover template", text: "A guided shift or project handover, with open items carried forward." },
+  { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
+] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslate();
+  const title = t("Free tools for checklists, handovers and team work · Zavqera");
+  const description = t("Free tools that work without an account: SOP generator, meeting action items, duty rota, RACI matrix, onboarding plan, handover template, month-end close calendar and more.");
+  return { title, description, alternates: { canonical: "/tools" }, openGraph: { title, description, type: "website" } };
+}
+
+export default async function ToolsPage() {
+  await getTranslate();
+  return <div className="container extension-page">
+    <section className="try-hero extension-hero work-report-hero">
+      <p className="eyebrow"><LocalizedText en="Free tools" /></p>
+      <h1><LocalizedText en="Free tools that get work done, not just listed." /></h1>
+      <p className="landing-lede"><LocalizedText en="Each tool works in your browser, without an account. When you want the steps ticked off with proof, open the result in ZAVQERA." /></p>
+    </section>
+    <section className="tools-grid">
+      {TOOLS.map((tool) => <Link key={tool.href} className="card tools-card" href={tool.href}>
+        <h2><LocalizedText en={tool.name} /></h2>
+        <p><LocalizedText en={tool.text} /></p>
+        <span className="tools-open"><LocalizedText en="Open" /> <span aria-hidden="true">→</span></span>
+      </Link>)}
+    </section>
+  </div>;
+}
