@@ -2280,3 +2280,6 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .work-report-form textarea, .work-report-form input:not([type="checkbox"]):not([type="radio"]) { max-width:100%; box-sizing:border-box; }
 .work-report-form textarea { width:100%; }
 .rota-inputs > *, .work-report-fields > * { min-width:0; }
+/* A wide result table scrolls inside its card instead of being cut off on a phone. */
+.work-report { overflow-x:auto; }
+.work-report .meeting-table td { overflow-wrap:anywhere; }
