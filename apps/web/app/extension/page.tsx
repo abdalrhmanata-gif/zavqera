@@ -26,8 +26,9 @@ export default async function ExtensionPage() {
         {CHROME_STORE_URL
           ? <a className="button" href={CHROME_STORE_URL} rel="noopener"><LocalizedText en="Add to Chrome, free" /> <span aria-hidden="true">→</span></a>
           : <span className="extension-pending"><LocalizedText en="In review at the Chrome Web Store. Until it is live, paste a plan below: it does the same." /></span>}
-        {EDGE_STORE_URL && <a className="button button-quiet" href={EDGE_STORE_URL} rel="noopener"><LocalizedText en="Add to Edge" /></a>}
+        {EDGE_STORE_URL && <a className="button button-quiet" href={EDGE_STORE_URL} rel="noopener"><LocalizedText en="Add to Edge, free" /> <span aria-hidden="true">→</span></a>}
       </div>
+      <p className="goal-starter-note"><LocalizedText en="Listed in the Chrome Web Store and Microsoft Edge Add-ons. Works in Chrome, Edge, Brave and other Chromium browsers." /></p>
     </section>
 
     <section className="extension-demo" aria-label={t("How the button looks under an answer")}>

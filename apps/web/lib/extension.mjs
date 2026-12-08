@@ -2,10 +2,26 @@
 // store that has not listed it yet, and the pages say so.
 // Chrome: approved and live since 1 Dec 2026 (item ljhcgepihnadgoihfacefknmcoonencn).
 export const CHROME_STORE_URL = "https://chromewebstore.google.com/detail/ljhcgepihnadgoihfacefknmcoonencn";
-export const EDGE_STORE_URL = null;
+// Edge: approved and live since 8 Dec 2026 (product anbapenbophbpeedjlfehhjbedmmfglh).
+export const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail/anbapenbophbpeedjlfehhjbedmmfglh";
 
 // Where the store shows its reviews, for the one-time "a review helps" note.
 export const CHROME_REVIEWS_URL = `${CHROME_STORE_URL}/reviews`;
+
+/** Microsoft Edge (not Opera or Samsung, which also say "Chrome"). */
+export function isEdge(userAgent = "") {
+  return /Edg\//.test(userAgent);
+}
+
+/**
+ * The store to send this browser to: Edge users get the Edge Add-ons page
+ * (installing from their own store needs no extra "allow other stores" step),
+ * everyone else the Chrome Web Store. Reviews live on the same pages.
+ */
+export function extensionStore(userAgent = "") {
+  if (EDGE_STORE_URL && isEdge(userAgent)) return { browser: "edge", url: EDGE_STORE_URL, reviewsUrl: EDGE_STORE_URL };
+  return { browser: "chrome", url: CHROME_STORE_URL, reviewsUrl: CHROME_REVIEWS_URL };
+}
 
 // Browser storage keys used by the install note. Nothing leaves the browser.
 export const EXTENSION_KEYS = {
