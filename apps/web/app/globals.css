@@ -2240,3 +2240,12 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .rota-scroll { overflow-x:auto; }
 .rota-sheet .meeting-table th[scope="row"] { font-weight:600; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); }
 @media print { .rota-scroll { overflow:visible; } }
+
+.raci-table td { text-align:center; }
+.raci-cell { width:38px; height:34px; border:1px solid var(--line); border-radius:8px; background:var(--white); font:inherit; font-weight:700; cursor:pointer; color:var(--muted, #6b7280); }
+.raci-cell.raci-R { background:#e0f2f1; color:#0b6b64; border-color:#9fd8d3; }
+.raci-cell.raci-A { background:#0b8f86; color:#fff; border-color:#0b8f86; }
+.raci-cell.raci-C { background:#fff7e6; color:#92400e; border-color:#f3d08a; }
+.raci-cell.raci-I { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
+.raci-ok { color:#0b8f86; font-weight:700; }
+@media print { .raci-cell { border:0; background:none !important; color:#000 !important; } }
