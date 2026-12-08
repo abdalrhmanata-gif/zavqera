@@ -70,7 +70,7 @@ export function MeetingActionsTool() {
         <div className="goal-starter-paste-row">
           <form action={previewPastedPlan}>
             <input type="hidden" name="lang" value={language} />
-            <input type="hidden" name="pasted" value={actionItemsAsPlan(result.items)} />
+            <input type="hidden" name="pasted" value={actionItemsAsPlan(result.items, t("Meeting action items"))} />
             <button className="button" type="submit"><LocalizedText en="Track them in ZAVQERA" /> <span aria-hidden="true">→</span></button>
           </form>
           <button className="button button-quiet" type="button" onClick={copy}>{copied ? <LocalizedText en="Copied" /> : <LocalizedText en="Copy as text" />}</button>

@@ -8,6 +8,7 @@
 // person wrote them, never guessed.
 
 import { cleanStep } from "./pasted-plan.mjs";
+import { planHeading } from "./plan-heading.mjs";
 
 export const MEETING_MAX_LENGTH = 8000;
 export const MEETING_MAX_ITEMS = 40;
@@ -125,8 +126,8 @@ export function actionItemsText(items) {
 }
 
 /** The items as steps for ZAVQERA's paste flow, owner and date kept in the text. */
-export function actionItemsAsPlan(items) {
-  return items.map((item) => `- ${[item.task, item.owner && `(${item.owner})`, item.due && `– ${item.due}`].filter(Boolean).join(" ")}`).join("\n");
+export function actionItemsAsPlan(items, title = "") {
+  return [planHeading(title), ...items.map((item) => `- ${[item.task, item.owner && `(${item.owner})`, item.due && `– ${item.due}`].filter(Boolean).join(" ")}`)].filter(Boolean).join("\n");
 }
 
 export const MEETING_EXAMPLE = `Weekly ops meeting – 8 Dec

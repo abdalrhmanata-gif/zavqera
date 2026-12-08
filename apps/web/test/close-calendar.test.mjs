@@ -29,5 +29,5 @@ test("the calendar file is valid iCalendar with one event per step", () => {
   assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
   assert.ok(ics.includes(String.raw`SUMMARY:Bank\, cards\; loans (BD1)`));
   assert.match(ics, /DTSTART;VALUE=DATE:20261201\r\nDTEND;VALUE=DATE:20261202/);
-  assert.equal(closeAsPlan(schedule, "Close"), "Close\n- Bank, cards; loans – 2026-12-01\n- Lock – 2026-12-02");
+  assert.equal(closeAsPlan(schedule, "Close"), "# Close\n- Bank, cards; loans – 2026-12-01\n- Lock – 2026-12-02");
 });

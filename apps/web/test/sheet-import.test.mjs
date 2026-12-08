@@ -24,5 +24,5 @@ test("no header: first column is the task, a number column is skipped", () => {
 });
 
 test("the plan for ZAVQERA keeps owner, date and proof", () => {
-  assert.equal(importAsPlan([{ task: "Call", owner: "Sara", due: "Fri", proof: "note" }, { task: "Send", owner: "", due: "", proof: "" }], "List"), "List\n- Call (Sara) – Fri [proof: note]\n- Send");
+  assert.equal(importAsPlan([{ task: "Call", owner: "Sara", due: "Fri", proof: "note" }, { task: "Send", owner: "", due: "", proof: "" }], "List"), "# List\n- Call (Sara) – Fri [proof: note]\n- Send");
 });

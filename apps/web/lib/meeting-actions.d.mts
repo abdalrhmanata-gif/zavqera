@@ -5,4 +5,4 @@ export type ActionItem = { task: string; owner: string; due: string };
 export declare function parseActionLine(raw: string, options?: { underActions?: boolean }): ActionItem | null;
 export declare function parseMeetingNotes(value: unknown): { items: ActionItem[]; skipped: number };
 export declare function actionItemsText(items: readonly ActionItem[]): string;
-export declare function actionItemsAsPlan(items: readonly ActionItem[]): string;
+export declare function actionItemsAsPlan(items: readonly ActionItem[], title?: string): string;

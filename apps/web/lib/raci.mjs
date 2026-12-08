@@ -2,6 +2,7 @@
 // (owns the result, exactly one), Consulted and Informed. The rules that make
 // a RACI useful are checked here so the page can point at the gaps.
 
+import { planHeading } from "./plan-heading.mjs";
 export const RACI_ROLES = Object.freeze(["", "R", "A", "C", "I"]);
 
 /** The next role when a cell is pressed: blank → R → A → C → I → blank. */
@@ -49,7 +50,7 @@ export function accountableFor(grid, task, people) {
 
 /** The matrix as steps for ZAVQERA: one step per task, owned by its A. */
 export function raciAsPlan(grid, tasks, people, title = "") {
-  return [title, ...tasks.map((task) => {
+  return [planHeading(title), ...tasks.map((task) => {
     const owner = accountableFor(grid, task, people);
     return `- ${task}${owner ? ` (${owner})` : ""}`;
   })].filter(Boolean).join("\n");

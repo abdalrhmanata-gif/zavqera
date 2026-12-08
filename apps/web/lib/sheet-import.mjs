@@ -3,6 +3,7 @@
 // row is recognised in six languages; without one, the first column is the
 // task. Rules only: nothing is guessed that is not in a cell.
 
+import { planHeading } from "./plan-heading.mjs";
 export const IMPORT_LIMITS = Object.freeze({ chars: 60000, rows: 60, cell: 160 });
 
 const COLUMNS = {
@@ -76,7 +77,7 @@ export function importRows(value) {
 
 /** Steps for ZAVQERA's paste flow, owner, date and proof kept in the text. */
 export function importAsPlan(steps, title = "") {
-  return [title, ...steps.map((step) => `- ${[step.task, step.owner && `(${step.owner})`, step.due && `– ${step.due}`, step.proof && `[proof: ${step.proof}]`].filter(Boolean).join(" ")}`)].filter(Boolean).join("\n");
+  return [planHeading(title), ...steps.map((step) => `- ${[step.task, step.owner && `(${step.owner})`, step.due && `– ${step.due}`, step.proof && `[proof: ${step.proof}]`].filter(Boolean).join(" ")}`)].filter(Boolean).join("\n");
 }
 
 export const IMPORT_EXAMPLE = "Task\tOwner\tDue\tProof\nSend the welcome email\tSara\t2026-12-10\tLink to the sent email\nSet up the laptop\tOmar\t2026-12-11\tAsset number\nAdd to payroll\tLena\t2026-12-12\tPayroll confirmation\nBook the first-week check-in\tSara\t2026-12-15\tCalendar invite";
