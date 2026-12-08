@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PROMISE_STATUSES, daysLate, daysLeft, promiseCounts, trackedPromises } from "../lib/promises.mjs";
+
+// The Promise Tracker names real companies. A wrong date costs more trust
+// than the page earns, so every entry must carry its evidence.
+
+test("every promise has a date, a known status and two https sources", () => {
+  const ids = new Set();
+  for (const entry of trackedPromises) {
+    assert.ok(!ids.has(entry.id), `duplicate ${entry.id}`);
+    ids.add(entry.id);
+    assert.match(entry.due, /^\d{4}-\d{2}-\d{2}$/, entry.id);
+    assert.ok(PROMISE_STATUSES.includes(entry.status), entry.id);
+    assert.ok(entry.sources.length >= 2, `${entry.id} needs two sources`);
+    for (const [label, href] of entry.sources) {
+      assert.ok(label.length > 3, entry.id);
+      assert.equal(new URL(href).protocol, "https:", `${entry.id}: ${href}`);
+      assert.doesNotMatch(href, /wikipedia\.org/, `${entry.id}: Wikipedia is not a source here`);
+    }
+  }
+});
+
+test("delivered and cancelled promises carry the date it happened", () => {
+  for (const entry of trackedPromises) {
+    if (["on_time", "late_delivered", "cancelled"].includes(entry.status)) assert.match(entry.outcomeDate ?? "", /^\d{4}-\d{2}-\d{2}$/, entry.id);
+    if (entry.status === "on_time") assert.ok(entry.outcomeDate <= entry.due, `${entry.id} is not on time`);
+    if (entry.status === "late_delivered") assert.ok(entry.outcomeDate > entry.due, `${entry.id} is not late`);
+  }
+});
+
+test("day counts are computed, not typed", () => {
+  const today = new Date("2026-12-08T12:00:00Z");
+  const gta = trackedPromises.find((entry) => entry.id === "gta-6");
+  assert.equal(daysLate(gta, today), 323);
+  const open = trackedPromises.find((entry) => entry.status === "open");
+  assert.equal(daysLate(open, today), 0);
+  assert.ok(daysLeft(open, today) > 0);
+  const counts = promiseCounts();
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), trackedPromises.length);
+});
