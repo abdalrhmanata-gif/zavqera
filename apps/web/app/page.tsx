@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedText } from "../components/localized-text";
 import { getLanguage, getTranslate } from "../lib/i18n-server";
@@ -5,6 +6,10 @@ import { guidePath } from "../lib/guides";
 import { readSignedIn } from "../components/shell";
 import { GoalStarter } from "../components/goal-starter";
 import { homeStructuredData, jsonLdScript } from "../lib/site-schema.mjs";
+
+// The home page had no canonical link while every other public page has one;
+// Google then picked its own canonical for zavqera.com and its variants.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // The home page says what ZAVQERA is for in one look: an assistant can write
 // the plan, ZAVQERA makes sure it gets done, with an owner, a due date and
