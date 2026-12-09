@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PromiseTracker } from "../../components/promise-tracker";
 import { SITE_URL } from "../../lib/guides";
 import { PROMISES_CHECKED, PROMISE_LABELS as L, trackedPromises } from "../../lib/promises.mjs";
+import { ELON_LABELS } from "../../lib/elon-time.mjs";
 
 // The Promise Tracker: dated public promises and what happened to them.
 // English on purpose, like the US data reports; every word is in lib/promises.mjs.
@@ -34,6 +35,7 @@ export default function PromisesPage() {
       {L.lead.map((line) => <p className="guide-lead" key={line}>{line}</p>)}
       <p className="best-disclosure">{L.method}</p>
       <p className="guide-meta">{L.checked} <time dateTime={PROMISES_CHECKED}>{PROMISES_CHECKED}</time></p>
+      <p><Link href="/promises/elon-time">{ELON_LABELS.trackerLink}</Link></p>
     </header>
 
     <PromiseTracker />

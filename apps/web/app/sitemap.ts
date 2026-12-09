@@ -14,7 +14,7 @@ import { STORIES_CHECKED, STORY_ROUTES } from "../lib/data-stories.mjs";
 // machinery; shared Mission links are unlisted on purpose and stay out.
 // Each guide is listed once per language, with its hreflang alternates.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fixed = ["", "/try", "/extension", "/founding-teams", "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator", "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template", "/tools", "/promises", "/deadlines", "/pricing", "/templates", "/ai", "/privacy", "/terms"].map((path) => ({ url: `${SITE_URL}${path}` }));
+  const fixed = ["", "/try", "/extension", "/founding-teams", "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator", "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template", "/tools", "/promises", "/promises/elon-time", "/deadlines", "/pricing", "/templates", "/ai", "/privacy", "/terms"].map((path) => ({ url: `${SITE_URL}${path}` }));
   const indexes = GUIDE_LANGUAGES.map((lang) => ({
     url: `${SITE_URL}${guidePath(lang)}`,
     alternates: { languages: guideAlternates() },

@@ -2342,3 +2342,10 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .deadline-result-score strong { font-size:34px; color:var(--teal); margin-inline-end:6px; }
 .deadline-badge-code { white-space:pre-wrap; word-break:break-all; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--paper); font-size:13px; }
 .deadline-badge-preview { display:block; margin:4px 0 10px; }
+
+/* Elon Time (/promises/elon-time) */
+.elon-table th[scope="row"] { min-width:200px; }
+.elon-table td { min-width:140px; vertical-align:top; }
+.elon-table td:last-child { min-width:280px; }
+.elon-table .elon-x { min-width:110px; white-space:nowrap; }
+.elon-table .elon-x strong { font-size:22px; color:var(--orange); }
