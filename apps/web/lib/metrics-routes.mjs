@@ -85,6 +85,8 @@ export const COUNTED_ROUTES = [
   "/compare/zavqera-vs-chatgpt-claude-gemini",
   ...DATA_ROUTES,
   ...STORY_ROUTES,
+  "/promises",
+  "/deadlines",
   "/privacy",
   "/terms",
   "/auth/sign-in",
