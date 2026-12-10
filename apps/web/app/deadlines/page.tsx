@@ -45,6 +45,7 @@ export default function DeadlinesPage() {
     {
       "@context": "https://schema.org",
       "@type": "Dataset",
+      license: "https://creativecommons.org/licenses/by/4.0/",
       name: L.eyebrow,
       description: L.metaDescription,
       url,

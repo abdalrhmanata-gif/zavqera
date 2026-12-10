@@ -20,6 +20,7 @@ export default function PromisesPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Dataset",
+      license: "https://creativecommons.org/licenses/by/4.0/",
     name: L.metaTitle,
     description: L.metaDescription,
     url: `${SITE_URL}/promises`,
