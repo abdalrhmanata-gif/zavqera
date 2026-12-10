@@ -80,6 +80,12 @@ export default function DeadlinesPage() {
     <DeadlineChecker />
 
     <section className="best-section">
+      <h2>{L.action.title}</h2>
+      <p>{L.action.text}</p>
+      <a className="button button-quiet" href={L.action.href} rel="noopener">{L.action.button}</a>
+    </section>
+
+    <section className="best-section">
       <h2>{L.weekdayTitle}</h2>
       <p>{L.weekdayText}</p>
       <Bars rows={S.byWeekday.map(([day, , share]) => [day, share])} />

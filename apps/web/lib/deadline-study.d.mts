@@ -27,6 +27,7 @@ export declare const DEADLINE_LABELS: {
     none: (repo: string) => string; scoreText: (decided: number) => string; compare: (pct: number, study: number) => string;
     badgeTitle: string; badgeText: string; copy: string; copied: string;
   };
+  action: { title: string; text: string; href: string; button: string };
   status: Record<Status, string>;
   methodTitle: string; method: string[]; related: string;
   dataTitle: string; data: string; dataButton: string;

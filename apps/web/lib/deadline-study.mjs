@@ -109,6 +109,12 @@ export const DEADLINE_LABELS = {
     copy: "Copy badge Markdown",
     copied: "Copied",
   },
+  action: {
+    title: "Get warned before the next one slips",
+    text: "Milestone Deadline Check is a free, open-source GitHub Action that runs these same rules in your workflow: it flags overdue and due-soon milestones, scores your track record against the study, and writes it to the job summary. No dependencies, and nothing leaves GitHub.",
+    href: "https://github.com/abdalrhmanata-gif/milestone-deadline-check",
+    button: "Get the GitHub Action",
+  },
   status: { on_time: "Closed on time", late: "Closed late", open_with_work: "Still open with work left", done_not_closed: "Work done, never closed" },
   methodTitle: "Method and limits",
   method: [
