@@ -125,7 +125,7 @@ export const DEADLINE_LABELS = {
   data: `Every milestone in the study, one row each: repository, milestone number, due date, closed date, state, open and closed issues, and our status (CSV, ${n(S.milestones)} rows). Open a milestone at github.com/<repository>/milestone/<number>.`,
   dataButton: "Download the CSV",
   reuseTitle: "Use these numbers",
-  reuse: "You may quote the numbers on this page freely, including in articles, with a link to this page as the source. Found a mistake? Write to hello@zavqera.com and we correct it within 24 hours.",
+  reuse: "The numbers and the CSV are published under CC BY 4.0: quote and reuse them freely, including in articles, with a link to this page as the source. Found a mistake? Write to hello@zavqera.com and we correct it within 24 hours.",
   faqTitle: "Questions and answers",
   faq: [
     { q: "What share of software deadlines are met?", a: `In ${n(S.milestones)} public GitHub milestones with a due date, ${S.overall.onTimePct}% were closed by the end of their due day. ${Math.round(S.issues.onTimePct)}% of the individual tasks in them were done on time.` },
