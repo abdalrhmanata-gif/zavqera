@@ -2390,3 +2390,13 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .landing-season-copy p { margin:0; color:var(--muted, #6b7280); }
 .landing-season-go { margin-inline-start:auto; white-space:nowrap; }
 @media (max-width:640px) { .landing-season-card { flex-wrap:wrap; } .landing-season-mini { width:100px; } .landing-season-go { margin-inline-start:0; } }
+
+/* 2027 Receipts */
+.receipts-grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); align-items:start; margin:8px 0 28px; }
+.company-receipt { max-width:none; margin:0; scroll-margin-top:84px; }
+.company-receipt-items { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+.company-receipt-items li { display:grid; gap:3px; font-size:14px; }
+.company-receipt-items small { color:#6b7280; font-size:12px; line-height:1.4; }
+.company-receipt-items a, .company-receipt .resolution-receipt-foot a { color:#0b4f4b; }
+.company-receipt-due { font-weight:700; }
+.company-receipt:target { outline:3px solid #f59e0b; outline-offset:4px; }
