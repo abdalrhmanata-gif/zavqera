@@ -59,10 +59,39 @@ const RAW = [
   ["dotnet/roslyn", 11, 0, 10, 1, 0, 26],
   ["microsoft/terminal", 8, 0, 8, 0, 0, 69],
   ["elastic/kibana", 17, 0, 1, 7, 9, 123],
+  ["aquasecurity/trivy", 52, 10, 42, 0, 0, 3],
+  ["mrdoob/three.js", 39, 5, 34, 0, 0, 0],
+  ["letsencrypt/boulder", 157, 126, 31, 0, 0, 6],
+  ["libsdl-org/SDL", 28, 9, 19, 0, 0, 1],
+  ["go-gitea/gitea", 50, 14, 36, 0, 0, 9],
+  ["scala/scala3", 20, 0, 19, 0, 1, 57],
+  ["crossplane/crossplane", 16, 4, 12, 0, 0, 12],
+  ["gitkraken/vscode-gitlens", 47, 8, 39, 0, 0, 2],
+  ["jhipster/generator-jhipster", 27, 3, 24, 0, 0, 15],
+  ["internetarchive/openlibrary", 47, 7, 40, 0, 0, 8],
+  ["koreader/koreader", 21, 2, 19, 0, 0, 4],
+  ["kyverno/kyverno", 36, 8, 28, 0, 0, 6],
+  ["nginx/nginx-gateway-fabric", 18, 14, 4, 0, 0, 0],
+  ["medplum/medplum", 52, 5, 47, 0, 0, 1],
+  ["micrometer-metrics/micrometer", 139, 100, 39, 0, 0, 0],
+  ["checkstyle/checkstyle", 74, 65, 9, 0, 0, 2],
+  ["pgadmin-org/pgadmin4", 47, 29, 18, 0, 0, 0],
+  ["WordPress/gutenberg", 101, 1, 80, 1, 19, 84],
+  ["denoland/deno", 17, 4, 13, 0, 0, 12],
+  ["angular/angular", 12, 0, 10, 0, 2, 31],
+  ["apache/airflow", 35, 20, 15, 0, 0, 2],
+  ["mattermost/mattermost", 34, 33, 1, 0, 0, 2],
+  ["Esri/calcite-design-system", 72, 22, 50, 0, 0, 0],
+  ["keymanapp/keyman", 103, 21, 82, 0, 0, 0],
+  ["microsoft/fluentui", 38, 0, 12, 15, 11, 213],
+  ["grafana/k6", 31, 19, 12, 0, 0, 0],
+  ["cilium/cilium", 10, 0, 6, 1, 3, 44],
+  ["istio/istio", 12, 0, 0, 5, 7, null],
+  ["openssl/openssl", 13, 0, 13, 0, 0, 25],
 ];
 
 // Projects we looked at that set no due dates (or too few) since 2023.
-export const LEADERBOARD_UNRANKED = ["facebook/react", "kubernetes/kubernetes", "microsoft/TypeScript", "golang/go", "flutter/flutter", "dotnet/runtime", "dotnet/efcore", "godotengine/godot", "microsoft/PowerToys", "hashicorp/terraform"];
+export const LEADERBOARD_UNRANKED = ["facebook/react", "kubernetes/kubernetes", "microsoft/TypeScript", "golang/go", "flutter/flutter", "dotnet/runtime", "dotnet/efcore", "godotengine/godot", "microsoft/PowerToys", "hashicorp/terraform", "rust-lang/rust", "nodejs/node", "vercel/next.js", "electron/electron", "pytorch/pytorch", "prometheus/prometheus", "apache/kafka", "microsoft/playwright", "mastodon/mastodon", "zed-industries/zed", "JetBrains/kotlin", "jenkinsci/jenkins", "hashicorp/vault", "woocommerce/woocommerce"];
 
 const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : 0);
 
