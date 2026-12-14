@@ -269,6 +269,8 @@ export const RESOLUTION_LABELS = {
     anonymous: "Someone with a plan",
     footer: "No refunds. No excuses. zavqera.com/resolutions",
   },
+  seeReceipt: "See my receipt",
+  emptyReceipt: "Type your resolution to print your receipt.",
   planTitle: "Your 12 check-ins",
   planColumns: ["By", "Do this", "Proof to keep"],
   share: "Copy my receipt link",

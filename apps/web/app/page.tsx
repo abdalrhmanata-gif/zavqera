@@ -81,6 +81,19 @@ export default async function HomePage() {
       </div>
     </section>
 
+    {/* Resolution season: the one free tool every visitor can use for themselves. */}
+    <section className="landing-season" aria-label={t("Resolution Receipts")}>
+      <Link className="landing-season-card" href="/resolutions">
+        <span className="landing-season-mini" aria-hidden="true"><strong>2027</strong><i />✓ ✓ ✓ · · ·<br />· · · · · ·<br />0 / 12<i /></span>
+        <span className="landing-season-copy">
+          <span className="eyebrow"><LocalizedText en="New Year 2027" /></span>
+          <h2><LocalizedText en="Turn your resolution into a receipt" /></h2>
+          <p><LocalizedText en="Type your 2027 goal and get 12 monthly check-ins with proof, plus a receipt to share. Free, no account." /></p>
+        </span>
+        <span className="button landing-season-go"><LocalizedText en="Make my receipt" /> <span aria-hidden="true">→</span></span>
+      </Link>
+    </section>
+
     <section className="landing-featured" aria-label={t("Featured in")}>
       <span><LocalizedText en="Featured in" /></span>
       <a href="https://startupvalley.news/de/zavqera-ki-checklisten/" target="_blank" rel="noopener noreferrer"><img src="/press/startupvalley.png" alt="StartupValley" width={140} height={58} loading="lazy" /></a>
@@ -113,6 +126,7 @@ export default async function HomePage() {
     <section className="landing-explore" aria-labelledby="landing-explore-title">
       <h2 id="landing-explore-title"><LocalizedText en="More ways to start" /></h2>
       <div className="landing-explore-grid">
+        <Link href="/resolutions"><LocalizedText en="Resolution Receipts: turn your 2027 resolution into 12 monthly check-ins with proof" /> <span aria-hidden="true">→</span></Link>
         <Link href="/deadlines"><LocalizedText en="Deadline Study: only 1 in 6 software deadlines is met. Check your repository" /> <span aria-hidden="true">→</span></Link>
         <Link href="/promises"><LocalizedText en="Promise Tracker: did big companies ship on the date they promised?" /> <span aria-hidden="true">→</span></Link>
         <Link href="/checklists"><LocalizedText en="Browse the checklists" /> <span aria-hidden="true">→</span></Link>

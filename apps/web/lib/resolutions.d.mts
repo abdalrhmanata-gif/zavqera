@@ -16,6 +16,7 @@ export declare const RESOLUTION_LABELS: {
   metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string;
   goalLabel: string; kindLabel: string; nameLabel: string; privacy: string;
   receipt: { header: string; no: string; item: string; due: string; dueValue: (year: number) => string; payments: string; paymentsValue: string; paid: string; paidValue: string; signed: string; anonymous: string; footer: string };
+  seeReceipt: string; emptyReceipt: string;
   planTitle: string; planColumns: string[];
   share: string; copied: string; shareText: (goal: string, year: number) => string; shareX: string; shareLinkedIn: string;
   calendar: string; track: string; print: string;

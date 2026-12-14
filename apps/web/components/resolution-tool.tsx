@@ -38,6 +38,7 @@ export function ResolutionTool({ initial }: { initial?: { goal: string; kind: st
   }
 
   return <div className="resolution-tool">
+    <div className="resolution-layout">
     <div className="card resolution-form">
       <label><span>{L.goalLabel}</span><input value={goal} onChange={(event) => { setGoal(event.target.value); setCopied(false); }} maxLength={GOAL_MAX} placeholder={example} /></label>
       <fieldset className="resolution-kinds">
@@ -48,18 +49,22 @@ export function ResolutionTool({ initial }: { initial?: { goal: string; kind: st
       </fieldset>
       <label><span>{L.nameLabel}</span><input value={name} onChange={(event) => setName(event.target.value)} maxLength={NAME_MAX} autoComplete="given-name" /></label>
       <p className="goal-starter-note">{L.privacy}</p>
+      {receipt.goal && <a className="button resolution-jump" href="#resolution-receipt">{L.seeReceipt} <span aria-hidden="true">↓</span></a>}
     </div>
 
-    {receipt.goal && <div className="resolution-result">
-      <ResolutionReceipt receipt={receipt} />
-      <div className="resolution-actions">
+    <div className="resolution-side" id="resolution-receipt">
+      {receipt.goal ? <ResolutionReceipt receipt={receipt} /> : <div className="resolution-receipt resolution-receipt-empty" aria-hidden="true"><p className="resolution-receipt-head">{L.receipt.header}</p><hr /><p className="resolution-receipt-foot">{L.emptyReceipt}</p></div>}
+      {receipt.goal && <div className="resolution-actions">
         <button className="button" type="button" onClick={copy}>{copied ? L.copied : L.share}</button>
         <a className="button button-quiet" href={`https://twitter.com/intent/tweet?${new URLSearchParams({ text: shareText, url: shareUrl })}`} target="_blank" rel="noopener">{L.shareX}</a>
         <a className="button button-quiet" href={`https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url: shareUrl })}`} target="_blank" rel="noopener">{L.shareLinkedIn}</a>
         <button className="button button-quiet" type="button" onClick={downloadCalendar}>{L.calendar}</button>
         <button className="button button-quiet" type="button" onClick={() => window.print()}>{L.print}</button>
-      </div>
+      </div>}
+    </div>
+    </div>
 
+    {receipt.goal && <div className="resolution-result">
       <h2>{L.planTitle}</h2>
       <div className="best-table-wrap">
         <table className="best-table data-table">

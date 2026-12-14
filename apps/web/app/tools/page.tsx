@@ -5,6 +5,7 @@ import { getTranslate } from "../../lib/i18n-server";
 
 // The hub of ZAVQERA's free tools: each works without an account and without AI.
 const TOOLS = [
+  { href: "/resolutions", name: "Resolution Receipts 2027", text: "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out." },
   { href: "/sop-generator", name: "SOP generator", text: "Paste how a job is done and get a clear step-by-step procedure." },
   { href: "/meeting-notes-to-action-items", name: "Meeting notes to action items", text: "Paste meeting notes and get each action with its owner and due date." },
   { href: "/work-completion-report", name: "Work completion report", text: "List what was done, with proof, and share or print a clean report." },

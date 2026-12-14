@@ -2359,7 +2359,12 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .resolution-kind input { position:absolute; opacity:0; pointer-events:none; }
 .resolution-kind.is-active { border-color:#0b4f4b; background:#0b4f4b; color:#fff; }
 .resolution-kind:focus-within { outline:2px solid #0b4f4b; outline-offset:2px; }
-.resolution-result { display:grid; gap:16px; margin-top:20px; }
+.resolution-result { display:grid; gap:16px; margin-top:24px; }
+.resolution-layout { display:grid; gap:20px; align-items:start; }
+.resolution-side { display:grid; gap:14px; scroll-margin-top:80px; }
+.resolution-jump { justify-self:start; }
+.resolution-receipt-empty { opacity:.55; }
+@media (min-width:900px) { .resolution-layout { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } .resolution-side { position:sticky; top:84px; } .resolution-jump { display:none; } }
 .resolution-receipt { max-width:420px; width:100%; margin:0 auto; background:#fffdf7; color:#111827; padding:22px 24px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow:0 8px 24px rgba(0,0,0,.12); border-radius:4px; }
 .resolution-receipt hr { border:0; border-top:2px dashed #9ca3af; margin:12px 0; }
 .resolution-receipt-head { text-align:center; font-weight:700; letter-spacing:4px; margin:0; }
@@ -2371,3 +2376,17 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .resolution-receipt-sign { font-style:italic; }
 .resolution-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
 @media print { .resolution-form, .resolution-actions, .resolution-page .best-section { display:none; } }
+
+/* Home: seasonal band */
+.landing-season { max-width:1120px; margin:8px auto 20px; padding:0 20px; }
+.landing-season-card { display:flex; align-items:center; gap:20px; padding:18px 22px; border-radius:16px; border:1px solid var(--border, #d1d5db); background:linear-gradient(135deg, rgba(11,79,75,.10), rgba(245,158,11,.08)); color:inherit; text-decoration:none; }
+.landing-season-card:hover { border-color:#0b4f4b; }
+.landing-season-mini { flex:0 0 auto; width:118px; background:#fffdf7; color:#111827; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:9px; line-height:1.5; padding:10px 10px 8px; border-radius:3px; box-shadow:0 6px 16px rgba(0,0,0,.15); transform:rotate(-3deg); }
+.landing-season-mini strong { display:block; text-align:center; letter-spacing:2px; font-size:9px; }
+.landing-season-mini i { display:block; border-top:1px dashed #9ca3af; margin:5px 0; }
+.landing-season-copy { display:grid; gap:4px; }
+.landing-season-copy .eyebrow { margin:0; }
+.landing-season-copy h2 { margin:0; font-size:22px; }
+.landing-season-copy p { margin:0; color:var(--muted, #6b7280); }
+.landing-season-go { margin-inline-start:auto; white-space:nowrap; }
+@media (max-width:640px) { .landing-season-card { flex-wrap:wrap; } .landing-season-mini { width:100px; } .landing-season-go { margin-inline-start:0; } }
