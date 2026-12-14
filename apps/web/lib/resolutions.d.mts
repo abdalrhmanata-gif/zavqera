@@ -1,0 +1,24 @@
+export declare const RESOLUTION_YEAR: number;
+export declare const GOAL_MAX: number;
+export declare const NAME_MAX: number;
+export type ResolutionKind = { id: string; label: string; example: string };
+export type Receipt = { goal: string; kind: string; name: string };
+export declare const RESOLUTION_KINDS: readonly ResolutionKind[];
+export declare function isKind(value: unknown): boolean;
+export declare function cleanText(value: unknown, max: number): string;
+export declare function resolutionPlan(kind: string, year?: number): Array<{ month: string; due: string; step: string; proof: string }>;
+export declare function receiptNumber(goal: string, name?: string): string;
+export declare function receiptQuery(receipt: { goal: string; kind: string; name?: string }): string;
+export declare function readReceipt(params: URLSearchParams | Record<string, string | string[] | undefined>): Receipt | null;
+export declare function resolutionAsPlan(receipt: { goal: string; kind: string }, year?: number): string;
+export declare function resolutionCalendar(receipt: { goal: string; kind: string; name?: string }, options?: { year?: number; now?: Date; origin?: string }): string;
+export declare const RESOLUTION_LABELS: {
+  metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string;
+  goalLabel: string; kindLabel: string; nameLabel: string; privacy: string;
+  receipt: { header: string; no: string; item: string; due: string; dueValue: (year: number) => string; payments: string; paymentsValue: string; paid: string; paidValue: string; signed: string; anonymous: string; footer: string };
+  planTitle: string; planColumns: string[];
+  share: string; copied: string; shareText: (goal: string, year: number) => string; shareX: string; shareLinkedIn: string;
+  calendar: string; track: string; print: string;
+  whyTitle: string; why: string[]; quitterTitle: string; quitter: string;
+  sharedTitle: (name: string) => string; sharedLead: string; makeYours: string; ogAlt: string; kindsTitle: string;
+};

@@ -2349,3 +2349,25 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .elon-table td:last-child { min-width:280px; }
 .elon-table .elon-x { min-width:110px; white-space:nowrap; }
 .elon-table .elon-x strong { font-size:22px; color:var(--orange); }
+
+/* Resolution Receipts */
+.resolution-form { display:grid; gap:14px; padding:18px; }
+.resolution-form label > span, .resolution-kinds legend { display:block; font-weight:600; margin-bottom:6px; }
+.resolution-form input[type="text"], .resolution-form input:not([type]) { width:100%; }
+.resolution-kinds { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; }
+.resolution-kind { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--border, #d1d5db); border-radius:999px; cursor:pointer; font-size:14px; }
+.resolution-kind input { position:absolute; opacity:0; pointer-events:none; }
+.resolution-kind.is-active { border-color:#0b4f4b; background:#0b4f4b; color:#fff; }
+.resolution-kind:focus-within { outline:2px solid #0b4f4b; outline-offset:2px; }
+.resolution-result { display:grid; gap:16px; margin-top:20px; }
+.resolution-receipt { max-width:420px; width:100%; margin:0 auto; background:#fffdf7; color:#111827; padding:22px 24px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow:0 8px 24px rgba(0,0,0,.12); border-radius:4px; }
+.resolution-receipt hr { border:0; border-top:2px dashed #9ca3af; margin:12px 0; }
+.resolution-receipt-head { text-align:center; font-weight:700; letter-spacing:4px; margin:0; }
+.resolution-receipt-no, .resolution-receipt-foot { text-align:center; color:#6b7280; font-size:13px; margin:4px 0 0; }
+.resolution-receipt dl { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; margin:0; font-size:14px; }
+.resolution-receipt dt { color:#6b7280; }
+.resolution-receipt dd { margin:0; text-align:right; overflow-wrap:anywhere; }
+.resolution-receipt-item { font-weight:700; font-size:16px; }
+.resolution-receipt-sign { font-style:italic; }
+.resolution-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+@media print { .resolution-form, .resolution-actions, .resolution-page .best-section { display:none; } }
