@@ -53,6 +53,7 @@ const S = DEADLINE_STUDY;
 const n = (value) => value.toLocaleString("en-US");
 
 export const DEADLINE_LABELS = {
+  leaderboardLink: { text: "New: the Deadline Leaderboard. Which big open-source projects close their milestones on time?", href: "/deadlines/leaderboard" },
   metaTitle: "Only 1 in 6 software deadlines is met",
   metaDescription: `We checked ${n(S.milestones)} public GitHub milestones with a due date: ${S.overall.onTimePct}% were closed on time. Friday deadlines did worst. Check your repo.`,
   eyebrow: "ZAVQERA Deadline Study 2026",
@@ -101,6 +102,7 @@ export const DEADLINE_LABELS = {
     notFound: "GitHub did not find that repository. Only public repositories can be checked.",
     rateLimited: "GitHub's hourly limit for your network has been reached. Try again in an hour.",
     failed: "GitHub did not answer. Try again in a moment.",
+    sinceNote: (date) => `Counting only milestones due on or after ${date}, as in the leaderboard. Check again without the date to score every year.`,
     none: (repo) => `${repo} has no milestones with a due date that passed more than a week ago, so there is nothing to score yet.`,
     scoreText: (decided) => `of ${decided} milestone${decided === 1 ? "" : "s"} with a passed due date were closed on time.`,
     compare: (pct, study) => pct >= study ? `That is above the ${study}% we found across ${n(S.milestones)} milestones.` : `That is below the ${study}% we found across ${n(S.milestones)} milestones.`,

@@ -9,7 +9,7 @@ import { DEADLINE_LABELS as L, DEADLINE_STUDY as S } from "../lib/deadline-study
 // ZAVQERA), scores them with the study's own rules and offers a badge.
 // Every word comes from lib/deadline-study.mjs.
 
-type Result = ReturnType<typeof scoreMilestones> & { repo: string };
+type Result = ReturnType<typeof scoreMilestones> & { repo: string; since: string | null };
 type State = { kind: "idle" } | { kind: "loading" } | { kind: "error"; text: string } | { kind: "done"; result: Result };
 
 async function fetchMilestones(repo: string) {
@@ -34,17 +34,19 @@ export function DeadlineChecker() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
 
-  async function run(value: string) {
+  async function run(value: string, since: string | null = null) {
     const repo = parseRepo(value);
     if (!repo) { setState({ kind: "error", text: L.check.badInput }); return; }
     setState({ kind: "loading" });
     setCopied(false);
     try {
-      const milestones = await fetchMilestones(repo);
-      const result = { ...scoreMilestones(milestones as never[], Date.now()), repo };
+      const all = (await fetchMilestones(repo)) as Array<{ due_on?: string | null }>;
+      const milestones = since ? all.filter((m) => typeof m.due_on === "string" && m.due_on.slice(0, 10) >= since) : all;
+      const result = { ...scoreMilestones(milestones as never[], Date.now()), repo, since };
       setState({ kind: "done", result });
       const url = new URL(window.location.href);
       url.searchParams.set("repo", repo);
+      if (!since) url.searchParams.delete("since");
       window.history.replaceState(null, "", url);
     } catch (error) {
       setState({ kind: "error", text: error instanceof Error ? error.message : L.check.failed });
@@ -52,8 +54,10 @@ export function DeadlineChecker() {
   }
 
   useEffect(() => {
-    const repo = new URLSearchParams(window.location.search).get("repo");
-    if (repo) { setInput(repo); void run(repo); }
+    const params = new URLSearchParams(window.location.search);
+    const repo = params.get("repo");
+    const since = params.get("since");
+    if (repo) { setInput(repo); void run(repo, since && /^\d{4}-\d{2}-\d{2}$/.test(since) ? since : null); }
     // Run once, for links from a badge.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -78,6 +82,7 @@ export function DeadlineChecker() {
       {result && result.decided === 0 && <p>{L.check.none(result.repo)}</p>}
       {result && result.decided > 0 && <div className="card deadline-result">
         <p className="deadline-result-repo">{result.repo}</p>
+        {result.since && <p className="guide-meta">{L.check.sinceNote(result.since)}</p>}
         <p className="deadline-result-score"><strong>{result.onTimePct}%</strong> {L.check.scoreText(result.decided)}</p>
         <p>{L.check.compare(result.onTimePct ?? 0, S.overall.onTimePct)}</p>
         <dl className="promise-facts">

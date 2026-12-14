@@ -1,0 +1,21 @@
+export declare const LEADERBOARD_CHECKED: string;
+export declare const LEADERBOARD_SINCE: string;
+export declare const MIN_SCORED: number;
+export type LeaderboardRow = { repo: string; scored: number; onTime: number; late: number; openWithWork: number; doneNotClosed: number; medianLateDays: number | null; onTimePct: number };
+export declare const LEADERBOARD: LeaderboardRow[];
+export declare const LEADERBOARD_UNRANKED: string[];
+export declare const LEADERBOARD_SUMMARY: { projects: number; milestones: number; onTime: number; pooledPct: number; medianPct: number; above50: number; microsoft: { projects: number; milestones: number; onTime: number; pct: number }; nearMiss: number };
+export declare const LEADERBOARD_LABELS: {
+  metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string[]; disclosure: string; checkedLabel: string;
+  studyLink: { text: string; href: string };
+  keyTitle: string; key: Array<{ figure: string; text: string }>; lessThanOne: string;
+  tableTitle: string; tableText: string; columns: string[]; recheck: string; recheckHref: (repo: string) => string;
+  fairTitle: string; fair: string[];
+  unrankedTitle: string; unrankedText: string;
+  missingTitle: string; missingText: string; missingCheck: { href: string; button: string }; missingAction: { href: string; button: string };
+  methodTitle: string; method: string[];
+  reuseTitle: string; reuse: string;
+  cta: { title: string; text: string; href: string; button: string };
+  og: { alt: string; brand: string; footer: string; row: (pct: number, n: number) => string };
+  sourcesTitle: string; sources: Array<[string, string]>;
+};

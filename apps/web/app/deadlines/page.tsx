@@ -70,6 +70,7 @@ export default function DeadlinesPage() {
       {L.lead.map((line) => <p className="guide-lead" key={line}>{line}</p>)}
       <p className="best-disclosure">{L.disclosure}</p>
       <p className="guide-meta">{L.checkedLabel} <time dateTime={DEADLINE_CHECKED}>{DEADLINE_CHECKED}</time></p>
+      <p className="best-disclosure"><Link href={L.leaderboardLink.href}>{L.leaderboardLink.text}</Link></p>
     </header>
 
     <section className="best-section" aria-labelledby="deadline-key">
