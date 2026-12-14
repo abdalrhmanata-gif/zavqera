@@ -89,6 +89,8 @@ export const COUNTED_ROUTES = [
   "/promises/elon-time",
   "/deadlines",
   "/deadlines/leaderboard",
+  "/resolutions",
+  "/resolutions/r",
   "/privacy",
   "/terms",
   "/auth/sign-in",
