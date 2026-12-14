@@ -19,7 +19,7 @@ export function GET(request: Request) {
           <div style={{ display: "flex", borderTop: "3px dashed #9ca3af", marginTop: 14, marginBottom: 6 }} />
           {lines.slice(0, 6).map(([left, right]) => (
             <div key={left} style={{ display: "flex", justifyContent: "space-between", fontSize: 26, marginTop: 8 }}>
-              <div style={{ display: "flex", maxWidth: 640 }}>{left.length > 46 ? `${left.slice(0, 46)}…` : left}</div>
+              <div style={{ display: "flex", maxWidth: 700 }}>{left.length > 56 ? `${left.slice(0, 56)}…` : left}</div>
               <div style={{ display: "flex", color: "#6b7280" }}>{right}</div>
             </div>
           ))}
