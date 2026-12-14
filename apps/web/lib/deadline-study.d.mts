@@ -13,6 +13,7 @@ export declare const DEADLINE_STUDY: {
 };
 type Status = "on_time" | "late" | "open_with_work" | "done_not_closed";
 export declare const DEADLINE_LABELS: {
+  leaderboardLink: { text: string; href: string };
   metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string[]; disclosure: string; checkedLabel: string;
   keyTitle: string; key: Array<{ figure: string; text: string }>;
   weekdayTitle: string; weekdayText: string; weekdayColumns: string[];
@@ -24,7 +25,7 @@ export declare const DEADLINE_LABELS: {
   check: {
     title: string; intro: string; label: string; placeholder: string; button: string; loading: string; privacy: string;
     badInput: string; notFound: string; rateLimited: string; failed: string;
-    none: (repo: string) => string; scoreText: (decided: number) => string; compare: (pct: number, study: number) => string;
+    sinceNote: (date: string) => string; none: (repo: string) => string; scoreText: (decided: number) => string; compare: (pct: number, study: number) => string;
     badgeTitle: string; badgeText: string; copy: string; copied: string;
   };
   action: { title: string; text: string; href: string; button: string };
