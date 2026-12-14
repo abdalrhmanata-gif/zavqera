@@ -90,6 +90,7 @@ export const COUNTED_ROUTES = [
   "/deadlines",
   "/deadlines/leaderboard",
   "/resolutions",
+  "/promises/2027",
   "/resolutions/r",
   "/privacy",
   "/terms",
