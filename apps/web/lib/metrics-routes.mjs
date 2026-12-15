@@ -92,6 +92,7 @@ export const COUNTED_ROUTES = [
   "/resolutions",
   "/promises/2027",
   "/resolutions/r",
+  "/integrations/zapier",
   "/privacy",
   "/terms",
   "/auth/sign-in",
