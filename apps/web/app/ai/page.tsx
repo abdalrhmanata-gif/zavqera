@@ -60,6 +60,12 @@ export default async function AiAssistantsPage() {
       <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
     </section>
 
+    <section className="card" aria-labelledby="ai-zapier">
+      <h2 id="ai-zapier"><LocalizedText en="Also in Zapier" /></h2>
+      <p><LocalizedText en="Connect ZAVQERA to forms, email, Slack and spreadsheets without code." /></p>
+      <Link className="button button-quiet" href="/integrations/zapier"><LocalizedText en="ZAVQERA for Zapier" /></Link>
+    </section>
+
     <section className="card" aria-labelledby="ai-poe">
       <h2 id="ai-poe"><LocalizedText en="On Poe too" /></h2>
       <p><LocalizedText en="Tell the ZAVQERA-Checklist bot a goal and get a checklist with proof for each step, then paste it into ZAVQERA to give each step an owner." /></p>
