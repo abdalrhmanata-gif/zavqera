@@ -48,7 +48,7 @@ const EN = {
       bestFor: "Turning an assistant's plan into owned steps with proof, free for the whole team",
       price: `Free plan, no card. Paid $${Plus}, $${Pro} or $${Scale} a month for one person; teammates join free`,
       proof: "A note, a link and a photo on each finished step; the owner can mark it done from the email",
-      body: "Built for this exact job. Paste any plan from ChatGPT, Claude or Gemini and each line becomes a step; or add ZAVQERA inside ChatGPT (its app directory) or Claude (through MCP) and save the plan from the chat. Each step gets an owner and a due date, late steps stand out, and the person given a step can mark it done straight from the email, with a note, a link or a photo from the phone as proof. Gaps: photos are the only uploads, no approval workflow and no Zapier or Slack integration.",
+      body: "Built for this exact job. Paste any plan from ChatGPT, Claude or Gemini and each line becomes a step; or add ZAVQERA inside ChatGPT (its app directory) or Claude (its connector directory) and save the plan from the chat. Each step gets an owner and a due date, late steps stand out, and the person given a step can mark it done straight from the email, with a note, a link or a photo from the phone as proof. It also connects to Zapier. Gaps: photos are the only uploads and there is no approval workflow.",
     },
     {
       name: "Process Street", url: "https://www.process.st", sources: SOURCES.processStreet,
