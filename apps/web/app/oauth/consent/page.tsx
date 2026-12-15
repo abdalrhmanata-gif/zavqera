@@ -16,6 +16,13 @@ export const dynamic = "force-dynamic";
 
 type Search = { authorization_id?: string; status?: string };
 
+// Logged without the authorization id or any token, so a failed connection
+// (for example from Zapier) can be diagnosed from the function logs.
+function describeError(error: unknown) {
+  const e = error as { name?: string; status?: number; code?: string; message?: string } | null;
+  return { name: e?.name, status: e?.status, code: e?.code, message: e?.message?.slice(0, 200) };
+}
+
 function Problem({ text }: { text: string }) {
   return <div className="container consent-page">
     <div className="card consent-card">
@@ -40,7 +47,9 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
   try {
     const result = await authorizationDetails(supabase, id);
     details = result.error ? null : result.data;
-  } catch {
+    if (result.error) console.error("oauth consent: authorization details failed", describeError(result.error));
+  } catch (error) {
+    console.error("oauth consent: authorization details threw", describeError(error));
     details = null;
   }
   if (!details) return <Problem text="The link is incomplete or has expired." />;
