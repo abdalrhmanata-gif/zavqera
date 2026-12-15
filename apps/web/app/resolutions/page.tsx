@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ResolutionTool } from "../../components/resolution-tool";
 import { SITE_URL } from "../../lib/guides";
-import { RESOLUTION_KINDS, RESOLUTION_LABELS as L } from "../../lib/resolutions.mjs";
+import { RESOLUTION_KINDS, RESOLUTION_LABELS as L, isKind } from "../../lib/resolutions.mjs";
 
 // Resolution Receipts: a New Year's resolution in, a 12-month plan with proof
 // and a shareable receipt out. English on purpose; every word is in lib/resolutions.mjs.
@@ -14,7 +14,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: L.metaTitle, description: L.metaDescription },
 };
 
-export default function ResolutionsPage() {
+// ?k=<kind> opens the tool with that goal type chosen (used by the Pinterest pins).
+export default async function ResolutionsPage({ searchParams }: { searchParams: Promise<{ k?: string | string[] }> }) {
+  const { k } = await searchParams;
+  const kind = Array.isArray(k) ? k[0] : k;
+  const initial = kind && isKind(kind) ? { goal: "", kind, name: "" } : null;
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -34,7 +38,7 @@ export default function ResolutionsPage() {
       <p className="guide-lead">{L.lead}</p>
     </header>
 
-    <ResolutionTool />
+    <ResolutionTool initial={initial} />
 
     <section className="best-section">
       <h2>{L.whyTitle}</h2>
