@@ -35,6 +35,8 @@ const ABILITIES = [
 ];
 
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).
+// ZAVQERA's published connector in Claude's directory (approved 13 Dec 2026).
+const CLAUDE_CONNECTOR_URL = "https://claude.ai/directory/connectors/zavqera";
 const CHATGPT_APP_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b";
 const POE_BOT_URL = "https://poe.com/ZAVQERA-Checklist";
 /** Our remote MCP connector on Glama. awesome-remote-mcp-servers only lists
@@ -55,9 +57,12 @@ export default async function AiAssistantsPage() {
     <p className="detail-intent"><LocalizedText en="Connect ZAVQERA to ChatGPT, Claude or Gemini. Plans you make in a conversation become Missions with steps, proof and dates, and the assistant can tell you what is next." /></p>
 
     <section className="card" aria-labelledby="ai-chatgpt">
-      <h2 id="ai-chatgpt"><LocalizedText en="Now in the ChatGPT app directory" /></h2>
-      <p><LocalizedText en="Add ZAVQERA to ChatGPT in one click, then sign in to ZAVQERA and press Allow." /></p>
-      <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
+      <h2 id="ai-chatgpt"><LocalizedText en="Now in Claude and ChatGPT" /></h2>
+      <p><LocalizedText en="Add ZAVQERA to Claude or ChatGPT in one click, then sign in to ZAVQERA and press Allow." /></p>
+      <p className="ai-directory-buttons">
+        <a className="button" href={CLAUDE_CONNECTOR_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to Claude" /></a>{" "}
+        <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
+      </p>
     </section>
 
     <section className="card" aria-labelledby="ai-zapier">

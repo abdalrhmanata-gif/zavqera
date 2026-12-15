@@ -55,7 +55,7 @@ export default async function HomePage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeStructuredData()) }} />
     <section className="landing-hero">
       <div className="landing-hero-copy">
-        <Link className="eyebrow landing-chatgpt-badge" href="/ai"><span className="landing-live-dot" aria-hidden="true" /> <LocalizedText en="Now in the ChatGPT app directory" /> <span aria-hidden="true">→</span></Link>
+        <Link className="eyebrow landing-chatgpt-badge" href="/ai"><span className="landing-live-dot" aria-hidden="true" /> <LocalizedText en="Now in Claude and ChatGPT" /> <span aria-hidden="true">→</span></Link>
         <h1><LocalizedText en="ChatGPT can create the plan." /> <span><LocalizedText en="ZAVQERA makes sure the plan gets done." /></span></h1>
         <p className="landing-lede"><LocalizedText en="Paste any plan, from ChatGPT, Claude, a document or your own notes. Every line becomes a step with an owner, a due date and proof when it is done." /></p>
         {/* The first thing a visitor can do is bring the plan they already
