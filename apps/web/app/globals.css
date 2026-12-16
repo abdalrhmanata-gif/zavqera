@@ -1655,6 +1655,11 @@ html[dir="rtl"] input, html[dir="rtl"] textarea {
   .topbar { flex-direction:row !important; flex-wrap:wrap; align-items:center !important; }
   .nav-toggle { display:inline-grid; place-items:center; width:42px; height:42px; margin-inline-start:auto; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--navy); }
   .topbar .primary-nav { display:none !important; }
+  /* The header is sticky; an open menu taller than the screen could only be
+     scrolled once the whole page had been scrolled to the end. The open
+     header now scrolls on its own and the page behind it stays put. */
+  .topbar.nav-open { max-height:100vh; max-height:100dvh; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  html:has(.topbar.nav-open) { overflow:hidden; }
   .topbar.nav-open .primary-nav { display:flex !important; flex-direction:column; align-items:stretch; flex-wrap:nowrap; overflow:visible; width:100%; gap:4px; padding:8px 0 4px; }
   .topbar.nav-open .primary-nav .nav-link { justify-content:flex-start; width:100%; }
   .topbar.nav-open .primary-nav > * { flex:none; }
