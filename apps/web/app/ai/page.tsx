@@ -42,11 +42,15 @@ const POE_BOT_URL = "https://poe.com/ZAVQERA-Checklist";
 /** Our remote MCP connector on Glama. awesome-remote-mcp-servers only lists
  * servers whose own website links back to this page, so keep the link. */
 const GLAMA_CONNECTOR_URL = "https://glama.ai/mcp/connectors/io.github.abdalrhmanata-gif/zavqera";
+/** Stork.AI runs a live MCP handshake against our endpoint (listed 21 Dec 2026). */
+const STORK_URL = "https://www.stork.ai/mcp/zavqera";
+const MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.abdalrhmanata-gif/zavqera";
 
 const ASSISTANTS = [
   { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "In ChatGPT on the web, add a custom MCP server from Plugins (or Apps) and paste the address." },
   { name: "Claude", href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", how: "In Claude, open Settings, then Connectors, add a custom connector and paste the address." },
   { name: "Gemini", href: "https://support.google.com/gemini/answer/13695044", how: "In Gemini, open Settings, then Connected Apps, add a custom app and paste the address." },
+  { name: "Le Chat", href: "https://help.mistral.ai/en/articles/393572-configuring-a-custom-connector", how: "In Le Chat, open Connectors, add a custom MCP connector and paste the address. A workspace admin may need to add it." },
 ];
 
 export default async function AiAssistantsPage() {
@@ -84,6 +88,18 @@ export default async function AiAssistantsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${GLAMA_CONNECTOR_URL}/badges/score.svg`} alt="" height={20} loading="lazy" /> <LocalizedText en="See ZAVQERA on Glama" />
       </a>
+    </section>
+
+    <section className="card" aria-labelledby="ai-directories">
+      <h2 id="ai-directories"><LocalizedText en="In MCP directories" /></h2>
+      <p><LocalizedText en="Stork checks every day that the ZAVQERA server answers, and the official MCP Registry lists it for any MCP client." /></p>
+      <p className="ai-directory-buttons">
+        <a className="button button-quiet" href={STORK_URL} target="_blank" rel="noopener noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://mcp.stork.ai/badge/zavqera.svg" alt="" height={20} loading="lazy" /> <LocalizedText en="See ZAVQERA on Stork" />
+        </a>{" "}
+        <a className="button button-quiet" href={MCP_REGISTRY_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="See it in the MCP Registry" /></a>
+      </p>
     </section>
 
     <section className="card" aria-labelledby="ai-examples">
