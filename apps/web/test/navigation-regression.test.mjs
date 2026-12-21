@@ -323,7 +323,12 @@ test("the page counter stores nothing that could identify a visitor", () => {
     .map((line) => line.replace(/\s*(\/\/|--).*$/, ""))
     .join("\n");
 
-  for (const source of [route, beacon, migration]) {
+  // One reading of the browser name is allowed, to leave out crawlers. It must
+  // stay inside that check: never in a variable, never near the database.
+  const crawlerCheck = 'if (isAutomatedVisit(request.headers.get("user-agent"))) return DONE;';
+  assert.equal(route.split(crawlerCheck).length, 2, "crawlers are left out, in exactly one place");
+
+  for (const source of [route.replace(crawlerCheck, ""), beacon, migration]) {
     assert.doesNotMatch(code(source), /localStorage|sessionStorage|document\.cookie/,
       "the counter must not touch the visitor's device, or it needs a consent banner");
     assert.doesNotMatch(code(source), /x-forwarded-for|\bip_address\b|user[_-]?agent/i,

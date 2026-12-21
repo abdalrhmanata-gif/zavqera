@@ -131,3 +131,36 @@ export function normaliseReferrer(referrer, selfHost) {
   if (selfHost && host === String(selfHost).toLowerCase()) return "internal";
   return host.length > 100 ? "direct" : host;
 }
+
+/**
+ * The names our own links carry in ?utm_source=, plus the ones other services
+ * add by themselves. Apps such as Pinterest and YouTube often send no
+ * referrer, so without this their visits look "direct". Only names listed
+ * here are ever stored: anything else a link carries is ignored, so a caller
+ * cannot invent rows or put a word about a person into the table.
+ */
+export const LINK_SOURCES = [
+  "chatgpt", "chrome", "claude", "copilot", "devto", "done-link", "edge", "email", "etsy", "extension",
+  "facebook", "gemini", "github", "google", "hackernews", "instagram", "linkedin", "medium", "newsletter",
+  "notion", "peerlist", "perplexity", "pinterest", "producthunt", "proof-report", "reddit", "shared-checklist",
+  "sheet", "tiktok", "x", "youtube", "zapier",
+];
+
+/** "Proof_Report" → "utm.proof-report"; "chatgpt.com" → "utm.chatgpt"; unknown → null. */
+export function normaliseLinkSource(value) {
+  if (typeof value !== "string" || value.length > 60) return null;
+  const name = value.trim().toLowerCase().replace(/^www\./, "").replace(/\.(com|ai|io|co)$/, "").replace(/_/g, "-");
+  return LINK_SOURCES.includes(name) ? `utm.${name}` : null;
+}
+
+// Crawlers that run scripts open a page exactly like a person does. On
+// 21 December 2026 Meta's crawler was 266 of the 326 opens reported that day.
+// "Claude/" and "Electron/" are desktop apps' built-in browsers, which is how
+// this site is tested. Cubot is a phone brand.
+const AUTOMATED = /(?<!cu)bot(?![a-z])|crawl|spider|slurp|indexer|externalhit|externalagent|externalfetcher|headless|lighthouse|pagespeed|phantomjs|puppeteer|playwright|selenium|preview|prober|scanner|monitor|uptime|\bclaude|electron\/|^(curl|wget|python|node|go-http|java|okhttp|axios|zapier)/i;
+
+/** Whether a browser name belongs to a program rather than a person. */
+export function isAutomatedVisit(browserName) {
+  const name = typeof browserName === "string" ? browserName.trim() : "";
+  return !name || AUTOMATED.test(name);
+}
