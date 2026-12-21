@@ -42,6 +42,11 @@ export function CountView({ path }: { path: string }) {
   return null;
 }
 
+/** The same count for a moment that happens in a click, such as a shared score. */
+export function countMoment(path: string) {
+  report(path);
+}
+
 function report(path: string) {
   // Browsers driven by a program say so.
   if (navigator.webdriver) return;

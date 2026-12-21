@@ -8,6 +8,7 @@ import { TOOL_COMPARISONS, toolComparisonPath } from "../lib/compare-tools.mjs";
 import { PROMPTS_UPDATED, PROMPT_ROUTES } from "../lib/prompts.mjs";
 import { BEST_CHECKED, BEST_ROUTES } from "../lib/best-lists.mjs";
 import { SMILEFJES_DOWNLOADED, dataReportPath, dataReports } from "../lib/data-reports.mjs";
+import { TOOK_LONGER_LANGUAGES, tookLongerPath } from "../lib/took-longer.mjs";
 import { STORIES_CHECKED, STORY_ROUTES } from "../lib/data-stories.mjs";
 
 // Public pages only. /app, /auth and /api are behind sign-in or are
@@ -46,5 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const dataLanguages = Object.fromEntries(dataReports.map((report) => [report.lang, `${SITE_URL}${dataReportPath(report)}`]));
   const dataPages = dataReports.map((report) => ({ url: `${SITE_URL}${dataReportPath(report)}`, lastModified: SMILEFJES_DOWNLOADED, alternates: { languages: dataLanguages } }));
   const storyPages = STORY_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: STORIES_CHECKED }));
-  return [...fixed, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
+  const gameLanguages = Object.fromEntries(TOOK_LONGER_LANGUAGES.map((lang) => [lang, `${SITE_URL}${tookLongerPath(lang)}`]));
+  const gamePages = TOOK_LONGER_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${tookLongerPath(lang)}`, alternates: { languages: gameLanguages } }));
+  return [...fixed, ...gamePages, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
 }

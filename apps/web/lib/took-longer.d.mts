@@ -1,0 +1,33 @@
+export type GameLanguage = "en" | "ar";
+export type TimedThing = {
+  id: string; since: string; kind: "build" | "space" | "trip" | "screen" | "game" | "product"; emoji: string;
+  name: Record<GameLanguage, string>; what: Record<GameLanguage, string>;
+  sources: Array<[string, string]>;
+} & ({ days: number; from?: undefined; to?: undefined } | { days?: undefined; from: string; to: string });
+export type Pair = [TimedThing, TimedThing];
+export type GameLabels = {
+  title: string; metaTitle: string; metaDescription: string; question: string; lead: string; friend: (score: number) => string;
+  start: (n: number | null) => string; untimed: string; next: string; finish: string; right: string; wrong: string; timeout: string;
+  longer: string; progress: (n: number) => string; results: string[];
+  share: string; copied: string; copyFailed: string; again: string; tomorrow: string; answers: string; pitch: string; pitchLink: string; note: string; other: string;
+};
+export declare const TOOK_LONGER_START: string;
+export declare const PAIRS_PER_DAY: number;
+export declare const SECONDS_PER_PAIR: number;
+export declare const PAIR_REST_DAYS: number;
+export declare const TOOK_LONGER_LANGUAGES: GameLanguage[];
+export declare const timedThings: TimedThing[];
+export declare const TOOK_LONGER_LABELS: Record<GameLanguage, GameLabels>;
+export declare function isApproximate(thing: TimedThing): boolean;
+export declare function daysTaken(thing: TimedThing): number;
+export declare function lengthParts(thing: TimedThing): { years: number; months: number; days: number };
+export declare function lengthText(thing: TimedThing, lang?: GameLanguage): string;
+export declare function isFairPair(a: TimedThing, b: TimedThing): boolean;
+export declare function pairKey(a: TimedThing, b: TimedThing): string;
+export declare function pairsOfDay(number: number): Pair[];
+export declare function dateOfNumber(number: number): string;
+export declare function gameNumber(now?: Date): number;
+export declare function longerIndex(pair: Pair): 0 | 1;
+export declare function tookLongerPath(lang?: GameLanguage): string;
+export declare function shareMessage(result: { number: number; results: boolean[]; lang?: GameLanguage; origin?: string }): string;
+export declare function friendScore(value: unknown): number | null;
