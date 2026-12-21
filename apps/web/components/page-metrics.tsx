@@ -8,6 +8,16 @@ import { usePathname } from "next/navigation";
 // needs no consent banner. If the request fails, or an extension blocks it,
 // nothing visible happens: a counter is never worth a broken page.
 
+// Where this visit came from, read once when the page loads. document.referrer
+// keeps its first value while someone moves around the site, so every later
+// page used to be counted as another arrival from Google. Read here and not in
+// an effect, because /try/import cleans the address bar in its own effect.
+let landing = typeof window === "undefined" ? null : {
+  path: window.location.pathname,
+  referrer: document.referrer || "",
+  source: new URLSearchParams(window.location.search).get("utm_source") || "",
+};
+
 export function PageMetrics() {
   const pathname = usePathname();
 
@@ -33,7 +43,15 @@ export function CountView({ path }: { path: string }) {
 }
 
 function report(path: string) {
-  const body = JSON.stringify({ path, referrer: document.referrer || "" });
+  // Browsers driven by a program say so.
+  if (navigator.webdriver) return;
+  // Once the visitor has moved on, the rest of the visit is "internal".
+  if (landing && landing.path !== window.location.pathname) landing = null;
+  const body = JSON.stringify({
+    path,
+    referrer: landing ? landing.referrer : window.location.origin,
+    source: landing ? landing.source : "",
+  });
   try {
     // sendBeacon survives the page being closed straight away, which is
     // exactly the visit a landing page most needs to count.

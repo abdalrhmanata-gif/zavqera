@@ -188,8 +188,10 @@ export default function PrivacyPage() {
     <section>
       <h2>6. How we count visits</h2>
       <p>
-        We record, on our own servers, how many times each page was opened on each day and which website linked here.
-        That is the whole record. We do not store an IP address against it, we do not set a cookie or identifier, we
+        We record, on our own servers, how many times each page was opened on each day and which website or which of
+        our own links (for example &ldquo;pinterest&rdquo; or &ldquo;newsletter&rdquo;) led here. That is the whole
+        record. To leave out search-engine crawlers and other programs, our server looks at the browser name that
+        every request carries; it does not store it. We do not store an IP address against it, we do not set a cookie or identifier, we
         do not fingerprint your browser, and nothing is written to your device. The result is a daily total per page —
         it cannot be traced to you, and we could not single you out from it if we tried.
       </p>
