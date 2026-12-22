@@ -50,17 +50,25 @@ export async function userForToken(client: SupabaseClient, token: string): Promi
 const templates = missionTemplates.map(({ id, title, description, intent, criteria, actions }) => ({ id, title, description, intent, criteria, actions }));
 
 /**
- * A page that shows a plan made in a conversation. The link carries the plan
- * itself, as every pasted plan's link on /try does, so nothing is stored.
+ * A page that shows a plan made in a conversation. The plan is kept for 30
+ * days under a short link; if that is not possible just now (or the database
+ * does not have it yet), the link carries the plan itself, as every pasted
+ * plan's link on /try does.
  */
-async function planLink(origin: string, source: string, plan: { title: string; steps: string[] }): Promise<McpPlanLink | null> {
+async function planLink(client: SupabaseClient, origin: string, source: string, plan: { title: string; steps: string[] }): Promise<McpPlanLink | null> {
+  const short = await client.rpc("create_plan_link", { p_title: plan.title, p_steps: plan.steps, p_source: source });
+  if (!short.error && typeof short.data === "string" && /^[a-z2-9]{12}$/.test(short.data)) {
+    return { url: `${origin}/p/${short.data}`, expiresInDays: 30 };
+  }
   const code = encodePlan(plan);
   return code ? { url: `${origin}/try?from=assistant&utm_source=${source}&plan=${code}`, expiresInDays: null } : null;
 }
 
 /** For a request without a token: the templates and plan links, and no way to reach an account. */
 export function createPublicMcpApi(origin: string, source: string): McpPublicApi {
-  return { templates, createPlanLink: (plan) => planLink(origin, source, plan) };
+  if (!supabaseUrl || !supabasePublishableKey) throw new Error("Supabase is not configured.");
+  const client = createClient(supabaseUrl, supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan) };
 }
 
 /** The tools' view of the person's workspace, built on the website's own repositories. */
@@ -75,7 +83,7 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
   return {
     templates,
 
-    createPlanLink: (plan) => planLink(origin, source, plan),
+    createPlanLink: (plan) => planLink(client, origin, source, plan),
 
     async listMissions() {
       return (await missions()).listMissions();
