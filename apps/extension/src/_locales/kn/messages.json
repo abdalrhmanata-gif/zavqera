@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel ಗೆ ಉಳಿಸಿ: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "ಉತ್ತರ ಅಥವಾ ಪೂರ್ಣ ಚಾಟ್ ಅನ್ನು PDF, Word ಅಥವಾ Excel ಆಗಿ ಉಳಿಸಿ, ಉಚಿತ, ಮಿತಿ ಇಲ್ಲ. ಅಥವಾ ಯೋಜನೆಯನ್ನು ಚೆಕ್‌ಲಿಸ್ಟ್ ಮಾಡಿ."
+  },
+  "buttonLabel": {
+    "message": "ಚೆಕ್‌ಲಿಸ್ಟ್ ಮಾಡಿ"
+  },
+  "saveAs": {
+    "message": "$1 ಆಗಿ ಉಳಿಸಿ"
+  },
+  "wholeChat": {
+    "message": "ಪೂರ್ಣ ಚಾಟ್"
+  },
+  "selectedText": {
+    "message": "ಆಯ್ಕೆ ಮಾಡಿದ ಪಠ್ಯ"
+  },
+  "menuTitle": {
+    "message": "ಆಯ್ಕೆಯನ್ನು ಚೆಕ್‌ಲಿಸ್ಟ್ ಮಾಡಿ"
+  },
+  "nothing": {
+    "message": "ಮೊದಲು ಚಾಟ್ ತೆರೆಯಿರಿ ಅಥವಾ ಪುಟದಲ್ಲಿ ಪಠ್ಯ ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "colStep": {
+    "message": "ಹಂತ"
+  },
+  "colOwner": {
+    "message": "ಜವಾಬ್ದಾರ"
+  },
+  "colDue": {
+    "message": "ಕೊನೆಯ ದಿನಾಂಕ"
+  },
+  "colDone": {
+    "message": "ಮುಗಿದಿದೆ"
+  },
+  "colProof": {
+    "message": "ಪುರಾವೆ"
+  },
+  "you": {
+    "message": "ನೀವು"
+  }
+}

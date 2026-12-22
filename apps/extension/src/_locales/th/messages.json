@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "บันทึกเป็น PDF, Word, Excel จาก ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "บันทึกคำตอบหรือแชททั้งหมดเป็น PDF, Word หรือ Excel ฟรี ไม่จำกัด หรือเปลี่ยนแผนเป็นเช็กลิสต์สำหรับทีม"
+  },
+  "buttonLabel": {
+    "message": "เปลี่ยนเป็นเช็กลิสต์"
+  },
+  "saveAs": {
+    "message": "บันทึกเป็น $1"
+  },
+  "wholeChat": {
+    "message": "แชททั้งหมด"
+  },
+  "selectedText": {
+    "message": "ข้อความที่เลือก"
+  },
+  "menuTitle": {
+    "message": "เปลี่ยนข้อความที่เลือกเป็นเช็กลิสต์"
+  },
+  "nothing": {
+    "message": "เปิดแชทก่อน หรือเลือกข้อความบนหน้าเว็บ"
+  },
+  "colStep": {
+    "message": "ขั้นตอน"
+  },
+  "colOwner": {
+    "message": "ผู้รับผิดชอบ"
+  },
+  "colDue": {
+    "message": "กำหนดส่ง"
+  },
+  "colDone": {
+    "message": "เสร็จแล้ว"
+  },
+  "colProof": {
+    "message": "หลักฐาน"
+  },
+  "you": {
+    "message": "คุณ"
+  }
+}

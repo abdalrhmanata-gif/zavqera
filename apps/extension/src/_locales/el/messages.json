@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Εξαγωγή σε PDF, Word, Excel για ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Αποθηκεύστε μια απάντηση ή όλη τη συνομιλία ως PDF, Word ή Excel, δωρεάν χωρίς όριο. Ή κάντε ένα πλάνο λίστα ελέγχου."
+  },
+  "buttonLabel": {
+    "message": "Μετατροπή σε λίστα"
+  },
+  "saveAs": {
+    "message": "Αποθήκευση ως $1"
+  },
+  "wholeChat": {
+    "message": "Όλη η συνομιλία"
+  },
+  "selectedText": {
+    "message": "Επιλεγμένο κείμενο"
+  },
+  "menuTitle": {
+    "message": "Μετατροπή της επιλογής σε λίστα ελέγχου"
+  },
+  "nothing": {
+    "message": "Ανοίξτε πρώτα μια συνομιλία ή επιλέξτε κείμενο στη σελίδα."
+  },
+  "colStep": {
+    "message": "Βήμα"
+  },
+  "colOwner": {
+    "message": "Υπεύθυνος"
+  },
+  "colDue": {
+    "message": "Προθεσμία"
+  },
+  "colDone": {
+    "message": "Έγινε"
+  },
+  "colProof": {
+    "message": "Απόδειξη"
+  },
+  "you": {
+    "message": "Εσείς"
+  }
+}

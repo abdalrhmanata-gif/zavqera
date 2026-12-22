@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel ആയി സേവ് ചെയ്യാം: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "ഉത്തരമോ മുഴുവൻ ചാറ്റോ PDF, Word, Excel ആയി സേവ് ചെയ്യാം, സൗജന്യം, പരിധിയില്ല. പ്ലാൻ ചെക്ക്‌ലിസ്റ്റ് ആക്കാം."
+  },
+  "buttonLabel": {
+    "message": "ചെക്ക്‌ലിസ്റ്റ് ആക്കുക"
+  },
+  "saveAs": {
+    "message": "$1 ആയി സേവ് ചെയ്യുക"
+  },
+  "wholeChat": {
+    "message": "മുഴുവൻ ചാറ്റ്"
+  },
+  "selectedText": {
+    "message": "തിരഞ്ഞെടുത്ത ടെക്സ്റ്റ്"
+  },
+  "menuTitle": {
+    "message": "തിരഞ്ഞെടുത്തത് ചെക്ക്‌ലിസ്റ്റ് ആക്കുക"
+  },
+  "nothing": {
+    "message": "ആദ്യം ഒരു ചാറ്റ് തുറക്കുക, അല്ലെങ്കിൽ പേജിൽ ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കുക."
+  },
+  "colStep": {
+    "message": "ഘട്ടം"
+  },
+  "colOwner": {
+    "message": "ചുമതല"
+  },
+  "colDue": {
+    "message": "അവസാന തീയതി"
+  },
+  "colDone": {
+    "message": "പൂർത്തിയായി"
+  },
+  "colProof": {
+    "message": "തെളിവ്"
+  },
+  "you": {
+    "message": "നിങ്ങൾ"
+  }
+}

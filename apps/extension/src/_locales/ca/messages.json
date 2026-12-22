@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Exporta a PDF, Word, Excel per a ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Desa una resposta o tot el xat en PDF, Word o Excel, gratis i sense límit. O converteix un pla en una llista de tasques."
+  },
+  "buttonLabel": {
+    "message": "Converteix en llista"
+  },
+  "saveAs": {
+    "message": "Desa com a $1"
+  },
+  "wholeChat": {
+    "message": "Tot el xat"
+  },
+  "selectedText": {
+    "message": "Text seleccionat"
+  },
+  "menuTitle": {
+    "message": "Converteix la selecció en una llista de tasques"
+  },
+  "nothing": {
+    "message": "Primer obre un xat o selecciona text de la pàgina."
+  },
+  "colStep": {
+    "message": "Pas"
+  },
+  "colOwner": {
+    "message": "Responsable"
+  },
+  "colDue": {
+    "message": "Termini"
+  },
+  "colDone": {
+    "message": "Fet"
+  },
+  "colProof": {
+    "message": "Prova"
+  },
+  "you": {
+    "message": "Tu"
+  }
+}

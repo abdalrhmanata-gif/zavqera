@@ -1,9 +1,14 @@
-// Adds one quiet button under each finished answer in ChatGPT, Claude and
-// Gemini: "Turn into checklist". Pressing it opens ZAVQERA in a new tab with
-// that answer. Nothing is read, sent or stored until the button is pressed.
+// Adds a quiet row under each finished answer in ChatGPT, Claude and Gemini:
+// save it as PDF, Word or Excel, or turn it into a checklist. The files are
+// made in this browser. Nothing is read, sent or stored until a button is
+// pressed.
 (function () {
   "use strict";
+  // The toolbar window can add this script to a page that was already open.
+  if (self.ZavqeraReady) return;
+  self.ZavqeraReady = true;
   var core = self.ZavqeraCore;
+  var files = self.ZavqeraFiles;
   var source = core.sourceOf(location.hostname);
   var MARK = "data-zavqera";
 
@@ -16,15 +21,74 @@
     gemini: ["model-response message-content", "message-content.model-response-text", ".model-response-text"]
   }[source] || [];
 
+  // What the person wrote, for saving the whole chat.
+  var QUESTION_SELECTORS = {
+    chatgpt: ['[data-message-author-role="user"]'],
+    claude: ['[data-testid="user-message"]'],
+    gemini: ["user-query-content", "user-query .query-text"]
+  }[source] || [];
+  var NAME = { chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini" }[source] || "AI";
+
   function label() {
     return chrome.i18n.getMessage("buttonLabel") || "Turn into checklist";
+  }
+
+  /** The page's title without the assistant's name around it. */
+  function chatTitle() {
+    var title = document.title.replace(/\s*[-–|\\]\s*(ChatGPT|Claude|Gemini|Google Gemini)\s*$/i, "").trim();
+    return /^(ChatGPT|Claude|Gemini|Google Gemini)?$/i.test(title) ? "" : title;
+  }
+
+  function answerDoc(answer) {
+    var blocks = core.answerToBlocks(answer);
+    return { title: core.titleOf(blocks) || chatTitle() || NAME, blocks: blocks };
+  }
+
+  /** Every question and answer on the page, in order. */
+  function chatDoc() {
+    var all = QUESTION_SELECTORS.concat(ANSWER_SELECTORS).join(",");
+    var questions = QUESTION_SELECTORS.join(",");
+    var blocks = [];
+    var speaker = "";
+    var answers = 0;
+    if (all) document.querySelectorAll(all).forEach(function (message) {
+      if (message.parentElement && message.parentElement.closest(all)) return;
+      var part = core.answerToBlocks(message);
+      if (!part.length) return;
+      var asked = message.matches(questions);
+      if (!asked) answers += 1;
+      var who = asked ? chrome.i18n.getMessage("you") || "You" : NAME;
+      if (who !== speaker) blocks.push({ type: "who", text: who });
+      speaker = who;
+      blocks = blocks.concat(part);
+    });
+    return { title: chatTitle() || NAME, blocks: blocks, answers: answers };
+  }
+
+  chrome.runtime.onMessage.addListener(function (message, sender, reply) {
+    if (!message || message.zavqera !== "chat") return;
+    reply(chatDoc());
+  });
+
+  function fileButton(answer, format, name) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "zavqera-file";
+    button.textContent = name;
+    button.title = chrome.i18n.getMessage("saveAs", [name]) || name;
+    button.setAttribute("aria-label", button.title);
+    button.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      files.save(answerDoc(answer), format);
+    });
+    return button;
   }
 
   function makeButton(answer) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "zavqera-turn";
-    button.title = chrome.i18n.getMessage("buttonTitle") || "";
     var mark = document.createElement("span");
     mark.className = "zavqera-turn-mark";
     mark.setAttribute("aria-hidden", "true");
@@ -44,6 +108,9 @@
     row.className = "zavqera-turn-row";
     row.setAttribute(MARK, "button");
     row.appendChild(button);
+    row.appendChild(fileButton(answer, "pdf", "PDF"));
+    row.appendChild(fileButton(answer, "docx", "Word"));
+    row.appendChild(fileButton(answer, "xlsx", "Excel"));
     return row;
   }
 

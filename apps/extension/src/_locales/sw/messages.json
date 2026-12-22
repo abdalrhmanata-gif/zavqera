@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Hifadhi kama PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Hifadhi jibu au mazungumzo yote kama PDF, Word au Excel, bure bila kikomo. Au geuza mpango kuwa orodha ya ukaguzi."
+  },
+  "buttonLabel": {
+    "message": "Geuza kuwa orodha"
+  },
+  "saveAs": {
+    "message": "Hifadhi kama $1"
+  },
+  "wholeChat": {
+    "message": "Mazungumzo yote"
+  },
+  "selectedText": {
+    "message": "Maandishi yaliyochaguliwa"
+  },
+  "menuTitle": {
+    "message": "Geuza uliyochagua kuwa orodha ya ukaguzi"
+  },
+  "nothing": {
+    "message": "Fungua mazungumzo kwanza, au chagua maandishi kwenye ukurasa."
+  },
+  "colStep": {
+    "message": "Hatua"
+  },
+  "colOwner": {
+    "message": "Mhusika"
+  },
+  "colDue": {
+    "message": "Tarehe ya mwisho"
+  },
+  "colDone": {
+    "message": "Imekamilika"
+  },
+  "colProof": {
+    "message": "Uthibitisho"
+  },
+  "you": {
+    "message": "Wewe"
+  }
+}

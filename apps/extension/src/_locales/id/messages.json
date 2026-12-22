@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Ekspor ke PDF, Word, Excel untuk ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Simpan jawaban atau seluruh chat sebagai PDF, Word, atau Excel, gratis tanpa batas. Atau ubah rencana menjadi checklist."
+  },
+  "buttonLabel": {
+    "message": "Jadikan checklist"
+  },
+  "saveAs": {
+    "message": "Simpan sebagai $1"
+  },
+  "wholeChat": {
+    "message": "Seluruh chat"
+  },
+  "selectedText": {
+    "message": "Teks yang dipilih"
+  },
+  "menuTitle": {
+    "message": "Jadikan pilihan sebagai checklist"
+  },
+  "nothing": {
+    "message": "Buka chat dulu, atau pilih teks di halaman."
+  },
+  "colStep": {
+    "message": "Langkah"
+  },
+  "colOwner": {
+    "message": "Penanggung jawab"
+  },
+  "colDue": {
+    "message": "Tenggat"
+  },
+  "colDone": {
+    "message": "Selesai"
+  },
+  "colProof": {
+    "message": "Bukti"
+  },
+  "you": {
+    "message": "Anda"
+  }
+}

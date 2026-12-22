@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "ZAVQERA",
   "description": "__MSG_extDescription__",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "default_locale": "en",
   "homepage_url": "https://zavqera.com/extension",
   "icons": {
@@ -13,16 +13,21 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "__MSG_actionTitle__",
+    "default_title": "ZAVQERA",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"
-    }
+    },
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": ["contextMenus", "activeTab", "scripting"],
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
   "content_scripts": [
     {
       "matches": [
@@ -31,8 +36,14 @@
         "https://claude.ai/*",
         "https://gemini.google.com/*"
       ],
-      "js": ["core.js", "content.js"],
-      "css": ["content.css"],
+      "js": [
+        "core.js",
+        "files.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
       "run_at": "document_idle"
     }
   ]

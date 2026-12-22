@@ -7,52 +7,54 @@ Live:
 Upload `apps/extension/dist/zavqera-extension-<version>.zip` (built by `apps/extension/build.sh`).
 
 ## Listing
-- **Name:** taken from the package in each language ("ZAVQERA – Turn AI plans into checklists").
-- **Summary:** taken from the package (`extDescription`).
+- **Name and summary:** taken from the package, in 52 languages (`tool/messages.txt`; build with `node tool/build-locales.mjs`).
 - **Category:** Productivity → Workflow & Planning.
-- **Language:** English. The package also carries Arabic, Spanish, French, German and Norwegian.
 - **Store icon:** `store-icon-128.png`.
-- **Screenshots (1280×800):** `screenshot-1-button.png`, `screenshot-2-checklist.png`, `screenshot-3-any-text.png`.
+- **Screenshots (1280×800):** `screenshot-1-button.png`, `screenshot-2-files.png`, `screenshot-3-checklist.png`.
 - **Small promo tile:** `small-promo-tile-440x280.png`.
 - **Homepage / website:** https://zavqera.com/extension
 - **Support:** hello@zavqera.com
 - **Privacy policy:** https://zavqera.com/privacy (section 6a)
 
 ## Detailed description
-ChatGPT, Claude and Gemini write great plans. Then the plan gets lost in the chat.
+Save an answer from ChatGPT, Claude or Gemini as a PDF, a Word document or an Excel sheet, with one press under the answer. Free, with no monthly limit and no account.
 
-ZAVQERA adds one quiet button under each answer: "Turn into checklist". Press it and the plan opens in ZAVQERA as clean steps. Numbers, bullets and the assistant's chatter are taken out, and the plan keeps its name.
+SAVE ONE ANSWER OR THE WHOLE CHAT
+✓ PDF: real text you can search and copy, not a picture
+✓ Word: headings, lists, tables, links and code you can keep editing
+✓ Excel: each table on its own sheet, and a plan becomes a task sheet with owner, due date and proof
+✓ The buttons under an answer save that answer. The toolbar button saves the whole chat.
+✓ On any other page, select some text and press the toolbar button
 
-From there:
-✓ Give each step an owner on your team and a due date
-✓ Mark steps done with proof: a note or a link anyone can check
-✓ See what is late at a glance
-✓ Share the plan with one link
-
-It works with ChatGPT, Claude and Gemini. On any other page, select a plan, right-click and choose "Turn selection into a ZAVQERA checklist". You can also select text and press the toolbar button.
-
-You see your steps first, without an account. You only sign up (free, no card) when you want to save them.
+OR TURN A PLAN INTO A CHECKLIST
+Press "Turn into checklist" and the plan opens in ZAVQERA as clean steps. Give each step an owner and a due date, tick it off with proof, and share it with one link. You see your steps first, without an account.
 
 PRIVATE BY DESIGN
-• The extension reads an answer only when you press its button or use its menu.
-• It has no server of its own, keeps no history, and stores nothing in your browser.
-• The text travels to zavqera.com after "#" in the address, a part browsers never send to a server. Nothing is saved until you press Save.
+• Files are made inside your browser. Their text is not sent to us or anyone else.
+• The extension reads a page only when you press one of its buttons.
+• "Turn into checklist" passes the text to zavqera.com after "#" in the address, a part browsers never send to a server. Nothing is saved until you press Save.
 
-Available in English, العربية, Español, Français, Deutsch and Norsk.
+GOOD TO KNOW
+• PDF opens Chrome's own print window: choose "Save as PDF".
+• Files end with a small "Made with ZAVQERA" line. Switch it off with one tick before saving a PDF, or delete it in Word and Excel.
+• In a very long chat, scroll to the top first, so that the page has loaded every message.
+• Pictures in a chat are not included.
+
+Right-to-left languages such as Arabic and Hebrew are laid out from right to left.
 
 ZAVQERA is an independent product. It is not affiliated with OpenAI, Anthropic or Google.
 
 ## Privacy practices tab (Chrome)
-- **Single purpose:** Turn an AI assistant's answer, or text the user selects, into a checklist in ZAVQERA when the user asks for it.
-- **activeTab:** Reads the text the user selected on the current page, only when the user clicks the toolbar button or the right-click menu item.
-- **scripting:** Used with activeTab to read the selection with its line breaks; the context menu's own copy drops them, and each line is a step. Runs only on the user's click.
-- **contextMenus:** Adds the "Turn selection into a ZAVQERA checklist" item.
-- **Host access (content script on chatgpt.com, chat.openai.com, claude.ai, gemini.google.com):** Shows the "Turn into checklist" button under answers. Text is read only when the button is pressed.
+- **Single purpose:** Take an AI assistant's answer, or text the user selects, out of the page in a form the user can work with: a PDF, Word or Excel file, or a checklist.
+- **activeTab:** Reads the text the user selected on the current page, only when the user opens the toolbar window or uses the right-click menu item.
+- **scripting:** Used with activeTab to read the selection with its headings, lists and tables. Runs only on the user's click.
+- **contextMenus:** Adds the "Turn selection into a checklist" item.
+- **Host access (content script on chatgpt.com, chat.openai.com, claude.ai, gemini.google.com):** Shows the buttons under answers. Text is read only when a button is pressed or the toolbar window is opened.
 - **Remote code:** No. All code is in the package.
 - **Data usage:**
-  - Collected: "Website content", only the answer or selection the user chooses to send, and only when they click. It is sent to zavqera.com to show the steps.
+  - Collected: "Website content", only the answer or selection the user chooses to turn into a checklist, and only when they click. It is passed to zavqera.com to show the steps. Files are made on the user's device and not sent anywhere.
   - Not sold, not used for anything else, not used for creditworthiness.
-  - Tick all three certifications.
+  - The owner ticks all three certifications.
 
 ## Owner steps
 1. Go to https://chrome.google.com/webstore/devconsole.

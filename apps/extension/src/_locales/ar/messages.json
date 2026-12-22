@@ -1,20 +1,44 @@
 {
   "extName": {
-    "message": "ZAVQERA – حوّل خطط الذكاء الاصطناعي إلى قوائم مهام"
+    "message": "حفظ PDF وWord وExcel من ChatGPT وClaude وGemini - ZAVQERA"
   },
   "extDescription": {
-    "message": "بضغطة واحدة تتحول خطة من ChatGPT أو Claude أو Gemini إلى قائمة مهام لكل خطوة فيها مسؤول وموعد وإثبات."
-  },
-  "actionTitle": {
-    "message": "حوّل النص المحدد إلى قائمة مهام في ZAVQERA"
+    "message": "احفظ إجابة أو محادثة كاملة بصيغة PDF أو Word أو Excel، مجانًا وبلا حد. أو حوّل الخطة إلى قائمة مهام لفريقك."
   },
   "buttonLabel": {
     "message": "حوّلها إلى قائمة مهام"
   },
-  "buttonTitle": {
-    "message": "افتح هذه الإجابة في ZAVQERA كخطوات تُسندها وتُنجزها"
+  "saveAs": {
+    "message": "حفظ بصيغة $1"
+  },
+  "wholeChat": {
+    "message": "المحادثة كاملة"
+  },
+  "selectedText": {
+    "message": "النص المحدد"
   },
   "menuTitle": {
-    "message": "حوّل النص المحدد إلى قائمة مهام في ZAVQERA"
+    "message": "حوّل النص المحدد إلى قائمة مهام"
+  },
+  "nothing": {
+    "message": "افتح محادثة، أو حدد نصًا في الصفحة أولًا."
+  },
+  "colStep": {
+    "message": "الخطوة"
+  },
+  "colOwner": {
+    "message": "المسؤول"
+  },
+  "colDue": {
+    "message": "الموعد"
+  },
+  "colDone": {
+    "message": "تم"
+  },
+  "colProof": {
+    "message": "الإثبات"
+  },
+  "you": {
+    "message": "أنت"
   }
 }

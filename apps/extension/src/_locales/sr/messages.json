@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Извоз у PDF, Word, Excel за ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Сачувајте одговор или цело ћаскање као PDF, Word или Excel, бесплатно и без ограничења. Или план претворите у листу."
+  },
+  "buttonLabel": {
+    "message": "Претвори у листу"
+  },
+  "saveAs": {
+    "message": "Сачувај као $1"
+  },
+  "wholeChat": {
+    "message": "Цело ћаскање"
+  },
+  "selectedText": {
+    "message": "Изабрани текст"
+  },
+  "menuTitle": {
+    "message": "Претвори изабрано у листу задатака"
+  },
+  "nothing": {
+    "message": "Прво отворите ћаскање или изаберите текст на страници."
+  },
+  "colStep": {
+    "message": "Корак"
+  },
+  "colOwner": {
+    "message": "Одговорна особа"
+  },
+  "colDue": {
+    "message": "Рок"
+  },
+  "colDone": {
+    "message": "Готово"
+  },
+  "colProof": {
+    "message": "Доказ"
+  },
+  "you": {
+    "message": "Ви"
+  }
+}

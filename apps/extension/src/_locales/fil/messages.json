@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "I-export sa PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "I-save ang sagot o buong chat bilang PDF, Word o Excel, libre at walang limit. O gawing checklist ang plano."
+  },
+  "buttonLabel": {
+    "message": "Gawing checklist"
+  },
+  "saveAs": {
+    "message": "I-save bilang $1"
+  },
+  "wholeChat": {
+    "message": "Buong chat"
+  },
+  "selectedText": {
+    "message": "Napiling text"
+  },
+  "menuTitle": {
+    "message": "Gawing checklist ang napili"
+  },
+  "nothing": {
+    "message": "Magbukas muna ng chat, o pumili ng text sa page."
+  },
+  "colStep": {
+    "message": "Hakbang"
+  },
+  "colOwner": {
+    "message": "May hawak"
+  },
+  "colDue": {
+    "message": "Takdang petsa"
+  },
+  "colDone": {
+    "message": "Tapos na"
+  },
+  "colProof": {
+    "message": "Patunay"
+  },
+  "you": {
+    "message": "Ikaw"
+  }
+}

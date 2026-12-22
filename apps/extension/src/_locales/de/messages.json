@@ -1,20 +1,44 @@
 {
   "extName": {
-    "message": "ZAVQERA – KI-Pläne in Checklisten verwandeln"
+    "message": "Als PDF, Word, Excel speichern: ChatGPT, Claude, Gemini - ZAVQERA"
   },
   "extDescription": {
-    "message": "Ein Klick macht aus einem Plan von ChatGPT, Claude oder Gemini eine Checkliste mit Verantwortlichem, Frist und Nachweis."
-  },
-  "actionTitle": {
-    "message": "Markierten Text in eine ZAVQERA-Checkliste verwandeln"
+    "message": "Antwort oder ganzen Chat als PDF, Word oder Excel speichern, gratis und ohne Limit. Oder Pläne in Checklisten verwandeln."
   },
   "buttonLabel": {
     "message": "In Checkliste verwandeln"
   },
-  "buttonTitle": {
-    "message": "Diese Antwort in ZAVQERA als Schritte öffnen, die du zuweisen und abhaken kannst"
+  "saveAs": {
+    "message": "Als $1 speichern"
+  },
+  "wholeChat": {
+    "message": "Ganzer Chat"
+  },
+  "selectedText": {
+    "message": "Markierter Text"
   },
   "menuTitle": {
-    "message": "Auswahl in eine ZAVQERA-Checkliste verwandeln"
+    "message": "Auswahl in eine Checkliste verwandeln"
+  },
+  "nothing": {
+    "message": "Öffne zuerst einen Chat oder markiere Text auf einer Seite."
+  },
+  "colStep": {
+    "message": "Schritt"
+  },
+  "colOwner": {
+    "message": "Zuständig"
+  },
+  "colDue": {
+    "message": "Fällig"
+  },
+  "colDone": {
+    "message": "Erledigt"
+  },
+  "colProof": {
+    "message": "Nachweis"
+  },
+  "you": {
+    "message": "Du"
   }
 }

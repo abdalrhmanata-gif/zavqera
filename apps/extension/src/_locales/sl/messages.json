@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Izvoz v PDF, Word, Excel za ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Shranite odgovor ali cel klepet kot PDF, Word ali Excel, brezplačno in brez omejitev. Ali pa načrt spremenite v seznam."
+  },
+  "buttonLabel": {
+    "message": "Spremeni v seznam"
+  },
+  "saveAs": {
+    "message": "Shrani kot $1"
+  },
+  "wholeChat": {
+    "message": "Cel klepet"
+  },
+  "selectedText": {
+    "message": "Izbrano besedilo"
+  },
+  "menuTitle": {
+    "message": "Spremeni izbor v kontrolni seznam"
+  },
+  "nothing": {
+    "message": "Najprej odprite klepet ali izberite besedilo na strani."
+  },
+  "colStep": {
+    "message": "Korak"
+  },
+  "colOwner": {
+    "message": "Odgovorna oseba"
+  },
+  "colDue": {
+    "message": "Rok"
+  },
+  "colDone": {
+    "message": "Opravljeno"
+  },
+  "colProof": {
+    "message": "Dokazilo"
+  },
+  "you": {
+    "message": "Vi"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "匯出為 PDF、Word、Excel:適用於 ChatGPT、Claude、Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "將回答或整個對話儲存為 PDF、Word 或 Excel,免費且不限次數。也可以把計畫變成團隊的檢查清單。"
+  },
+  "buttonLabel": {
+    "message": "轉為檢查清單"
+  },
+  "saveAs": {
+    "message": "儲存為 $1"
+  },
+  "wholeChat": {
+    "message": "整個對話"
+  },
+  "selectedText": {
+    "message": "選取的文字"
+  },
+  "menuTitle": {
+    "message": "將選取內容轉為檢查清單"
+  },
+  "nothing": {
+    "message": "請先開啟一個對話,或在頁面上選取一些文字。"
+  },
+  "colStep": {
+    "message": "步驟"
+  },
+  "colOwner": {
+    "message": "負責人"
+  },
+  "colDue": {
+    "message": "截止日期"
+  },
+  "colDone": {
+    "message": "完成"
+  },
+  "colProof": {
+    "message": "憑證"
+  },
+  "you": {
+    "message": "你"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Exportar para PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Guarde uma resposta ou todo o chat em PDF, Word ou Excel, grátis e sem limite. Ou transforme um plano numa checklist."
+  },
+  "buttonLabel": {
+    "message": "Transformar em checklist"
+  },
+  "saveAs": {
+    "message": "Guardar como $1"
+  },
+  "wholeChat": {
+    "message": "Todo o chat"
+  },
+  "selectedText": {
+    "message": "Texto selecionado"
+  },
+  "menuTitle": {
+    "message": "Transformar a seleção numa checklist"
+  },
+  "nothing": {
+    "message": "Abra primeiro um chat ou selecione texto na página."
+  },
+  "colStep": {
+    "message": "Passo"
+  },
+  "colOwner": {
+    "message": "Responsável"
+  },
+  "colDue": {
+    "message": "Prazo"
+  },
+  "colDone": {
+    "message": "Feito"
+  },
+  "colProof": {
+    "message": "Prova"
+  },
+  "you": {
+    "message": "Tu"
+  }
+}

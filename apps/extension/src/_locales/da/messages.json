@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksportér til PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Gem et svar eller en hel chat som PDF, Word eller Excel, gratis og uden grænse. Eller gør en plan til en tjekliste."
+  },
+  "buttonLabel": {
+    "message": "Lav til tjekliste"
+  },
+  "saveAs": {
+    "message": "Gem som $1"
+  },
+  "wholeChat": {
+    "message": "Hele chatten"
+  },
+  "selectedText": {
+    "message": "Markeret tekst"
+  },
+  "menuTitle": {
+    "message": "Lav markeringen til en tjekliste"
+  },
+  "nothing": {
+    "message": "Åbn først en chat, eller markér tekst på en side."
+  },
+  "colStep": {
+    "message": "Trin"
+  },
+  "colOwner": {
+    "message": "Ansvarlig"
+  },
+  "colDue": {
+    "message": "Frist"
+  },
+  "colDone": {
+    "message": "Udført"
+  },
+  "colProof": {
+    "message": "Bevis"
+  },
+  "you": {
+    "message": "Du"
+  }
+}

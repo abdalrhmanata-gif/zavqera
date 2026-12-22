@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel मध्ये सेव्ह करा: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "उत्तर किंवा संपूर्ण चॅट PDF, Word किंवा Excel मध्ये सेव्ह करा, मोफत आणि मर्यादेशिवाय. किंवा योजनेची चेकलिस्ट बनवा."
+  },
+  "buttonLabel": {
+    "message": "चेकलिस्ट बनवा"
+  },
+  "saveAs": {
+    "message": "$1 म्हणून सेव्ह करा"
+  },
+  "wholeChat": {
+    "message": "संपूर्ण चॅट"
+  },
+  "selectedText": {
+    "message": "निवडलेला मजकूर"
+  },
+  "menuTitle": {
+    "message": "निवडलेल्या मजकुराची चेकलिस्ट बनवा"
+  },
+  "nothing": {
+    "message": "आधी चॅट उघडा किंवा पेजवर मजकूर निवडा."
+  },
+  "colStep": {
+    "message": "पायरी"
+  },
+  "colOwner": {
+    "message": "जबाबदार"
+  },
+  "colDue": {
+    "message": "अंतिम तारीख"
+  },
+  "colDone": {
+    "message": "पूर्ण"
+  },
+  "colProof": {
+    "message": "पुरावा"
+  },
+  "you": {
+    "message": "तुम्ही"
+  }
+}

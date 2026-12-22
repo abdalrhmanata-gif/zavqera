@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel ஆக சேமி: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "பதிலை அல்லது முழு அரட்டையை PDF, Word, Excel ஆக சேமிக்கலாம், இலவசம், வரம்பு இல்லை. திட்டத்தை பட்டியலாக்கலாம்."
+  },
+  "buttonLabel": {
+    "message": "சரிபார்ப்புப் பட்டியலாக்கு"
+  },
+  "saveAs": {
+    "message": "$1 ஆக சேமி"
+  },
+  "wholeChat": {
+    "message": "முழு அரட்டை"
+  },
+  "selectedText": {
+    "message": "தேர்ந்தெடுத்த உரை"
+  },
+  "menuTitle": {
+    "message": "தேர்வை சரிபார்ப்புப் பட்டியலாக்கு"
+  },
+  "nothing": {
+    "message": "முதலில் அரட்டையைத் திறக்கவும் அல்லது பக்கத்தில் உரையைத் தேர்ந்தெடுக்கவும்."
+  },
+  "colStep": {
+    "message": "படி"
+  },
+  "colOwner": {
+    "message": "பொறுப்பாளர்"
+  },
+  "colDue": {
+    "message": "கடைசி தேதி"
+  },
+  "colDone": {
+    "message": "முடிந்தது"
+  },
+  "colProof": {
+    "message": "சான்று"
+  },
+  "you": {
+    "message": "நீங்கள்"
+  }
+}

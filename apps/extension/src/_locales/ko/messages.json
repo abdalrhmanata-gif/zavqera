@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel로 저장: ChatGPT, Claude, Gemini용 - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "답변이나 대화 전체를 PDF, Word, Excel로 저장하세요. 무료이며 횟수 제한이 없습니다. 계획을 팀 체크리스트로 바꿀 수도 있습니다."
+  },
+  "buttonLabel": {
+    "message": "체크리스트로 만들기"
+  },
+  "saveAs": {
+    "message": "$1로 저장"
+  },
+  "wholeChat": {
+    "message": "대화 전체"
+  },
+  "selectedText": {
+    "message": "선택한 텍스트"
+  },
+  "menuTitle": {
+    "message": "선택한 내용을 체크리스트로 만들기"
+  },
+  "nothing": {
+    "message": "먼저 대화를 열거나 페이지에서 텍스트를 선택하세요."
+  },
+  "colStep": {
+    "message": "단계"
+  },
+  "colOwner": {
+    "message": "담당자"
+  },
+  "colDue": {
+    "message": "기한"
+  },
+  "colDone": {
+    "message": "완료"
+  },
+  "colProof": {
+    "message": "증빙"
+  },
+  "you": {
+    "message": "나"
+  }
+}
