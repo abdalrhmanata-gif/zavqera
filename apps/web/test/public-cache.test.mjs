@@ -43,12 +43,26 @@ test("the plan in the address of /try is not stored", () => {
   assert.equal(kept("/try", { query: { goal: "secret" } }), false);
 });
 
+test("an address with where someone came from is not stored, and does not split the store", () => {
+  for (const key of ["fbclid", "utm_source", "f", "repo"]) assert.equal(kept("/", { query: { [key]: "x" } }), false, key);
+  assert.equal(kept("/resolutions", { query: { k: "habit" } }), true);
+});
+
+test("a page that reads a query parameter on the server has it in its key", () => {
+  const app = new URL("../app/", import.meta.url);
+  const pages = readdirSync(app, { recursive: true }).filter((name) => name.endsWith("page.tsx") && !/^(app|auth|oauth)\//.test(name));
+  const reading = pages.filter((name) => /searchParams/.test(readFileSync(new URL(name.replaceAll("[", "%5B").replaceAll("]", "%5D"), app), "utf8"))).map((name) => `/${name.replace(/\/?page\.tsx$/, "")}`);
+  const listed = PUBLIC_PAGES.filter((page) => page.reads.length).map((page) => page.source);
+  // /resolutions/r is a personal receipt and is never kept.
+  assert.deepEqual(reading.filter((path) => path !== "/resolutions/r").sort(), listed.sort());
+});
+
 test("every kept address always answers with the same key", () => {
-  for (const { source } of PUBLIC_PAGES) {
+  for (const { source, reads } of PUBLIC_PAGES) {
     const always = rules.filter((rule) => rule.source === source && !rule.has && !rule.missing);
     assert.equal(always.length, 1, source);
     const vary = always[0].headers.find((header) => header.key === "Netlify-Vary").value;
-    assert.equal(vary, `query,language=en|nb+no+nn|ar|es|fr|de,cookie=${LANGUAGE_COOKIE_NAME}|sb-abc-auth-token|sb-abc-auth-token.0`);
+    assert.equal(vary, `query=${["_rsc", ...reads].join("|")},language=en|nb+no+nn|ar|es|fr|de,cookie=${LANGUAGE_COOKIE_NAME}|sb-abc-auth-token|sb-abc-auth-token.0`);
   }
   assert.match(readFileSync(new URL("../lib/i18n-core.ts", import.meta.url), "utf8"), new RegExp(`LANGUAGE_COOKIE = "${LANGUAGE_COOKIE_NAME}"`));
 });
@@ -61,7 +75,11 @@ test("a page is kept only when its language is beyond doubt", () => {
     const first = value.split(/[-,]/)[0];
     assert.equal(firstSupportedLanguage(languagesFromAcceptHeader(value)), first === "no" ? "nb" : first);
   }
-  for (const value of ["sv-SE,sv;q=0.9,en;q=0.8", "en;q=0.5,nb", "*", "zh-CN", "eng", "xx,ar"]) assert.equal(ask(value), false, value);
+  for (const value of ["sv-SE,sv;q=0.9,en;q=0.8", "*", "zh-CN", "eng", "en;q=0.5"]) {
+    assert.equal(ask(value), true, value);
+    assert.equal(firstSupportedLanguage(languagesFromAcceptHeader(value)) ?? "en", "en", value);
+  }
+  for (const value of ["en;q=0.5,nb", "xx,ar", "sv,NB;q=0.5", "es_ES", "ES", "da,no;q=0.8,en;q=0.5"]) assert.equal(ask(value), false, value);
 });
 
 test("every kept pattern is a page this site has", () => {

@@ -15,8 +15,12 @@
 //    otherwise which of our six languages their browser asks for first. A page
 //    is kept only when that is beyond doubt: the browser names one of the six
 //    first, or names none at all, which is English. Anything else is rendered.
-// 4. Every query parameter is part of the key, and a plan or a goal somebody
-//    put in the address of /try is never kept.
+// 4. Only the query parameters a page reads on the server are part of the key.
+//    A visitor from Facebook brings a fbclid nobody else has, and would
+//    otherwise never get the ready copy. The address is written inside the
+//    page, though, so a page asked for with such a parameter may be answered
+//    from the store but is never put in it. A plan or a goal in the address of
+//    /try is neither.
 //
 // A new deploy empties the store, so a page cannot outlive its own code.
 
@@ -39,27 +43,39 @@ const LIVE_TOTAL = { fresh: 60, stale: 300 };
 const LANGUAGE_GROUPS = "en|nb+no+nn|ar|es|fr|de";
 /** An Accept-Language whose first choice is one of ours, stated without a weight. */
 const FIRST_CHOICE_IS_OURS = "(?:en|nb|no|nn|ar|es|fr|de)(?:-[A-Za-z0-9]+)*(?:\\s*,.*)?";
+/** One that names none of the five besides English: Swedish or Chinese readers get English. */
+const NONE_BUT_ENGLISH = "(?!.*(?<![A-Za-z])(?:[nN][bBoOnN]|[aA][rR]|[eE][sS]|[fF][rR]|[dD][eE])(?![A-Za-z])).*";
+const CERTAIN_LANGUAGE = `(?:${FIRST_CHOICE_IS_OURS}|${NONE_BUT_ENGLISH})`;
+
+/** Parameters that say where a visitor came from, or that only the browser reads. */
+const NOT_STORED_WITH = [
+  "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "msclkid", "ttclid", "twclid", "li_fat_id",
+  "igsh", "igshid", "mc_cid", "mc_eid", "ref",
+  "f", "repo", "since", "plan", "goal",
+];
 
 const OTHER_LANGUAGES = "ar|es|fr|de|nb";
 
 const CONTENT_PATHS = [
-  "/", "/zz", "/features", "/pricing", "/ai", "/extension", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier",
+  "/", "/features", "/pricing", "/ai", "/extension", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier",
   "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator",
   "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template",
-  "/deadlines", "/deadlines/leaderboard", "/promises/2027", "/resolutions", "/took-longer",
+  "/deadlines", "/deadlines/leaderboard", "/took-longer",
   "/guides/:slug?", "/checklists/:slug?", "/templates/:slug?", "/compare/:slug?", "/prompts/:slug?", "/best/:slug", "/data/:slug",
   `/:lang(${OTHER_LANGUAGES})/:section(guides|checklists|prompts)/:slug?`,
   `/:lang(${OTHER_LANGUAGES})/:section(best|data)/:slug`,
   `/:lang(${OTHER_LANGUAGES})/:page(employee-task-tracker|took-longer)`,
 ];
 
-/** path pattern → how long, and the query parameters that rule it out. */
+/** path pattern → how long, and the query parameters the page reads on the server. */
 export const PUBLIC_PAGES = [
-  ...CONTENT_PATHS.map((source) => ({ source, life: CONTENT, never: [] })),
-  { source: "/try", life: CONTENT, never: ["goal", "plan"] },
-  { source: "/promises", life: COUNTS_DAYS, never: [] },
-  { source: "/promises/elon-time", life: COUNTS_DAYS, never: [] },
-  { source: "/who-quits-first", life: LIVE_TOTAL, never: [] },
+  ...CONTENT_PATHS.map((source) => ({ source, life: CONTENT, reads: [] })),
+  { source: "/resolutions", life: CONTENT, reads: ["k"] },
+  { source: "/promises/2027", life: CONTENT, reads: ["c"] },
+  { source: "/try", life: CONTENT, reads: ["goal", "plan", "lang", "pasted", "cut", "from", "link"] },
+  { source: "/promises", life: COUNTS_DAYS, reads: [] },
+  { source: "/promises/elon-time", life: COUNTS_DAYS, reads: [] },
+  { source: "/who-quits-first", life: LIVE_TOTAL, reads: [] },
 ];
 
 /**
@@ -83,13 +99,14 @@ export function publicCacheHeaders(supabaseUrl) {
   const session = sessionCookies(supabaseUrl);
   if (!session) return [];
   const signedOut = session.map((key) => ({ type: "cookie", key }));
-  const vary = [
-    "query",
-    `language=${LANGUAGE_GROUPS}`,
-    `cookie=${[LANGUAGE_COOKIE_NAME, ...session].join("|")}`,
-  ].join(",");
-  return PUBLIC_PAGES.flatMap(({ source, life, never }) => {
-    const missing = [...signedOut, ...never.map((key) => ({ type: "query", key }))];
+  return PUBLIC_PAGES.flatMap(({ source, life, reads }) => {
+    // _rsc is the router's own; naming it keeps every other parameter out.
+    const vary = [
+      `query=${["_rsc", ...reads].join("|")}`,
+      `language=${LANGUAGE_GROUPS}`,
+      `cookie=${[LANGUAGE_COOKIE_NAME, ...session].join("|")}`,
+    ].join(",");
+    const missing = [...signedOut, ...NOT_STORED_WITH.map((key) => ({ type: "query", key }))];
     const headers = [
       { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${life.fresh}, stale-while-revalidate=${life.stale}` },
       // The browser asks each time, but may show the page at once on Back.
@@ -99,7 +116,7 @@ export function publicCacheHeaders(supabaseUrl) {
       // On every answer from the address, kept or not: Netlify uses the key it
       // saw first, so it must never differ between two answers.
       { source, headers: [{ key: "Netlify-Vary", value: vary }] },
-      { source, has: [{ type: "header", key: "accept-language", value: FIRST_CHOICE_IS_OURS }], missing, headers },
+      { source, has: [{ type: "header", key: "accept-language", value: CERTAIN_LANGUAGE }], missing, headers },
       { source, missing: [...missing, { type: "header", key: "accept-language" }], headers },
     ];
   });
