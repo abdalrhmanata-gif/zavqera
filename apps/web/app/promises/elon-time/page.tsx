@@ -54,7 +54,7 @@ export default function ElonTimePage() {
 
     <section className="best-section">
       <h2>{L.tableTitle}</h2>
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table elon-table">
           <thead><tr>{L.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{s.rows.map((row) => <tr key={row.id} id={row.id}>

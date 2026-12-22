@@ -49,8 +49,8 @@ export function PromptBuilder({ prompt, chrome }: { prompt: Prompt; chrome: Chro
     </section>
 
     <section className="prompt-step">
-      <h2>{chrome.promptTitle}</h2>
-      <textarea id={`prompt-${prompt.slug}`} className="prompt-text" readOnly value={text} rows={12} dir="auto" />
+      <h2 id={`prompt-title-${prompt.slug}`}>{chrome.promptTitle}</h2>
+      <textarea id={`prompt-${prompt.slug}`} className="prompt-text" aria-labelledby={`prompt-title-${prompt.slug}`} readOnly value={text} rows={12} dir="auto" />
       <div className="prompt-actions">
         <button type="button" className="button" onClick={copy}>{copied ? `✓ ${chrome.copied}` : chrome.copy}</button>
         <a className="button button-quiet" href={assistantUrl("chatgpt", text)} target="_blank" rel="noopener noreferrer">{chrome.openChatGPT} <span aria-hidden="true">↗</span></a>

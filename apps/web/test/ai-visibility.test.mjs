@@ -22,6 +22,8 @@ test("the home page tells engines what ZAVQERA is, with facts only", () => {
   assert.ok(existsSync(join(webRoot, "public/brand/zavqera-icon-512.png")), "the logo is served by the site");
   assert.deepEqual(organization.sameAs, [...PROFILES]);
   assert.deepEqual(PROFILES, [
+    "https://www.linkedin.com/company/zavqera/",
+    "https://www.facebook.com/zavqera",
     "https://www.youtube.com/@ZAVQERA",
     "https://www.g2.com/products/zavqera/reviews",
     "https://www.crunchbase.com/organization/zavqera",

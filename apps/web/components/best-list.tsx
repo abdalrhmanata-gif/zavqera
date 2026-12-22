@@ -71,7 +71,7 @@ export function BestListArticle({ slug, lang }: { slug: string; lang: string }) 
 
     <section className="best-section">
       <h2>{list.tableTitle}</h2>
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table">
           <thead><tr>{list.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{list.entries.map((entry) => <tr key={entry.name}><th scope="row">{entry.name}</th><td>{entry.bestFor}</td><td>{entry.price}</td><td>{entry.proof}</td></tr>)}</tbody>

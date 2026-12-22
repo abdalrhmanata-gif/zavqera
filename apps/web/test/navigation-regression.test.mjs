@@ -157,8 +157,14 @@ test("landing page explains real product value and uses functional paths", () =>
   // 26 Nov 2026: the home page leads with checklists for small teams (owner's
   // decision), so its paths are the checklists, the comparisons, templates
   // and pricing. Opportunity Intelligence stays in the workspace navigation.
-  for (const route of ["/app", "/checklists", "/compare", "/templates", "/pricing", "/try"]) {
-    assert.ok(page.includes(route), `missing landing CTA ${route}`);
+  // 22 Dec 2026: the list of everything else moved to the footer, which is on
+  // every page, so the home page keeps to what a first visit needs.
+  for (const route of ["/app", "/auth/sign-up", "/pricing", "checklistPath(", "<GoalStarter"]) {
+    assert.ok(page.includes(route), `missing landing path ${route}`);
+  }
+  const footer = read("components/shell.tsx").split('<footer className="footer">')[1];
+  for (const route of ["/checklists", "/templates", "/ai", "/extension", "/pricing", "/tools", "/deadlines", "/promises", "/resolutions", "/compare", "/privacy", "/terms"]) {
+    assert.ok(footer.includes(`href="${route}"`), `the footer misses ${route}`);
   }
   assert.match(page, /Free plan, no card/);
   assert.match(page, /Illustrative view/);
@@ -501,4 +507,21 @@ test("no source file carries a merge conflict marker", () => {
   const marked = ["app", "components", "lib"].flatMap(walk)
     .filter((file) => /^(<{7} |>{7} |={7}$)/m.test(read(file)));
   assert.deepEqual(marked, []);
+});
+
+test("the typefaces the design names are served by the site", () => {
+  // Inter was named for months with no file behind it, so each device drew
+  // the site in its own font.
+  const fonts = read("app/fonts/index.ts");
+  for (const file of fonts.matchAll(/src: "\.\/([^"]+)"/g)) assert.ok(existsSync(join(webRoot, "app/fonts", file[1])), file[1]);
+  assert.match(read("app/layout.tsx"), /inter\.variable\} \$\{readex\.variable\} \$\{readexArabic\.variable/);
+  const css = read("app/globals.css");
+  assert.match(css, /--font-body: var\(--font-inter\), var\(--font-arabic\)/);
+  assert.match(css, /html\[lang="ar"\] body \*[^{]*\{ letter-spacing:0 !important; \}/, "spacing breaks joined Arabic letters");
+});
+
+test("text on screen is never smaller than 12px", () => {
+  const css = read("app/globals.css");
+  const small = css.split("\n").filter((line) => /font-size:(?:[0-9]|1[01])(?:\.\d+)?px/.test(line) && !line.includes("landing-season-mini") && !line.trimStart().startsWith("@media print"));
+  assert.deepEqual(small, []);
 });

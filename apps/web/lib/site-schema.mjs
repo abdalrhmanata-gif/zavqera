@@ -10,6 +10,8 @@ export const SITE_URL = "https://zavqera.com";
 
 /** The company's own profiles elsewhere, so engines connect them to this site. */
 export const PROFILES = Object.freeze([
+  "https://www.linkedin.com/company/zavqera/",
+  "https://www.facebook.com/zavqera",
   "https://www.youtube.com/@ZAVQERA",
   "https://www.g2.com/products/zavqera/reviews",
   "https://www.crunchbase.com/organization/zavqera",

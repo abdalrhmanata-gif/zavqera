@@ -106,6 +106,8 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
 
 function profileName(url) {
   const host = new URL(url).hostname.replace(/^www\./, "");
+  if (host === "linkedin.com") return "Company page on LinkedIn";
+  if (host === "facebook.com") return "Page on Facebook";
   if (host === "youtube.com") return "YouTube channel";
   if (host === "g2.com") return "Reviews on G2";
   if (host === "crunchbase.com") return "Company profile on Crunchbase";

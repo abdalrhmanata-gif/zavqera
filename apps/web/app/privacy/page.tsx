@@ -58,7 +58,7 @@ export default function PrivacyPage() {
     <section>
       <h2>2. What we collect, why, and on what basis</h2>
       <p>Each purpose has its own legal basis. We do not rely on a single blanket justification.</p>
-      <div className="legal-table-scroll">
+      <div className="legal-table-scroll" tabIndex={0}>
         <table className="legal-table">
           <thead>
             <tr><th>Purpose</th><th>Data</th><th>Legal basis</th><th>Kept for</th></tr>
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
         These are our processors. They act only on our documented instructions, under a data processing agreement, and
         may not use your data for themselves.
       </p>
-      <div className="legal-table-scroll">
+      <div className="legal-table-scroll" tabIndex={0}>
         <table className="legal-table">
           <thead><tr><th>Processor</th><th>What it does</th><th>Where</th><th>Transfers</th></tr></thead>
           <tbody>
