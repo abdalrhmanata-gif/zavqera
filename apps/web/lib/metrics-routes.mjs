@@ -145,7 +145,7 @@ export function normaliseReferrer(referrer, selfHost) {
  * cannot invent rows or put a word about a person into the table.
  */
 export const LINK_SOURCES = [
-  "chatgpt", "chrome", "claude", "copilot", "devto", "done-link", "edge", "email", "etsy", "extension",
+  "chatgpt", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension",
   "facebook", "gemini", "github", "google", "hackernews", "instagram", "linkedin", "medium", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "producthunt", "proof-report", "reddit", "shared-checklist",
   "sheet", "tiktok", "took-longer", "x", "youtube", "zapier",

@@ -133,7 +133,7 @@ export async function readSiteOperator(): Promise<boolean> {
   }
 }
 
-export function Shell({ children, signedIn = false, siteOperator = false, billing = false, sharedWorkspace = null, account = null, navLabel = "Primary navigation", guidesHref = "/guides" }: { children: React.ReactNode; signedIn?: boolean; siteOperator?: boolean; billing?: boolean; sharedWorkspace?: { ownerEmail: string; role: string } | null; account?: AccountSummary | null; navLabel?: string; guidesHref?: string }) {
+export function Shell({ children, signedIn = false, siteOperator = false, billing = false, sharedWorkspace = null, account = null, navLabel = "Primary navigation", guidesHref = "/guides", gameHref = "/took-longer" }: { children: React.ReactNode; signedIn?: boolean; siteOperator?: boolean; billing?: boolean; sharedWorkspace?: { ownerEmail: string; role: string } | null; account?: AccountSummary | null; navLabel?: string; guidesHref?: string; gameHref?: string }) {
   return (
     <div className="site-shell">
       <header className="topbar">
@@ -191,6 +191,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/checklists" prefetch={false}><LocalizedText en="Checklists" /></Link>
           <Link href="/tools" prefetch={false}><LocalizedText en="Free tools" /></Link>
           <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>
+          <Link href={gameHref} prefetch={false}><LocalizedText en="Daily game" /></Link>
           <Link href="/deadlines" prefetch={false}><LocalizedText en="Deadline Study" /></Link>
           <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
           <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>
