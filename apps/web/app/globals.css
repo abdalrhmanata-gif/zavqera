@@ -1844,6 +1844,8 @@ html[dir="rtl"] .try-more a span[aria-hidden="true"] { display:inline-block; tra
 .calendar-other-ways[open] { display:grid; gap:10px; }
 .calendar-android-note { margin:0; padding:10px 12px; border-radius:6px; background:rgba(58,201,189,.08); border-inline-start:3px solid var(--teal); }
 .calendar-connected { margin:6px 0; }
+.calendar-this-device { margin:18px 0 6px; padding-top:18px; border-top:1px solid var(--line); }
+.calendar-this-device h3 { margin:0 0 8px; font-size:18px; }
 .calendar-connected p { margin:0 0 8px; }
 .calendar-connected strong { color:var(--teal); }
 .calendar-connected ul, .calendar-stopped ul { list-style:none; margin:0 0 8px; padding:0; display:grid; gap:6px; }

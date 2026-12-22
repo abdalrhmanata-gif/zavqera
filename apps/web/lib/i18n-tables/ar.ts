@@ -1277,6 +1277,11 @@ const AR: Record<string, string> = {
   "Add to Outlook for work or school": "أضِف إلى Outlook للعمل أو الدراسة",
   "Sign in to Google in this browser first. If you are signed out, Google opens its own page and forgets the calendar: sign in, come back here and press the button again.": "سجّل الدخول إلى Google في هذا المتصفح أولاً. إن لم تكن مسجلاً فسيفتح Google صفحته الخاصة وينسى التقويم: سجّل الدخول ثم عُد إلى هنا واضغط الزر من جديد.",
   "Connected|calendar": "متصل",
+  "This iPhone or iPad is not connected yet": "هذا الآيفون أو الآيباد غير متصل بعد",
+  "Apple Calendar on this Mac is not connected yet": "تقويم Apple على هذا الماك غير متصل بعد",
+  "Google Calendar is not connected yet": "تقويم Google غير متصل بعد",
+  "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "هل ترى تقاويم Google داخل تقويم Apple أصلاً؟ قد يكون ZAVQERA بينها. أضِفه هنا فقط إن لم تجده، وإلا ظهر كل موعد مرتين.",
+  "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "هل على الآيفون تقويم ZAVQERA قديم لا يعرض شيئاً؟ رابطه استُبدل. احذفه ثم أضِف هذا.",
 };
 
 export default AR;

@@ -1280,6 +1280,11 @@ const DE: Record<string, string> = {
   "Add to Outlook for work or school": "Zu Outlook für Arbeit oder Schule hinzufügen",
   "Sign in to Google in this browser first. If you are signed out, Google opens its own page and forgets the calendar: sign in, come back here and press the button again.": "Melde dich zuerst in diesem Browser bei Google an. Bist du abgemeldet, öffnet Google seine eigene Seite und vergisst den Kalender: anmelden, hierher zurückkehren und erneut klicken.",
   "Connected|calendar": "Verbunden",
+  "This iPhone or iPad is not connected yet": "Dieses iPhone oder iPad ist noch nicht verbunden",
+  "Apple Calendar on this Mac is not connected yet": "Apple Kalender auf diesem Mac ist noch nicht verbunden",
+  "Google Calendar is not connected yet": "Google Kalender ist noch nicht verbunden",
+  "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "Siehst du deine Google-Kalender schon in Apple Kalender? Dann ist ZAVQERA vielleicht dabei. Füge ihn hier nur hinzu, wenn er fehlt, sonst erscheint jeder Termin doppelt.",
+  "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "Gibt es auf dem iPhone einen älteren ZAVQERA-Kalender, der nichts zeigt? Sein Link wurde ersetzt. Lösche ihn und füge diesen hinzu.",
 };
 
 export default DE;
