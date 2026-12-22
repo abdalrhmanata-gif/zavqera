@@ -1,3 +1,5 @@
+import { publicCacheHeaders } from "./lib/public-cache.mjs";
+
 // Headers every response carries.
 //
 // A signed-out probe of production on 2026-11-10 found HSTS and nosniff —
@@ -27,6 +29,9 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The commit this build was made from (Netlify sets COMMIT_REF). /api/status
+  // shows it, so tool/warm-pages.mjs knows when a deploy is live.
+  env: { ZAVQERA_RELEASE: process.env.COMMIT_REF ?? "" },
   // The PDF of a checklist is drawn with the fonts in public/fonts; the
   // server function that makes it needs them on its own disk.
   outputFileTracingIncludes: {
@@ -38,7 +43,10 @@ const nextConfig = {
     return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: true }];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...publicCacheHeaders(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    ];
   },
 };
 

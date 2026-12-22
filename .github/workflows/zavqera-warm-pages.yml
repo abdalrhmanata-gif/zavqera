@@ -1,0 +1,37 @@
+name: ZAVQERA Warm Pages
+
+# After a deploy, open each public page once so visitors get a ready copy.
+# Reads public pages only. No secrets.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "tool/warm-pages.mjs"
+      - "netlify.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zavqera-warm-pages
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Open the public pages
+        env:
+          COMMIT: ${{ github.event_name == 'push' && github.sha || '' }}
+        run: node tool/warm-pages.mjs $COMMIT

@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+// Opens the public pages of zavqera.com once after a deploy, so the ready copy
+// (apps/web/lib/public-cache.mjs) exists before the first visitor. A deploy
+// empties the store.
+//
+// Usage: node tool/warm-pages.mjs [commit]
+// With a commit, waits until the live site says it runs that commit.
+
+import { pathToFileURL } from "node:url";
+import { SITE, sitemapUrls } from "./indexnow.mjs";
+
+const AGENT = "zavqera-warm/1.0 (+https://zavqera.com)";
+const LANGUAGES = ["en", "nb", "ar", "es", "fr", "de"];
+/** Where links from other sites land: ready in all six languages. */
+const FRONT = ["", "/pricing", "/try", "/ai", "/features", "/tools", "/checklists", "/guides", "/templates", "/deadlines", "/promises", "/promises/2027", "/resolutions", "/took-longer", "/who-quits-first", "/extension"];
+
+/** Every page as English readers get it, pages in another language also in that one. */
+export function visits(urls) {
+  return urls.flatMap((url) => {
+    const path = url.slice(SITE.length).replace(/\/$/, "");
+    if (FRONT.includes(path)) return LANGUAGES.map((language) => [url, language]);
+    const own = path.match(/^\/(nb|ar|es|fr|de)\//)?.[1];
+    return own ? [[url, "en"], [url, own]] : [[url, "en"]];
+  });
+}
+
+const get = (url, headers = {}) => fetch(url, { headers: { "User-Agent": AGENT, ...headers }, signal: AbortSignal.timeout(20_000) });
+
+async function waitFor(commit) {
+  for (let attempt = 0; attempt < 48; attempt += 1) {
+    try {
+      if ((await (await get(`${SITE}/api/status`)).json()).release === commit) return true;
+    } catch {
+      // Asked again below.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 15_000));
+  }
+  return false;
+}
+
+async function main() {
+  const commit = process.argv[2];
+  if (commit && !(await waitFor(commit))) {
+    // Not a failure: a commit that changes no page is not deployed, and a
+    // newer one has its own run.
+    console.log(`The site did not report ${commit} within 12 minutes; nothing opened.`);
+    return;
+  }
+  const queue = visits(sitemapUrls(await (await get(`${SITE}/sitemap.xml`)).text()));
+  const total = queue.length;
+  let failed = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const [url, language] = next;
+      try {
+        const response = await get(url, { "Accept-Language": language });
+        await response.arrayBuffer();
+        if (!response.ok) throw new Error(`answered ${response.status}`);
+      } catch (error) {
+        failed += 1;
+        console.warn(`${url} (${language}): ${error.message}`);
+      }
+    }
+  }));
+  console.log(`${total - failed} of ${total} copies ready.`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
