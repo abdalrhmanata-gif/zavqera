@@ -47,7 +47,7 @@ export default function DeadlineLeaderboardPage() {
     <section className="best-section" aria-labelledby="leaderboard-table">
       <h2 id="leaderboard-table">{L.tableTitle}</h2>
       <p>{L.tableText}</p>
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{L.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{LEADERBOARD.map((row, index) => <tr key={row.repo}>

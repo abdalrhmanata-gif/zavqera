@@ -89,7 +89,6 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
 
     {plan && <section className="card try-plan" aria-label={t("Your plan|steps")}>
       <StartPlanPreview plan={plan} />
-      <ExtensionNote />
       {cut > 0 && <p className="try-honesty">{fill(t("Only the first {count} steps were kept. You can add the rest after saving."), { count: plan.actions.length })}</p>}
       {plan.basis.source !== "checklist" ? <p className="try-honesty">{t(HONESTY[plan.basis.source])}</p> : null}
       <form action={savePlan} className="try-save">
@@ -103,6 +102,9 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
           : <LocalizedText en="A free account, no card. You land straight on this plan, tick off each step and keep the proof on it." />}
         {" "}{fill(t("After saving, the AI can draft a plan written for exactly this goal. The free plan includes {count} a month."), { count: PLAN_LIMITS.free })}
       </p>
+      {/* Below the button that saves: an offer above it sent people to a store
+          before they had kept their plan. */}
+      <ExtensionNote />
     </section>}
 
     {plan && <section className="try-again">

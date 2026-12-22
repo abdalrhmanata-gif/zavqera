@@ -133,7 +133,7 @@ export async function readSiteOperator(): Promise<boolean> {
   }
 }
 
-export function Shell({ children, signedIn = false, siteOperator = false, billing = false, sharedWorkspace = null, account = null, navLabel = "Primary navigation", guidesHref = "/guides", gameHref = "/took-longer" }: { children: React.ReactNode; signedIn?: boolean; siteOperator?: boolean; billing?: boolean; sharedWorkspace?: { ownerEmail: string; role: string } | null; account?: AccountSummary | null; navLabel?: string; guidesHref?: string; gameHref?: string }) {
+export function Shell({ children, signedIn = false, siteOperator = false, billing = false, sharedWorkspace = null, account = null, navLabel = "Primary navigation", guidesHref = "/guides", gameHref = "/took-longer", promptsHref = "/prompts" }: { children: React.ReactNode; signedIn?: boolean; siteOperator?: boolean; billing?: boolean; sharedWorkspace?: { ownerEmail: string; role: string } | null; account?: AccountSummary | null; navLabel?: string; guidesHref?: string; gameHref?: string; promptsHref?: string }) {
   return (
     <div className="site-shell">
       <header className="topbar">
@@ -159,7 +159,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
             <NavLink href="/app/opportunities" className="nav-link nav-opportunities"><NavIcon name="opportunities" /><LocalizedText en="Opportunity Intelligence" /></NavLink>
           </> : <>
             <NavLink className="nav-link nav-checklists" href="/checklists"><NavIcon name="steps" /><LocalizedText en="Checklists" /></NavLink>
-            <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
+            <NavLink className="nav-link nav-tools" href="/tools"><NavIcon name="templates" /><LocalizedText en="Free tools" /></NavLink>
             <NavLink className="nav-link nav-ai" href="/ai"><NavIcon name="assistant" /><LocalizedText en="AI assistants" /></NavLink>
             <NavLink className="nav-link nav-pricing" href="/pricing"><NavIcon name="pricing" /><LocalizedText en="Pricing" /></NavLink>
           </>}
@@ -183,24 +183,56 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
       </div>}
       <main>{children}</main>
       <footer className="footer">
-        <span><LocalizedText en="Checklists for small teams, with an owner and proof on every step." /></span>
-        {/* Reachable from every page, which is what makes them findable at the
-            moment someone wants them: before they sign up. */}
-        <span className="footer-links">
-          <Link href={guidesHref} prefetch={false}><LocalizedText en="Guides" /></Link>
+        {/* The map of the site, on every page: grouped by what a visitor is
+            looking for, so the home page does not have to list it all. */}
+        <div className="footer-brand">
+          <span className="footer-name"><BrandMark size={26} /> <span translate="no">{BRAND}</span></span>
+          <p><LocalizedText en="Checklists for small teams, with an owner and proof on every step." /></p>
+        </div>
+        <FooterGroup heading={<LocalizedText en="Product" />}>
           <Link href="/checklists" prefetch={false}><LocalizedText en="Checklists" /></Link>
-          <Link href="/tools" prefetch={false}><LocalizedText en="Free tools" /></Link>
-          <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>
-          <Link href={gameHref} prefetch={false}><LocalizedText en="Daily game" /></Link>
+          <Link href="/templates" prefetch={false}><LocalizedText en="Templates" /></Link>
+          <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>
+          <Link href="/extension" prefetch={false}><LocalizedText en="Browser extension" /></Link>
+          <Link href="/pricing" prefetch={false}><LocalizedText en="Pricing" /></Link>
+        </FooterGroup>
+        <FooterGroup heading={<LocalizedText en="Free tools" />}>
+          <Link href="/sop-generator" prefetch={false}><LocalizedText en="SOP generator" /></Link>
+          <Link href="/duty-rota-generator" prefetch={false}><LocalizedText en="Duty rota generator" /></Link>
+          <Link href="/raci-matrix-generator" prefetch={false}><LocalizedText en="RACI matrix generator" /></Link>
+          <Link href="/handover-template" prefetch={false}><LocalizedText en="Handover template" /></Link>
+          <Link href="/tools" prefetch={false}><LocalizedText en="All free tools" /></Link>
+        </FooterGroup>
+        <FooterGroup heading={<LocalizedText en="Research and play" />}>
           <Link href="/deadlines" prefetch={false}><LocalizedText en="Deadline Study" /></Link>
           <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
-          <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>
+          <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>
+          <Link href={gameHref} prefetch={false}><LocalizedText en="Daily game" /></Link>
+        </FooterGroup>
+        <FooterGroup heading={<LocalizedText en="Learn" />}>
+          <Link href={guidesHref} prefetch={false}><LocalizedText en="Guides" /></Link>
+          <Link href={promptsHref} prefetch={false}><LocalizedText en="Free prompts" /></Link>
+          <Link href="/compare" prefetch={false}><LocalizedText en="Compare checklist tools" /></Link>
+          <Link href="/compare/zavqera-vs-chatgpt-claude-gemini" prefetch={false}><LocalizedText en="Compare with ChatGPT, Claude and Gemini" /></Link>
+        </FooterGroup>
+        <div className="footer-legal">
+          <a href="mailto:hello@zavqera.com">{CONTACT}</a>
           <Link href="/privacy" prefetch={false}><LocalizedText en="Privacy" /></Link>
           <Link href="/terms" prefetch={false}><LocalizedText en="Terms" /></Link>
-        </span>
+        </div>
       </footer>
     </div>
   );
+}
+
+const BRAND = "ZAVQERA";
+const CONTACT = "hello@zavqera.com";
+
+function FooterGroup({ heading, children }: { heading: React.ReactNode; children: React.ReactNode }) {
+  return <div className="footer-group">
+    <strong>{heading}</strong>
+    {children}
+  </div>;
 }
 
 export function StatusPill({ status, label: shown }: { status: string; label?: string }) {

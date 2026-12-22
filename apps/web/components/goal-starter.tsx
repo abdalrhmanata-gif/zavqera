@@ -68,12 +68,12 @@ export function GoalStarter({ mode, inputId = "goal", initialTab = "goal" }: { m
           id={`${inputId}-pasted`}
           name="pasted"
           required
-          rows={7}
+          rows={5}
           maxLength={PASTE_MAX_LENGTH}
           value={pasted}
           onChange={(event) => setPasted(event.target.value)}
           placeholder={t("1. Write a budget\n2. Check the permits\n3. Find a location\n…")}
-          dir="auto"
+          dir={pasted ? "auto" : language === "ar" ? "rtl" : "ltr"}
         />
         <div className="goal-starter-paste-row">
           <span className="goal-starter-found" aria-live="polite">

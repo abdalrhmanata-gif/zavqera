@@ -20,7 +20,7 @@ const n = (value: number) => value.toLocaleString("en-US");
 const pct = (value: number) => `${value}%`;
 
 function Table({ columns, rows }: { columns: string[]; rows: Array<Array<string | number>> }) {
-  return <div className="best-table-wrap">
+  return <div className="best-table-wrap" tabIndex={0}>
     <table className="best-table data-table">
       <thead><tr>{columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
       <tbody>{rows.map((row) => <tr key={String(row[0])}><th scope="row">{row[0]}</th>{row.slice(1).map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>

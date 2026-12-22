@@ -44,10 +44,10 @@ test("the page records when the sources were checked", () => {
   assert.match(body, /checked: "\d{4}-\d{2}-\d{2}"/);
 });
 
-test("the comparison page is in the sitemap and linked from the home page", () => {
+test("the comparison page is in the sitemap and linked from every page", () => {
   assert.match(read("app/sitemap.ts"), /COMPARE_PATH/);
   const path = /COMPARE_PATH = "([^"]+)"/.exec(body)[1];
-  assert.ok(read("app/page.tsx").includes(`href="${path}"`), "home page does not link to the comparison");
+  assert.ok(read("components/shell.tsx").includes(`href="${path}"`), "the footer does not link to the comparison");
   assert.ok(read(`app${path}/page.tsx`).length > 0);
 });
 

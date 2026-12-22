@@ -92,14 +92,14 @@ export function DataReportArticle({ lang, slug }: { lang: string; slug: string }
     <section className="best-section" aria-labelledby="data-towns">
       <h2 id="data-towns">{s.towns.title}</h2>
       {s.towns.text!.map((line) => <p key={line}>{line}</p>)}
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{s.towns.columns!.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{SMILEFJES.byTown.map(([town, n, bad]) => <tr key={town}><th scope="row">{town}</th><td>{int(lang, n)}</td><td><span className="data-value">{pct(lang, bad)}</span><Bar value={bad} max={maxTown} /></td></tr>)}</tbody>
         </table>
       </div>
       <h3>{s.oslo.title}</h3>
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{s.oslo.columns!.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{SMILEFJES.osloByYear.map(([year, n, oslo, rest]) => <tr key={year}><th scope="row">{year}</th><td>{int(lang, n)}</td><td>{pct(lang, oslo)}</td><td>{pct(lang, rest)}</td></tr>)}</tbody>
@@ -110,7 +110,7 @@ export function DataReportArticle({ lang, slug }: { lang: string; slug: string }
     <section className="best-section" aria-labelledby="data-causes">
       <h2 id="data-causes">{s.causes.title}</h2>
       {s.causes.text!.map((line) => <p key={line}>{line}</p>)}
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{s.causes.columns!.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{SMILEFJES.causes.map(([key, share]) => <tr key={key}><th scope="row">{s.causes.labels![key]}</th><td><span className="data-value">{pct(lang, share)}</span><Bar value={share} max={100} /></td></tr>)}</tbody>
@@ -126,7 +126,7 @@ export function DataReportArticle({ lang, slug }: { lang: string; slug: string }
     <section className="best-section" aria-labelledby="data-trend">
       <h2 id="data-trend">{s.trend.title}</h2>
       {s.trend.text!.map((line) => <p key={line}>{line}</p>)}
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{s.trend.columns!.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{SMILEFJES.byYear.map(([year, n, bad, sad]) => <tr key={year}><th scope="row">{year}</th><td>{int(lang, n)}</td><td><span className="data-value">{pct(lang, bad)}</span><Bar value={bad} max={30} /></td><td>{pct(lang, sad)}</td></tr>)}</tbody>

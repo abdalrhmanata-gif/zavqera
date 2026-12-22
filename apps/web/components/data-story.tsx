@@ -64,7 +64,7 @@ export function DataStoryArticle({ slug }: { slug: string }) {
       <section className="best-section" key={section.title}>
         <h2>{section.title}</h2>
         {section.text?.map((line) => <p key={line}>{line}</p>)}
-        {section.table && <div className="best-table-wrap">
+        {section.table && <div className="best-table-wrap" tabIndex={0}>
           <table className="best-table data-table">
             <thead><tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
             <tbody>{section.table.rows.map((row) => <tr key={row.join("|")}><th scope="row">{row[0]}</th>{row.slice(1).map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>

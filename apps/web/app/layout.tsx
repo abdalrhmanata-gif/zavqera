@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { inter, readex, readexArabic } from "./fonts";
 import { Shell, readAccountSummary, readSignedIn, readSiteOperator } from "../components/shell";
 import { readOpenSharedWorkspace } from "../lib/supabase/team-repository";
 import { billingConfigured } from "../lib/stripe-client";
@@ -51,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const language = await getLanguage();
   const t = await getTranslate();
   return (
-    <html lang={language} dir={language === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={language} dir={language === "ar" ? "rtl" : "ltr"} className={`${inter.variable} ${readex.variable} ${readexArabic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
@@ -59,7 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* The language resolved above reaches every client component, so
             the HTML that leaves the server is already in it. */}
         <LanguageProvider initial={language}>
-          <Shell signedIn={signedIn} siteOperator={siteOperator} sharedWorkspace={sharedWorkspace} account={account} billing={billingConfigured()} navLabel={t("Primary navigation")} guidesHref={guidePath(isGuideLanguage(language) ? language : "en")} gameHref={tookLongerPath(language === "ar" ? "ar" : "en")}>{children}</Shell>
+          <Shell signedIn={signedIn} siteOperator={siteOperator} sharedWorkspace={sharedWorkspace} account={account} billing={billingConfigured()} navLabel={t("Primary navigation")} guidesHref={guidePath(isGuideLanguage(language) ? language : "en")} gameHref={tookLongerPath(language === "ar" ? "ar" : "en")} promptsHref={language === "ar" ? "/ar/prompts" : "/prompts"}>{children}</Shell>
         </LanguageProvider>
         <PageMetrics />
         <UmamiAnalytics />

@@ -34,7 +34,7 @@ export default async function SharedResolutionPage({ searchParams }: Props) {
     {receipt && <div className="resolution-result">
       <ResolutionReceipt receipt={receipt} />
       <h2>{L.planTitle}</h2>
-      <div className="best-table-wrap">
+      <div className="best-table-wrap" tabIndex={0}>
         <table className="best-table data-table">
           <thead><tr>{L.planColumns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
           <tbody>{resolutionPlan(receipt.kind).map((row) => <tr key={row.due}><th scope="row">{row.month}</th><td>{row.step}</td><td>{row.proof}</td></tr>)}</tbody>

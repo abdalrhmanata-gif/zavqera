@@ -85,10 +85,10 @@ test("nothing on the pages promises features ZAVQERA lacks", () => {
   assert.doesNotMatch(ours, /upload files|attach files|approves|automatically every|integrates with (?:Slack|Zapier)/i);
 });
 
-test("the pages are in the sitemap, the index, llms.txt and linked from the home page", () => {
+test("the pages are in the sitemap, the index, llms.txt and linked from every page", () => {
   assert.match(read("app/sitemap.ts"), /TOOL_COMPARISONS/);
   assert.match(read("app/compare/page.tsx"), /TOOL_COMPARISONS/);
   assert.match(read("app/llms.txt/route.ts"), /TOOL_COMPARISONS/);
   assert.match(read("app/compare/[slug]/page.tsx"), /generateStaticParams/);
-  assert.ok(read("app/page.tsx").includes('href="/compare"'), "home page does not link to the comparisons");
+  assert.ok(read("components/shell.tsx").includes('href="/compare"'), "the footer does not link to the comparisons");
 });
