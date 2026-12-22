@@ -19,6 +19,7 @@ export async function GET() {
   return NextResponse.json({
     application: "reachable",
     runtime: "server",
+    release: process.env.ZAVQERA_RELEASE || null,
     supabase: {
       urlConfigured: Boolean(url),
       publishableKeyConfigured: Boolean(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),

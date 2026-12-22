@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { firstSupportedLanguage, languagesFromAcceptHeader } from "../lib/language-preference.mjs";
+import { visits } from "../../../tool/warm-pages.mjs";
 import { LANGUAGE_COOKIE_NAME, PUBLIC_PAGES, publicCacheHeaders, sessionCookies } from "../lib/public-cache.mjs";
 
 const { pathToRegexp } = createRequire(import.meta.url)("next/dist/compiled/path-to-regexp");
@@ -91,4 +92,11 @@ test("every kept pattern is a page this site has", () => {
     assert.ok(existsSync(url), source);
     if (source.includes(":slug")) assert.ok(readdirSync(url).some((name) => name.startsWith("[")), source);
   }
+});
+
+test("after a deploy each page is opened in the languages its readers have", () => {
+  const site = "https://zavqera.com";
+  assert.equal(visits([site]).length, 6);
+  assert.deepEqual(visits([`${site}/ar/guides/x`]).map(([, language]) => language), ["en", "ar"]);
+  assert.deepEqual(visits([`${site}/guides/x`]), [[`${site}/guides/x`, "en"]]);
 });

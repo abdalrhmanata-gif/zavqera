@@ -29,6 +29,9 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The commit this build was made from (Netlify sets COMMIT_REF). /api/status
+  // shows it, so tool/warm-pages.mjs knows when a deploy is live.
+  env: { ZAVQERA_RELEASE: process.env.COMMIT_REF ?? "" },
   // The PDF of a checklist is drawn with the fonts in public/fonts; the
   // server function that makes it needs them on its own disk.
   outputFileTracingIncludes: {
