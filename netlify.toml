@@ -27,3 +27,14 @@
 # Netlify keeps it current.
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Files in apps/web/public are sent by Netlify itself, without the headers of
+# next.config.mjs (seen on deploy-preview-278, 22 Dec 2026). Checklist Proof
+# may be shown inside Trello and nowhere else. tool/check-frame-headers.mjs
+# reads this from the deployed site.
+[[headers]]
+  for = "/checklist-proof/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors https://trello.com https://*.trello.com"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
