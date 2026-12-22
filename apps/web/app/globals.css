@@ -2378,6 +2378,8 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .quits-last { font-weight:700; }
 .quits-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
 .quits-actions p { flex-basis:100%; margin:0; }
+.quits-keep .quits-text { margin-inline-start:0; }
+.quits-keep [role="alert"] .quits-text { margin-inline-start:14px; }
 .quits-note { white-space:pre-wrap; overflow-wrap:anywhere; font-weight:700; }
 
 /* ---------------------------------------------------------------------------

@@ -78,7 +78,6 @@ export function QuitsRoom({ code, initial }: { code: string; initial: QuitRoom }
 
   async function leave() {
     if (!mine || busy) return;
-    if (!leaving) { setLeaving(true); return; }
     setBusy(true);
     const result = await askQuits<{ left: boolean }>({ action: "leave", code, secret: mine.secret });
     if (result.error) { setError(L.errors[result.error] ?? L.errors.UNAVAILABLE); setBusy(false); return; }
@@ -127,7 +126,9 @@ export function QuitsRoom({ code, initial }: { code: string; initial: QuitRoom }
         <h2>{L.keepTitle}</h2>
         <p className="quits-quiet">{L.keepNote}</p>
         <button type="button" className="quits-second" onClick={() => void say("copy", privateLink(code, key, window.location.origin))}>{L.keep}</button>
-        <p><button type="button" className="quits-text" onClick={leave}>{leaving ? L.leaveSure : L.leave}</button>{leaving && <span className="quits-quiet"> {L.leaveNote}</span>}</p>
+        {leaving
+          ? <div role="alert"><p>{L.leaveNote}</p><button type="button" className="quits-second" onClick={() => setLeaving(false)}>{L.stay}</button> <button type="button" className="quits-text" onClick={leave}>{busy ? L.working : L.leaveSure}</button></div>
+          : <p><button type="button" className="quits-text" onClick={() => setLeaving(true)}>{L.leave}</button></p>}
       </section>
     </>}
   </div>;

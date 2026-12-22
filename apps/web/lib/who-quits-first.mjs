@@ -188,6 +188,7 @@ export const QUITS_LABELS = Object.freeze({
   keep: "Copy my private link",
   keepNote: "It opens this room as you, on any device. Keep it to yourself.",
   leave: "Leave and delete me",
+  stay: "No, stay in",
   leaveSure: "Yes, delete me",
   leaveNote: "Your line disappears from the room at once. This cannot be undone.",
   watching: "You're watching this room.",
@@ -203,5 +204,5 @@ export const QUITS_LABELS = Object.freeze({
     UNAVAILABLE: "That did not go through. Check your connection and try again.",
   },
   privacyTitle: "What we keep",
-  privacy: "In a room of strangers: which thing you picked, the days you tapped, and a made-up name. In your group's room: the name and the thing you typed. No email and no account. Rooms nobody uses are deleted after 60 days, and you can delete yourself at any time.",
+  privacy: "In a room of strangers: which thing you picked, how many days you tapped, and a made-up name. In your group's room: the name and the thing you typed. No email and no account. Rooms nobody uses are deleted after 60 days, and you can delete yourself at any time.",
 });
