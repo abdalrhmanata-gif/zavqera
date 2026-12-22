@@ -516,7 +516,9 @@ test("the typefaces the design names are served by the site", () => {
   for (const file of fonts.matchAll(/src: "\.\/([^"]+)"/g)) assert.ok(existsSync(join(webRoot, "app/fonts", file[1])), file[1]);
   assert.match(read("app/layout.tsx"), /inter\.variable\} \$\{readex\.variable\} \$\{readexArabic\.variable/);
   const css = read("app/globals.css");
-  assert.match(css, /--font-body: var\(--font-inter\), var\(--font-arabic\)/);
+  assert.match(css, /--font-body: var\(--font-arabic\), var\(--font-inter\)/, "Arial, the stand-in for Inter, must not answer for Arabic first");
+  assert.match(css, /--font-head: var\(--font-arabic\), var\(--font-readex\)/);
+  assert.match(fonts, /unicode-range", value: "U\+0600-06FF/, "the Arabic face must not take Latin text");
   assert.match(css, /html\[lang="ar"\] body \*[^{]*\{ letter-spacing:0 !important; \}/, "spacing breaks joined Arabic letters");
 });
 
