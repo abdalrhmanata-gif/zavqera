@@ -68,6 +68,13 @@ export function CalendarConnect({ links, connections, addedAt = null, compact = 
     {!compact && <p className="action-hint"><LocalizedText en="Calendar apps do not tell us when a calendar is removed, so one that has not updated for 3 days is listed as stopped. Removed it on purpose? Nothing to do. To use it again, connect it once more." /></p>}
   </div>;
 
+  // Connected somewhere is not connected here. Someone with Google connected
+  // from a computer opened this page on an iPhone, saw "Connected to Google"
+  // and no iPhone button, and took it for the iPhone's own state (the owner,
+  // 22 Dec 2026). The device in hand now gets its own button until its own
+  // calendar app fetches the link.
+  const missing = missingHere(platform, connections);
+
   if (connections.active.length > 0) {
     return <div className="calendar-connected">
       <ul role="status">
@@ -77,15 +84,20 @@ export function CalendarConnect({ links, connections, addedAt = null, compact = 
           {addedAt && !hasFetchedSince(connection.fetchedAt, addedAt) && <span className="calendar-pending"> · <LocalizedText en="this Mission appears there at its next update" /></span>}
         </li>)}
       </ul>
-      {!compact && <p className="action-hint"><LocalizedText en="Nothing more to do: every Mission you add to your calendar appears there by itself." /></p>}
+      {missing && <section className="calendar-this-device">
+        <h3><LocalizedText en={missing} /></h3>
+        {(platform === "ios" || platform === "mac") && <p className="action-hint"><LocalizedText en="Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice." /></p>}
+        {guideFor(platform, links, others)}
+      </section>}
+      {!compact && !missing && <p className="action-hint"><LocalizedText en="Nothing more to do: every Mission you add to your calendar appears there by itself." /></p>}
       {!compact && stopped}
-      <details className="calendar-other-ways">
+      {!missing && <details className="calendar-other-ways">
         <summary><LocalizedText en="Connect another calendar" /></summary>
         {everyOption}
         <p className="action-hint"><LocalizedText en="Google Calendar on a phone: if the page does not ask to add the calendar, choose “Desktop site” in the browser menu and tap again. On Android, then turn on “Sync” for ZAVQERA in the app's settings." /></p>
         {fromUrl}
         {copy}
-      </details>
+      </details>}
     </div>;
   }
 
@@ -99,6 +111,15 @@ export function CalendarConnect({ links, connections, addedAt = null, compact = 
   </>;
 }
 
+/** What to say when the calendar app this device uses has not fetched the link, or null. */
+function missingHere(platform: Platform | null, connections: CalendarConnections) {
+  const has = (client: string) => connections.active.some((connection) => connection.client === client);
+  if (platform === "ios") return has("apple") ? null : "This iPhone or iPad is not connected yet";
+  if (platform === "mac") return has("apple") ? null : "Apple Calendar on this Mac is not connected yet";
+  if (platform === "android") return has("google") ? null : "Google Calendar is not connected yet";
+  return null;
+}
+
 function guideFor(platform: Platform | null, links: Links, others: ReactNode) {
   if (platform === "ios") {
     return <div className="calendar-guide">
@@ -109,6 +130,7 @@ function guideFor(platform: Platform | null, links: Links, others: ReactNode) {
         <li><LocalizedText en="Tap “Add” at the top. Leave “Remove alerts” off to be reminded the day before." /></li>
       </ol>
       <p className="action-hint"><LocalizedText en="You do this once. Every Mission you add later appears by itself." /></p>
+      <p className="action-hint"><LocalizedText en="Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one." /></p>
       {others}
     </div>;
   }

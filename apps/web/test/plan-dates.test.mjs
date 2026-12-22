@@ -338,3 +338,11 @@ test("connections per app: recorded by the feed, cleared when the link is replac
     "an app that subscribes to the new link is listed at its first fetch",
   ]) assert.ok(proof.includes(check), check);
 });
+
+test("a device whose own calendar is not connected is offered its own button, whatever else is connected", () => {
+  // Google connected from a computer hid the iPhone button on the iPhone.
+  const guide = read("components/calendar-connect.tsx");
+  assert.match(guide, /if \(platform === "ios"\) return has\("apple"\) \? null : "This iPhone or iPad is not connected yet";/);
+  assert.match(guide, /if \(platform === "android"\) return has\("google"\) \? null/);
+  assert.match(guide, /\{missing && <section className="calendar-this-device">[\s\S]{0,700}\{guideFor\(platform, links, others\)\}/);
+});

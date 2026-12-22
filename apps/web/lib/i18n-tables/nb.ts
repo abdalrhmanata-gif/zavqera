@@ -1277,6 +1277,11 @@ const NB: Record<string, string> = {
   "Add to Outlook for work or school": "Legg til i Outlook for jobb eller skole",
   "Sign in to Google in this browser first. If you are signed out, Google opens its own page and forgets the calendar: sign in, come back here and press the button again.": "Logg inn på Google i denne nettleseren først. Er du logget ut, åpner Google sin egen side og glemmer kalenderen: logg inn, kom tilbake hit og trykk på knappen igjen.",
   "Connected|calendar": "Tilkoblet",
+  "This iPhone or iPad is not connected yet": "Denne iPhonen eller iPaden er ikke tilkoblet ennå",
+  "Apple Calendar on this Mac is not connected yet": "Apple Kalender på denne Macen er ikke tilkoblet ennå",
+  "Google Calendar is not connected yet": "Google Kalender er ikke tilkoblet ennå",
+  "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "Ser du allerede Google-kalenderne dine i Apple Kalender? Da kan ZAVQERA være blant dem. Legg den til her bare hvis den mangler, ellers vises hver dato to ganger.",
+  "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "Ligger det en eldre ZAVQERA-kalender på iPhonen som ikke viser noe? Lenken dens er byttet ut. Slett den, og legg til denne.",
 };
 
 export default NB;
