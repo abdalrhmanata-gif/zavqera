@@ -80,3 +80,11 @@ test("both languages say the same things and fit a search result", () => {
     assert.ok(L.metaDescription.length <= 160, `${L.metaDescription.length}`);
   }
 });
+
+test("the game can be reached from every page and from the free tools", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
+  assert.match(await read("components/shell.tsx"), /<Link href=\{gameHref\}/);
+  assert.match(await read("app/layout.tsx"), /gameHref=\{tookLongerPath\(/);
+  assert.match(await read("app/tools/page.tsx"), /href: "\/took-longer"/);
+});
