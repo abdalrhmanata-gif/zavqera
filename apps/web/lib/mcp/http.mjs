@@ -61,3 +61,34 @@ export const CORS_HEADERS = Object.freeze({
   "Access-Control-Expose-Headers": "WWW-Authenticate, Mcp-Session-Id, MCP-Protocol-Version",
   "Access-Control-Max-Age": "86400",
 });
+
+/** The largest request answered without a token. A plan of 25 steps is far smaller. */
+export const ANONYMOUS_MAX_BYTES = 64 * 1024;
+/** The most messages in one batch answered without a token. */
+export const ANONYMOUS_MAX_BATCH = 10;
+
+/** Which assistant is calling, by the name it gives itself; for the counter only. */
+export function assistantSource(userAgent) {
+  const name = typeof userAgent === "string" ? userAgent : "";
+  if (/openai|chatgpt/i.test(name)) return "chatgpt";
+  if (/claude|anthropic/i.test(name)) return "claude";
+  return "mcp";
+}
+
+/**
+ * ChatGPT starts sign-in for one tool from a tool result that carries the
+ * challenge; Claude and the MCP specification do it from an HTTP 401. This is
+ * the first form, for a single call.
+ */
+export function signInResult(id, origin) {
+  const message = "Sign in to ZAVQERA to use this tool.";
+  return {
+    jsonrpc: "2.0",
+    id,
+    result: {
+      content: [{ type: "text", text: message }],
+      isError: true,
+      _meta: { "mcp/www_authenticate": [authChallenge(origin, message)] },
+    },
+  };
+}

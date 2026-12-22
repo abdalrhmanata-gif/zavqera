@@ -3,14 +3,16 @@ import { resolveRequestOrigin } from "../../lib/auth/redirect.mjs";
 import { supabasePublishableKey, supabaseUrl } from "../../lib/supabase/config";
 import { todayIn } from "../../lib/plan-dates.mjs";
 import { handleMcpPayload, parseErrorResponse } from "../../lib/mcp/protocol.mjs";
-import { callTool, toolDescriptors } from "../../lib/mcp/tools.mjs";
-import { authChallenge, bearerToken, CORS_HEADERS } from "../../lib/mcp/http.mjs";
-import { clientForToken, createMcpApi, userForToken } from "../../lib/mcp/data";
+import { callTool, needsAccount, toolDescriptors, type McpApi } from "../../lib/mcp/tools.mjs";
+import { ANONYMOUS_MAX_BATCH, ANONYMOUS_MAX_BYTES, assistantSource, authChallenge, bearerToken, CORS_HEADERS, signInResult } from "../../lib/mcp/http.mjs";
+import { clientForToken, createMcpApi, createPublicMcpApi, userForToken } from "../../lib/mcp/data";
 
 // ZAVQERA's MCP server for ChatGPT, Claude and Gemini: Streamable HTTP,
-// stateless, one JSON answer per POST. Every request must carry the person's
-// OAuth access token; without one the answer is a 401 that tells the
-// assistant where to sign the person in.
+// stateless, one JSON answer per POST. Connecting, listing the tools and the
+// two public tools need no token. A call to any other tool must carry the
+// person's OAuth access token; without one the answer is a 401 that tells the
+// assistant where to sign the person in, and the assistant then repeats the
+// call. A token that is sent is always checked, whatever is asked.
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -24,6 +26,38 @@ function unauthorized(origin: string, error?: string) {
   );
 }
 
+async function respond(payload: unknown, api: McpApi, origin: string) {
+  const today = todayIn("UTC");
+  const answer = await handleMcpPayload(payload, {
+    listTools: toolDescriptors,
+    callTool: (name, args) => callTool(name, args, { api, origin, today }),
+  });
+  if (answer === null) return new NextResponse(null, { status: 202, headers: BASE_HEADERS });
+  return NextResponse.json(answer, { status: 200, headers: BASE_HEADERS });
+}
+
+/** A request without a token: what needs no account is answered, the rest asks for sign-in. */
+async function answerWithoutToken(request: NextRequest, origin: string, source: ReturnType<typeof assistantSource>) {
+  const text = await request.text();
+  if (text.length > ANONYMOUS_MAX_BYTES) return unauthorized(origin);
+  let payload: unknown;
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    return unauthorized(origin);
+  }
+  if (Array.isArray(payload) && payload.length > ANONYMOUS_MAX_BATCH) return unauthorized(origin);
+  if (needsAccount(payload)) {
+    const id = Array.isArray(payload) ? undefined : (payload as { id?: unknown }).id;
+    if (source === "chatgpt" && (typeof id === "string" || typeof id === "number")) {
+      return NextResponse.json(signInResult(id, origin), { status: 200, headers: BASE_HEADERS });
+    }
+    return unauthorized(origin);
+  }
+  // needsAccount() let only public tools through, and they use only these.
+  return respond(payload, createPublicMcpApi(origin, source) as McpApi, origin);
+}
+
 export async function POST(request: NextRequest) {
   const origin = resolveRequestOrigin(request.headers, request.url);
   if (!supabaseUrl || !supabasePublishableKey) {
@@ -31,7 +65,8 @@ export async function POST(request: NextRequest) {
   }
 
   const token = bearerToken(request.headers.get("authorization"));
-  if (!token) return unauthorized(origin);
+  const source = assistantSource(request.headers.get("user-agent"));
+  if (!token) return answerWithoutToken(request, origin, source);
   const client = clientForToken(token);
   const user = await userForToken(client, token);
   if (user === "unavailable") {
@@ -50,14 +85,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(parseErrorResponse(), { status: 400, headers: BASE_HEADERS });
   }
 
-  const today = todayIn("UTC");
-  const api = createMcpApi(client, user.id, origin);
-  const answer = await handleMcpPayload(payload, {
-    listTools: toolDescriptors,
-    callTool: (name, args) => callTool(name, args, { api, origin, today }),
-  });
-  if (answer === null) return new NextResponse(null, { status: 202, headers: BASE_HEADERS });
-  return NextResponse.json(answer, { status: 200, headers: BASE_HEADERS });
+  return respond(payload, createMcpApi(client, user.id, origin, source), origin);
 }
 
 /** No server-sent stream: every answer comes back on its POST. */

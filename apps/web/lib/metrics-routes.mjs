@@ -69,6 +69,8 @@ export const COUNTED_ROUTES = [
   "/try/import",
   // A plan opened from a link someone shared (?from=share).
   "/try/shared",
+  // A plan opened from a link ChatGPT, Claude or another assistant made.
+  "/try/assistant",
   // A client opened a proof report (/proof/<token>; the token is never stored).
   "/proof/opened",
   "/extension",
@@ -147,7 +149,7 @@ export function normaliseReferrer(referrer, selfHost) {
  */
 export const LINK_SOURCES = [
   "chatgpt", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension",
-  "facebook", "gemini", "github", "google", "hackernews", "instagram", "linkedin", "medium", "newsletter",
+  "facebook", "gemini", "github", "google", "hackernews", "instagram", "linkedin", "mcp", "medium", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "producthunt", "proof-report", "reddit", "shared-checklist",
   "sheet", "tiktok", "took-longer", "x", "youtube", "zapier",
 ];

@@ -6,7 +6,8 @@ import type { MissionRepository } from "../mission-repository";
 import { missionTemplates } from "../mission-templates";
 import { publicMissionSnapshot, shareIdOrNull } from "../mission-share.mjs";
 import type { DueDate } from "../plan-dates.mjs";
-import type { McpApi, McpMissionDates } from "./tools.mjs";
+import type { McpApi, McpMissionDates, McpPlanLink, McpPublicApi } from "./tools.mjs";
+import { encodePlan } from "../pasted-plan-codec.mjs";
 import { checkAccessToken, type TokenCheck } from "./identity.mjs";
 import type { Mission } from "../view-models";
 
@@ -46,8 +47,24 @@ export async function userForToken(client: SupabaseClient, token: string): Promi
   });
 }
 
+const templates = missionTemplates.map(({ id, title, description, intent, criteria, actions }) => ({ id, title, description, intent, criteria, actions }));
+
+/**
+ * A page that shows a plan made in a conversation. The link carries the plan
+ * itself, as every pasted plan's link on /try does, so nothing is stored.
+ */
+async function planLink(origin: string, source: string, plan: { title: string; steps: string[] }): Promise<McpPlanLink | null> {
+  const code = encodePlan(plan);
+  return code ? { url: `${origin}/try?from=assistant&utm_source=${source}&plan=${code}`, expiresInDays: null } : null;
+}
+
+/** For a request without a token: the templates and plan links, and no way to reach an account. */
+export function createPublicMcpApi(origin: string, source: string): McpPublicApi {
+  return { templates, createPlanLink: (plan) => planLink(origin, source, plan) };
+}
+
 /** The tools' view of the person's workspace, built on the website's own repositories. */
-export function createMcpApi(client: SupabaseClient, userId: string, origin: string): McpApi {
+export function createMcpApi(client: SupabaseClient, userId: string, origin: string, source = "mcp"): McpApi {
   // The repository ensures the person's workspace exists, which is a write;
   // it is made on first use, so initialize and tools/list never cause it.
   let repository: Promise<MissionRepository> | null = null;
@@ -56,7 +73,9 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
   const planDates = () => (dates ??= createPlanDatesRepository(client));
 
   return {
-    templates: missionTemplates.map(({ id, title, description, intent, criteria, actions }) => ({ id, title, description, intent, criteria, actions })),
+    templates,
+
+    createPlanLink: (plan) => planLink(origin, source, plan),
 
     async listMissions() {
       return (await missions()).listMissions();
@@ -145,6 +164,20 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       const shareId = shareIdOrNull(created.data);
       if (created.error || !shareId) return null;
       return `${origin}/share/m/${shareId}`;
+    },
+
+    async stopSharing(missionId) {
+      const revoked = await client.rpc("revoke_mission_share", { p_mission_id: missionId });
+      if (revoked.error) throw revoked.error;
+      return revoked.data === true;
+    },
+
+    async updateObjective(input) {
+      return (await missions()).updateMission!(input.missionId, { objective: input.objective, expectedVersion: input.expectedVersion });
+    },
+
+    async removeStep(missionId, actionId) {
+      return (await missions()).removeAction!({ missionId, actionId });
     },
   };
 }

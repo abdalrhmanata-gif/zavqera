@@ -253,6 +253,8 @@ export default function PrivacyPage() {
         provider&apos;s own privacy policy, as a separate controller. We do not receive your conversation, only the
         tool requests the assistant sends. We keep a record of which assistants you have approved and when, until you
         remove them. You can remove an assistant at any time under Connected AI apps, and its access ends at once.
+        An assistant can also make a link to a plan without an account. The plan&apos;s title and steps are then carried
+        in the link itself and saved to no account; anyone who has the link can open it.
       </p>
       <p>
         <strong>No automated decision-making.</strong> Nothing here produces a decision with legal or similarly

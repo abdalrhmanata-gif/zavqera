@@ -3,8 +3,15 @@
 // Each tool is one narrow job with its own annotations, as both directories
 // require: reading tools are separate from writing tools, writes that change
 // or end something already saved are marked destructive, and nothing reaches
-// outside the person's own workspace except share_mission, which publishes a
-// read-only link and says so. Inputs are validated here with messages an
+// outside the person's own workspace except share_mission and
+// create_checklist_link, which publish a link and say so.
+//
+// Two tools work before sign-in (PUBLIC_TOOLS): they touch no account. The
+// route lets them through and asks for sign-in at the first other call.
+//
+// Wording: a Mission is described with the words people use for it in a
+// conversation (checklist, plan, tasks). The names stay, so connections that
+// already exist keep working. Inputs are validated here with messages an
 // assistant can act on; the database still decides every permission, because
 // every statement runs with the person's own token.
 //
@@ -14,6 +21,7 @@
 import { composeMissionObjective, isActionTransitionAllowed, allowedNextStatuses } from "../mission-content.mjs";
 import { isPlanDate } from "../plan-dates.mjs";
 import { normaliseProof } from "../step-proof.mjs";
+import { PASTE_MAX_STEPS, sanitisePlan } from "../pasted-plan.mjs";
 import {
   STEP_STATUS_IN,
   STEP_STATUS_OUT,
@@ -28,6 +36,11 @@ import {
 /** The scope every tool needs: the person's identity, nothing more. */
 export const TOOL_SCOPES = Object.freeze(["openid"]);
 const SECURITY = Object.freeze([{ type: "oauth2", scopes: [...TOOL_SCOPES] }]);
+/** Works without an account, and works the same with one. */
+const OPEN_SECURITY = Object.freeze([{ type: "noauth" }, { type: "oauth2", scopes: [...TOOL_SCOPES] }]);
+
+/** The tools that need no account: nothing they do reads or changes one. */
+export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link"]);
 
 export const BOUNDS = Object.freeze({
   name: 100,
@@ -182,7 +195,7 @@ async function createFrom(context, { name, intent, criteria, steps, targetDate }
   const existing = await context.api.findRecentMission(objective, RECENT_DUPLICATE_MINUTES);
   if (existing) return detailOf(context, existing, "This Mission was already saved a moment ago, so no copy was made.");
   const created = await context.api.createMission({ objective, actions: steps });
-  let note = `Saved as a new Mission with ${steps.length} step${steps.length === 1 ? "" : "s"}.`;
+  let note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.`;
   if (targetDate) {
     try {
       await context.api.setTargetDate(created.id, targetDate);
@@ -196,8 +209,8 @@ async function createFrom(context, { name, intent, criteria, steps, targetDate }
 export const TOOLS = [
   {
     name: "list_missions",
-    title: "List Missions",
-    description: "Lists the person's Missions in ZAVQERA with progress, the next open step, the target date and how many steps are late. Use it to find a Mission's mission_id or to give an overview. Read only.",
+    title: "List checklists and plans",
+    description: "Lists the checklists and plans the person has saved in ZAVQERA (each is called a Mission), with progress, the next open step, the target date and how many steps are late. Use it for an overview of their work or to find a checklist's mission_id. Read only.",
     inputSchema: {
       type: "object",
       properties: {
@@ -206,7 +219,7 @@ export const TOOLS = [
       },
       additionalProperties: false,
     },
-    annotations: annotations("List Missions", { readOnly: true, idempotent: true }),
+    annotations: annotations("List checklists and plans", { readOnly: true, idempotent: true }),
     async run(args, context) {
       const state = args.state ?? "active";
       if (!["active", "completed", "all"].includes(state)) throw new InvalidInput('state must be "active", "completed" or "all".');
@@ -217,29 +230,29 @@ export const TOOLS = [
       const missions = chosen.map((mission) => missionSummary(mission, dates[mission.id], context.origin, context.today));
       const text = missions.length
         ? `${missions.length} Mission${missions.length === 1 ? "" : "s"} (${state}):\n${missions.map(missionSummaryText).join("\n")}`
-        : state === "completed" ? "No completed Missions yet." : "No Missions yet. create_mission saves a plan as the first one.";
+        : state === "completed" ? "No completed checklists yet." : "No checklists yet. create_mission saves a plan as the first one.";
       return ok(text, { missions, total_in_workspace: all.length });
     },
   },
   {
     name: "get_mission",
-    title: "Get a Mission",
-    description: "Returns one Mission in full: its intent, success criteria, every step with its step_id, status, due date and recorded proof, and its target date. Read only.",
+    title: "Open a checklist",
+    description: "Returns one saved ZAVQERA checklist or plan (a Mission) in full: its goal, success criteria, every step with its step_id, status, due date and recorded proof, and its target date. Read only.",
     inputSchema: {
       type: "object",
       properties: { mission_id: missionIdSchema },
       required: ["mission_id"],
       additionalProperties: false,
     },
-    annotations: annotations("Get a Mission", { readOnly: true, idempotent: true }),
+    annotations: annotations("Open a checklist", { readOnly: true, idempotent: true }),
     async run(args, context) {
       return detailOf(context, missionId(args));
     },
   },
   {
     name: "get_next_steps",
-    title: "Get next steps",
-    description: "Answers \"what should I do next?\" across all of the person's open Missions: late steps first, then steps due within 7 days, then the next open step of each other Mission. Read only.",
+    title: "Show late and next tasks",
+    description: "Answers \"what should I do next?\", \"what is late?\" and \"what is due this week?\" across all of the person's open ZAVQERA checklists and plans: late steps first, then steps due within 7 days, then the next open step of each other checklist. Read only.",
     inputSchema: {
       type: "object",
       properties: {
@@ -247,7 +260,7 @@ export const TOOLS = [
       },
       additionalProperties: false,
     },
-    annotations: annotations("Get next steps", { readOnly: true, idempotent: true }),
+    annotations: annotations("Show late and next tasks", { readOnly: true, idempotent: true }),
     async run(args, context) {
       const max = limit(args, 10, BOUNDS.nextLimit);
       const open = (await context.api.listMissions()).filter((mission) => mission.status !== "COMPLETED");
@@ -258,10 +271,10 @@ export const TOOLS = [
   },
   {
     name: "list_templates",
-    title: "List Mission templates",
-    description: "Lists ZAVQERA's ready-made Mission templates (for example launching a small project, finding growth opportunities, settling in a new country, finding a job, organising an event), each with its template_id. Read only.",
+    title: "Browse checklist templates",
+    description: "Lists ZAVQERA's ready-made checklist and plan templates (for example launching a small project, finding growth opportunities, settling in a new country, finding a job, organising an event), each with its template_id. No ZAVQERA account is needed. Read only.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: annotations("List Mission templates", { readOnly: true, idempotent: true }),
+    annotations: annotations("Browse checklist templates", { readOnly: true, idempotent: true }),
     async run(_args, context) {
       const templates = context.api.templates.map((template) => ({
         template_id: template.id,
@@ -274,8 +287,8 @@ export const TOOLS = [
   },
   {
     name: "create_mission",
-    title: "Create a Mission",
-    description: "Saves a new Mission in the person's ZAVQERA workspace from a goal and, optionally, success criteria, ordered steps and a target date, so it can be tracked step by step with proof. Creates one Mission each call; the same Mission sent again within 10 minutes is not saved twice.",
+    title: "Save a plan as a checklist",
+    description: "Saves a plan, to-do list or process as a new checklist (a Mission) in the person's own ZAVQERA workspace, with ordered steps, optional success criteria and an optional target date, so the tasks can be tracked, given due dates and ticked off with proof. Use it when the person wants to keep or follow up a plan. Creates one checklist each call; the same one sent again within 10 minutes is not saved twice.",
     inputSchema: {
       type: "object",
       properties: {
@@ -288,7 +301,7 @@ export const TOOLS = [
       required: ["name", "intent"],
       additionalProperties: false,
     },
-    annotations: annotations("Create a Mission", { readOnly: false }),
+    annotations: annotations("Save a plan as a checklist", { readOnly: false }),
     async run(args, context) {
       const name = oneLine(requiredText(args, "name", BOUNDS.name));
       const intent = requiredText(args, "intent", BOUNDS.intent, BOUNDS.intentMin);
@@ -301,8 +314,8 @@ export const TOOLS = [
   },
   {
     name: "create_mission_from_template",
-    title: "Create a Mission from a template",
-    description: "Saves a new Mission in the person's workspace from one of ZAVQERA's ready-made templates, with the template's intent, success criteria and steps. Optionally renames it and sets a target date. The same template sent again within 10 minutes is not saved twice.",
+    title: "Start a checklist from a template",
+    description: "Saves a new checklist (a Mission) in the person's own workspace from one of ZAVQERA's ready-made templates, with the template's goal, success criteria and steps. Optionally renames it and sets a target date. The same template sent again within 10 minutes is not saved twice.",
     inputSchema: {
       type: "object",
       properties: {
@@ -313,7 +326,7 @@ export const TOOLS = [
       required: ["template_id"],
       additionalProperties: false,
     },
-    annotations: annotations("Create a Mission from a template", { readOnly: false }),
+    annotations: annotations("Start a checklist from a template", { readOnly: false }),
     async run(args, context) {
       const id = typeof args.template_id === "string" ? args.template_id.trim() : "";
       const template = context.api.templates.find((candidate) => candidate.id === id);
@@ -326,8 +339,8 @@ export const TOOLS = [
   },
   {
     name: "add_steps",
-    title: "Add steps to a Mission",
-    description: "Appends new steps, in order, to the end of an existing Mission. Existing steps are not changed. Each call adds the steps again, so do not repeat a call that succeeded.",
+    title: "Add tasks to a checklist",
+    description: "Appends new steps (tasks), in order, to the end of a saved ZAVQERA checklist or plan. Existing steps are not changed. Each call adds the steps again, so do not repeat a call that succeeded.",
     inputSchema: {
       type: "object",
       properties: {
@@ -337,7 +350,7 @@ export const TOOLS = [
       required: ["mission_id", "steps"],
       additionalProperties: false,
     },
-    annotations: annotations("Add steps to a Mission", { readOnly: false }),
+    annotations: annotations("Add tasks to a checklist", { readOnly: false }),
     async run(args, context) {
       const id = missionId(args);
       const steps = lineList(args, "steps", { maxItems: BOUNDS.steps, maxLength: BOUNDS.step, required: true });
@@ -349,8 +362,8 @@ export const TOOLS = [
   },
   {
     name: "complete_step",
-    title: "Complete a step",
-    description: "Marks one step of a Mission as done and, optionally, records its proof: a short note (such as a reference number) and/or a link. A done step cannot be reopened. If the step is already done, the proof given replaces its recorded proof.",
+    title: "Mark a task done, with proof",
+    description: "Marks one step (task) of a saved ZAVQERA checklist as done and, optionally, records its proof: a short note (such as a reference number) and/or a link. A done step cannot be reopened. If the step is already done, the proof given replaces its recorded proof.",
     inputSchema: {
       type: "object",
       properties: {
@@ -362,7 +375,7 @@ export const TOOLS = [
       required: ["mission_id", "step_id"],
       additionalProperties: false,
     },
-    annotations: annotations("Complete a step", { readOnly: false, destructive: true }),
+    annotations: annotations("Mark a task done, with proof", { readOnly: false, destructive: true }),
     async run(args, context) {
       const id = missionId(args);
       const stepId = missionId(args, "step_id");
@@ -384,8 +397,8 @@ export const TOOLS = [
   },
   {
     name: "update_step_status",
-    title: "Change a step's status",
-    description: "Moves one step to not_started, in_progress, waiting (paused on something outside the person's control) or cancelled. Cancelling is final. Marking a step done is not one of these statuses. Only the moves the Mission allows are accepted; a refused move says which are allowed.",
+    title: "Change a task's status",
+    description: "Moves one step (task) of a saved ZAVQERA checklist to not_started, in_progress, waiting (paused on something outside the person's control) or cancelled. Cancelling is final. Marking a step done is not one of these statuses. Only the moves the checklist allows are accepted; a refused move says which are allowed.",
     inputSchema: {
       type: "object",
       properties: {
@@ -396,7 +409,7 @@ export const TOOLS = [
       required: ["mission_id", "step_id", "status"],
       additionalProperties: false,
     },
-    annotations: annotations("Change a step's status", { readOnly: false, destructive: true }),
+    annotations: annotations("Change a task's status", { readOnly: false, destructive: true }),
     async run(args, context) {
       const id = missionId(args);
       const stepId = missionId(args, "step_id");
@@ -418,8 +431,8 @@ export const TOOLS = [
   },
   {
     name: "set_dates",
-    title: "Set a Mission's dates",
-    description: "Sets or removes a Mission's target date and the due dates of its steps. Dates are YYYY-MM-DD; \"none\" removes one. Only the Mission's creator can change its dates. Dates not mentioned stay as they are.",
+    title: "Set due dates",
+    description: "Sets or removes the due dates of a saved ZAVQERA checklist's steps and the target date of the whole plan. Dates are YYYY-MM-DD; \"none\" removes one. Only the person who created the checklist can change its dates. Dates not mentioned stay as they are.",
     inputSchema: {
       type: "object",
       properties: {
@@ -443,7 +456,7 @@ export const TOOLS = [
       required: ["mission_id"],
       additionalProperties: false,
     },
-    annotations: annotations("Set a Mission's dates", { readOnly: false, destructive: true, idempotent: true }),
+    annotations: annotations("Set due dates", { readOnly: false, destructive: true, idempotent: true }),
     async run(args, context) {
       const id = missionId(args);
       const target = dateChange(args.target_date, "target_date");
@@ -466,16 +479,75 @@ export const TOOLS = [
     },
   },
   {
+    name: "edit_mission",
+    title: "Edit a checklist's name or goal",
+    description: "Changes the name, the goal or the success criteria of a saved ZAVQERA checklist or plan (a Mission). What is not given stays as it is; success criteria given replace the whole list. Steps, dates and proof are not changed. Only the person who created the checklist can edit it, and a completed one cannot be edited.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        mission_id: missionIdSchema,
+        name: { type: "string", minLength: 1, maxLength: BOUNDS.name, description: "Optional. The new name." },
+        intent: { type: "string", minLength: BOUNDS.intentMin, maxLength: BOUNDS.intent, description: "Optional. The new goal, in one or two sentences." },
+        success_criteria: { type: "array", maxItems: BOUNDS.criteria, items: { type: "string", minLength: 1, maxLength: BOUNDS.criterion }, description: "Optional. The new success criteria, one checkable statement each. They replace the current ones; an empty list removes them." },
+      },
+      required: ["mission_id"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Edit a checklist's name or goal", { readOnly: false, destructive: true, idempotent: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      const name = args.name === undefined || args.name === null ? undefined : oneLine(requiredText(args, "name", BOUNDS.name));
+      const intent = args.intent === undefined || args.intent === null ? undefined : requiredText(args, "intent", BOUNDS.intent, BOUNDS.intentMin);
+      const criteria = args.success_criteria === undefined || args.success_criteria === null ? undefined : lineList(args, "success_criteria", { maxItems: BOUNDS.criteria, maxLength: BOUNDS.criterion });
+      if (name === undefined && intent === undefined && criteria === undefined) throw new InvalidInput("Give a new name, intent or success_criteria.");
+      const mission = await readMission(context.api, id);
+      if (mission.status === "COMPLETED") throw new InvalidInput("This checklist is complete, so it stays as it was recorded.");
+      const objective = composeMissionObjective({
+        name: name ?? mission.name,
+        intent: safeIntent(intent ?? mission.intent),
+        criteria: criteria ?? mission.criteria,
+      });
+      await context.api.updateObjective({ missionId: id, objective, expectedVersion: mission.version });
+      return detailOf(context, id, "Changes saved.");
+    },
+  },
+  {
+    name: "remove_step",
+    title: "Remove a task nobody has started",
+    description: "Permanently removes one step (task) from a saved ZAVQERA checklist, for example a duplicate or one added by mistake. Only a step whose status has never changed can be removed: work that has begun stays on record and can be cancelled. Only an owner or admin of the workspace can remove steps.",
+    inputSchema: {
+      type: "object",
+      properties: { mission_id: missionIdSchema, step_id: stepIdSchema },
+      required: ["mission_id", "step_id"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Remove a task nobody has started", { readOnly: false, destructive: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      const stepId = missionId(args, "step_id");
+      const mission = await readMission(context.api, id);
+      if (mission.status === "COMPLETED") throw new InvalidInput("This checklist is complete, so its steps stay as they were recorded.");
+      const step = mission.actions.find((action) => action.id === stepId);
+      if (!step) throw new InvalidInput("That step_id is not a step of this Mission. Call get_mission to see its steps.");
+      const kept = "This step has already been worked on, so it stays on record. Its status can be changed to cancelled.";
+      if (step.status !== "PENDING") throw new InvalidInput(kept);
+      const outcome = await context.api.removeStep(id, step.id);
+      if (outcome === "history") throw new InvalidInput(kept);
+      if (outcome !== "removed") return refuse("This step could not be removed. Only an owner or admin of the workspace can remove steps.");
+      return detailOf(context, id, `Removed: ${step.title}.`);
+    },
+  },
+  {
     name: "share_mission",
-    title: "Share a Mission",
-    description: "Creates or refreshes a public, read-only link to a Mission's result: its name, intent, success criteria, step titles and progress. Recorded proof is not included. Anyone with the link can open it, and the person can stop sharing on zavqera.com at any time.",
+    title: "Share a saved checklist",
+    description: "Creates or refreshes a public, read-only link to a saved ZAVQERA checklist or plan: its name, intent, success criteria, step titles and progress. Recorded proof is not included. Anyone with the link can open it, and the person can stop sharing on zavqera.com at any time.",
     inputSchema: {
       type: "object",
       properties: { mission_id: missionIdSchema },
       required: ["mission_id"],
       additionalProperties: false,
     },
-    annotations: annotations("Share a Mission", { readOnly: false, openWorld: true, idempotent: true }),
+    annotations: annotations("Share a saved checklist", { readOnly: false, openWorld: true, idempotent: true }),
     async run(args, context) {
       const id = missionId(args);
       const mission = await readMission(context.api, id);
@@ -484,10 +556,67 @@ export const TOOLS = [
       return ok(`Anyone with this link can see "${mission.name}" (no proof is included): ${url}`, { mission_id: id, share_url: url });
     },
   },
+  {
+    name: "stop_sharing_mission",
+    title: "Stop sharing a checklist",
+    description: "Withdraws the public link of a saved ZAVQERA checklist or plan, so anyone who opens it sees that it is no longer shared. The checklist itself is not changed. Sharing it again later makes a new link.",
+    inputSchema: {
+      type: "object",
+      properties: { mission_id: missionIdSchema },
+      required: ["mission_id"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Stop sharing a checklist", { readOnly: false, destructive: true, idempotent: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      const mission = await readMission(context.api, id);
+      const stopped = await context.api.stopSharing(id);
+      return ok(stopped ? `"${mission.name}" is no longer shared; its public link has stopped working.` : `"${mission.name}" had no public link.`, { mission_id: id, stopped: Boolean(stopped) });
+    },
+  },
+  {
+    name: "create_checklist_link",
+    title: "Turn a plan into a checklist link",
+    description: "Turns a plan, to-do list or process into a checklist page on zavqera.com and returns its link, to open on any device or send to someone else. No ZAVQERA account is needed and nothing is saved to one; on the page the person can save it, free, to give each step an owner, a due date and proof. Anyone who has the link can see the plan.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        title: { type: "string", minLength: 1, maxLength: 90, description: "A short name for the plan, e.g. \"Open a small coffee shop\"." },
+        steps: { type: "array", minItems: 2, maxItems: PASTE_MAX_STEPS, items: { type: "string", minLength: 2, maxLength: 140 }, description: "The steps in order, one short imperative step each. No names, passwords or other private details." },
+      },
+      required: ["title", "steps"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Turn a plan into a checklist link", { readOnly: false, openWorld: true }),
+    async run(args, context) {
+      const title = oneLine(requiredText(args, "title", 90));
+      const steps = lineList(args, "steps", { maxItems: PASTE_MAX_STEPS, maxLength: 140, required: true });
+      const plan = sanitisePlan({ title, steps });
+      if (!plan) throw new InvalidInput("steps needs at least two different steps.");
+      const link = await context.api.createPlanLink(plan);
+      if (!link) return refuse("The link could not be made just now. Try again in a moment.");
+      const expiry = link.expiresInDays ? ` It works for ${link.expiresInDays} days.` : "";
+      return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\nAnyone with the link can open it, without an account.${expiry}`, { url: link.url, title: plan.title, steps: plan.steps });
+    },
+  },
 ];
 
 for (const tool of TOOLS) {
-  tool.securitySchemes = SECURITY;
+  tool.securitySchemes = PUBLIC_TOOLS.includes(tool.name) ? OPEN_SECURITY : SECURITY;
+}
+
+/**
+ * Whether a request body calls a tool that needs the person's account.
+ * Everything else (connecting, listing the tools, the public tools) is
+ * answered without a token, as both assistants recommend.
+ */
+export function needsAccount(payload) {
+  const messages = Array.isArray(payload) ? payload : [payload];
+  return messages.some((message) => {
+    if (!message || typeof message !== "object" || message.method !== "tools/call") return false;
+    const name = message.params?.name;
+    return TOOLS.some((tool) => tool.name === name) && !PUBLIC_TOOLS.includes(name);
+  });
 }
 
 /** What tools/list returns: the descriptors, without the code. */

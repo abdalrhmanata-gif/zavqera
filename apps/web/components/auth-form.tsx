@@ -94,11 +94,13 @@ function CheckYourEmail({ email, nextPath, onReset }: { email: string; nextPath:
   const t = useTranslate();
   const [before, after] = t("We sent a confirmation link to {email}.").split("{email}");
   const hasPlan = nextPath.startsWith("/app/start");
+  const connecting = nextPath.startsWith("/oauth/consent?");
   return <div className="check-email" role="status">
     <h2><LocalizedText en="Check your inbox" /></h2>
     <p>{before}<bdi className="check-email-address">{email}</bdi>{after ?? ""}</p>
     <p>{hasPlan
       ? <LocalizedText en="Open it and your plan is saved and opened straight away, on this device or another." />
+      : connecting ? <LocalizedText en="Open it within 10 minutes and you go straight back to connecting your assistant. Later than that, press Connect in the assistant again." />
       : <LocalizedText en="Open it and your workspace opens straight away, on this device or another." />}</p>
     <p className="action-hint"><LocalizedText en="It can take a minute. If it is not there, look in spam or promotions." /></p>
     <div className="check-email-actions">

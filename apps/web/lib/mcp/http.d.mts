@@ -5,3 +5,7 @@ export declare function protectedResourceMetadata(input: { origin: string; supab
 export declare function authChallenge(origin: string, error?: string): string;
 export declare function bearerToken(header: string | null | undefined): string | null;
 export declare const CORS_HEADERS: Readonly<Record<string, string>>;
+export declare const ANONYMOUS_MAX_BYTES: number;
+export declare const ANONYMOUS_MAX_BATCH: number;
+export declare function assistantSource(userAgent: string | null | undefined): "chatgpt" | "claude" | "mcp";
+export declare function signInResult(id: string | number, origin: string): Record<string, unknown>;

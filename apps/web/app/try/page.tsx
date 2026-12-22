@@ -74,10 +74,13 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
   const isPasted = plan?.basis.source === "pasted";
   // Opened from a link someone shared: welcome them as a guest, and count it.
   const shared = Boolean(plan) && params.from === "share";
+  // Opened from a link an AI assistant made (create_checklist_link).
+  const fromAssistant = Boolean(plan) && params.from === "assistant";
 
   return <div className="container try-page">
-    {plan && <CountView path={shared ? "/try/shared" : isPasted ? "/try/pasted" : "/try/goal"} />}
+    {plan && <CountView path={shared ? "/try/shared" : fromAssistant ? "/try/assistant" : isPasted ? "/try/pasted" : "/try/goal"} />}
     {shared && <p className="shared-welcome" role="status"><LocalizedText en="Someone shared this plan with you. Save your own copy to give each step an owner, a due date and proof, free." /></p>}
+    {fromAssistant && <p className="shared-welcome" role="status"><LocalizedText en="Your plan from the conversation is ready. Save it free to give each step an owner, a due date and proof." /></p>}
     <section className="try-hero">
       <p className="eyebrow"><LocalizedText en="Free · no account needed" /></p>
       <h1>{plan ? plan.name : t("Turn any goal into a plan.")}</h1>
