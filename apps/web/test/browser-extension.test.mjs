@@ -132,3 +132,10 @@ test("a file name is safe on every computer", () => {
   assert.equal(fileName("", "xlsx"), "AI answer.xlsx");
   assert.equal(fileName("خطة المقهى", "docx"), "خطة المقهى.docx");
 });
+
+test("the buttons know the shape ChatGPT has had since December 2026", () => {
+  const content = readFileSync(join(src, "content.js"), "utf8");
+  // Without it, version 1.0.0 showed no button in ChatGPT at all.
+  assert.match(content, /\[data-chatgpt-assistant-response\] \[data-response-body\]/);
+  assert.match(content, /\[data-user-message-bubble\]/);
+});

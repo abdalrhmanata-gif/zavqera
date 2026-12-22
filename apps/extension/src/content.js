@@ -16,18 +16,26 @@
   // to time, so several known shapes are tried. If none match, the
   // right-click menu and the toolbar button still work on any selection.
   var ANSWER_SELECTORS = {
-    chatgpt: ['[data-message-author-role="assistant"]'],
+    chatgpt: ["[data-chatgpt-assistant-response] [data-response-body]", '[data-message-author-role="assistant"]'],
     claude: [".font-claude-response", ".font-claude-message", '[data-testid="assistant-message"]'],
     gemini: ["model-response message-content", "message-content.model-response-text", ".model-response-text"]
   }[source] || [];
 
   // What the person wrote, for saving the whole chat.
   var QUESTION_SELECTORS = {
-    chatgpt: ['[data-message-author-role="user"]'],
+    chatgpt: ["[data-user-message-bubble]", '[data-message-author-role="user"]'],
     claude: ['[data-testid="user-message"]'],
-    gemini: ["user-query-content", "user-query .query-text"]
+    gemini: ["user-query .query-text", "user-query-content"]
   }[source] || [];
   var NAME = { chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini" }[source] || "AI";
+
+  /**
+   * The first known shape that this page has. Two shapes can be on the page
+   * at once, one inside the other, and an answer must get one row, not two.
+   */
+  function shapeOf(selectors) {
+    return selectors.filter(function (selector) { return document.querySelector(selector); })[0] || "";
+  }
 
   function label() {
     return chrome.i18n.getMessage("buttonLabel") || "Turn into checklist";
@@ -46,8 +54,8 @@
 
   /** Every question and answer on the page, in order. */
   function chatDoc() {
-    var all = QUESTION_SELECTORS.concat(ANSWER_SELECTORS).join(",");
-    var questions = QUESTION_SELECTORS.join(",");
+    var questions = shapeOf(QUESTION_SELECTORS);
+    var all = [questions, shapeOf(ANSWER_SELECTORS)].filter(Boolean).join(",");
     var blocks = [];
     var speaker = "";
     var answers = 0;
@@ -55,14 +63,15 @@
       if (message.parentElement && message.parentElement.closest(all)) return;
       var part = core.answerToBlocks(message);
       if (!part.length) return;
-      var asked = message.matches(questions);
+      var asked = Boolean(questions) && message.matches(questions);
       if (!asked) answers += 1;
       var who = asked ? chrome.i18n.getMessage("you") || "You" : NAME;
       if (who !== speaker) blocks.push({ type: "who", text: who });
       speaker = who;
       blocks = blocks.concat(part);
     });
-    return { title: chatTitle() || NAME, blocks: blocks, answers: answers };
+    // The first question names the chat where the page's own title does not.
+    return { title: chatTitle() || core.titleOf(blocks.filter(function (block) { return block.runs; }).slice(0, 1)) || NAME, blocks: blocks, answers: answers };
   }
 
   chrome.runtime.onMessage.addListener(function (message, sender, reply) {
@@ -115,7 +124,7 @@
   }
 
   function decorate() {
-    ANSWER_SELECTORS.forEach(function (selector) {
+    [shapeOf(ANSWER_SELECTORS)].filter(Boolean).forEach(function (selector) {
       document.querySelectorAll(selector).forEach(function (answer) {
         if (answer.closest("[" + MARK + "]")) return;
         // Only answers with more than a sentence or two, and not while the

@@ -63,7 +63,7 @@
       if (node.nodeType === 3) { current += node.nodeValue.replace(/\s+/g, " "); return; }
       if (node.nodeType !== 1) return;
       var tag = node.tagName;
-      if (/^(BUTTON|SVG|svg|STYLE|SCRIPT|NAV|FORM)$/.test(tag) || node.getAttribute("data-zavqera")) return;
+      if (/^(BUTTON|SVG|svg|STYLE|SCRIPT|NAV|FORM|MAT-ICON|GEM-ICON-BUTTON)$/.test(tag) || node.getAttribute("data-zavqera") || node.classList.contains("sr-only") || node.classList.contains("cdk-visually-hidden")) return;
       if (/^H[1-6]$/.test(tag)) { flush(); current = "#".repeat(Number(tag[1])) + " "; childrenOf(node, depth); flush(); return; }
       if (tag === "UL" || tag === "OL") {
         flush();
@@ -114,8 +114,27 @@
   /** Code keeps its lines; the "Copy code" bar above it is left out. */
   function codeText(pre) {
     var lines = pre.querySelectorAll(".cm-line");
-    if (lines.length) return Array.prototype.map.call(lines, function (line) { return line.textContent; }).join("\n");
+    if (lines.length) {
+      // A code editor leaves out lines that are far off the screen. The gap
+      // is marked, so that missing code is never mistaken for all of it.
+      var out = [];
+      Array.prototype.forEach.call(pre.querySelectorAll(".cm-line, .cm-gap"), function (line) { out.push(line.classList.contains("cm-gap") ? "[…]" : line.textContent); });
+      return out.join("\n");
+    }
     return ((pre.querySelector("code") || pre).textContent || "").replace(/\n+$/, "");
+  }
+
+  /** Bold, italic and code, also where a site draws them with plain spans. */
+  function lookOf(node, tag, look) {
+    var next = { b: look.b || tag === "STRONG" || tag === "B" || node.hasAttribute("data-d-default-strong"), i: look.i || tag === "EM" || tag === "I", c: look.c || tag === "CODE", a: look.a };
+    if (tag === "SPAN" && node.isConnected && typeof getComputedStyle === "function") {
+      var style = getComputedStyle(node);
+      if (Number(style.fontWeight) >= 600) next.b = true;
+      if (style.fontStyle === "italic") next.i = true;
+      if (/monospace/i.test(style.fontFamily)) next.c = true;
+    }
+    if (tag === "A" && /^https?:/i.test(node.getAttribute("href") || "")) next.a = node.getAttribute("href");
+    return next;
   }
 
   /**
@@ -145,18 +164,18 @@
       if (node.nodeType === 3) { put(node.nodeValue, look); return; }
       if (node.nodeType !== 1) return;
       var tag = node.tagName.toUpperCase();
-      if (/^(BUTTON|SVG|STYLE|SCRIPT|NAV|FORM|IMG|CANVAS|VIDEO|AUDIO)$/.test(tag) || node.getAttribute("data-zavqera")) return;
+      if (/^(BUTTON|SVG|STYLE|SCRIPT|NAV|FORM|IMG|CANVAS|VIDEO|AUDIO|MAT-ICON|GEM-ICON-BUTTON)$/.test(tag) || node.getAttribute("data-zavqera")) return;
       // Formulas are drawn twice on the page; their source is kept once.
       if (node.classList && (node.classList.contains("katex") || tag === "MATH")) {
         var tex = node.querySelector("annotation");
         put(tex ? tex.textContent : node.textContent, { c: true });
         return;
       }
-      if (node.getAttribute("aria-hidden") === "true" || (node.classList && node.classList.contains("sr-only"))) return;
+      if (node.getAttribute("aria-hidden") === "true" || (node.classList && (node.classList.contains("sr-only") || node.classList.contains("cdk-visually-hidden")))) return;
       if (tag === "BR") { runs.push({ t: "", br: true }); return; }
       if (tag === "HR") { flush(); blocks.push({ type: "hr" }); return; }
       if (/^H[1-6]$/.test(tag)) { flush(); within({ type: "h", level: Number(tag[1]) }, node, depth, {}); return; }
-      if (tag === "PRE") {
+      if (tag === "PRE" || node.hasAttribute("data-code-block") || tag === "CODE-BLOCK") {
         flush();
         var code = codeText(node);
         if (code.trim()) blocks.push({ type: "code", text: code });
@@ -188,9 +207,7 @@
         return;
       }
       if (BLOCKS.test(tag)) { flush(); childrenOf(node, depth, look); flush(); return; }
-      var next = { b: look.b || tag === "STRONG" || tag === "B", i: look.i || tag === "EM" || tag === "I", c: look.c || tag === "CODE", a: look.a };
-      if (tag === "A" && /^https?:/i.test(node.getAttribute("href") || "")) next.a = node.getAttribute("href");
-      childrenOf(node, depth, next);
+      childrenOf(node, depth, lookOf(node, tag, look));
     }
     // Inside a table cell, paragraphs become line breaks instead of blocks.
     function childrenOf(node, depth, look, cell) {

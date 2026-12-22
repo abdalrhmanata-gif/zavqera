@@ -37,7 +37,7 @@ PRIVATE BY DESIGN
 GOOD TO KNOW
 • PDF opens Chrome's own print window: choose "Save as PDF".
 • Files end with a small "Made with ZAVQERA" line. Switch it off with one tick before saving a PDF, or delete it in Word and Excel.
-• In a very long chat, scroll to the top first, so that the page has loaded every message.
+• In a very long chat, scroll through it first, so that the page has loaded every message and all of its code.
 • Pictures in a chat are not included.
 
 Right-to-left languages such as Arabic and Hebrew are laid out from right to left.
