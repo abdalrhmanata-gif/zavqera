@@ -234,6 +234,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/deadlines" prefetch={false}><LocalizedText en="Deadline Study" /></Link>
           <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
           <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>
+          <Link href="/who-quits-first" prefetch={false} hrefLang="en"><bdi lang="en">Who quits first?</bdi></Link>
           <Link href={gameHref} prefetch={false}><LocalizedText en="Daily game" /></Link>
         </FooterGroup>
         <FooterGroup heading={<LocalizedText en="Learn" />}>

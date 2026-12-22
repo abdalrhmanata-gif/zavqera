@@ -100,6 +100,12 @@ export const COUNTED_ROUTES = [
   "/ar/took-longer",
   "/took-longer/finished",
   "/took-longer/shared",
+  // The resolution game: opened, joined a room, said "I did it", shared. A
+  // room's own address is never counted: its code is what keeps it private.
+  "/who-quits-first",
+  "/who-quits-first/joined",
+  "/who-quits-first/tapped",
+  "/who-quits-first/shared",
   "/integrations/zapier",
   "/privacy",
   "/terms",
@@ -150,7 +156,7 @@ export function normaliseReferrer(referrer, selfHost) {
 export const LINK_SOURCES = [
   "assistant-link", "chatgpt", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension",
   "facebook", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
-  "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "reddit", "shared-checklist", "skill",
+  "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "reddit", "shared-checklist", "skill",
   "sheet", "tiktok", "took-longer", "x", "youtube", "zapier",
 ];
 
