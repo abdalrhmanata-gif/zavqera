@@ -46,19 +46,22 @@ async function main() {
     console.log(`The site did not report ${commit} within 12 minutes; nothing opened.`);
     return;
   }
-  const queue = visits(sitemapUrls(await (await get(`${SITE}/sitemap.xml`)).text()));
-  const total = queue.length;
+  // One address at a time, language after language: when its copies were made
+  // side by side, some were missing from the shared store afterwards (22 Dec 2026).
+  const queue = sitemapUrls(await (await get(`${SITE}/sitemap.xml`)).text()).map((url) => visits([url]));
+  const total = queue.flat().length;
   let failed = 0;
   await Promise.all(Array.from({ length: 4 }, async () => {
-    for (let next = queue.shift(); next; next = queue.shift()) {
-      const [url, language] = next;
-      try {
-        const response = await get(url, { "Accept-Language": language });
-        await response.arrayBuffer();
-        if (!response.ok) throw new Error(`answered ${response.status}`);
-      } catch (error) {
-        failed += 1;
-        console.warn(`${url} (${language}): ${error.message}`);
+    for (let copies = queue.shift(); copies; copies = queue.shift()) {
+      for (const [url, language] of copies) {
+        try {
+          const response = await get(url, { "Accept-Language": language });
+          await response.arrayBuffer();
+          if (!response.ok) throw new Error(`answered ${response.status}`);
+        } catch (error) {
+          failed += 1;
+          console.warn(`${url} (${language}): ${error.message}`);
+        }
       }
     }
   }));
