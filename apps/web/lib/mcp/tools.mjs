@@ -214,7 +214,7 @@ export const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        state: { type: "string", enum: ["active", "completed", "all"], description: "active (default) includes Missions that are waiting; completed shows finished ones; all shows both." },
+        state: { type: "string", enum: ["active", "completed", "all", "archived"], description: "active (default) includes Missions that are waiting; completed shows finished ones; all shows both; archived shows only those put away." },
         limit: { type: "integer", minimum: 1, maximum: BOUNDS.listLimit, description: "At most this many Missions, most recently updated first. Default 20." },
       },
       additionalProperties: false,
@@ -222,15 +222,15 @@ export const TOOLS = [
     annotations: annotations("List checklists and plans", { readOnly: true, idempotent: true }),
     async run(args, context) {
       const state = args.state ?? "active";
-      if (!["active", "completed", "all"].includes(state)) throw new InvalidInput('state must be "active", "completed" or "all".');
+      if (!["active", "completed", "all", "archived"].includes(state)) throw new InvalidInput('state must be "active", "completed", "all" or "archived".');
       const max = limit(args, 20, BOUNDS.listLimit);
-      const all = await context.api.listMissions();
-      const chosen = all.filter((mission) => state === "all" || (state === "completed" ? mission.status === "COMPLETED" : mission.status !== "COMPLETED")).slice(0, max);
+      const all = await context.api.listMissions({ archived: state === "archived" });
+      const chosen = all.filter((mission) => state === "all" || state === "archived" || (state === "completed" ? mission.status === "COMPLETED" : mission.status !== "COMPLETED")).slice(0, max);
       const dates = await datesFor(context.api, chosen);
       const missions = chosen.map((mission) => missionSummary(mission, dates[mission.id], context.origin, context.today));
       const text = missions.length
         ? `${missions.length} Mission${missions.length === 1 ? "" : "s"} (${state}):\n${missions.map(missionSummaryText).join("\n")}`
-        : state === "completed" ? "No completed checklists yet." : "No checklists yet. create_mission saves a plan as the first one.";
+        : state === "archived" ? "Nothing is archived." : state === "completed" ? "No completed checklists yet." : "No checklists yet. create_mission saves a plan as the first one.";
       return ok(text, { missions, total_in_workspace: all.length });
     },
   },
@@ -363,7 +363,7 @@ export const TOOLS = [
   {
     name: "complete_step",
     title: "Mark a task done, with proof",
-    description: "Marks one step (task) of a saved ZAVQERA checklist as done and, optionally, records its proof: a short note (such as a reference number) and/or a link. A done step cannot be reopened. If the step is already done, the proof given replaces its recorded proof.",
+    description: "Marks one step (task) of a saved ZAVQERA checklist as done and, optionally, records its proof: a short note (such as a reference number) and/or a link. If the step is already done, the proof given replaces its recorded proof.",
     inputSchema: {
       type: "object",
       properties: {
@@ -535,6 +535,78 @@ export const TOOLS = [
       if (outcome === "history") throw new InvalidInput(kept);
       if (outcome !== "removed") return refuse("This step could not be removed. Only an owner or admin of the workspace can remove steps.");
       return detailOf(context, id, `Removed: ${step.title}.`);
+    },
+  },
+  {
+    name: "reopen_step",
+    title: "Reopen a task marked done",
+    description: "Sets a step (task) of a saved ZAVQERA checklist that was marked done back to not started, for example when it was ticked by mistake or has to be done again. Its proof is taken off the step and kept in the checklist's history. A step whose proof includes an image, or in a completed checklist, cannot be reopened.",
+    inputSchema: {
+      type: "object",
+      properties: { mission_id: missionIdSchema, step_id: stepIdSchema },
+      required: ["mission_id", "step_id"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Reopen a task marked done", { readOnly: false, destructive: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      const stepId = missionId(args, "step_id");
+      const mission = await readMission(context.api, id);
+      if (mission.status === "COMPLETED") throw new InvalidInput("This checklist is complete, so its steps stay as they were recorded.");
+      const step = mission.actions.find((action) => action.id === stepId);
+      if (!step) throw new InvalidInput("That step_id is not a step of this Mission. Call get_mission to see its steps.");
+      if (step.status !== "COMPLETED") throw new InvalidInput(`This step is ${STEP_STATUS_OUT[step.status]}, not done, so there is nothing to reopen.`);
+      await context.api.reopenStep({ actionId: step.id, expectedVersion: step.version });
+      return detailOf(context, id, `Reopened: ${step.title}. It is not started again; the proof it had stays in the history.`);
+    },
+  },
+  {
+    name: "reorder_steps",
+    title: "Put tasks in another order",
+    description: "Changes the order of the steps (tasks) in a saved ZAVQERA checklist or plan. The steps named come first, in the order given; the others follow in the order they had. Nothing else about the steps changes.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        mission_id: missionIdSchema,
+        step_ids: { type: "array", minItems: 1, maxItems: 200, items: { type: "string" }, description: "The step_ids in their new order, each once. Naming only the ones that move to the top is enough." },
+      },
+      required: ["mission_id", "step_ids"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Put tasks in another order", { readOnly: false, destructive: false, idempotent: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      if (!Array.isArray(args.step_ids) || !args.step_ids.length) throw new InvalidInput("step_ids is required: the step_ids in their new order.");
+      const ids = args.step_ids.map((value) => missionId({ step_id: value }, "step_id"));
+      if (new Set(ids).size !== ids.length) throw new InvalidInput("step_ids names a step twice.");
+      const mission = await readMission(context.api, id);
+      if (mission.status === "COMPLETED") throw new InvalidInput("This checklist is complete, so its steps stay as they were recorded.");
+      if (ids.some((stepId) => !mission.actions.some((action) => action.id === stepId))) throw new InvalidInput("One of the step_ids is not a step of this Mission. Call get_mission to see its steps.");
+      await context.api.reorderSteps(id, ids);
+      return detailOf(context, id, "New order saved.");
+    },
+  },
+  {
+    name: "archive_mission",
+    title: "Archive or restore a checklist",
+    description: "Puts a saved ZAVQERA checklist or plan away so it no longer shows among the active work, or brings an archived one back. Nothing is deleted: its steps, dates and proof stay, and it can be restored at any time.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        mission_id: missionIdSchema,
+        archived: { type: "boolean", description: "true (default) puts it away; false brings it back." },
+      },
+      required: ["mission_id"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Archive or restore a checklist", { readOnly: false, destructive: false, idempotent: true }),
+    async run(args, context) {
+      const id = missionId(args);
+      const archived = args.archived ?? true;
+      if (typeof archived !== "boolean") throw new InvalidInput("archived must be true or false.");
+      const mission = await readMission(context.api, id);
+      if (!(await context.api.setArchived(id, archived))) return refuse("This checklist could not be changed: this person can view it but not edit it.");
+      return ok(archived ? `"${mission.name}" is archived. Nothing was deleted, and it can be restored at any time.` : `"${mission.name}" is back among the active checklists.`, { mission_id: id, archived });
     },
   },
   {

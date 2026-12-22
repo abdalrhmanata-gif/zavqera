@@ -78,6 +78,7 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
         <li><LocalizedText en="Create Missions and add steps." /></li>
         <li><LocalizedText en="Mark steps done with proof, change a step's status and set dates." /></li>
         <li><LocalizedText en="Change a checklist's name or goal, and remove steps nobody has started." /></li>
+        <li><LocalizedText en="Reopen a step, put steps in another order, and archive or restore a checklist." /></li>
         <li><LocalizedText en="Create or stop a public link to a checklist when you ask it to." /></li>
       </ul>
       <p><LocalizedText en="It cannot see your password or your card details, and it works with your permissions only, as you do on the website." /></p>

@@ -51,9 +51,8 @@ const templates = missionTemplates.map(({ id, title, description, intent, criter
 
 /**
  * A page that shows a plan made in a conversation. The plan is kept for 30
- * days under a short link; if that is not possible just now (or the database
- * does not have it yet), the link carries the plan itself, as every pasted
- * plan's link on /try does.
+ * days under a short link; if that is not possible just now, the link carries
+ * the plan itself, as every pasted plan's link on /try does.
  */
 async function planLink(client: SupabaseClient, origin: string, source: string, plan: { title: string; steps: string[] }): Promise<McpPlanLink | null> {
   const short = await client.rpc("create_plan_link", { p_title: plan.title, p_steps: plan.steps, p_source: source });
@@ -85,8 +84,8 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
 
     createPlanLink: (plan) => planLink(client, origin, source, plan),
 
-    async listMissions() {
-      return (await missions()).listMissions();
+    async listMissions(options) {
+      return (await missions()).listMissions(options);
     },
 
     async getMission(id) {
@@ -182,6 +181,18 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
 
     async updateObjective(input) {
       return (await missions()).updateMission!(input.missionId, { objective: input.objective, expectedVersion: input.expectedVersion });
+    },
+
+    async reopenStep(input) {
+      return (await missions()).reopenAction!(input);
+    },
+
+    async reorderSteps(missionId, stepIds) {
+      await (await missions()).reorderActions!({ missionId, actionIds: stepIds });
+    },
+
+    async setArchived(missionId, archived) {
+      return (await missions()).setArchived!(missionId, archived);
     },
 
     async removeStep(missionId, actionId) {

@@ -35,6 +35,7 @@ const ABILITIES = [
   "Create a public link to a Mission's result when you ask, and stop it again.",
   "Turn a plan into a checklist link you can open or send, without an account.",
   "Change a checklist's name or goal, and remove steps nobody has started.",
+  "Reopen a step, put steps in another order, and archive or restore a checklist.",
 ];
 
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).

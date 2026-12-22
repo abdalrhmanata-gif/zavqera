@@ -98,14 +98,20 @@ grant select, insert, delete on public.mission_archives to authenticated;
 
 drop policy if exists mission_archives_select_member on public.mission_archives;
 create policy mission_archives_select_member on public.mission_archives
-  for select to authenticated using (private.can_read_mission(mission_id));
+  for select to authenticated using (exists (
+    select 1 from public.missions m
+     where m.id = mission_archives.mission_id and private.is_workspace_member(m.workspace_id)));
 drop policy if exists mission_archives_insert_editor on public.mission_archives;
 create policy mission_archives_insert_editor on public.mission_archives
   for insert to authenticated
-  with check (archived_by = (select auth.uid()) and private.can_edit_mission(mission_id));
+  with check (archived_by = (select auth.uid()) and exists (
+    select 1 from public.missions m
+     where m.id = mission_archives.mission_id and private.can_edit_workspace(m.workspace_id)));
 drop policy if exists mission_archives_delete_editor on public.mission_archives;
 create policy mission_archives_delete_editor on public.mission_archives
-  for delete to authenticated using (private.can_edit_mission(mission_id));
+  for delete to authenticated using (exists (
+    select 1 from public.missions m
+     where m.id = mission_archives.mission_id and private.can_edit_workspace(m.workspace_id)));
 
 -- 3 ----------------------------------------------------------------- reopen
 
