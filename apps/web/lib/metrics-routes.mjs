@@ -92,6 +92,11 @@ export const COUNTED_ROUTES = [
   "/resolutions",
   "/promises/2027",
   "/resolutions/r",
+  // The daily game: opened, seven pairs finished, score shared.
+  "/took-longer",
+  "/ar/took-longer",
+  "/took-longer/finished",
+  "/took-longer/shared",
   "/integrations/zapier",
   "/privacy",
   "/terms",
@@ -143,7 +148,7 @@ export const LINK_SOURCES = [
   "chatgpt", "chrome", "claude", "copilot", "devto", "done-link", "edge", "email", "etsy", "extension",
   "facebook", "gemini", "github", "google", "hackernews", "instagram", "linkedin", "medium", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "producthunt", "proof-report", "reddit", "shared-checklist",
-  "sheet", "tiktok", "x", "youtube", "zapier",
+  "sheet", "tiktok", "took-longer", "x", "youtube", "zapier",
 ];
 
 /** "Proof_Report" → "utm.proof-report"; "chatgpt.com" → "utm.chatgpt"; unknown → null. */
