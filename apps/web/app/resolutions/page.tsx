@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ResolutionTool } from "../../components/resolution-tool";
 import { SITE_URL } from "../../lib/guides";
 import { RESOLUTION_KINDS, RESOLUTION_LABELS as L, isKind } from "../../lib/resolutions.mjs";
@@ -39,6 +40,11 @@ export default async function ResolutionsPage({ searchParams }: { searchParams: 
     </header>
 
     <ResolutionTool initial={initial} />
+
+    <section className="best-section">
+      <h2>{L.companyTitle}</h2>
+      <p>{L.company} <Link href="/who-quits-first" prefetch={false}>{L.companyLink}</Link></p>
+    </section>
 
     <section className="best-section">
       <h2>{L.whyTitle}</h2>

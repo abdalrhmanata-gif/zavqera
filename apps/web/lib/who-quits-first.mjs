@@ -157,6 +157,13 @@ export const QUITS_LABELS = Object.freeze({
     "Nobody checks. You only have yourself to fool.",
   ],
   totals: (joined, stillIn) => `${joined.toLocaleString("en-US")} people joined. ${stillIn.toLocaleString("en-US")} are still in.`,
+  questionsTitle: "Good to know",
+  questions: [
+    ["When is Quitter's Day 2027?", "Friday 8 January. It is the second Friday of January, named by the fitness app Strava as the day many people give up their New Year's resolutions. Two free passes are meant to carry you past it."],
+    ["Do I need an accountability partner?", "No. Join a room and you are placed with people you don't know. They see your daily tick, never your real name."],
+    ["Do I have to start on 1 January?", "No. The game starts the day you join, and rooms open all year."],
+    ["What if I forget to tap?", "It counts as a missed day, even if you did it. Put the reminder in your calendar when you join."],
+  ],
   planTitle: "Want a plan for the whole year instead?",
   planText: "Resolution Receipts turns one resolution into twelve monthly check-ins.",
   planLink: "Make a 2027 plan",
