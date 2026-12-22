@@ -246,6 +246,22 @@ export default function PrivacyPage() {
     </section>
 
     <section>
+      <h2>6b. Checklist Proof, the Power-Up for Trello</h2>
+      <p>
+        Checklist Proof adds an owner, a due date and proof to the items of a Trello checklist. What you write is kept
+        by Trello, as shared Power-Up data on the card, and can be read by everyone who can see that card. It is not
+        sent to ZAVQERA: we have no copy of your boards, cards, names or notes, and we ask for no Trello account
+        access or token.
+      </p>
+      <p>
+        Its pages are plain files loaded from zavqera.com, so our hosting provider handles the technical data of each
+        request, such as the IP address, as described for the website in this notice. They set no cookie and count no
+        visits. A board admin can remove the Power-Up and its data in Trello at any time. Checklist Proof is made by
+        ZAVQERA, and is not made or endorsed by Trello or Atlassian.
+      </p>
+    </section>
+
+    <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>
         Some suggestions, such as the review of what you have written and the starter plans, come from rules in our

@@ -1,7 +1,8 @@
 // The right-click menu ("Turn selection into a checklist") and the print page
 // behind "PDF". The menu reads the selection only when the person uses it,
 // through the page access Chrome grants for that one action.
-importScripts("core.js");
+// Chrome runs this file as a service worker; Firefox loads core.js before it.
+if (typeof importScripts === "function") importScripts("core.js");
 
 var core = self.ZavqeraCore;
 var MENU_ID = "zavqera-turn-selection";

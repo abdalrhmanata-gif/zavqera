@@ -1,0 +1,27 @@
+name: ZAVQERA Frame Headers
+
+# Checks on the deployed site that only Trello may frame Checklist Proof and
+# that nobody may frame the rest. Reads public pages only. No secrets.
+on:
+  pull_request:
+    paths: ["apps/web/next.config.mjs", "apps/web/public/checklist-proof/**", "tool/check-frame-headers.mjs", ".github/workflows/zavqera-frame-headers.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/web/next.config.mjs", "apps/web/public/checklist-proof/**", "tool/check-frame-headers.mjs"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frame-headers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          SITE: ${{ github.event_name == 'pull_request' && format('https://deploy-preview-{0}--unique-kringle-3ce321.netlify.app', github.event.number) || 'https://zavqera.com' }}
+        run: node tool/check-frame-headers.mjs "$SITE"

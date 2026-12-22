@@ -26,6 +26,13 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
 ];
 
+// Checklist Proof (public/checklist-proof) is a Trello Power-Up: Trello shows
+// its pages inside a card, so these files, and only these, may be framed, and
+// only by Trello. They are plain files without a session, a cookie or a button
+// that does anything on zavqera.com. The rule above still sends
+// X-Frame-Options, which browsers ignore where frame-ancestors is given.
+const powerUpHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestors https://trello.com https://*.trello.com" }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -45,6 +52,7 @@ const nextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      { source: "/checklist-proof/:path*", headers: powerUpHeaders },
       ...publicCacheHeaders(process.env.NEXT_PUBLIC_SUPABASE_URL),
     ];
   },
