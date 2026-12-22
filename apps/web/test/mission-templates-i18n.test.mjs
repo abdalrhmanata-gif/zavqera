@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -8,7 +9,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 // never added to the dictionaries, and no check looked at template data.
 test("every sentence in the mission templates is translated in every language", () => {
   const templates = read("lib/mission-templates.ts");
-  const i18n = read("lib/i18n.ts");
+  const i18n = dictionarySource();
   const sentences = [...templates.matchAll(/"((?:[^"\\]|\\.){4,})"/g)].map((m) => m[1]).filter((text) => text.includes(" "));
   assert.ok(sentences.length > 20, "the templates were read");
   for (const lang of ["NB", "AR", "ES", "FR", "DE"]) {

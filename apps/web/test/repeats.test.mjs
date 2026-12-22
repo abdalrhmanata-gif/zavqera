@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { describeRepeat, isTimeZoneName, parseRepeatForm, repeatAllowance, repeatErrorReason, REPEAT_NOTICES } from "../lib/repeats.mjs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const form = (values) => [
@@ -42,7 +43,7 @@ test("a repeat is described in words that are in every dictionary", () => {
   assert.equal(describeRepeat({ frequency: "weekly", weekday: 1 }).day, "Monday");
   assert.equal(describeRepeat({ frequency: "monthly", monthDay: 31 }).key, "Repeats every month, on the last day");
   assert.deepEqual(describeRepeat({ frequency: "monthly", monthDay: 15 }).values, { day: "15" });
-  const dictionaries = read("lib/i18n.ts");
+  const dictionaries = dictionarySource();
   const keys = ["Repeats every day", "Repeats every weekday, Monday to Friday", "Repeats on {days}", "Repeats every week, starting on {day}",
     "Repeats every month, on the last day", "Repeats every month, on day {day}", "Monday", "Sunday", ...Object.values(REPEAT_NOTICES)];
   for (const key of keys) assert.equal(dictionaries.split(`${JSON.stringify(key)}:`).length - 1, 5, `"${key}" in all five dictionaries`);

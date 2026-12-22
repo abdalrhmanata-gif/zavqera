@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { GOAL_EXAMPLES, GOAL_MAX_LENGTH, goalTitle, matchGoal, normaliseGoal } from "../lib/goal-plan.mjs";
 import { COUNTED_ROUTES, GUIDE_SLUGS, TEMPLATE_IDS, normaliseRoute } from "../lib/metrics-routes.mjs";
 import { umamiPageFor } from "../lib/umami.mjs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 // The goal box on the home page shows a plan before any account exists.
 // What it shows has to be the right plan, in every language, or the first
@@ -16,7 +17,7 @@ const read = (path) => readFileSync(join(webRoot, path), "utf8");
 
 /** The dictionary value for an English key in one language, read from source. */
 function translation(lang, key) {
-  const source = read("lib/i18n.ts");
+  const source = dictionarySource();
   const start = source.indexOf(`const ${lang.toUpperCase()}: Record<string, string> = {`);
   assert.ok(start >= 0, `dictionary ${lang} was found`);
   const end = source.indexOf("\n};", start);

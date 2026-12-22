@@ -1,6 +1,6 @@
 "use client";
 
-import { fill as fillText } from "../lib/i18n";
+import { fill as fillText } from "../lib/i18n-core";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";

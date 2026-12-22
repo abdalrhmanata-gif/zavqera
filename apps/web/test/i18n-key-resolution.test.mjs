@@ -131,7 +131,7 @@ test("no call site relies on inline nb/ar instead of the dictionary", () => {
       }
     }
   }
-  assert.deepEqual(offenders, [], "move these inline translations into lib/i18n.ts");
+  assert.deepEqual(offenders, [], "move these inline translations into lib/i18n-tables");
 });
 
 test("the mission draft is generated in the reader's language", () => {
@@ -185,11 +185,11 @@ test("no dictionary carries a sentence the application no longer says", () => {
   // The opposite drift to a missing key. A sentence that is removed from a
   // page leaves five translations behind; twenty-two had gathered, including
   // the promises of features that were taken off the site.
-  const source = sourceFiles().filter((file) => !file.endsWith("lib/i18n.ts"))
+  const source = sourceFiles().filter((file) => !file.includes("i18n-tables"))
     .map((file) => readFileSync(file, "utf8")).join("\n")
     .replace(/\\(["'\\])/g, "$1").replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const tables = readDictionaries();
-  const raw = sourceFiles().filter((file) => !file.endsWith("lib/i18n.ts")).map((file) => readFileSync(file, "utf8")).join("\n");
+  const raw = sourceFiles().filter((file) => !file.includes("i18n-tables")).map((file) => readFileSync(file, "utf8")).join("\n");
   // A key holding a line break is written "\\n" in source; look for it both ways.
   const said = (text) => source.includes(text) || raw.includes(JSON.stringify(text).slice(1, -1));
   const stale = [...tables.NB.keys()].filter((key) => !said(key.includes("|") ? key.split("|")[0] : key));

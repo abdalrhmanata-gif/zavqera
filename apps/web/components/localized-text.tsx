@@ -1,18 +1,21 @@
 "use client";
 
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, type ReactNode, use, useCallback, useContext, useEffect, useState } from "react";
 import {
   LANGUAGE_COOKIE,
   LANGUAGE_STORAGE_KEY,
+  fill as fillText,
   isSupportedLanguage,
-  translate,
+  lookup,
   type AppLanguage,
-} from "../lib/i18n";
-export { fill } from "../lib/i18n";
-import { fill as fillText } from "../lib/i18n";
+} from "../lib/i18n-core";
+import { dictionaryFor, loadDictionary } from "../lib/i18n-client";
 import { resolveLanguage } from "../lib/language-preference.mjs";
+export { fill } from "../lib/i18n-core";
 
-// The tables live in lib/i18n so server components can translate as well.
+// Server components translate with lib/i18n, which holds every table. The
+// browser gets only the table it shows, through lib/i18n-client.
+//
 // LocalizedText renders a text node; useLanguage and useTranslate give the same
 // lookup as a plain string, for placeholder and aria-label attributes and for
 // text produced inside JSX expressions — neither can hold a component.
@@ -40,32 +43,67 @@ function readPreferredLanguage(): AppLanguage {
 // past on every load and a search engine only ever saw English. Measured on
 // the live site: the Arabic home page arrived with 50 English strings in its
 // HTML and none after hydration.
-const InitialLanguage = createContext<AppLanguage>("en");
+const CurrentLanguage = createContext<AppLanguage>("en");
 
+// The page's language is on <html lang>, so the browser can ask for its table
+// while the rest of the page's code is still arriving.
+if (typeof window !== "undefined" && isSupportedLanguage(document.documentElement.lang)) {
+  void loadDictionary(document.documentElement.lang);
+}
+
+const translateNow = (en: string, language: AppLanguage) => lookup(dictionaryFor(language) ?? {}, en);
+
+/**
+ * Waits for the page's table before React attaches to the HTML the server
+ * sent. The page stays readable meanwhile; attaching without the table would
+ * replace the reader's language with English.
+ *
+ * It holds no state on purpose. The table can arrive while React is replaying
+ * this component, which then does not wait the second time, and any other hook
+ * here fails with React error 467 (seen in Spanish and French, 22 Dec 2026).
+ */
 export function LanguageProvider({ initial, children }: { initial: AppLanguage; children: ReactNode }) {
-  return <InitialLanguage.Provider value={initial}>{children}</InitialLanguage.Provider>;
+  if (!dictionaryFor(initial)) use(loadDictionary(initial));
+  return <LanguageState initial={initial}>{children}</LanguageState>;
+}
+
+/**
+ * The one place that holds the reader's language. Every text used to hold its
+ * own copy, and read the cookie and storage and listen for the switcher, once
+ * per string on the page.
+ */
+function LanguageState({ initial, children }: { initial: AppLanguage; children: ReactNode }) {
+  const [language, setLanguage] = useState<AppLanguage>(initial);
+  useEffect(() => {
+    let latest = 0;
+    const show = (next: AppLanguage) => {
+      const request = ++latest;
+      if (dictionaryFor(next)) { setLanguage(next); return; }
+      void loadDictionary(next).then(() => { if (request === latest) setLanguage(next); });
+    };
+    show(readPreferredLanguage());
+    const onLanguageChange = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      show(isSupportedLanguage(value) ? value : "en");
+    };
+    window.addEventListener("zavqera-language-change", onLanguageChange);
+    return () => {
+      latest = -1;
+      window.removeEventListener("zavqera-language-change", onLanguageChange);
+    };
+  }, []);
+  return <CurrentLanguage.Provider value={language}>{children}</CurrentLanguage.Provider>;
 }
 
 /** Current language, kept in step with the switcher's change event. */
 export function useLanguage(): AppLanguage {
-  const initial = useContext(InitialLanguage);
-  const [language, setLanguage] = useState<AppLanguage>(initial);
-  useEffect(() => {
-    setLanguage(readPreferredLanguage());
-    const onLanguageChange = (event: Event) => {
-      const value = (event as CustomEvent<string>).detail;
-      setLanguage(isSupportedLanguage(value) ? value : "en");
-    };
-    window.addEventListener("zavqera-language-change", onLanguageChange);
-    return () => window.removeEventListener("zavqera-language-change", onLanguageChange);
-  }, []);
-  return language;
+  return useContext(CurrentLanguage);
 }
 
 /** Translator for strings that cannot be wrapped in a component. */
 export function useTranslate(): (en: string) => string {
   const language = useLanguage();
-  return useCallback((en: string) => translate(en, language), [language]);
+  return useCallback((en: string) => translateNow(en, language), [language]);
 }
 
 // Inline nb/ar props used to be accepted here and took precedence over the
@@ -76,7 +114,7 @@ export function useTranslate(): (en: string) => string {
 // path, and a test fails if an inline prop comes back.
 export function LocalizedText({ en }: { en: string }) {
   const language = useLanguage();
-  return <>{translate(en, language)}</>;
+  return <>{translateNow(en, language)}</>;
 }
 
 /**
@@ -89,7 +127,7 @@ export function LocalizedText({ en }: { en: string }) {
  */
 export function LocalizedFill({ en, values }: { en: string; values: Record<string, string | number> }) {
   const language = useLanguage();
-  return <>{fillText(translate(en, language), values)}</>;
+  return <>{fillText(translateNow(en, language), values)}</>;
 }
 
 /**

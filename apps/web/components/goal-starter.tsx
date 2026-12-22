@@ -5,7 +5,7 @@ import { useId, useMemo, useRef, useState, type ClipboardEvent } from "react";
 import { LocalizedText, useLanguage, useTranslate } from "./localized-text";
 import { GOAL_EXAMPLES, GOAL_MAX_LENGTH, GOAL_MIN_LENGTH } from "../lib/goal-plan.mjs";
 import { PASTE_EXAMPLES, PASTE_MAX_LENGTH, parsePastedPlan } from "../lib/pasted-plan.mjs";
-import { fill } from "../lib/i18n";
+import { fill } from "../lib/i18n-core";
 import { previewPastedPlan, savePlan } from "../app/app/start/actions";
 import { PendingSubmitButton } from "./pending-submit-button";
 
