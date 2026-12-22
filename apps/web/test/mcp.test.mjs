@@ -362,7 +362,7 @@ test("reopen_step, reorder_steps and archive_mission change only what they say",
 
 test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {
   const route = read("app/mcp/route.ts");
-  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);\s+const client = clientForToken\(token\);/);
+  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);[\s\S]*?const client = clientForToken\(token\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return[\s\S]*?return respond\(payload, createMcpApi\(client, user\.id/, "no tool runs before the token is checked");
   assert.match(route, /if \(needsAccount\(payload\)\) \{[\s\S]*?return unauthorized\(origin\);\s+\}/, "HTTP 401 is what starts sign-in in Claude");
   assert.match(route, /if \(!user\) return unauthorized\(origin, /);
   assert.match(route, /status: 401, headers: \{ \.\.\.BASE_HEADERS, "WWW-Authenticate": authChallenge\(origin, error\) \}/);

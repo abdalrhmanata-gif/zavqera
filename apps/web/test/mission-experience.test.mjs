@@ -114,7 +114,7 @@ test("the repository no longer fabricates risk or budget data", () => {
 test("mission lists are fetched without an action query per mission", () => {
   const repository = read("lib/supabase/mission-repository.ts");
   const listMissions = repository.slice(repository.indexOf("async listMissions"), repository.indexOf("async getMission"));
-  assert.ok(listMissions.includes('.in("mission_id"'), "actions must be batch-fetched");
+  assert.ok(listMissions.includes("mission_actions!mission_actions_mission_id_fkey("), "the steps come in the same read");
   assert.ok(!listMissions.includes("completeMission("), "no per-mission hydration");
 });
 

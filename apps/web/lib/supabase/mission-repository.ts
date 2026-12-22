@@ -17,7 +17,6 @@ type MissionRow = {
 
 // Literal strings, not concatenations, so supabase-js can still type the rows.
 const ACTION_COLUMNS = "id, title, status, version, follow_up_at, evidence_note, evidence_url";
-const ACTION_COLUMNS_WITH_MISSION = "id, title, status, version, follow_up_at, evidence_note, evidence_url, mission_id";
 
 type ActionRow = {
   id: string;
@@ -118,7 +117,7 @@ function toMission(row: MissionRow, actions: ActionRow[] = [], verifications: Mi
   };
 }
 
-async function ownedWorkspace(supabase: SupabaseClient) {
+export async function ownedWorkspace(supabase: SupabaseClient): Promise<string> {
   // Workspace creation must go through the database's atomic bootstrap RPC.
   // It creates or repairs the owner's membership and provisions the bounded
   // read-only Research Agent; direct table inserts leave the workspace unusable.
@@ -187,9 +186,9 @@ export async function createSupabaseMissionRepository(): Promise<MissionReposito
  * Every statement still runs as that person, so row level security decides
  * what it may read and change, exactly as for the website.
  */
-export async function missionRepositoryFor(supabase: SupabaseClient, userId: string): Promise<MissionRepository> {
+export async function missionRepositoryFor(supabase: SupabaseClient, userId: string, workspace?: Promise<string>): Promise<MissionRepository> {
   const user = { id: userId };
-  const workspaceId = await currentWorkspace(supabase, user.id);
+  const workspaceId = await (workspace ?? currentWorkspace(supabase, user.id));
   const missionSelect = "id, objective, status, version, updated_at";
 
   async function completeMission(row: MissionRow) {
@@ -260,28 +259,19 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
   return {
     async listMissions(options = {}) {
       const [result, away] = await Promise.all([
-        supabase.from("missions").select(missionSelect).eq("workspace_id", workspaceId).order("updated_at", { ascending: false }),
+        // The steps come with their missions in one read. A second read for
+        // them doubled the wait on a database an ocean away.
+        supabase.from("missions")
+          .select(`${missionSelect}, mission_actions!mission_actions_mission_id_fkey(${ACTION_COLUMNS})`)
+          .eq("workspace_id", workspaceId)
+          .order("updated_at", { ascending: false })
+          .order("position", { referencedTable: "mission_actions" }),
         archivedIds(),
       ]);
       if (result.error) throw result.error;
-      const rows = (result.data as MissionRow[]).filter((row) => away.has(row.id) === Boolean(options.archived));
-      if (!rows.length) return [];
-      // The workspace list only needs enough state to show progress and the
-      // next step, so actions are fetched once for every mission rather than
-      // loading each mission's full verification and event history.
-      const actions = await supabase
-        .from("mission_actions")
-        .select(ACTION_COLUMNS_WITH_MISSION)
-        .in("mission_id", rows.map((row) => row.id))
-        .order("position");
-      if (actions.error) throw actions.error;
-      const byMission = new Map<string, ActionRow[]>();
-      for (const action of actions.data as (ActionRow & { mission_id: string })[]) {
-        const bucket = byMission.get(action.mission_id);
-        if (bucket) bucket.push(action);
-        else byMission.set(action.mission_id, [action]);
-      }
-      return rows.map((row) => toMission(row, byMission.get(row.id) ?? []));
+      return (result.data as unknown as (MissionRow & { mission_actions: ActionRow[] })[])
+        .filter((row) => away.has(row.id) === Boolean(options.archived))
+        .map((row) => toMission(row, row.mission_actions ?? []));
     },
     async getMission(id) {
       const result = await supabase.from("missions").select(missionSelect).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();

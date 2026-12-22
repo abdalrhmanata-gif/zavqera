@@ -118,7 +118,7 @@ test("the missions shown are those of the chosen workspace, and only after membe
   const { fileURLToPath } = await import("node:url");
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const repository = readFileSync(join(root, "lib", "supabase", "mission-repository.ts"), "utf8");
-  assert.match(repository, /const workspaceId = await currentWorkspace\(supabase, user\.id\);/);
+  assert.match(repository, /const workspaceId = await \(workspace \?\? currentWorkspace\(supabase, user\.id\)\);/);
   // The cookie is a preference, not a permission: a workspace the person is
   // not a member of falls back to their own, and the database still decides.
   assert.match(repository, /\.from\("workspace_members"\)\.select\("workspace_id"\)\.eq\("workspace_id", chosen\)\.eq\("user_id", userId\)\.maybeSingle\(\)/);

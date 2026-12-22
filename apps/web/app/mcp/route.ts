@@ -5,7 +5,7 @@ import { todayIn } from "../../lib/plan-dates.mjs";
 import { handleMcpPayload, parseErrorResponse } from "../../lib/mcp/protocol.mjs";
 import { callTool, needsAccount, toolDescriptors, type McpApi } from "../../lib/mcp/tools.mjs";
 import { ANONYMOUS_MAX_BATCH, ANONYMOUS_MAX_BYTES, assistantSource, authChallenge, bearerToken, CORS_HEADERS, signInResult } from "../../lib/mcp/http.mjs";
-import { clientForToken, createMcpApi, createPublicMcpApi, userForToken } from "../../lib/mcp/data";
+import { clientForToken, createMcpApi, createPublicMcpApi, startWorkspace, userForToken } from "../../lib/mcp/data";
 
 // ZAVQERA's MCP server for ChatGPT, Claude and Gemini: Streamable HTTP,
 // stateless, one JSON answer per POST. Connecting, listing the tools and the
@@ -67,7 +67,14 @@ export async function POST(request: NextRequest) {
   const token = bearerToken(request.headers.get("authorization"));
   const source = assistantSource(request.headers.get("user-agent"));
   if (!token) return answerWithoutToken(request, origin, source);
+  let payload: unknown;
+  try {
+    payload = await request.json();
+  } catch {
+    payload = undefined;
+  }
   const client = clientForToken(token);
+  const workspace = needsAccount(payload) ? startWorkspace(client) : undefined;
   const user = await userForToken(client, token);
   if (user === "unavailable") {
     // Supabase Auth could not answer: ask the assistant to retry, not to reconnect.
@@ -77,15 +84,9 @@ export async function POST(request: NextRequest) {
     );
   }
   if (!user) return unauthorized(origin, "The access token is missing, expired or revoked. Connect ZAVQERA again.");
+  if (payload === undefined) return NextResponse.json(parseErrorResponse(), { status: 400, headers: BASE_HEADERS });
 
-  let payload: unknown;
-  try {
-    payload = await request.json();
-  } catch {
-    return NextResponse.json(parseErrorResponse(), { status: 400, headers: BASE_HEADERS });
-  }
-
-  return respond(payload, createMcpApi(client, user.id, origin, source), origin);
+  return respond(payload, createMcpApi(client, user.id, origin, source, workspace), origin);
 }
 
 /** No server-sent stream: every answer comes back on its POST. */

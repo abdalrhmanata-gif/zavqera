@@ -184,8 +184,9 @@ async function readMission(api, id) {
 }
 
 async function detailOf(context, id, note) {
-  const mission = await readMission(context.api, id);
-  const dates = (await context.api.datesFor([mission.id]))[mission.id];
+  // Both reads run as the person, so asking for the dates first gives nothing away.
+  const [mission, allDates] = await Promise.all([readMission(context.api, id), context.api.datesFor([id])]);
+  const dates = allDates[id];
   const detail = missionDetail(mission, dates, context.origin, context.today);
   return ok(`${note ? `${note}\n\n` : ""}${missionDetailText(detail)}`, { mission: detail });
 }
@@ -649,7 +650,7 @@ export const TOOLS = [
   {
     name: "create_checklist_link",
     title: "Turn a plan into a checklist link",
-    description: "Turns a plan, to-do list or process into a checklist page on zavqera.com and returns its link, to open on any device or send to someone else. No ZAVQERA account is needed and nothing is saved to one; on the page the person can save it, free, to give each step an owner, a due date and proof. Anyone who has the link can see the plan.",
+    description: "Turns a plan, to-do list or process into a checklist page on zavqera.com and returns its link, to open on any device or send to someone else. No ZAVQERA account is needed and nothing is saved to one; on the page the person can save it to give each step an owner, a due date and proof. Anyone who has the link can see the plan.",
     inputSchema: {
       type: "object",
       properties: {
