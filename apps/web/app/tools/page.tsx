@@ -18,6 +18,7 @@ const TOOLS = [
   { href: "/cost-of-missed-tasks-calculator", name: "Cost of missed tasks calculator", text: "See what forgotten and late work costs per year, from your own numbers." },
   { href: "/handover-template", name: "Handover template", text: "A guided shift or project handover, with open items carried forward." },
   { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
+  { href: "/who-quits-first", name: "Who quits first?", text: "One thing to do every day, a room of people trying too. Miss three days and you are out." },
   { href: "/took-longer", name: "Took Longer, the daily game", text: "Which took longer? Seven pairs a day, ten seconds each, every answer with its sources." },
 ] as const;
 

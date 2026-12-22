@@ -14,7 +14,7 @@ export const LEGAL = {
   supportEmail: "hello@zavqera.com",
 
   /** Updated whenever either document changes materially. */
-  lastUpdated: "21 December 2026",
+  lastUpdated: "22 December 2026",
 
   /** Supervisory authority for a controller established in Norway. */
   authority: {
@@ -164,6 +164,12 @@ export const PURPOSES: PurposeRow[] = [
     data: "The page path, the date, and the website that linked here. No identifier of any kind, and nothing is stored on your device",
     basis: "Article 6(1)(f) — our legitimate interest in knowing whether the service is used. Because no one is identified, this does not single you out",
     retention: "Daily totals only, kept for 24 months",
+  },
+  {
+    purpose: "Running the game \"Who quits first?\" for those who join it",
+    data: "Which daily thing you picked, the day you joined, how many days you tapped and the last of them, and a made-up name. In a room you open or join for a group: the name or nickname and the daily thing you type, which everyone with the room's link can see. No email and no account",
+    basis: "Article 6(1)(b) — this is the game you asked to join",
+    retention: "Until you press \"Leave and delete me\", or 60 days after anyone in the room last joined or tapped",
   },
   {
     purpose: "Seeing how the public pages are found and used, with Umami",

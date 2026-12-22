@@ -171,6 +171,11 @@ export default function PrivacyPage() {
           <strong><code>zavqera-theme</code></strong> — the light or dark setting you selected. One year.
         </li>
         <li>
+          <strong><code>zavqera-quits</code></strong> — set only when you join a room in &ldquo;Who quits first?&rdquo;.
+          It holds the room&apos;s code and your key to your own place in it, so that you can come back and tap. It is
+          removed when you leave the room.
+        </li>
+        <li>
           <strong><code>zavqera.opportunity-intelligence.v1.uploaded</code></strong> — written once, in a browser
           that held opportunities from before they moved to your account, to record that they have been copied so
           they are not copied again. It holds a date and nothing else.
