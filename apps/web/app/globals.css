@@ -503,8 +503,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
   --teal: #0a7a72;
   --navy: #12324f;
   --orange: #a9541c;
-  --font-body: var(--font-inter), var(--font-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-head: var(--font-readex), var(--font-arabic), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* The Arabic face comes first and answers for Arabic letters only. After
+     Inter it was never reached on Windows: the stand-in for Inter is Arial,
+     which has Arabic letters of its own. */
+  --font-body: var(--font-arabic), var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: var(--font-arabic), var(--font-readex), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 /* A button or a field does not take the page's font unless told to. */
 button, input, select, textarea { font-family:inherit; }
@@ -2446,6 +2449,9 @@ html[dir="rtl"] .home-hero h1 span, html[dir="rtl"] .home-steps li { unicode-bid
 /* Saving is the one thing to do on a plan someone has just made. */
 .try-save .button { min-height:52px; padding:0 26px; font-size:16px; }
 .pricing-page p, .pricing-faq p { max-width:78ch; }
+html[dir="rtl"] .workspace-quick-arrow, html[dir="rtl"] .mission-open span[aria-hidden="true"], html[dir="rtl"] .business-shortcut-arrow,
+html[dir="rtl"] .business-focus-open span[aria-hidden="true"], html[dir="rtl"] .business-dashboard a.button-quiet > span[aria-hidden="true"],
+html[dir="rtl"] .extension-page a > span[aria-hidden="true"], html[dir="rtl"] .templates-page a > span[aria-hidden="true"],
 html[dir="rtl"] .tools-open span[aria-hidden="true"], html[dir="rtl"] .landing-template-link span[aria-hidden="true"],
 html[dir="rtl"] .landing-final-actions .button span[aria-hidden="true"] { display:inline-block; transform:scaleX(-1); }
 html[dir="rtl"] .footer-brand { unicode-bidi:isolate; }
