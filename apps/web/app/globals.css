@@ -2243,6 +2243,8 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .landing-season-copy .eyebrow { margin:0; }
 .landing-season-copy h2 { margin:0; font-size:22px; }
 .landing-season-copy p { margin:0; color:var(--muted, #6b7280); }
+.landing-season-more { margin:12px 4px 0; }
+.landing-season-more a { color:var(--teal); font-weight:650; text-decoration:underline; }
 .landing-season-go { margin-inline-start:auto; white-space:nowrap; }
 @media (max-width:640px) { .landing-season-card { flex-wrap:wrap; } .landing-season-mini { width:100px; } .landing-season-go { margin-inline-start:0; } }
 
@@ -2321,6 +2323,8 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
    --------------------------------------------------------------------------- */
 .quits-page { max-width:600px; padding-top:20px; --q-a:#ffb84d; --q-b:#5fd0be; --q-ink:#10201d; }
 .quits-page h2 { font-size:20px; letter-spacing:0; margin:0 0 8px; }
+.quits-page h3 { margin:18px 0 4px; font-size:17px; letter-spacing:0; }
+.quits-page h3 + p { margin:0; }
 .quits-page > section, .quits-friends, .quits-keep { margin-top:32px; padding-top:24px; border-top:1px solid var(--line); }
 .quits-page > .quits-door { margin-top:24px; padding-top:0; border-top:0; }
 .quits-page a:not(.quits-main) { color:var(--guide-link); text-decoration:underline; }

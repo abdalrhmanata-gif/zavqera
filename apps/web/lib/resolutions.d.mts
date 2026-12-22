@@ -20,6 +20,6 @@ export declare const RESOLUTION_LABELS: {
   planTitle: string; planColumns: string[];
   share: string; copied: string; shareText: (goal: string, year: number) => string; shareX: string; shareLinkedIn: string;
   calendar: string; track: string; print: string;
-  whyTitle: string; why: string[]; quitterTitle: string; quitter: string;
+  whyTitle: string; why: string[]; companyTitle: string; company: string; companyLink: string; quitterTitle: string; quitter: string;
   sharedTitle: (name: string) => string; sharedLead: string; makeYours: string; ogAlt: string; kindsTitle: string;
 };

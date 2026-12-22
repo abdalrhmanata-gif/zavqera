@@ -48,6 +48,10 @@ export default async function WhoQuitsFirstPage() {
       <ul>{L.rules.map((line) => <li key={line}>{line}</li>)}</ul>
     </section>
     <section>
+      <h2>{L.questionsTitle}</h2>
+      {L.questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+    </section>
+    <section>
       <h2>{L.privacyTitle}</h2>
       <p>{L.privacy}</p>
     </section>

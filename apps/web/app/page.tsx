@@ -117,6 +117,8 @@ export default async function HomePage() {
         </span>
         <span className="button landing-season-go"><LocalizedText en="Make my receipt" /></span>
       </Link>
+      {/* The game is in English only, so only English readers are pointed to it. */}
+      {language === "en" && <p className="landing-season-more">Rather not do it alone? <Link href="/who-quits-first" prefetch={false}>Join a room in Who quits first?</Link></p>}
     </section>
 
     <section className="home-final">

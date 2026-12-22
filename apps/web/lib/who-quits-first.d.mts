@@ -29,9 +29,10 @@ export declare function shareText(input: { me: Pick<RankedPlayer, "goal" | "kind
 export declare function inviteText(input: { goal: string; code: string }): string;
 export declare function privateLink(code: string, key: string, origin?: string): string;
 export declare function reminderCalendar(player: { goal: string; code: string; key: string }, options?: { now?: Date; origin?: string }): string;
-type Plain = "metaTitle" | "metaDescription" | "title" | "lead" | "small" | "pick" | "joinWorld" | "joinWorldNote" | "pickFirst" | "friendsTitle" | "friendsNote" | "name" | "goal" | "goalExample" | "openRoom" | "joinRoom" | "working" | "yourRooms" | "rulesTitle" | "planTitle" | "planText" | "planLink" | "worldRoom" | "friendsRoom" | "you" | "tap" | "tapped" | "tappedFirst" | "outTitle" | "again" | "lastOne" | "alone" | "aloneFriends" | "rowDone" | "rowOut" | "rowWaiting" | "share" | "invite" | "copied" | "copyFailed" | "reminder" | "reminderNote" | "keepTitle" | "keep" | "keepNote" | "leave" | "stay" | "leaveSure" | "leaveNote" | "watching" | "watchJoin" | "joinTitle" | "joinText" | "privacyTitle" | "privacy";
+type Plain = "metaTitle" | "metaDescription" | "title" | "lead" | "small" | "pick" | "joinWorld" | "joinWorldNote" | "pickFirst" | "friendsTitle" | "friendsNote" | "name" | "goal" | "goalExample" | "openRoom" | "joinRoom" | "working" | "yourRooms" | "rulesTitle" | "questionsTitle" | "planTitle" | "planText" | "planLink" | "worldRoom" | "friendsRoom" | "you" | "tap" | "tapped" | "tappedFirst" | "outTitle" | "again" | "lastOne" | "alone" | "aloneFriends" | "rowDone" | "rowOut" | "rowWaiting" | "share" | "invite" | "copied" | "copyFailed" | "reminder" | "reminderNote" | "keepTitle" | "keep" | "keepNote" | "leave" | "stay" | "leaveSure" | "leaveNote" | "watching" | "watchJoin" | "joinTitle" | "joinText" | "privacyTitle" | "privacy";
 export declare const QUITS_LABELS: Readonly<Record<Plain, string>> & {
   readonly rules: string[];
+  readonly questions: [string, string][];
   readonly passesLeft: string[];
   readonly errors: Record<string, string>;
   readonly roomLink: (code: string) => string;
