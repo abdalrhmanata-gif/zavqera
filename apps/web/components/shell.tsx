@@ -3,6 +3,7 @@ import { SignOutButton } from "./auth-form";
 import { LanguageSwitcher } from "./language-switcher";
 import { LocalizedFill, LocalizedText } from "./localized-text";
 import { NavLink, WorkspaceNavLink } from "./nav-link";
+import { NavMenu, NavMenuItem } from "./nav-menu";
 import { NotificationBell } from "./notification-bell";
 import { BrandMark } from "./brand-mark";
 import { MobileNavToggle } from "./mobile-nav-toggle";
@@ -12,7 +13,7 @@ import { ThemeSwitcher } from "./theme-switcher";
 import { isSupabaseConfigured } from "../lib/supabase/config";
 import { createSupabaseServerClient, getAuthenticatedUser, readBillingOverview } from "../lib/supabase/server";
 
-function NavIcon({ name }: { name: "steps" | "search" | "plus" | "business" | "templates" | "pricing" | "workspace" | "opportunities" | "analytics" | "calendar" | "assistant" }) {
+function NavIcon({ name }: { name: "steps" | "search" | "plus" | "business" | "templates" | "pricing" | "workspace" | "opportunities" | "analytics" | "calendar" | "assistant" | "proof" | "repeat" | "team" | "more" | "bell" }) {
   const common = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   switch (name) {
     case "search": return <svg {...common}><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>;
@@ -21,6 +22,11 @@ function NavIcon({ name }: { name: "steps" | "search" | "plus" | "business" | "t
     case "templates": return <svg {...common}><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>;
     case "steps": return <svg {...common}><path d="m4 7 2 2 3-3M4 17l2 2 3-3M12 8h8M12 18h8" /></svg>;
     case "calendar": return <svg {...common}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>;
+    case "proof": return <svg {...common}><path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6z" /><path d="m9 11.8 2.2 2.2L15.2 9.8" /></svg>;
+    case "repeat": return <svg {...common}><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 13a8 8 0 0 1-14 4.500L4 15" /><path d="M20 4v5h-5M4 20v-5h5" /></svg>;
+    case "team": return <svg {...common}><circle cx="9" cy="8" r="3.5" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3.5 3.5 0 0 1 0 6.500M17.5 14.300c2.1.8 3.5 2.9 3.5 5.7" /></svg>;
+    case "more": return <svg {...common}><path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3} /></svg>;
+    case "bell": return <svg {...common}><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>;
     case "pricing": return <svg {...common}><path d="M12 3v18M17 7.5c0-1.7-2.1-3-5-3s-5 1.2-5 3 1.7 2.6 5 3 5 1.3 5 3.1-2 3.4-5 3.4-5-1.3-5-3" /></svg>;
     case "workspace": return <svg {...common}><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z" /></svg>;
     case "opportunities": return <svg {...common}><path d="M4 19V12M10 19V5M16 19V9M22 19V3" /></svg>;
@@ -146,18 +152,38 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
         <MobileNavToggle />
         <nav id="primary-nav" className="primary-nav" aria-label={navLabel}>
           {/* 1 Dec 2026: a visitor saw nine workspace links that each sent
-              them to the sign-in form, which read as a broken site. Visitors
-              now get the public pages and one clear way in; the workspace
-              links are for people who are signed in. */}
+              them to the sign-in form, which read as a broken site.
+              22 Dec 2026: with those gone the site looked smaller than it is.
+              The Product menu now names everything a member has, and each
+              entry opens a page that explains it: no link here asks for an
+              account. */}
           {signedIn ? <>
-            <Link className="nav-link nav-search" href="/app#mission-search" prefetch={false}><NavIcon name="search" /><LocalizedText en="Search" /></Link>
             <Link className="nav-link nav-new-mission" href="/app/missions/new" prefetch={false}><NavIcon name="plus" /><LocalizedText en="New checklist" /></Link>
-            <NavLink className="nav-link nav-business" href="/app/business"><NavIcon name="business" /><LocalizedText en="Business" /></NavLink>
-            <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
-            <NavLink className="nav-link nav-pricing" href="/pricing"><NavIcon name="pricing" /><LocalizedText en="Pricing" /></NavLink>
             <WorkspaceNavLink />
-            <NavLink href="/app/opportunities" className="nav-link nav-opportunities"><NavIcon name="opportunities" /><LocalizedText en="Opportunity Intelligence" /></NavLink>
+            <NavLink className="nav-link nav-business" href="/app/business"><NavIcon name="business" /><LocalizedText en="Business" /></NavLink>
+            <NavLink className="nav-link nav-calendar" href="/app/calendar"><NavIcon name="calendar" /><LocalizedText en="Calendar" /></NavLink>
+            <NavLink className="nav-link nav-templates" href="/templates"><NavIcon name="templates" /><LocalizedText en="Templates" /></NavLink>
+            <NavMenu label={<LocalizedText en="More" />} icon={<NavIcon name="more" />}>
+              <NavMenuItem href="/app/opportunities" icon={<NavIcon name="opportunities" />} name={<LocalizedText en="Opportunity Intelligence" />} />
+              <NavMenuItem href="/app/team" icon={<NavIcon name="team" />} name={<LocalizedText en="Team" />} />
+              <NavMenuItem href="/checklists" icon={<NavIcon name="steps" />} name={<LocalizedText en="Checklists" />} />
+              <NavMenuItem href="/tools" icon={<NavIcon name="templates" />} name={<LocalizedText en="Free tools" />} />
+              <NavMenuItem href="/ai" icon={<NavIcon name="assistant" />} name={<LocalizedText en="AI assistants" />} />
+              <NavMenuItem href="/pricing" icon={<NavIcon name="pricing" />} name={<LocalizedText en="Pricing" />} />
+            </NavMenu>
+            <Link className="nav-link nav-search nav-icon-only" href="/app#mission-search" prefetch={false}><NavIcon name="search" /><span><LocalizedText en="Search" /></span></Link>
           </> : <>
+            <NavMenu wide label={<LocalizedText en="Product" />} icon={<NavIcon name="workspace" />}>
+              <NavMenuItem href="/try" icon={<NavIcon name="plus" />} name={<LocalizedText en="New checklist" />} hint={<LocalizedText en="Paste a plan or describe a goal" />} />
+              <NavMenuItem href="/features#proof" icon={<NavIcon name="proof" />} name={<LocalizedText en="Proof and client report" />} hint={<LocalizedText en="A note, a link or a photo on every step" />} />
+              <NavMenuItem href="/features#team" icon={<NavIcon name="team" />} name={<LocalizedText en="Team and step owners" />} hint={<LocalizedText en="Helpers finish a step from an email" />} />
+              <NavMenuItem href="/features#calendar" icon={<NavIcon name="calendar" />} name={<LocalizedText en="Calendar" />} hint={<LocalizedText en="Google, iPhone, Mac and Outlook" />} />
+              <NavMenuItem href="/features#repeat" icon={<NavIcon name="repeat" />} name={<LocalizedText en="Checklists that repeat" />} hint={<LocalizedText en="Every day, week or month" />} />
+              <NavMenuItem href="/features#attention" icon={<NavIcon name="bell" />} name={<LocalizedText en="Notifications" />} hint={<LocalizedText en="What is late and what is due" />} />
+              <NavMenuItem href="/features#opportunities" icon={<NavIcon name="opportunities" />} name={<LocalizedText en="Opportunity Intelligence" />} hint={<LocalizedText en="Compare opportunities before committing" />} />
+              <NavMenuItem href="/templates" icon={<NavIcon name="templates" />} name={<LocalizedText en="Templates" />} hint={<LocalizedText en="Build on a proven starting point" />} />
+              <Link className="nav-menu-all" href="/features" prefetch={false}><LocalizedText en="See everything ZAVQERA does" /></Link>
+            </NavMenu>
             <NavLink className="nav-link nav-checklists" href="/checklists"><NavIcon name="steps" /><LocalizedText en="Checklists" /></NavLink>
             <NavLink className="nav-link nav-tools" href="/tools"><NavIcon name="templates" /><LocalizedText en="Free tools" /></NavLink>
             <NavLink className="nav-link nav-ai" href="/ai"><NavIcon name="assistant" /><LocalizedText en="AI assistants" /></NavLink>
@@ -190,6 +216,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <p><LocalizedText en="Checklists for small teams, with an owner and proof on every step." /></p>
         </div>
         <FooterGroup heading={<LocalizedText en="Product" />}>
+          <Link href="/features" prefetch={false}><LocalizedText en="Features" /></Link>
           <Link href="/checklists" prefetch={false}><LocalizedText en="Checklists" /></Link>
           <Link href="/templates" prefetch={false}><LocalizedText en="Templates" /></Link>
           <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>

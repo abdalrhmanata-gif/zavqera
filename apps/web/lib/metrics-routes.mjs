@@ -75,6 +75,7 @@ export const COUNTED_ROUTES = [
   ...PROMPT_ROUTES,
   ...BEST_ROUTES,
   "/pricing",
+  "/features",
   "/templates",
   ...TEMPLATE_IDS.map((id) => `/templates/${id}`),
   ...GUIDE_PREFIXES.flatMap((prefix) => [`${prefix}/guides`, ...GUIDE_SLUGS.map((slug) => `${prefix}/guides/${slug}`)]),

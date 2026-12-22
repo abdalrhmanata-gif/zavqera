@@ -24,7 +24,7 @@ export declare function nextDated<T extends DatedAction>(actions: T[], dueDates:
 export declare function icsText(value: unknown): string;
 export declare function foldLine(line: string): string;
 export declare function buildCalendarFeed(rows: CalendarFeedRow[] | null | undefined, options?: { now?: Date; origin?: string }): string;
-export declare function subscribeLinks(feedUrl: string): { feed: string; webcal: string; google: string; outlook: string };
+export declare function subscribeLinks(feedUrl: string): { feed: string; webcal: string; google: string; outlook: string; outlookWork: string };
 export declare function calendarClientFromUserAgent(userAgent: unknown): "apple" | "google" | "outlook" | "other" | null;
 export declare function platformFromUserAgent(userAgent: unknown, maxTouchPoints?: number): "ios" | "android" | "mac" | "desktop";
 export type CalendarClient = "apple" | "google" | "outlook" | "other";

@@ -5,7 +5,7 @@ import { CopyLinkButton } from "./copy-link-button";
 import { LocalizedDateTime, LocalizedFill, LocalizedText, useTranslate } from "./localized-text";
 import { hasFetchedSince, platformFromUserAgent, type CalendarConnections } from "../lib/plan-dates.mjs";
 
-type Links = { feed: string; webcal: string; google: string; outlook: string };
+type Links = { feed: string; webcal: string; google: string; outlook: string; outlookWork: string };
 type Platform = "ios" | "android" | "mac" | "desktop";
 
 const CLIENT_NAMES: Record<string, string> = {
@@ -47,6 +47,7 @@ export function CalendarConnect({ links, connections, addedAt = null, compact = 
     <a className="button" href={links.webcal}><LocalizedText en="Add to Apple Calendar" /></a>
     <a className="button" href={links.google} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add to Google Calendar" /></a>
     <a className="button" href={links.outlook} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add to Outlook" /></a>
+    <a className="button" href={links.outlookWork} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add to Outlook for work or school" /></a>
   </div>;
   const copy = <CopyLinkButton value={links.feed} label={t("Copy the link")} copiedLabel={t("Link copied")} />;
   const fromUrl = <p className="action-hint"><LocalizedText en="Another calendar app? Copy the link and add it as a calendar subscription (“From URL”)." /></p>;
@@ -123,6 +124,7 @@ function guideFor(platform: Platform | null, links: Links, others: ReactNode) {
         <li><LocalizedText en="If you see only the small phone version without that question, open the browser menu, choose “Desktop site” and tap the button again." /></li>
         <li><LocalizedText en="In the Google Calendar app: Menu ☰ → Settings → ZAVQERA → turn on “Sync”. Your dates then appear on the phone." /></li>
       </ol>
+      <p className="action-hint"><LocalizedText en="Sign in to Google in this browser first. If you are signed out, Google opens its own page and forgets the calendar: sign in, come back here and press the button again." /></p>
       <p className="action-hint"><LocalizedText en="You do this once. Google checks the link about once a day, so the first dates can take a few hours to appear." /></p>
       {others}
     </div>;
@@ -146,6 +148,7 @@ function guideFor(platform: Platform | null, links: Links, others: ReactNode) {
         <li><LocalizedText en="Click the button. Google Calendar opens and asks to add the calendar." /></li>
         <li><LocalizedText en="Click “Add”. It also appears on your phone if it uses the same Google account." /></li>
       </ol>
+      <p className="action-hint"><LocalizedText en="Sign in to Google in this browser first. If you are signed out, Google opens its own page and forgets the calendar: sign in, come back here and press the button again." /></p>
       {others}
     </div>;
   }

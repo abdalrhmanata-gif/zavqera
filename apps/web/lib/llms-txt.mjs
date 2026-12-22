@@ -59,6 +59,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
 
   const product = [
     { title: "Home", url: "/", description: SITE_DESCRIPTION },
+    { title: "Features", url: "/features", description: "What a member has: proof and client reports, team and step owners, Google, Apple and Outlook calendars, repeating checklists, and the plan each comes with." },
     { title: "Pricing", url: "/pricing", description: "Free, Plus, Pro and Scale, with what each plan adds." },
     { title: "Try it without an account", url: "/try", description: "A step-by-step plan for a goal, or paste a plan from ChatGPT, Claude or Gemini and get it as steps. Free and without signing up." },
     { title: "Best apps to turn a ChatGPT plan into a team checklist", url: "/best/apps-to-turn-chatgpt-plans-into-team-checklists", description: "ZAVQERA, Process Street, Whale, Connecteam, ClickUp, Asana and Trello compared on owners, due dates, proof and price, with sources (checked 1 Dec 2026)." },

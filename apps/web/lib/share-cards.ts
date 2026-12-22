@@ -25,6 +25,7 @@ const card = (title: string, points: string[] = [], lang = "en"): ShareCard => (
 // Pages whose words live in the interface dictionary. English, because a feed
 // reads a link once, without a visitor's language.
 const FIXED: Record<string, ShareCard> = {
+  "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("A checklist button under every ChatGPT, Claude and Gemini answer", ["Free browser extension"]),
   "/founding-teams": card("Three months of Pro, free, for the first small teams"),
