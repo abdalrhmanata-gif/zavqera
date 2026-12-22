@@ -1,0 +1,106 @@
+// Public pages kept ready at the edge of the network, for signed-out visitors.
+//
+// Every page is rendered per request, because the header follows the session
+// and the words follow the reader's language. Half of the browser visits on
+// 22 Dec 2026 waited 0.9 seconds or more for a page that is the same for
+// everyone. Netlify may now keep the finished page, under these rules:
+//
+// 1. Only the paths listed here. Anything not listed is rendered each time, so
+//    a new page is private until someone adds it. Nothing under /app or /auth,
+//    no shared Mission, proof, invitation or step link is ever listed.
+// 2. Never for a request that carries a session cookie. The rule that allows
+//    keeping the page is skipped, and the cookie is part of the key, so a
+//    signed-in person is not given the signed-out page either.
+// 3. One copy per language: what the reader chose (the language cookie), and
+//    otherwise which of our six languages their browser asks for first. A page
+//    is kept only when that is beyond doubt: the browser names one of the six
+//    first, or names none at all, which is English. Anything else is rendered.
+// 4. Every query parameter is part of the key, and a plan or a goal somebody
+//    put in the address of /try is never kept.
+//
+// A new deploy empties the store, so a page cannot outlive its own code.
+
+export const LANGUAGE_COOKIE_NAME = "zavqera-language";
+
+const DAY = 86_400;
+/**
+ * Words that change only with a deploy. After an hour the next visitor still
+ * gets the page at once while a new copy is made behind it, so a page that was
+ * kept while something was wrong repairs itself.
+ */
+const CONTENT = { fresh: 3600, stale: 30 * DAY };
+/** Pages that count days ("12 days late"). */
+const COUNTS_DAYS = { fresh: 1800, stale: 1800 };
+/** Pages with a live total from the database. */
+const LIVE_TOTAL = { fresh: 60, stale: 300 };
+
+// Norwegian browsers say nb, no or nn, and all three read Bokmål here, as in
+// lib/language-preference.mjs.
+const LANGUAGE_GROUPS = "en|nb+no+nn|ar|es|fr|de";
+/** An Accept-Language whose first choice is one of ours, stated without a weight. */
+const FIRST_CHOICE_IS_OURS = "(?:en|nb|no|nn|ar|es|fr|de)(?:-[A-Za-z0-9]+)*(?:\\s*,.*)?";
+
+const OTHER_LANGUAGES = "ar|es|fr|de|nb";
+
+const CONTENT_PATHS = [
+  "/", "/zz", "/features", "/pricing", "/ai", "/extension", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier",
+  "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator",
+  "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template",
+  "/deadlines", "/deadlines/leaderboard", "/promises/2027", "/resolutions", "/took-longer",
+  "/guides/:slug?", "/checklists/:slug?", "/templates/:slug?", "/compare/:slug?", "/prompts/:slug?", "/best/:slug", "/data/:slug",
+  `/:lang(${OTHER_LANGUAGES})/:section(guides|checklists|prompts)/:slug?`,
+  `/:lang(${OTHER_LANGUAGES})/:section(best|data)/:slug`,
+  `/:lang(${OTHER_LANGUAGES})/:page(employee-task-tracker|took-longer)`,
+];
+
+/** path pattern → how long, and the query parameters that rule it out. */
+export const PUBLIC_PAGES = [
+  ...CONTENT_PATHS.map((source) => ({ source, life: CONTENT, never: [] })),
+  { source: "/try", life: CONTENT, never: ["goal", "plan"] },
+  { source: "/promises", life: COUNTS_DAYS, never: [] },
+  { source: "/promises/elon-time", life: COUNTS_DAYS, never: [] },
+  { source: "/who-quits-first", life: LIVE_TOTAL, never: [] },
+];
+
+/**
+ * The cookies Supabase keeps a session in: one, or numbered parts when it is
+ * long, and the first part is always there. Named after the project, the same
+ * way the client library names them.
+ */
+export function sessionCookies(supabaseUrl) {
+  let project;
+  try {
+    project = new URL(supabaseUrl).hostname.split(".")[0];
+  } catch {
+    return null;
+  }
+  const name = `sb-${project}-auth-token`;
+  return [name, `${name}.0`];
+}
+
+/** The rules for next.config. None at all when the session cookie's name is unknown. */
+export function publicCacheHeaders(supabaseUrl) {
+  const session = sessionCookies(supabaseUrl);
+  if (!session) return [];
+  const signedOut = session.map((key) => ({ type: "cookie", key }));
+  const vary = [
+    "query",
+    `language=${LANGUAGE_GROUPS}`,
+    `cookie=${[LANGUAGE_COOKIE_NAME, ...session].join("|")}`,
+  ].join(",");
+  return PUBLIC_PAGES.flatMap(({ source, life, never }) => {
+    const missing = [...signedOut, ...never.map((key) => ({ type: "query", key }))];
+    const headers = [
+      { key: "Netlify-CDN-Cache-Control", value: `public, durable, s-maxage=${life.fresh}, stale-while-revalidate=${life.stale}` },
+      // The browser asks each time, but may show the page at once on Back.
+      { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
+    ];
+    return [
+      // On every answer from the address, kept or not: Netlify uses the key it
+      // saw first, so it must never differ between two answers.
+      { source, headers: [{ key: "Netlify-Vary", value: vary }] },
+      { source, has: [{ type: "header", key: "accept-language", value: FIRST_CHOICE_IS_OURS }], missing, headers },
+      { source, missing: [...missing, { type: "header", key: "accept-language" }], headers },
+    ];
+  });
+}

@@ -1,3 +1,5 @@
+import { publicCacheHeaders } from "./lib/public-cache.mjs";
+
 // Headers every response carries.
 //
 // A signed-out probe of production on 2026-11-10 found HSTS and nosniff —
@@ -38,7 +40,10 @@ const nextConfig = {
     return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: true }];
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      ...publicCacheHeaders(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    ];
   },
 };
 
