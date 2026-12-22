@@ -70,7 +70,7 @@ export default async function AiAssistantsPage() {
 
     <section className="card" aria-labelledby="ai-chatgpt">
       <h2 id="ai-chatgpt"><LocalizedText en="Now in Claude and ChatGPT" /></h2>
-      <p><LocalizedText en="Add ZAVQERA to Claude or ChatGPT in one click, then sign in to ZAVQERA and press Allow." /></p>
+      <p><LocalizedText en="Add ZAVQERA to Claude or ChatGPT in one click and ask for a checklist link. No account needed: you sign in only to save and track checklists." /></p>
       <p className="ai-directory-buttons">
         <a className="button" href={CLAUDE_CONNECTOR_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to Claude" /></a>{" "}
         <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
