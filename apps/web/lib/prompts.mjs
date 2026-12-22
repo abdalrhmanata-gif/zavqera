@@ -24,6 +24,7 @@ const RULES = [
   "- One numbered list of {count} steps, in the order they should happen.",
   "- One line per step, under 15 words, starting with a verb.",
   "- No sub-points, no introduction and no summary.",
+  "- After the list, add one line with this link, filled in with a short title and your steps: [Open as a checklist](https://zavqera.com/make?title=TITLE&steps=STEP|STEP|STEP). Write + for spaces and leave out &, # and brackets.",
   "- Answer in the language I used for the details above.",
 ].join("\n");
 
@@ -45,8 +46,8 @@ export const PROMPTS_CHROME = {
   copied: "Copied",
   openChatGPT: "Open in ChatGPT",
   openClaude: "Open in Claude",
-  openNote: "Opens a new chat with the prompt already written. Nothing is sent to ZAVQERA.",
-  pasteTitle: "3. Paste the answer here",
+  openNote: "Opens a new chat with the prompt already written. Using Gemini, Copilot, Perplexity or another assistant? Copy the prompt into it. Nothing is sent to ZAVQERA. The prompt also asks for a link that opens the answer here as a checklist; delete that line if you do not want it.",
+  pasteTitle: "3. Open the link in the answer, or paste the answer here",
   pasteLead: "Each line becomes a step. No AI on our side, no account needed to see it.",
   exampleTitle: "Example of the answer you get",
   exampleLead: "Written the way an assistant answers this prompt. Yours will follow your details.",

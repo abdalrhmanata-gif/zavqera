@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LocalizedText } from "../../components/localized-text";
 import { CopyLinkButton } from "../../components/copy-link-button";
 import { getTranslate } from "../../lib/i18n-server";
+import { MAKE_EXAMPLE, MAKE_REQUEST } from "../../lib/make-link.mjs";
 
 // The public guide to using ZAVQERA from ChatGPT, Claude and Gemini: what it
 // does, how to connect it, and what the assistant can and cannot see. It is
@@ -71,6 +72,13 @@ export default async function AiAssistantsPage() {
         <a className="button" href={CLAUDE_CONNECTOR_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to Claude" /></a>{" "}
         <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
       </p>
+    </section>
+
+    <section className="card" id="any-assistant" aria-labelledby="ai-any">
+      <h2 id="ai-any"><LocalizedText en="Any assistant can make a checklist link" /></h2>
+      <p><LocalizedText en="No connector needed: Gemini, Copilot, Perplexity, Grok and others can write the link themselves. Paste this under any plan." /></p>
+      <CopyLinkButton value={MAKE_REQUEST} label={t("Copy the request")} copiedLabel={t("Request copied")} />
+      <p className="action-hint"><a href={MAKE_EXAMPLE} rel="nofollow"><LocalizedText en="See an example" /></a> · <LocalizedText en="The plan is written in the link itself, so leave out private details." /></p>
     </section>
 
     <section className="card" aria-labelledby="ai-zapier">

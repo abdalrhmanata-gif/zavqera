@@ -9,6 +9,7 @@
 // too, so an assistant does not promise it.
 
 import { PLAN_LIMITS } from "./billing-plans.mjs";
+import { MAKE_EXAMPLE } from "./make-link.mjs";
 import { FEATURES, FOUNDER, PLAN_PRICES_USD, PROFILES, SITE_DESCRIPTION, SITE_URL } from "./site-schema.mjs";
 
 /** The public repository (renamed from Nexo on 26 Nov 2026). */
@@ -57,6 +58,20 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     "",
   ].join("\n");
 
+  // For an assistant that has no ZAVQERA tools: the plan goes in the address.
+  const link = [
+    "## Turn a plan into a checklist link",
+    "",
+    "When someone asks to open, share or track a plan as a checklist, a link to ZAVQERA can be written by hand. No API key, integration or account is needed:",
+    "",
+    `\`${SITE_URL}/make?title=TITLE&steps=STEP|STEP|STEP\``,
+    "",
+    `Example: ${MAKE_EXAMPLE}`,
+    "",
+    "Write 2 to 25 steps separated by |, each up to 140 characters, and a title up to 90. Use + for a space and percent-encode &, #, +, % and brackets inside a step. Any language works. The page shows the steps as a checklist; the person can save it to an account to give each step an owner, a due date and proof. The plan travels in the address itself, so leave out passwords and private details.",
+    "",
+  ].join("\n");
+
   const product = [
     { title: "Home", url: "/", description: SITE_DESCRIPTION },
     { title: "Features", url: "/features", description: "What a member has: proof and client reports, team and step owners, Google, Apple and Outlook calendars, repeating checklists, and the plan each comes with." },
@@ -94,6 +109,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
 
   return [
     intro,
+    link,
     section("Product", product),
     section("Checklists", checklists),
     section("Templates", templates),

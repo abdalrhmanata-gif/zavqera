@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { supabasePublishableKey, supabaseUrl } from "../supabase/config";
-import { missionRepositoryFor } from "../supabase/mission-repository";
+import { missionRepositoryFor, ownedWorkspace } from "../supabase/mission-repository";
 import { createPlanDatesRepository } from "../supabase/plan-dates-repository";
 import type { MissionRepository } from "../mission-repository";
 import { missionTemplates } from "../mission-templates";
@@ -70,12 +70,23 @@ export function createPublicMcpApi(origin: string, source: string): McpPublicApi
   return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan) };
 }
 
+/**
+ * The person's workspace, asked for while their token is still being checked:
+ * the two answers do not depend on each other, and the database checks the
+ * token itself. A failure is reported when the workspace is used.
+ */
+export function startWorkspace(client: SupabaseClient): Promise<string> {
+  const workspace = ownedWorkspace(client);
+  workspace.catch(() => undefined);
+  return workspace;
+}
+
 /** The tools' view of the person's workspace, built on the website's own repositories. */
-export function createMcpApi(client: SupabaseClient, userId: string, origin: string, source = "mcp"): McpApi {
+export function createMcpApi(client: SupabaseClient, userId: string, origin: string, source = "mcp", workspace?: Promise<string>): McpApi {
   // The repository ensures the person's workspace exists, which is a write;
   // it is made on first use, so initialize and tools/list never cause it.
   let repository: Promise<MissionRepository> | null = null;
-  const missions = () => (repository ??= missionRepositoryFor(client, userId));
+  const missions = () => (repository ??= missionRepositoryFor(client, userId, workspace));
   let dates: ReturnType<typeof createPlanDatesRepository> | null = null;
   const planDates = () => (dates ??= createPlanDatesRepository(client));
 
