@@ -9,6 +9,9 @@ export const SOURCE_URLS = {
   sbaLicenses: "https://www.sba.gov/business-guide/launch-your-business/apply-licenses-permits",
   sbaBank: "https://www.sba.gov/business-guide/launch-your-business/open-business-bank-account",
   irsEin: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+  // Owners outside the US, checked 2026-12-22.
+  irsSs4: "https://www.irs.gov/instructions/iss4",
+  irs5472: "https://www.irs.gov/instructions/i5472",
   // Germany, checked 2026-11-24.
   deLandlord: "https://www.gesetze-im-internet.de/bmg/__19.html",
   deRegistration: "https://www.gesetze-im-internet.de/bmg/__17.html",
