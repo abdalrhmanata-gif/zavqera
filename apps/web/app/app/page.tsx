@@ -22,7 +22,7 @@ const ERRORS: Record<string, string> = {
 export default async function WorkspacePage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string; status?: string; q?: string }>;
+  searchParams: Promise<{ error?: string; status?: string; q?: string; notice?: string }>;
 }) {
   const t = await getTranslate();
   // Today's repeating checklists are made before the list is read, so the
@@ -30,9 +30,15 @@ export default async function WorkspacePage({
   if (isSupabaseConfigured()) await runDueRepeats();
   const repository = isSupabaseConfigured() ? await createSupabaseMissionRepository() : localMockMissionRepository;
   // The steps someone gave you are read beside the missions, not after them.
-  const [missions, assignedRows] = await Promise.all([repository.listMissions(), readStepsAssignedToYou()]);
+  const { error, status, q, notice } = await searchParams;
+  // Archived checklists are put away: they are read only when asked for.
+  const showArchived = status === "ARCHIVED";
+  const [missions, assignedRows, archivedMissions] = await Promise.all([
+    repository.listMissions(),
+    readStepsAssignedToYou(),
+    showArchived ? repository.listMissions({ archived: true }) : Promise.resolve([]),
+  ]);
   const assigned = assignedToYou(assignedRows, missions.map((mission) => mission.id));
-  const { error, status, q } = await searchParams;
   const query = (q ?? "").trim().slice(0, 120);
   const errorMessage = ERRORS[error ?? ""];
 
@@ -50,7 +56,22 @@ export default async function WorkspacePage({
     mission.name, mission.intent, ...mission.criteria, ...mission.actions.map((action) => action.title),
   ].some((value) => value.toLocaleLowerCase().includes(normalizedQuery)));
 
+  if (showArchived) return <div className="container workspace-page">
+    <div className="section-heading">
+      <div>
+        <p className="eyebrow"><LocalizedText en="Workspace" /></p>
+        <h1><LocalizedText en="Archived checklists" /></h1>
+        <p><LocalizedText en="Put away, not deleted. Open one to restore it." /></p>
+      </div>
+      <Link className="button button-quiet" href="/app"><LocalizedText en="Back to workspace" /></Link>
+    </div>
+    {archivedMissions.length
+      ? <div className="grid">{archivedMissions.map((mission) => <MissionCard key={mission.id} mission={mission} progressLabel={fill(t("Mission progress for {mission}"), { mission: mission.name })} />)}</div>
+      : <div className="empty-state"><h2><LocalizedText en="Nothing is archived." /></h2></div>}
+  </div>;
+
   return <div className="container workspace-page">
+    {notice === "archived" && <div className="success-state" role="status"><LocalizedText en="Archived. Nothing was deleted." /> <Link href="/app?status=ARCHIVED"><LocalizedText en="See archived checklists" /></Link></div>}
     {errorMessage && <div className="field-error" role="alert">{t(errorMessage)}</div>}
     <div className="section-heading">
       <div>
@@ -162,5 +183,6 @@ export default async function WorkspacePage({
           <GoalStarter mode="save" />
           <p><Link href="/app/missions/new">{t("Or start from a blank mission")}</Link></p>
         </div>}
+    {isSupabaseConfigured() && <p className="action-hint"><Link href="/app?status=ARCHIVED"><LocalizedText en="See archived checklists" /></Link></p>}
   </div>;
 }

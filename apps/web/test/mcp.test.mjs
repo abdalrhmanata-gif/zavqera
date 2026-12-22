@@ -63,6 +63,9 @@ function fakeApi() {
     async completeStep(input) { calls.push(["complete", input]); },
     async setStepProof(input) { calls.push(["proof", input]); },
     async updateStepStatus(input) { calls.push(["status", input]); },
+    async reopenStep(input) { calls.push(["reopen", input]); },
+    async reorderSteps(id, ids) { calls.push(["reorder", id, ids]); },
+    async setArchived(id, archived) { calls.push(["archive", id, archived]); return true; },
     async updateObjective(input) { calls.push(["objective", input]); },
     async removeStep(missionId, actionId) { calls.push(["remove", missionId, actionId]); return "removed"; },
     async stopSharing(id) { calls.push(["stopSharing", id]); return true; },
@@ -115,8 +118,8 @@ test("every tool meets the directories' rules: name, title, description, annotat
   }
   const hints = Object.fromEntries(toolDescriptors().map((tool) => [tool.name, tool.annotations]));
   for (const name of ["list_missions", "get_mission", "get_next_steps", "list_templates"]) assert.equal(hints[name].readOnlyHint, true, name);
-  for (const name of ["complete_step", "update_step_status", "set_dates", "edit_mission", "remove_step", "stop_sharing_mission"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
-  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission", "create_checklist_link"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
+  for (const name of ["complete_step", "update_step_status", "set_dates", "edit_mission", "remove_step", "reopen_step", "stop_sharing_mission"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
+  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission", "create_checklist_link", "reorder_steps", "archive_mission"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
   assert.equal(hints.share_mission.openWorldHint, true, "sharing publishes a public link");
   assert.equal(hints.create_checklist_link.openWorldHint, true, "so does a checklist link");
   assert.equal(Object.values(hints).filter((h) => h.openWorldHint).length, 2, "nothing else leaves the private workspace");
@@ -331,6 +334,28 @@ test("remove_step removes only a step nobody has started; stop_sharing_mission w
   }
   assert.match((await run(api, "stop_sharing_mission", { mission_id: M1 })).content[0].text, /no longer shared/);
   assert.match((await run({ ...fakeApi(), async stopSharing() { return false; } }, "stop_sharing_mission", { mission_id: M1 })).content[0].text, /had no public link/);
+});
+
+test("reopen_step, reorder_steps and archive_mission change only what they say", async () => {
+  const api = fakeApi();
+  assert.match((await run(api, "reopen_step", { mission_id: M1, step_id: S2 })).content[0].text, /not_started, not done/);
+  api.missions.get(M1).actions[0].status = "COMPLETED";
+  assert.match((await run(api, "reopen_step", { mission_id: M1, step_id: S1 })).content[0].text, /proof it had stays in the history/);
+  assert.deepEqual(api.calls.find((entry) => entry[0] === "reopen")[1], { actionId: S1, expectedVersion: 1 });
+  assert.equal((await run(api, "reorder_steps", { mission_id: M1, step_ids: [S2, S1] })).isError, undefined);
+  assert.deepEqual(api.calls.find((entry) => entry[0] === "reorder"), ["reorder", M1, [S2, S1]]);
+  assert.match((await run(api, "reorder_steps", { mission_id: M1, step_ids: [S2, S2] })).content[0].text, /twice/);
+  assert.match((await run(api, "reorder_steps", { mission_id: M1, step_ids: [M2] })).content[0].text, /not a step/);
+  assert.match((await run(api, "archive_mission", { mission_id: M1 })).content[0].text, /Nothing was deleted/);
+  await run(api, "archive_mission", { mission_id: M1, archived: false });
+  assert.deepEqual(api.calls.filter((entry) => entry[0] === "archive").map((entry) => entry[2]), [true, false]);
+  assert.equal((await run({ ...fakeApi(), async setArchived() { return false; } }, "archive_mission", { mission_id: M1 })).isError, true);
+  const seen = [];
+  await run({ ...fakeApi(), async listMissions(options) { seen.push(options); return []; } }, "list_missions", { state: "archived" });
+  assert.deepEqual(seen, [{ archived: true }]);
+  // The website offers the same, and the short link never carries more than the plan.
+  assert.match(read("app/app/missions/[id]/page.tsx"), /<ArchiveBox /);
+  assert.match(read("app/p/[code]/route.ts"), /"X-Robots-Tag": "noindex"/);
 });
 
 test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {

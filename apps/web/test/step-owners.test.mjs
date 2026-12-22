@@ -181,7 +181,7 @@ test("owners are read beside the page's other reads and never break it", () => {
   assert.match(page, /readiness\.ready && !can\.isCreator/, "verification stays with its creator");
   assert.match(page, /<LocalizedText en="Created by" \/>/, "no more \"Owner: You\" on someone else's Mission");
   const home = read("app/app/page.tsx");
-  assert.match(home, /await Promise\.all\(\[repository\.listMissions\(\), readStepsAssignedToYou\(\)\]\)/);
+  assert.match(home, /await Promise\.all\(\[\s+repository\.listMissions\(\),\s+readStepsAssignedToYou\(\),/);
   assert.match(home, /<a href=\{step\.href\}>/, "a plain link: prefetching /app/open would switch the workspace");
   const bell = read("app/api/notifications/route.ts");
   assert.match(bell, /await Promise\.all\(\[repository\.listMissions\(\), readStepsAssignedToYou\(\)\]\)/);

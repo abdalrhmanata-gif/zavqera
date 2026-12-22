@@ -1,7 +1,8 @@
 import type { Mission, MissionAction, MissionOutcome, MissionVerification, MissionLifecycleStatus } from "./view-models";
 
 export interface MissionRepository {
-  listMissions(): Promise<Mission[]>;
+  /** The Missions in use; with `archived`, only those put away. */
+  listMissions(options?: { archived?: boolean }): Promise<Mission[]>;
   getMission(id: string): Promise<Mission | null>;
   createMission?(input: NewMission): Promise<Mission>;
   /** The id of a mission with this objective created in the last few minutes, if any. */
@@ -15,6 +16,13 @@ export interface MissionRepository {
   setActionProof?(input: ActionProof): Promise<MissionAction>;
   /** Removes a step that was never worked on; one with history is kept. */
   removeAction?(input: { missionId: string; actionId: string }): Promise<"removed" | "history" | "refused">;
+  /** A done step goes back to not started; its proof stays in the history. */
+  reopenAction?(input: { actionId: string; expectedVersion: number }): Promise<MissionAction>;
+  /** The steps named come first, in this order; the rest follow as they were. */
+  reorderActions?(input: { missionId: string; actionIds: string[] }): Promise<void>;
+  isArchived?(id: string): Promise<boolean>;
+  /** Puts a Mission away, or back. Nothing is deleted. False when it may not. */
+  setArchived?(id: string, archived: boolean): Promise<boolean>;
   recordVerification?(input: NewVerification): Promise<MissionVerification>;
   commitOutcome?(input: NewOutcome): Promise<MissionOutcome>;
 }

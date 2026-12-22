@@ -11,7 +11,7 @@ export type McpPlanLink = { url: string; expiresInDays: number | null };
 /** Everything the tools need from the person's workspace. Every call runs with their own token. */
 export type McpApi = {
   templates: McpTemplate[];
-  listMissions(): Promise<Mission[]>;
+  listMissions(options?: { archived?: boolean }): Promise<Mission[]>;
   getMission(id: string): Promise<Mission | null>;
   datesFor(missionIds: string[]): Promise<Record<string, McpMissionDates>>;
   findRecentMission(objective: string, withinMinutes: number): Promise<string | null>;
@@ -25,6 +25,10 @@ export type McpApi = {
   shareMission(mission: Mission): Promise<string | null>;
   stopSharing(missionId: string): Promise<boolean>;
   updateObjective(input: { missionId: string; objective: string; expectedVersion: number }): Promise<unknown>;
+  reopenStep(input: { actionId: string; expectedVersion: number }): Promise<unknown>;
+  reorderSteps(missionId: string, stepIds: string[]): Promise<void>;
+  /** False when this person may not. */
+  setArchived(missionId: string, archived: boolean): Promise<boolean>;
   removeStep(missionId: string, actionId: string): Promise<"removed" | "history" | "refused">;
   createPlanLink(plan: { title: string; steps: string[] }): Promise<McpPlanLink | null>;
 };

@@ -15,7 +15,7 @@ import { savePlan } from "../app/start/actions";
 import { CountView } from "../../components/page-metrics";
 import { ExtensionNote } from "../../components/extension-note";
 
-type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string; from?: string };
+type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string; from?: string; link?: string };
 
 // A goal typed here is matched to a guide, a template or the planner, never
 // to a checklist: checklists are saved from their own pages.
@@ -86,6 +86,7 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
       <h1>{plan ? plan.name : t("Turn any goal into a plan.")}</h1>
       {!plan && <p className="landing-lede"><LocalizedText en="Write what you want to get done. You see the steps in order and how you will know it worked, before you create anything." /></p>}
       {asked && !plan && <div className="field-error" role="alert"><LocalizedText en="Write a few more words about the goal." /></div>}
+      {params.link === "expired" && !plan && <div className="field-error" role="alert"><LocalizedText en="This link has expired or is incomplete. Ask for a new one, or start your own plan here." /></div>}
       {pastedTooShort && <div className="field-error" role="alert"><LocalizedText en="We found fewer than two steps. Put each step on its own line, or paste a numbered list." /></div>}
       {!plan && <GoalStarter mode="preview" initialTab={pastedTooShort ? "paste" : "goal"} />}
     </section>

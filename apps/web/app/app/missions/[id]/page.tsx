@@ -25,6 +25,9 @@ import { createSupabaseServerClient, getAuthenticatedUser } from "../../../../li
 import { describeProvider, hasAiAccess } from "../../../../lib/ai/gate";
 import { OwnTemplateBox } from "../../../../components/own-template-box";
 import { RepeatBox } from "../../../../components/repeat-box";
+import { ArchiveBox } from "../../../../components/archive-box";
+import { PendingSubmitButton } from "../../../../components/pending-submit-button";
+import { reopenStep } from "./archive-actions";
 import { countOwnRepeats, readRepeatFor } from "../../../../lib/supabase/repeat-repository";
 import { repeatAllowance } from "../../../../lib/repeats.mjs";
 import { hasOwnTemplates } from "../../../../lib/own-templates.mjs";
@@ -87,7 +90,7 @@ export default async function MissionDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ welcome?: string; template?: string; dates?: string; calendar?: string; repeat?: string }>;
+  searchParams?: Promise<{ welcome?: string; template?: string; dates?: string; calendar?: string; repeat?: string; notice?: string }>;
 }) {
   const t = await getTranslate();
   const language = await getLanguage();
@@ -104,7 +107,7 @@ export default async function MissionDetailPage({
   // These reads do not depend on each other, so they run together rather
   // than one after another: each is a round trip to the database, and in a
   // row they made the page (and every refresh after a change) take seconds.
-  const [shareStatus, aiReady, plan, dates, calendarRead, stepOwners, repeat, repeatsUsed, proofReport, guests, requestHeaders] = await Promise.all([
+  const [shareStatus, aiReady, plan, dates, calendarRead, stepOwners, repeat, repeatsUsed, proofReport, guests, requestHeaders, archived] = await Promise.all([
     readMissionShareStatus(mission.id),
     thin ? aiPlanReady() : Promise.resolve(true),
     // Own templates need the database; the local preview has none.
@@ -122,6 +125,7 @@ export default async function MissionDetailPage({
     readProofReportStatus(mission.id),
     readStepGuests(mission.id),
     headers(),
+    repository.isArchived ? repository.isArchived(mission.id).catch(() => false) : Promise.resolve(false),
   ]);
   const origin = `${requestHeaders.get("x-forwarded-proto") ?? "https"}://${requestHeaders.get("host") ?? "zavqera.com"}`;
   const closed = isTerminalMissionStatus(mission.lifecycleStatus);
@@ -193,6 +197,7 @@ export default async function MissionDetailPage({
       <strong><LocalizedText en="Your plan is saved." /></strong>{" "}
       <LocalizedText en="Start with the first step below. When it is done, mark it done and keep the proof: a receipt, a reference number or a link." />
     </div>}
+    {query?.notice === "reopen-failed" && <p className="field-error" role="alert"><LocalizedText en="This step could not be reopened. Refresh the page and try again." /></p>}
     {can.known && !can.canEdit && <p className="readiness mission-access-note" role="status">
       {t("You can view this mission. To work on it, ask the workspace owner to let you edit.")}
     </p>}
@@ -306,6 +311,13 @@ export default async function MissionDetailPage({
                   <small className="action-hint">{actionStatusHint(action.status, t)}</small>
                 </div>
                 {can.canEdit && <ActionMutationControls missionId={mission.id} action={action} closed={closed} />}
+                {/* A photo stays with the step it proves, so that step stays done. */}
+                {isSupabaseConfigured() && can.canEdit && !closed && action.status === "COMPLETED" && !action.evidencePhotoPath && <form action={reopenStep} className="no-print">
+                  <input type="hidden" name="missionId" value={mission.id} />
+                  <input type="hidden" name="actionId" value={action.id} />
+                  <input type="hidden" name="version" value={action.version} />
+                  <PendingSubmitButton className="button button-quiet button-small" label="Reopen this step" pendingLabel="Saving…" />
+                </form>}
               </div>
             </li>;
             })}</ul>
@@ -381,6 +393,7 @@ export default async function MissionDetailPage({
         </ul>
         {isSupabaseConfigured() && can.canEdit && <RepeatBox missionId={mission.id} repeat={repeat} used={repeatsUsed} allowance={repeatAllowance(plan)} notice={query?.repeat} t={t} />}
         {ownTemplates && <OwnTemplateBox missionId={mission.id} missionName={mission.name} active={ownTemplates.active} notice={query?.template} />}
+        {isSupabaseConfigured() && can.canEdit && <ArchiveBox missionId={mission.id} archived={archived} failed={query?.notice === "archive-failed"} />}
         {can.canDelete && <DeleteMissionForm missionId={mission.id} missionName={mission.name} />}
       </aside>
     </div>

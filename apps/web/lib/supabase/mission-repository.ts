@@ -217,8 +217,17 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
     INVALID_OUTCOME_SCORE: "The success score must be between 0 and 1.",
     INVALID_OUTCOME_STATUS: "An outcome must record either completion or failure.",
     ALL_ACTIONS_MUST_BE_RESOLVED: "Finish or cancel every step before recording verification.",
+    REOPEN_HAS_PHOTO_PROOF: "This step has a proof photo, so it stays done. Add a new step for what is left.",
+    INVALID_STEP_ORDER: "The new order must name steps of this checklist, each one once.",
     PROOF_REQUIRES_COMPLETED_STEP: "Proof can only be added to a step that is done.",
   };
+
+  /** The archived Missions this person can see. Never fatal: unreadable means none. */
+  async function archivedIds(): Promise<Set<string>> {
+    const result = await supabase.from("mission_archives").select("mission_id");
+    if (result.error) return new Set();
+    return new Set((result.data as { mission_id: string }[]).map((row) => row.mission_id));
+  }
 
   async function advanceLifecycle(missionId: string, target: "RUNNING" | "VERIFYING") {
     const result = await supabase.rpc("advance_mission_lifecycle", { p_mission_id: missionId, p_target: target });
@@ -249,10 +258,13 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
   }
 
   return {
-    async listMissions() {
-      const result = await supabase.from("missions").select(missionSelect).eq("workspace_id", workspaceId).order("updated_at", { ascending: false });
+    async listMissions(options = {}) {
+      const [result, away] = await Promise.all([
+        supabase.from("missions").select(missionSelect).eq("workspace_id", workspaceId).order("updated_at", { ascending: false }),
+        archivedIds(),
+      ]);
       if (result.error) throw result.error;
-      const rows = result.data as MissionRow[];
+      const rows = (result.data as MissionRow[]).filter((row) => away.has(row.id) === Boolean(options.archived));
       if (!rows.length) return [];
       // The workspace list only needs enough state to show progress and the
       // next step, so actions are fetched once for every mission rather than
@@ -425,6 +437,34 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
       }
       return result.data.length ? "removed" : "refused";
     },
+    async reopenAction(input) {
+      const result = await supabase.rpc("reopen_mission_action", { p_action_id: input.actionId, p_expected_version: input.expectedVersion });
+      if (result.error) throwMutationError(result.error);
+      return toAction(result.data as ActionRow);
+    },
+    async reorderActions(input) {
+      const result = await supabase.rpc("reorder_mission_actions", { p_mission_id: input.missionId, p_action_ids: input.actionIds });
+      if (result.error) throwMutationError(result.error);
+    },
+    async isArchived(id: string) {
+      return (await archivedIds()).has(id);
+    },
+    async setArchived(id: string, archived: boolean) {
+      if (!archived) {
+        const restored = await supabase.from("mission_archives").delete().eq("mission_id", id);
+        if (restored.error) throw restored.error;
+        return !(await archivedIds()).has(id);
+      }
+      const saved = await supabase.from("mission_archives").upsert({ mission_id: id }, { onConflict: "mission_id", ignoreDuplicates: true });
+      // Row level security refuses a viewer or a stranger.
+      if (saved.error) {
+        if (saved.error.code === "42501") return false;
+        throw saved.error;
+      }
+      // Work that was put away should stop reminding the person who did it.
+      await supabase.from("calendar_missions").delete().eq("mission_id", id);
+      return true;
+    },
     async recordVerification(input: NewVerification) {
       // Recording verification is the user saying "the work is done, check
       // it". The Mission is walked to Checking first instead of asking the
@@ -469,15 +509,19 @@ export async function readStepsAssignedToYou(): Promise<AssignedStep[]> {
   try {
     const [supabase, user] = await Promise.all([createSupabaseServerClient(), getAuthenticatedUser()]);
     if (!user) return [];
-    const found = await supabase
+    const [found, away] = await Promise.all([supabase
       .from("mission_actions")
       .select("id, title, status, mission_id, missions!inner(objective)")
       .eq("assignee_id", user.id)
       .in("status", ["PENDING", "RUNNING", "BLOCKED"])
       .order("updated_at", { ascending: false })
-      .limit(20);
+      .limit(20),
+    // Steps of an archived checklist are put away with it.
+    supabase.from("mission_archives").select("mission_id")]);
     if (found.error) return [];
+    const archived = new Set(away.error ? [] : (away.data as { mission_id: string }[]).map((row) => row.mission_id));
     return (found.data as unknown as { id: string; title: string; status: string; mission_id: string; missions: { objective: string | null } | { objective: string | null }[] | null }[])
+      .filter((row) => !archived.has(row.mission_id))
       .map((row) => {
         const mission = Array.isArray(row.missions) ? row.missions[0] : row.missions;
         return { actionId: row.id, title: row.title, status: row.status, missionId: row.mission_id, missionName: mission?.objective ? parseMissionObjective(mission.objective).name : "" };
