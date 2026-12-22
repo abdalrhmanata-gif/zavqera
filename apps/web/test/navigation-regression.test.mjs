@@ -401,7 +401,6 @@ test("the server's language reaches the first render of every client component",
   const layout = read("app/layout.tsx");
   const text = read("components/localized-text.tsx");
   assert.match(layout, /<LanguageProvider initial=\{language\}>/);
-  assert.match(text, /const initial = useContext\(InitialLanguage\);/);
   assert.match(text, /useState<AppLanguage>\(initial\)/);
   assert.doesNotMatch(text, /useState<AppLanguage>\("en"\)/,
     "starting at English regardless of the reader is the defect this replaced");

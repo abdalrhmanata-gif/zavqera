@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { formatFollowUp, humaniseEventType } from "../lib/mission-content.mjs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 // Found by using the product end to end on production, 23 Nov 2026, in the
 // Arabic interface. Each test names what a person actually saw.
@@ -43,7 +44,7 @@ test("overdue counts use the Arabic forms for 2 and 3 to 10", () => {
   assert.deepEqual(keys, ["2 days ago", "{days} days ago|few", "{days} days ago"]);
   // English never shows the context marker.
   assert.equal(formatFollowUp(daysAgo(4), now).relative, "4 days ago");
-  const dictionary = read("lib/i18n.ts");
+  const dictionary = dictionarySource();
   assert.match(dictionary, /"\{days\} days ago\|few":"منذ \{days\} أيام"/);
   assert.match(dictionary, /"2 days ago":"منذ يومين"/);
 });

@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { FEATURES, PLAN_PRICES_USD, PROFILES, SITE_DESCRIPTION, homeStructuredData, jsonLdScript } from "../lib/site-schema.mjs";
 import { HOST, KEY, KEY_LOCATION, changedUrls, pageText, sitemapUrls, submission, textHash } from "../../../tool/indexnow.mjs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = join(webRoot, "..", "..");
@@ -60,7 +61,7 @@ test("search results show a description buyers understand, in every language", (
   const layout = read("app/layout.tsx");
   assert.ok(layout.includes(`description: t(${JSON.stringify(SITE_DESCRIPTION)})`), "the layout uses the same sentence as the structured data");
   assert.ok(SITE_DESCRIPTION.length <= 160, "short enough to show whole in a result");
-  const dictionaries = read("lib/i18n.ts");
+  const dictionaries = dictionarySource();
   assert.equal(dictionaries.split(`${JSON.stringify(SITE_DESCRIPTION)}:`).length - 1, 5);
 });
 

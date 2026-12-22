@@ -77,7 +77,7 @@ test("the server and the browser reach the same language for the same reader", (
 
 test("the language list here is the list the dictionaries are written for", () => {
   assert.deepEqual([...SUPPORTED_LANGUAGE_CODES].sort(), ["en", ...LANGUAGES.map((name) => name.toLowerCase())].sort());
-  assert.match(read("lib/i18n.ts"), /SUPPORTED_LANGUAGES: AppLanguage\[\] = \["en", "nb", "ar", "es", "fr", "de"\]/);
+  assert.match(read("lib/i18n-core.ts"), /SUPPORTED_LANGUAGES: AppLanguage\[\] = \["en", "nb", "ar", "es", "fr", "de"\]/);
 });
 
 test("all three readers of the language use the one rule", () => {

@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { safeNextPath } from "../lib/auth/redirect.mjs";
 import { LocalizedText, useTranslate } from "./localized-text";
-import { fill } from "../lib/i18n";
+import { fill } from "../lib/i18n-core";
 import { authErrorMessage, passwordUpdateErrorMessage } from "../lib/auth-errors.mjs";
 
 // Messages are held in state as their English source text and rendered through

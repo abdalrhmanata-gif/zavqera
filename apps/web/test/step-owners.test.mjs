@@ -6,6 +6,7 @@ import test from "node:test";
 import { assignedToYou, creatorName, missionOpenPath, missionPermissions, ownerName, ownerOf, ownerRefusal, ownersInUse, parseStepOwners, stepTakesOwner } from "../lib/step-owners.mjs";
 import { shouldEmailStepOwner, stepOwnerEmail, stepOwnerIdempotencyKey, stepOwnerLink } from "../lib/step-owner-email.mjs";
 import { eventDetail, humaniseEventType } from "../lib/mission-content.mjs";
+import { dictionarySource } from "./helpers/dictionaries.mjs";
 
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(webRoot, path), "utf8");
@@ -245,7 +246,7 @@ test("every new phrase is translated", () => {
     "{name} checks the result and closes this mission.",
   ];
   // Read as text: the Node version Netlify builds with cannot import .ts.
-  const dictionaries = read("lib/i18n.ts");
+  const dictionaries = dictionarySource();
   for (const phrase of phrases) {
     const entries = dictionaries.split(`${JSON.stringify(phrase)}:`).length - 1;
     assert.ok(entries >= 5, `"${phrase}" is in every language (found ${entries})`);

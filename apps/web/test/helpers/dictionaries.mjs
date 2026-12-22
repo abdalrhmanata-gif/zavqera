@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-// One parser for lib/i18n.ts, because three tests had written their own and
+// One parser for lib/i18n-tables, because three tests had written their own and
 // all three were wrong in the same way.
 //
 // They matched keys with /^\s*"(…)"\s*:/m — one key per line. Most of the
@@ -23,10 +23,15 @@ export const LANGUAGES = ["NB", "AR", "ES", "FR", "DE"];
 
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
+/** Every translation table as one text. Each language is its own file, so a browser downloads only one. */
+export function dictionarySource() {
+  return LANGUAGES.map((name) => readFileSync(join(webRoot, `lib/i18n-tables/${name.toLowerCase()}.ts`), "utf8")).join("\n");
+}
+
 /** The body of one dictionary object, ending at its real closing brace. */
 function objectBody(source, name) {
   const start = source.indexOf(`const ${name}: Record<string, string> = {`);
-  if (start === -1) throw new Error(`dictionary ${name} is missing from lib/i18n.ts`);
+  if (start === -1) throw new Error(`dictionary ${name} is missing from lib/i18n-tables`);
   let index = source.indexOf("{", start) + 1;
   const open = index;
   let depth = 1;
@@ -61,7 +66,7 @@ export function unescapeLiteral(text) {
 }
 
 /** { NB: Map<key, value>, AR: …, … } as the application will actually see them. */
-export function readDictionaries(source = readFileSync(join(webRoot, "lib/i18n.ts"), "utf8")) {
+export function readDictionaries(source = dictionarySource()) {
   const tables = {};
   for (const name of LANGUAGES) {
     const table = new Map();
@@ -72,7 +77,7 @@ export function readDictionaries(source = readFileSync(join(webRoot, "lib/i18n.t
 }
 
 /** Keys declared more than once, which the last declaration silently wins. */
-export function duplicateKeys(source = readFileSync(join(webRoot, "lib/i18n.ts"), "utf8")) {
+export function duplicateKeys(source = dictionarySource()) {
   const found = {};
   for (const name of LANGUAGES) {
     const seen = new Set();
