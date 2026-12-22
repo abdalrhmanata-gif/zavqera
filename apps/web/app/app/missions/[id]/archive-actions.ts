@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseMissionRepository } from "../../../../lib/supabase/mission-repository";
 
@@ -10,20 +11,26 @@ const field = (formData: FormData, name: string) => {
 };
 
 // As in repeat-actions.ts: redirect() throws, so it stays outside try/catch.
+//
+// When the person stays on the checklist, the page is refreshed in place. A
+// redirect to the address they are already on left the button on "Saving…"
+// although the change was saved (seen live, 22 Dec 2026).
+const failed = (missionId: string, notice: string, hash = "") => `/app/missions/${missionId}?notice=${notice}&at=${Date.now()}${hash}`;
 
 /** Put a checklist away, or bring it back. Nothing is deleted. */
 export async function archiveMission(formData: FormData) {
   const missionId = field(formData, "missionId");
   const archived = field(formData, "archived") === "true";
   if (!UUID.test(missionId)) redirect("/app");
-  let target = `/app/missions/${missionId}?notice=archive-failed#archive`;
+  let done = false;
   try {
-    const done = await (await createSupabaseMissionRepository()).setArchived!(missionId, archived);
-    if (done) target = archived ? "/app?notice=archived" : `/app/missions/${missionId}`;
+    done = await (await createSupabaseMissionRepository()).setArchived!(missionId, archived);
   } catch {
-    target = `/app/missions/${missionId}?notice=archive-failed#archive`;
+    done = false;
   }
-  redirect(target);
+  if (!done) redirect(failed(missionId, "archive-failed", "#archive"));
+  if (archived) redirect("/app?notice=archived");
+  revalidatePath(`/app/missions/${missionId}`);
 }
 
 /** A step marked done by mistake goes back to not started. */
@@ -32,12 +39,13 @@ export async function reopenStep(formData: FormData) {
   const actionId = field(formData, "actionId");
   const version = Number(field(formData, "version"));
   if (!UUID.test(missionId) || !UUID.test(actionId)) redirect("/app");
-  let target = `/app/missions/${missionId}?notice=reopen-failed`;
+  let done = false;
   try {
     await (await createSupabaseMissionRepository()).reopenAction!({ actionId, expectedVersion: version });
-    target = `/app/missions/${missionId}`;
+    done = true;
   } catch {
-    target = `/app/missions/${missionId}?notice=reopen-failed`;
+    done = false;
   }
-  redirect(target);
+  if (!done) redirect(failed(missionId, "reopen-failed"));
+  revalidatePath(`/app/missions/${missionId}`);
 }

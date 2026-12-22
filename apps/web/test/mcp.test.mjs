@@ -356,6 +356,8 @@ test("reopen_step, reorder_steps and archive_mission change only what they say",
   // The website offers the same, and the short link never carries more than the plan.
   assert.match(read("app/app/missions/[id]/page.tsx"), /<ArchiveBox /);
   assert.match(read("app/p/[code]/route.ts"), /"X-Robots-Tag": "noindex"/);
+  const actions = read("app/app/missions/[id]/archive-actions.ts");
+  assert.equal((actions.match(/revalidatePath\(`\/app\/missions\/\$\{missionId\}`\)/g) ?? []).length, 2, "staying on the page refreshes it instead of redirecting to itself");
 });
 
 test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {
