@@ -9,10 +9,11 @@
 //    items with `since` set to a day that has not started yet.
 //
 // Dates: "2023-11-30" is exact. "2017-06" is known to the month and "2012" to
-// the year; those two are counted from the middle and shown as "about".
+// the year; those two are counted from the middle and shown as "about". Use
+// `days` for a length that is not a pair of dates, with `about` if it varies.
 
 /** The first day of the game. It is number 1. */
-export const TOOK_LONGER_START = "2026-12-23";
+export const TOOK_LONGER_START = "2026-12-22";
 export const PAIRS_PER_DAY = 7;
 export const SECONDS_PER_PAIR = 10;
 export const TOOK_LONGER_LANGUAGES = ["en", "ar"];
@@ -22,6 +23,9 @@ const BUILD = { en: "building it", ar: "بناؤه" };
 const BUILD_F = { en: "building it", ar: "بناؤها" };
 const RELEASE = { en: "from announcement to release", ar: "من الإعلان إلى الإصدار" };
 const DELIVERY = { en: "from the reveal to the first delivery", ar: "من الكشف عنها إلى أول تسليم" };
+
+/** @type {[string, string][]} */
+const PLANETS = [["NASA Space Place", "https://spaceplace.nasa.gov/years-on-other-planets/"], ["WorldAtlas", "https://www.worldatlas.com/space/what-is-the-length-of-a-year-on-each-planet.html"]];
 
 /** @type {import("./took-longer.d.mts").TimedThing[]} */
 export const timedThings = [
@@ -94,6 +98,44 @@ export const timedThings = [
     sources: [["MacRumors", "https://www.macrumors.com/2019/03/29/apple-officially-cancels-airpower/"], ["TechCrunch", "https://techcrunch.com/2019/03/29/apple-cancels-AirPower-product-citing-inability-to-meet-its-high-standards-for-hardware"]] },
   { id: "ps5-pro", since: FIRST, kind: "product", emoji: "🕹️", name: { en: "PlayStation 5 Pro", ar: "جهاز PlayStation 5 Pro" }, what: { en: "from the reveal to the shops", ar: "من الكشف عنه إلى المتاجر" }, from: "2024-09-10", to: "2024-11-07",
     sources: [["Sony", "https://sonyinteractive.com/en/press-releases/2024/sony-interactive-entertainment-reveals-playstation-5-pro-the-most-visually-compelling-way-to-play-games/"], ["PlayStation Blog", "https://blog.playstation.com/2024/11/07/getting-started-with-playstation-5-pro-out-today/"]] },
+
+  { id: "grand-egyptian-museum", since: FIRST, kind: "build", emoji: "🏺", name: { en: "Grand Egyptian Museum", ar: "المتحف المصري الكبير" }, what: { en: "foundation stone to opening", ar: "من حجر الأساس إلى الافتتاح" }, from: "2002", to: "2025-11-01",
+    sources: [["Anadolu Agency", "https://www.aa.com.tr/en/middle-east/egypt-opens-vast-museum-by-the-pyramids-dedicated-to-ancient-civilization/3732856"], ["Deccan Herald", "https://www.deccanherald.com/features/art-and-culture/grand-egyptian-museum-a-museum-thats-worth-the-wait-3930483"]] },
+  { id: "notre-dame", since: FIRST, kind: "build", emoji: "⛪", name: { en: "Repairing Notre-Dame", ar: "ترميم كاتدرائية نوتردام" }, what: { en: "from the fire to the reopening", ar: "من الحريق إلى إعادة الافتتاح" }, from: "2019-04-15", to: "2024-12-07",
+    sources: [["NBC News", "https://www.nbcnews.com/news/world/paris-notre-dame-cathedral-reopens-emmanuel-macron-france-rcna182138"], ["Wikiwand", "https://www.wikiwand.com/en/articles/Reopening_of_Notre-Dame_de_Paris"]] },
+  { id: "elizabeth-line", since: FIRST, kind: "build", emoji: "🚇", name: { en: "London’s Elizabeth line", ar: "خط إليزابيث في مترو لندن" }, what: BUILD, from: "2009-05-15", to: "2022-05-24",
+    sources: [["Transport for London", "https://tfl.gov.uk/info-for/media/press-releases/2022/may/elizabeth-line-to-open-on-24-may-2022"], ["UK government blog", "https://ipa.blog.gov.uk/2022/06/20/reflecting-on-the-new-elizabeth-line-by-alex-milbank/"]] },
+  { id: "mount-rushmore", since: FIRST, kind: "build", emoji: "🗿", name: { en: "Mount Rushmore", ar: "نصب جبل راشمور" }, what: { en: "carving it", ar: "نحته" }, from: "1927-10-04", to: "1941-10-31",
+    sources: [["US National Park Service", "https://www.nps.gov/moru/learn/historyculture/carving-history.htm"], ["Fox News", "https://www.foxnews.com/lifestyle/this-day-history-oct-4-1927-mount-rushmore-moment-creation-south-dakota"]] },
+  { id: "gotthard-tunnel", since: FIRST, kind: "build", emoji: "⛰️", name: { en: "Gotthard Base Tunnel, under the Alps", ar: "نفق غوتهارد تحت جبال الألب" }, what: BUILD, from: "1999-11-04", to: "2016-06-01",
+    sources: [["Structurae", "https://structurae.net/en/structures/gotthard-base-tunnel"], ["Phys.org (AP)", "https://phys.org/news/2016-06-swiss-inaugurate-billion-rail-tunnel.pdf"]] },
+  { id: "sistine-ceiling", since: FIRST, kind: "build", emoji: "🎨", name: { en: "The Sistine Chapel ceiling", ar: "سقف كنيسة سيستينا" }, what: { en: "Michelangelo painting it", ar: "رسم مايكل أنجلو له" }, from: "1508-05-08", to: "1512-10-31",
+    sources: [["Vatican Museums", "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/cappella-sistina/volta.html"], ["National Geographic", "https://www.nationalgeographic.com/history/history-magazine/article/michelangelo-renaissance-art-sistine-chapel"]] },
+
+  { id: "mercury-year", since: FIRST, kind: "space", emoji: "🌑", name: { en: "A year on Mercury", ar: "سنة على عطارد" }, what: { en: "one trip around the Sun", ar: "دورة واحدة حول الشمس" }, days: 88, sources: PLANETS },
+  { id: "venus-year", since: FIRST, kind: "space", emoji: "🌕", name: { en: "A year on Venus", ar: "سنة على الزهرة" }, what: { en: "one trip around the Sun", ar: "دورة واحدة حول الشمس" }, days: 225, sources: PLANETS },
+  { id: "mars-year", since: FIRST, kind: "space", emoji: "🔴", name: { en: "A year on Mars", ar: "سنة على المريخ" }, what: { en: "one trip around the Sun", ar: "دورة واحدة حول الشمس" }, days: 687, sources: PLANETS },
+  { id: "jupiter-year", since: FIRST, kind: "space", emoji: "🟠", name: { en: "A year on Jupiter", ar: "سنة على المشتري" }, what: { en: "one trip around the Sun", ar: "دورة واحدة حول الشمس" }, days: 4333, sources: PLANETS },
+  { id: "saturn-year", since: FIRST, kind: "space", emoji: "🪐", name: { en: "A year on Saturn", ar: "سنة على زحل" }, what: { en: "one trip around the Sun", ar: "دورة واحدة حول الشمس" }, days: 10759, sources: PLANETS },
+  { id: "eight-day-mission", since: FIRST, kind: "space", emoji: "👩‍🚀", name: { en: "The “eight-day” space mission", ar: "مهمة فضائية خُطط لها 8 أيام" }, what: { en: "Butch Wilmore and Suni Williams, 2024", ar: "بوتش ويلمور وسوني ويليامز، 2024" }, days: 286,
+    sources: [["CBS News", "https://www.cbsnews.com/news/crew-9-astronauts-return-earth"], ["Scientific American", "https://www.scientificamerican.com/article/after-286-days-in-space-nasa-astronauts-return-to-earth-with-a-splash/"]] },
+
+  { id: "elephant-pregnancy", since: FIRST, kind: "nature", emoji: "🐘", name: { en: "An elephant’s pregnancy", ar: "حمل أنثى الفيل" }, what: { en: "African elephant", ar: "الفيل الأفريقي" }, days: 670, about: true,
+    sources: [["IFAW", "https://www.ifaw.org/journal/animals-with-long-gestations"], ["PrepScholar", "https://blog.prepscholar.com/how-long-are-elephants-pregnant"]] },
+  { id: "human-pregnancy", since: FIRST, kind: "nature", emoji: "👶", name: { en: "A human pregnancy", ar: "حمل الإنسان" }, what: { en: "on average", ar: "في المتوسط" }, days: 280, about: true,
+    sources: [["Live Science", "https://www.livescience.com/33086-what-animal-has-the-longest-pregnancy.html"], ["A-Z Animals", "https://a-z-animals.com/animals/elephant/elephant-facts/elephant-pregnancy/"]] },
+
+  { id: "game-of-thrones", since: FIRST, kind: "screen", emoji: "🐉", name: { en: "Game of Thrones", ar: "مسلسل صراع العروش" }, what: { en: "first episode to last", ar: "من أول حلقة إلى آخر حلقة" }, from: "2011-04-17", to: "2019-05-19",
+    sources: [["Wiki of Thrones", "https://wikiofthrones.com/game-of-thrones-turns-15-today-a-look-back-at-the-hbos-greatest-fantasy-epic"], ["OtakuKart", "https://otakukart.com/db/tv-show/game-of-thrones/"]] },
+  { id: "stranger-things", since: FIRST, kind: "screen", emoji: "🚲", name: { en: "Stranger Things", ar: "مسلسل Stranger Things" }, what: { en: "first episode to last", ar: "من أول حلقة إلى آخر حلقة" }, from: "2016-07-15", to: "2025-12-31",
+    sources: [["Guinness World Records", "https://guinnessworldrecords.de/world-records/660088-most-in-demand-drama-tv-show"], ["ComicBook.com", "https://comicbook.com/tv-shows/feature/10-years-ago-netflix-released-a-groundbreaking-fantasy-series-that-crashed-streaming-servers-multiple-times/"]] },
+  { id: "top-gun-2", since: FIRST, kind: "screen", emoji: "🕶️", name: { en: "The second Top Gun film", ar: "فيلم Top Gun الثاني" }, what: { en: "after the first one", ar: "بعد الفيلم الأول" }, from: "1986-05-16", to: "2022-05-27",
+    sources: [["CinemaBlend", "https://cinemablend.com/movies/tom-cruise-shared-sweet-photos-to-celebrate-top-gun-day-one-from-the-original-movie-and-another-from-maverick"], ["Yahoo", "https://www.yahoo.com/now/36-years-ago-top-gun-170054818.html"]] },
+
+  { id: "duke-nukem-forever", since: FIRST, kind: "game", emoji: "🚬", name: { en: "Duke Nukem Forever, the game", ar: "لعبة Duke Nukem Forever" }, what: RELEASE, from: "1997-04", to: "2011-06-10",
+    sources: [["Guinness World Records", "https://www.guinnessworldrecords.jp/world-records/most-protracted-game-development"], ["Twinfinite", "https://twinfinite.net/features/10-way-gaming-world-changed-since-ffxv-announced/4/"]] },
+  { id: "concorde", since: FIRST, kind: "product", emoji: "✈️", name: { en: "Concorde’s passenger years", ar: "رحلات كونكورد مع الركاب" }, what: { en: "first commercial flight to last", ar: "من أول رحلة تجارية إلى آخرها" }, from: "1976-01-21", to: "2003-10-24",
+    sources: [["Flightradar24", "https://www.flightradar24.com/blog/aircraft-stories/need-for-speed-the-concorde-story/"], ["The Register", "https://www.theregister.com/2026/01/21/50_years_concorde/"]] },
 ];
 
 const DAY = 86_400_000;
@@ -107,7 +149,7 @@ function pointInTime(text) {
 
 /** Whether the length rests on a date known only to the month or the year. */
 export function isApproximate(thing) {
-  return !thing.days && (thing.from.length < 10 || thing.to.length < 10);
+  return Boolean(thing.about) || (!thing.days && (thing.from.length < 10 || thing.to.length < 10));
 }
 
 /** How long it took, in days. */
@@ -147,7 +189,7 @@ export function isFairPair(a, b) {
   if (a.id === b.id) return false;
   const [short, long] = [daysTaken(a), daysTaken(b)].sort((x, y) => x - y);
   // Two "about" lengths can each be half a year out.
-  const slack = [a, b].reduce((sum, t) => sum + (t.days ? 0 : t.from.length === 4 ? 190 : t.from.length === 7 ? 20 : 0), 0);
+  const slack = [a, b].reduce((sum, t) => sum + (t.days ? (t.about ? 20 : 0) : t.from.length === 4 ? 190 : t.from.length === 7 ? 20 : 0), 0);
   return long - short > slack + 25 && long / short >= 1.12 && long / short <= 5;
 }
 
@@ -257,7 +299,7 @@ export const TOOK_LONGER_LABELS = {
     answers: "Today’s answers and sources",
     pitch: "Your own work takes longer than planned too. ZAVQERA gives every step an owner, a date and proof.",
     pitchLink: "Turn a plan into a checklist",
-    note: "Lengths marked “about” start from a date known only to the month or the year. Found a mistake? Write to hello@zavqera.com.",
+    note: "Lengths marked “about” start from a date known only to the month or the year, or are averages. Found a mistake? Write to hello@zavqera.com.",
     other: "العربية",
   },
   ar: {
@@ -276,7 +318,7 @@ export const TOOK_LONGER_LABELS = {
     answers: "إجابات اليوم ومصادرها",
     pitch: "عملك أيضًا يستغرق وقتًا أطول مما خططت له. ZAVQERA يعطي كل خطوة مسؤولًا وموعدًا وإثباتًا.",
     pitchLink: "حوّل خطتك إلى قائمة مهام",
-    note: "المدة «التقريبية» تبدأ من تاريخ معروف بالشهر أو بالسنة فقط. وجدت خطأ؟ اكتب إلى hello@zavqera.com.",
+    note: "المدة «التقريبية» تبدأ من تاريخ معروف بالشهر أو بالسنة فقط، أو هي متوسط. وجدت خطأ؟ اكتب إلى hello@zavqera.com.",
     other: "English",
   },
 };

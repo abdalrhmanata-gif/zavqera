@@ -25,6 +25,8 @@ test("lengths read well in both languages", () => {
   assert.equal(lengthText(thing("titanic")), "3 years");
   assert.equal(lengthText(thing("nellie-bly")), "72 days");
   assert.equal(lengthText(thing("cyberpunk-2077")), "about 8 years");
+  assert.equal(lengthText(thing("elephant-pregnancy")), "about 1 year, 10 months");
+  assert.equal(lengthText(thing("grand-egyptian-museum")), "about 23 years");
   for (const item of timedThings) {
     assert.doesNotMatch(lengthText(item), /\b12 months|undefined|NaN|^$/, item.id);
     assert.doesNotMatch(lengthText(item, "ar"), /undefined|NaN|^$/, item.id);
@@ -54,10 +56,10 @@ test("the longer one is named correctly even when a date is approximate", () => 
 test("the day follows the player's calendar and never goes below 1", () => {
   assert.equal(dateOfNumber(1), TOOK_LONGER_START);
   assert.equal(gameNumber(new Date(2026, 11, 20, 12)), 1);
-  assert.equal(gameNumber(new Date(2026, 11, 23, 0, 1)), 1);
-  assert.equal(gameNumber(new Date(2026, 11, 23, 23, 59)), 1);
-  assert.equal(gameNumber(new Date(2026, 11, 24, 0, 1)), 2);
-  assert.equal(gameNumber(new Date(2027, 0, 1, 9)), 10);
+  assert.equal(gameNumber(new Date(2026, 11, 22, 0, 1)), 1);
+  assert.equal(gameNumber(new Date(2026, 11, 22, 23, 59)), 1);
+  assert.equal(gameNumber(new Date(2026, 11, 23, 0, 1)), 2);
+  assert.equal(gameNumber(new Date(2027, 0, 1, 9)), 11);
 });
 
 test("a shared score gives nothing away and is counted", () => {

@@ -1,9 +1,9 @@
 export type GameLanguage = "en" | "ar";
 export type TimedThing = {
-  id: string; since: string; kind: "build" | "space" | "trip" | "screen" | "game" | "product"; emoji: string;
+  id: string; since: string; kind: "build" | "space" | "trip" | "screen" | "game" | "product" | "nature"; emoji: string;
   name: Record<GameLanguage, string>; what: Record<GameLanguage, string>;
   sources: Array<[string, string]>;
-} & ({ days: number; from?: undefined; to?: undefined } | { days?: undefined; from: string; to: string });
+} & ({ days: number; about?: boolean; from?: undefined; to?: undefined } | { days?: undefined; about?: undefined; from: string; to: string });
 export type Pair = [TimedThing, TimedThing];
 export type GameLabels = {
   title: string; metaTitle: string; metaDescription: string; question: string; lead: string; friend: (score: number) => string;
