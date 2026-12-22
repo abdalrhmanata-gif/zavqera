@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "../lib/guides";
 import { DATA_CSV_PATH, SMILEFJES, SMILEFJES_DOWNLOADED, SMILEFJES_SOURCES, dataReportBy, dataReportPath, dataReports } from "../lib/data-reports.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // A data report: numbers worked out from open public data, with the method,
 // the limits and the source next to them. Every word lives in
@@ -19,7 +20,7 @@ export function dataReportMetadata(lang: string, slug: string): Metadata {
     title: { absolute: report.metaTitle },
     description: report.metaDescription,
     alternates: { canonical: path, languages: languages(true) },
-    openGraph: { title: report.title, description: report.metaDescription, url: `${SITE_URL}${path}`, type: "article", siteName: "ZAVQERA", locale: lang === "nb" ? "nb_NO" : "en" },
+    openGraph: { title: report.title, description: report.metaDescription, url: `${SITE_URL}${path}`, type: "article", siteName: "ZAVQERA", locale: lang === "nb" ? "nb_NO" : "en", images: sharePicture(path) },
     twitter: { card: "summary_large_image", title: report.title, description: report.metaDescription },
   };
 }

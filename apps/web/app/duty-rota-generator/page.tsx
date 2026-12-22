@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { RotaTool } from "../../components/rota-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free duty rota generator: tasks and people in, a fair rotation out.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free duty rota generator: share tasks fairly across your team · Zavqera");
   const description = t("Enter the tasks and the people, choose daily or weekly, and get a fair rota that rotates everyone. Print it, download it for Excel, or run it with proof. Free, no account.");
-  return { title, description, alternates: { canonical: "/duty-rota-generator" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/duty-rota-generator" }, openGraph: { title, description, type: "website", images: sharePicture("/duty-rota-generator") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function RotaPage() {

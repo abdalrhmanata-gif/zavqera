@@ -19,6 +19,7 @@ export async function generateMetadata() {
   return {
     title: t("Privacy notice — ZAVQERA"),
     description: t("What ZAVQERA collects, the legal basis for each use, who processes it, how long it is kept, and your rights."),
+    alternates: { canonical: "/privacy" },
   };
 }
 

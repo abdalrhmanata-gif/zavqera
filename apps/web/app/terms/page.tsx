@@ -17,6 +17,7 @@ export async function generateMetadata() {
   return {
     title: t("Terms of service — ZAVQERA"),
     description: t("The agreement between you and ZAVQERA: what the service is, what it is not, and the rights you keep."),
+    alternates: { canonical: "/terms" },
   };
 }
 

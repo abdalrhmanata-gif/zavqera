@@ -6,6 +6,7 @@ import { previewPastedPlan } from "../app/app/start/actions";
 import { SITE_URL } from "../lib/guides";
 import { checklistBySlug, checklistPath } from "../lib/checklists.mjs";
 import { PROMPTS_UPDATED, PROMPT_LANGUAGES, exampleAnswer, promptBySlug, promptChrome, promptPath, promptsIn } from "../lib/prompts.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // The prompt pages in every language: /prompts and /<lang>/prompts. Each
 // page is written whole in its own language (like the checklists), so its
@@ -25,7 +26,7 @@ export function promptMetadata(slug: string, lang: string): Metadata {
     title: { absolute: prompt.metaTitle },
     description: prompt.description,
     alternates: { canonical: promptPath(prompt.slug, lang), languages: alternates(prompt.slug) },
-    openGraph: { title: prompt.metaTitle, description: prompt.description, url, type: "article", locale: lang === "ar" ? "ar" : "en" },
+    openGraph: { title: prompt.metaTitle, description: prompt.description, url, type: "article", locale: lang === "ar" ? "ar" : "en", images: sharePicture(promptPath(slug, lang)) },
   };
 }
 
@@ -35,7 +36,7 @@ export function promptsIndexMetadata(lang: string): Metadata {
     title: { absolute: chrome.hubMetaTitle },
     description: chrome.hubDescription,
     alternates: { canonical: promptPath(undefined, lang), languages: alternates() },
-    openGraph: { title: chrome.hubMetaTitle, description: chrome.hubDescription, type: "website" },
+    openGraph: { title: chrome.hubMetaTitle, description: chrome.hubDescription, type: "website", images: sharePicture(promptPath(undefined, lang)) },
   };
 }
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { MeetingActionsTool } from "../../components/meeting-actions-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free tool for people searching for a way to turn meeting notes into
 // action items. Rules only, in the browser: no AI cost, no account.
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Meeting notes to action items: free tool with owners and deadlines · Zavqera");
   const description = t("Paste your meeting notes and get the action items in a table, each with its owner and deadline. Copy them, download them for Excel, or track them with proof. Free, no account.");
-  return { title, description, alternates: { canonical: "/meeting-notes-to-action-items" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/meeting-notes-to-action-items" }, openGraph: { title, description, type: "website", images: sharePicture("/meeting-notes-to-action-items") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function MeetingActionsPage() {

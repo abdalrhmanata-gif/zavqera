@@ -5,6 +5,7 @@ import { SITE_URL } from "../../lib/guides";
 import { PROMISES_CHECKED, PROMISE_LABELS as L, trackedPromises } from "../../lib/promises.mjs";
 import { ELON_LABELS } from "../../lib/elon-time.mjs";
 import { RECEIPTS_LABELS } from "../../lib/receipts-2027.mjs";
+import { sharePicture } from "../../lib/share-cards";
 
 // The Promise Tracker: dated public promises and what happened to them.
 // English on purpose, like the US data reports; every word is in lib/promises.mjs.
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: `${L.metaTitle} · Zavqera` },
   description: L.metaDescription,
   alternates: { canonical: "/promises" },
-  openGraph: { title: L.title, description: L.metaDescription, url: `${SITE_URL}/promises`, type: "website", siteName: "ZAVQERA", locale: "en" },
+  openGraph: { title: L.title, description: L.metaDescription, url: `${SITE_URL}/promises`, type: "website", siteName: "ZAVQERA", locale: "en", images: sharePicture("/promises") },
   twitter: { card: "summary_large_image", title: L.title, description: L.metaDescription },
 };
 

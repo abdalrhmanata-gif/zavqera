@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "../lib/guides";
 import { BEST_CHECKED, BEST_LANGUAGES, bestListBySlug, bestListPath } from "../lib/best-lists.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // A "best apps for …" page, written whole in its own language like the
 // checklists. Every word and source lives in lib/best-lists.mjs.
@@ -19,7 +20,7 @@ export function bestListMetadata(slug: string, lang: string): Metadata {
     title: { absolute: list.metaTitle },
     description: list.description,
     alternates: { canonical: bestListPath(slug, lang), languages: alternates(slug) },
-    openGraph: { title: list.metaTitle, description: list.description, url: `${SITE_URL}${bestListPath(slug, lang)}`, type: "article" },
+    openGraph: { title: list.metaTitle, description: list.description, url: `${SITE_URL}${bestListPath(slug, lang)}`, type: "article", images: sharePicture(bestListPath(slug, lang)) },
   };
 }
 

@@ -12,6 +12,7 @@ import {
   toolComparisonPath,
   zavqeraCell,
 } from "../../../lib/compare-tools.mjs";
+import { sharePicture } from "../../../lib/share-cards";
 
 // ZAVQERA next to another checklist tool. English only; every word and every
 // source lives in lib/compare-tools.mjs, which its test keeps honest.
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: item.metaTitle,
     description: item.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: item.metaTitle, description: item.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: "en" },
-    twitter: { card: "summary", title: item.metaTitle, description: item.metaDescription },
+    openGraph: { title: item.metaTitle, description: item.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: "en", images: sharePicture(toolComparisonPath(item.slug)) },
+    twitter: { card: "summary_large_image", title: item.metaTitle, description: item.metaDescription },
   };
 }
 

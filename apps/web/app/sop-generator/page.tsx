@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GoalStarter } from "../../components/goal-starter";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free tool page for people searching for an SOP generator or template.
 // It reuses the try-before-signup box: describe a process or paste your
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free SOP generator: turn any process into steps with an owner and proof · Zavqera");
   const description = t("Describe a process or paste your notes and get a standard operating procedure as clear steps, each with an owner and the proof to keep. Free, no account needed.");
-  return { title, description, alternates: { canonical: "/sop-generator" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/sop-generator" }, openGraph: { title, description, type: "website", images: sharePicture("/sop-generator") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function SopGeneratorPage() {

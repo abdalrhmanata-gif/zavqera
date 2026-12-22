@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { WorkReportTool } from "../../components/work-report-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free work completion report for small service businesses: fill it in,
 // print it or send the client a link. Nothing is stored on a server.
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free work completion report: show the client what was done, with proof · Zavqera");
   const description = t("Make a work completion report in a minute: the job, the date, what was done and the proof for each line. Print it, save it as PDF or send the client a link. Free, no account.");
-  return { title, description, alternates: { canonical: "/work-completion-report" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/work-completion-report" }, openGraph: { title, description, type: "website", images: sharePicture("/work-completion-report") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function WorkReportPage() {

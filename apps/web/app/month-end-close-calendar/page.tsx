@@ -3,13 +3,14 @@ import Link from "next/link";
 import { CloseCalendarTool } from "../../components/close-calendar-tool";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free month-end close calendar for bookkeepers and small accounting firms.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free month-end close calendar: every close step on a business day · Zavqera");
   const description = t("Pick the month and how many business days you have to close. Get each close step on a dated business day, add them to Google, Outlook or Apple Calendar, and run the close with proof. Free, no account.");
-  return { title, description, alternates: { canonical: "/month-end-close-calendar" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/month-end-close-calendar" }, openGraph: { title, description, type: "website", images: sharePicture("/month-end-close-calendar") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function CloseCalendarPage() {
