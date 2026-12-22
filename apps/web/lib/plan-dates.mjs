@@ -190,6 +190,8 @@ export function subscribeLinks(feedUrl) {
     // Google's documented-by-use form takes the webcal URL as is; ours has only URL-safe characters.
     google: `https://calendar.google.com/calendar/render?cid=${webcal}`,
     outlook: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(feedUrl)}&name=ZAVQERA`,
+    // The same screen for a Microsoft 365 account: a work address cannot sign in at outlook.live.com.
+    outlookWork: `https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(feedUrl)}&name=ZAVQERA`,
   };
 }
 

@@ -248,7 +248,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .topbar nav { min-width:0; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-end; gap:10px 12px; font-size:13px; }
 .nav-featured { display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; padding:8px 12px; border:1px solid #b8dcd7; border-radius:6px; background:#f0f8f7; color:var(--navy); }
 .nav-business { border-bottom:3px solid var(--navy); }
-.nav-templates { background:#f0f8f7; }
 .nav-opportunities { white-space:nowrap; }
 .nav-search { white-space:nowrap; }
 .notification-bell { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:7px 10px; border:1px solid #b8dcd7; border-radius:6px; background:#f0f8f7; color:var(--navy); white-space:nowrap; }
@@ -813,26 +812,6 @@ a:hover { color:var(--teal); }
   .business-shortcut-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:1050px) {
-  .topbar { align-items:stretch; flex-direction:column; gap:12px; padding:12px 0; }
-  .brand { min-width:0; align-self:flex-start; }
-  /* Every destination stays on show, but a wrapping nav grew to four or five
-     rows here and pushed the product message off the first screen. One
-     horizontally scrollable row keeps all of them reachable and gives the page
-     back its opening. */
-  /* overflow-x:clip, not hidden: clip contains the scrolling nav without
-     creating a scroll container, so the sticky header keeps sticking.
-     Without it the nav's overflow leaks into the document and the whole page
-     scrolls sideways. */
-  .site-shell { overflow-x:clip; }
-  .primary-nav {
-    width:100%; max-width:100%; min-width:0;
-    justify-content:flex-start; gap:6px;
-    flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain;
-    scrollbar-width:none; padding-bottom:3px;
-  }
-  .primary-nav::-webkit-scrollbar { display:none; }
-  .primary-nav > * { flex:0 0 auto; }
-  .primary-nav .nav-link { min-height:38px; font-size:12px; white-space:nowrap; }
   .business-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .business-focus { grid-template-columns:minmax(0,1fr); gap:16px; }
   .business-recent-grid,.workspace-page .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1083,7 +1062,6 @@ a:hover { color:var(--teal); }
 :root[data-theme="dark"] .evidence-research-workspace { border:1px solid #2c3e3c; background:#222e2a; }
 :root[data-theme="dark"] .evidence-search-privacy { border:1px solid #413b29; background:#3d2e12; color:#d9c59a; }
 :root[data-theme="dark"] .nav-featured { border:1px solid #2c3f3c; background:#1e2d2b; }
-:root[data-theme="dark"] .nav-templates { background:#1e2d2b; }
 :root[data-theme="dark"] .notification-bell { border:1px solid #2c3f3c; background:#1e2d2b; }
 :root[data-theme="dark"] .notification-count { color:#232b34; }
 :root[data-theme="dark"] .mission-search-form input { border:1px solid #101214; }
@@ -1535,9 +1513,9 @@ html[dir="rtl"] input, html[dir="rtl"] textarea {
 .account-panel .nav-link { justify-content:flex-start; width:100%; }
 .account-panel > .button { width:100%; }
 
-/* Phones: the navigation folds behind a menu button. */
+/* Phones and tablets: the navigation folds behind a menu button. */
 .nav-toggle { display:none; }
-@media (max-width:700px) {
+@media (max-width:1200px) {
   .topbar { flex-direction:row !important; flex-wrap:wrap; align-items:center !important; }
   .nav-toggle { display:inline-grid; place-items:center; width:42px; height:42px; margin-inline-start:auto; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--navy); }
   .topbar .primary-nav { display:none !important; }
@@ -2405,8 +2383,8 @@ html[dir="rtl"] .home-hero h1 span, html[dir="rtl"] .home-steps li { unicode-bid
 .home-final .button, :root[data-theme="dark"] .home-final .button { min-height:48px; padding:0 24px; background:#fff; border-color:#fff; color:#0b4f4b; font-size:15px; }
 .home-final .button:hover, :root[data-theme="dark"] .home-final .button:hover { background:#d9f2ee; color:#0b4f4b; }
 
-/* A visitor's short menu lines up with the page; a member's long one needs the room. */
-.topbar:has(.nav-start-free) { width:min(1280px, calc(100% - 48px)); }
+/* The header lines up with the page, before and after signing in. */
+.topbar { width:min(1280px, calc(100% - 48px)); }
 .footer { display:grid; grid-template-columns:1.5fr repeat(4,1fr); align-items:start; justify-content:stretch; gap:36px 28px; margin-top:24px; padding:44px 0 32px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
 .footer a { color:var(--muted); }
 .footer a:hover { color:var(--teal); text-decoration:underline; }
@@ -2425,7 +2403,7 @@ html[dir="rtl"] .home-hero h1 span, html[dir="rtl"] .home-steps li { unicode-bid
 }
 @media (max-width:700px) {
   .home-page { width:calc(100% - 28px); padding-bottom:44px; }
-  .topbar:has(.nav-start-free) { width:calc(100% - 28px); }
+  .topbar { width:calc(100% - 28px); }
   .home-hero { padding:22px 0 30px; }
   .home-lede { font-size:17px; margin:16px 0 20px; }
   .home-record { padding:20px 18px 12px; }
@@ -2479,3 +2457,83 @@ html[dir="rtl"] .pricing-price span { margin-inline-start:8px; }
 html[dir="rtl"] .took-longer-main, html[dir="rtl"] .took-longer-text { text-align:center; }
 /* The word العربية in this menu would fetch the Arabic font on every page. */
 html:not([lang="ar"]) .language-switcher select { font-family:var(--font-inter), system-ui, sans-serif; }
+
+/* ---------------------------------------------------------------------------
+   Header menus and the features page (22 Dec 2026)
+   --------------------------------------------------------------------------- */
+.topbar .primary-nav { flex-wrap:nowrap; gap:4px; }
+.primary-nav .nav-link, .primary-nav .notification-bell { font-size:13px; }
+.nav-menu { position:relative; }
+.nav-menu > summary { list-style:none; cursor:pointer; }
+.nav-menu > summary::-webkit-details-marker { display:none; }
+.nav-menu-chevron { transition:transform .16s ease; }
+.nav-menu[open] .nav-menu-chevron { transform:rotate(180deg); }
+.nav-menu[open] > summary { color:var(--teal); background:color-mix(in srgb, var(--teal) 10%, transparent); }
+.nav-menu-panel { position:absolute; inset-inline-end:0; top:calc(100% + 10px); z-index:60; display:grid; gap:2px; width:260px; padding:10px; border:1px solid var(--line); border-radius:14px; background:var(--white); box-shadow:0 22px 50px rgba(10,25,40,.2); }
+.nav-menu-wide .nav-menu-panel { grid-template-columns:1fr 1fr; width:600px; inset-inline-end:auto; inset-inline-start:0; }
+.nav-menu-item { display:flex; align-items:flex-start; gap:12px; padding:11px 12px; border-radius:10px; color:var(--ink); font-size:14px; text-align:start; }
+.nav-menu-item:hover, .nav-menu-item[aria-current="page"] { background:var(--paper); color:var(--ink); }
+.nav-menu-item > span:last-child { display:grid; gap:2px; min-width:0; }
+.nav-menu-item strong { font-weight:650; line-height:1.35; }
+.nav-menu-item small { color:var(--muted); font-size:13px; line-height:1.4; }
+.nav-menu-icon { flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:9px; color:var(--teal); background:color-mix(in srgb, var(--teal) 12%, transparent); }
+.nav-menu:not(.nav-menu-wide) .nav-menu-item { align-items:center; padding:8px 10px; }
+html[dir="rtl"] .nav-menu-item strong, html[dir="rtl"] .nav-menu-item small { unicode-bidi:isolate; }
+.nav-menu-all { grid-column:1 / -1; margin-top:6px; padding:12px; border-top:1px solid var(--line); color:var(--teal); font-size:14px; font-weight:650; }
+.nav-menu-all:hover { text-decoration:underline; }
+/* Search, notifications and the account are told by their picture on a wide
+   screen, so a member's header keeps to one line in every language. */
+@media (min-width:1201px) {
+  .nav-icon-only > span, .notification-bell .notification-label, .account-trigger-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .primary-nav .nav-icon-only, .primary-nav .notification-bell { min-width:39px; justify-content:center; }
+  .primary-nav .account-trigger { padding:4px; }
+}
+@media (max-width:1200px) {
+  .topbar.nav-open .nav-menu > summary { width:100%; }
+  .topbar.nav-open .nav-menu-chevron { margin-inline-start:auto; }
+  .topbar.nav-open .nav-menu-panel { position:static; grid-template-columns:minmax(0,1fr); width:100%; margin:4px 0 8px; box-shadow:none; }
+  .topbar.nav-open .primary-nav .nav-link, .topbar.nav-open .primary-nav .notification-bell { min-height:46px; font-size:16px; justify-content:flex-start; width:100%; }
+  .topbar.nav-open .primary-nav .nav-start-free { justify-content:center; min-height:48px; font-size:16px; }
+  .topbar.nav-open .language-switcher select { width:100%; max-width:none; min-height:46px; font-size:16px; }
+}
+
+/* Longer languages on a small laptop: the words matter more than their icons. */
+@media (min-width:1201px) and (max-width:1420px) {
+  .primary-nav > .nav-link:not(.nav-icon-only):not(.nav-new-mission) > svg, .primary-nav .nav-menu > summary > svg:not(.nav-menu-chevron) { display:none; }
+}
+
+.features-page { padding-top:56px; }
+.features-head { max-width:760px; margin-bottom:44px; }
+.features-head h1 { margin:0; font-size:clamp(32px,4.2vw,50px); line-height:1.12; letter-spacing:-.035em; text-wrap:balance; }
+.features-head p { margin:18px 0 0; font-size:18px; line-height:1.6; color:var(--muted); }
+.features-list { display:grid; gap:0; }
+.feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:28px clamp(32px,6vw,88px); padding:44px 0; border-top:1px solid var(--line); scroll-margin-top:84px; }
+.feature:target { border-top-color:var(--teal); }
+.feature h2 { margin:0; font-size:clamp(23px,2.5vw,30px); line-height:1.22; letter-spacing:-.02em; }
+.feature p { margin:12px 0 0; max-width:58ch; font-size:16px; line-height:1.65; color:var(--muted); }
+.feature .feature-plan { font-size:14px; color:var(--ink); }
+.feature-link { display:inline-block; margin-top:14px; color:var(--teal); font-weight:650; text-decoration:underline; }
+.feature-view { padding:20px 22px; border:1px solid var(--line); border-radius:14px; background:var(--white); }
+.feature-view ul { list-style:none; margin:0; padding:0; }
+.feature-view li { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:15px; }
+.feature-view li:first-child { border-top:0; }
+.feature-view li > span:nth-child(2) { flex:1; min-width:0; }
+.feature-view li small { flex:none; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.feature-view li.is-late small { color:var(--orange); font-weight:650; }
+html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; text-align:start; }
+.feature-dot { flex:none; width:10px; height:10px; border-radius:3px; background:var(--teal); }
+.is-late .feature-dot { background:var(--orange); }
+.is-open .feature-dot { background:transparent; border:2px solid var(--line); }
+@media (max-width:800px) {
+  .features-page { padding-top:26px; }
+  .feature { grid-template-columns:minmax(0,1fr); padding:34px 0; }
+}
+
+/* An iPhone zooms the whole page in when a field's text is under 16px, and
+   leaves it zoomed. Touch screens get 16px in every field. */
+@media (pointer:coarse) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size:16px !important; }
+}
+/* A wide table scrolls inside its own box; the page never moves sideways.
+   clip, not hidden: hidden would stop the header from sticking. */
+.site-shell { overflow-x:clip; }

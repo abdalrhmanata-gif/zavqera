@@ -31,7 +31,7 @@ export type CalendarState = {
   limit: number | null;
   plan: string;
   /** Set when the Mission is in the calendar: the person's link, the apps that fetch it, and when this Mission was added. */
-  links?: { feed: string; webcal: string; google: string; outlook: string };
+  links?: { feed: string; webcal: string; google: string; outlook: string; outlookWork: string };
   connections?: CalendarConnections;
   addedAt?: string | null;
 };

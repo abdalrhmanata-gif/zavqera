@@ -4,9 +4,18 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LocalizedText } from "./localized-text";
 
+const PANELS = ":is(details.account-menu, details.nav-menu)[open]";
+
+/** Close every open header panel except one that holds `keep`. */
+function closePanels(keep: Element | null = null) {
+  document.querySelectorAll(PANELS).forEach((menu) => {
+    if (!keep || !menu.contains(keep)) menu.removeAttribute("open");
+  });
+}
+
 /**
  * On a phone the full navigation filled the first screen before any of the
- * page showed. Below 700px it now folds behind this button; above that the
+ * page showed. Below 1200px it now folds behind this button; above that the
  * button is hidden and the navigation is always shown. The state lives on
  * the header as a class so the server-rendered links stay as they are.
  */
@@ -14,20 +23,31 @@ export function MobileNavToggle() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  // A page change, or a click anywhere else, also closes the account menu,
-  // which is a plain <details> and would otherwise stay open across pages.
+  // A page change, a click anywhere else or Escape also closes the header's
+  // panels, which are plain <details> and would otherwise stay open.
   useEffect(() => {
     setOpen(false);
-    document.querySelectorAll("details.account-menu[open]").forEach((menu) => menu.removeAttribute("open"));
+    closePanels();
   }, [pathname]);
   useEffect(() => {
-    function closeAccountMenu(event: MouseEvent) {
-      document.querySelectorAll("details.account-menu[open]").forEach((menu) => {
-        if (!menu.contains(event.target as Node)) menu.removeAttribute("open");
-      });
+    // A link to a section of the page already open changes no path, so a
+    // chosen link closes its own panel too.
+    function onClick(event: MouseEvent) {
+      const target = event.target as Element;
+      closePanels(target.closest("a") ? null : target);
     }
-    document.addEventListener("click", closeAccountMenu);
-    return () => document.removeEventListener("click", closeAccountMenu);
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      const open = document.querySelector<HTMLElement>(`${PANELS} > summary`);
+      closePanels();
+      open?.focus();
+    }
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
   useEffect(() => {
     document.querySelector(".topbar")?.classList.toggle("nav-open", open);
