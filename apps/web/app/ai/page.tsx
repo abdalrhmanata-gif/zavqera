@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 };
 
 const SERVER_URL = "https://zavqera.com/mcp";
+/** Our public skills (SKILL.md), installable in every agent that reads them. */
+const SKILLS_URL = "https://github.com/abdalrhmanata-gif/business-checklists";
+const SKILL_COMMAND = "npx skills add abdalrhmanata-gif/business-checklists";
 const SUPPORT_EMAIL = "hello@zavqera.com";
 
 const EXAMPLES = [
@@ -79,6 +82,13 @@ export default async function AiAssistantsPage() {
       <p><LocalizedText en="No connector needed: Gemini, Copilot, Perplexity, Grok and others can write the link themselves. Paste this under any plan." /></p>
       <CopyLinkButton value={MAKE_REQUEST} label={t("Copy the request")} copiedLabel={t("Request copied")} />
       <p className="action-hint"><a href={MAKE_EXAMPLE} rel="nofollow"><LocalizedText en="See an example" /></a> · <LocalizedText en="The plan is written in the link itself, so leave out private details." /></p>
+    </section>
+
+    <section className="card" id="skills" aria-labelledby="ai-skills">
+      <h2 id="ai-skills"><LocalizedText en="A free skill for coding agents" /></h2>
+      <p><LocalizedText en="Works in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and others: it turns a plan into a checklist with an owner, a due date and proof on every step." /></p>
+      <CopyLinkButton value={SKILL_COMMAND} label={t("Copy the command")} copiedLabel={t("Command copied")} />
+      <p className="action-hint"><a href={SKILLS_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="See it on GitHub" /></a></p>
     </section>
 
     <section className="card" aria-labelledby="ai-zapier">

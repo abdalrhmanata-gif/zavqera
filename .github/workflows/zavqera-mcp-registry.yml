@@ -39,7 +39,7 @@ jobs:
         run: |
           status=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://zavqera.com/mcp \
             -H 'Content-Type: application/json' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"ping"}')
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_missions","arguments":{}}}')
           if [ "$status" != "401" ]; then
             echo "::error::https://zavqera.com/mcp answered $status; expected 401 (sign-in required). Not publishing."
             exit 1
