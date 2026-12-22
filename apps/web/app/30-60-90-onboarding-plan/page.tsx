@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { OnboardingPlanTool } from "../../components/onboarding-plan-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free 30-60-90 day onboarding plan generator for small teams.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free 30-60-90 day onboarding plan: every step dated and owned · Zavqera");
   const description = t("Enter the start date and who is involved. Get a 30-60-90 day onboarding plan from the week before day one to the 90-day review, each step dated and owned by HR, IT, the manager, a buddy or the new hire. Free, no account.");
-  return { title, description, alternates: { canonical: "/30-60-90-onboarding-plan" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/30-60-90-onboarding-plan" }, openGraph: { title, description, type: "website", images: sharePicture("/30-60-90-onboarding-plan") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function OnboardingPlanPage() {

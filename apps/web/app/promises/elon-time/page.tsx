@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "../../../lib/guides";
 import { ELON_CHECKED, ELON_LABELS as L, elonSummary } from "../../../lib/elon-time.mjs";
+import { sharePicture } from "../../../lib/share-cards";
 
 // Elon Time: part of the Promise Tracker. Every word and number is in
 // lib/elon-time.mjs; multipliers of promises not delivered yet grow daily,
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: { absolute: `${L.metaTitle} · Zavqera` },
   description: L.metaDescription,
   alternates: { canonical: "/promises/elon-time" },
-  openGraph: { title: L.title, description: L.metaDescription, url: `${SITE_URL}/promises/elon-time`, type: "article", siteName: "ZAVQERA", locale: "en" },
+  openGraph: { title: L.title, description: L.metaDescription, url: `${SITE_URL}/promises/elon-time`, type: "article", siteName: "ZAVQERA", locale: "en", images: sharePicture("/promises/elon-time") },
   twitter: { card: "summary_large_image", title: L.title, description: L.metaDescription },
 };
 

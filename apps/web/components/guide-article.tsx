@@ -13,6 +13,7 @@ import {
   type GuideLanguage,
 } from "../lib/guides";
 import { savePlan } from "../app/app/start/actions";
+import { sharePicture } from "../lib/share-cards";
 
 // Every visible word comes from the guide's own language file (lib/guides/*),
 // not from the interface dictionary: see the header of lib/guides.ts.
@@ -34,8 +35,8 @@ export function guideMetadata(slug: string, lang: GuideLanguage): Metadata {
     title: guide.metaTitle,
     description: guide.metaDescription,
     alternates: { canonical: url, languages: guideAlternates(slug) },
-    openGraph: { title: guide.metaTitle, description: guide.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: lang },
-    twitter: { card: "summary", title: guide.metaTitle, description: guide.metaDescription },
+    openGraph: { title: guide.metaTitle, description: guide.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: lang, images: sharePicture(guidePath(lang, slug)) },
+    twitter: { card: "summary_large_image", title: guide.metaTitle, description: guide.metaDescription },
   };
 }
 

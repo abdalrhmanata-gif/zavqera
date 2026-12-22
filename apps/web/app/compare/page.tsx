@@ -3,6 +3,7 @@ import Link from "next/link";
 import { COMPARE_PATH, compare } from "../../lib/compare";
 import { COMPARE_TOOLS_CHROME as C, TOOL_COMPARISONS, toolComparisonPath } from "../../lib/compare-tools.mjs";
 import { SITE_URL } from "../../lib/guides";
+import { sharePicture } from "../../lib/share-cards";
 
 // Every comparison page in one list, so people and crawlers find them all.
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${SITE_URL}${toolComparisonPath()}` },
-  openGraph: { title, description, url: `${SITE_URL}${toolComparisonPath()}`, type: "website", siteName: "ZAVQERA", locale: "en" },
-  twitter: { card: "summary", title, description },
+  openGraph: { title, description, url: `${SITE_URL}${toolComparisonPath()}`, type: "website", siteName: "ZAVQERA", locale: "en", images: sharePicture(toolComparisonPath()) },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function CompareIndexPage() {

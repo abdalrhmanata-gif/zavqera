@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { MissedCostTool } from "../../components/missed-cost-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free calculator: what missed and late tasks cost a team, from its own numbers.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Cost of missed tasks calculator: what forgotten work costs per year · Zavqera");
   const description = t("Enter how many tasks your team handles, how many slip and what fixing one takes. See the yearly cost of missed and late tasks in money and hours, with the formula shown. Free, no account.");
-  return { title, description, alternates: { canonical: "/cost-of-missed-tasks-calculator" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/cost-of-missed-tasks-calculator" }, openGraph: { title, description, type: "website", images: sharePicture("/cost-of-missed-tasks-calculator") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function MissedCostPage() {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPARE_PATH, COMPARE_SOURCES, compare, type CompareSourceKey } from "../../../lib/compare";
 import { SITE_URL } from "../../../lib/guides";
+import { sharePicture } from "../../../lib/share-cards";
 
 // English only for now; every word lives in lib/compare.ts with its sources.
 
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   title: compare.metaTitle,
   description: compare.metaDescription,
   alternates: { canonical: url },
-  openGraph: { title: compare.metaTitle, description: compare.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: "en" },
-  twitter: { card: "summary", title: compare.metaTitle, description: compare.metaDescription },
+  openGraph: { title: compare.metaTitle, description: compare.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: "en", images: sharePicture(COMPARE_PATH) },
+  twitter: { card: "summary_large_image", title: compare.metaTitle, description: compare.metaDescription },
 };
 
 /** JSON for a <script> tag: "<" escaped so content can never close the tag. */

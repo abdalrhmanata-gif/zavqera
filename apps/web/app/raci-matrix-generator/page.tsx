@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { RaciTool } from "../../components/raci-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free RACI matrix generator that checks the rule that matters most:
 // exactly one Accountable person per task.
@@ -10,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free RACI matrix generator: one owner for every task · Zavqera");
   const description = t("Build a RACI matrix in minutes: list the tasks and the people, press the cells to set R, A, C or I, and see at once which tasks have no owner or two. Print it or download it for Excel. Free, no account.");
-  return { title, description, alternates: { canonical: "/raci-matrix-generator" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/raci-matrix-generator" }, openGraph: { title, description, type: "website", images: sharePicture("/raci-matrix-generator") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function RaciPage() {

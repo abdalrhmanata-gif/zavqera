@@ -1,0 +1,90 @@
+import { TASK_TRACKER_AR, TASK_TRACKER_LANGUAGES, taskTrackerPath } from "./task-tracker.mjs";
+import { CHECKLIST_LANGUAGES, checklistChrome, checklistLanguage, checklistPath, checklists, checklistsIn } from "./checklists.mjs";
+import { GUIDE_LANGUAGES, SITE_URL, guideLocale, guidePath } from "./guides";
+import { COMPARE_PATH, compare } from "./compare";
+import { TOOL_COMPARISONS, toolComparisonPath } from "./compare-tools.mjs";
+import { bestListPath, bestLists } from "./best-lists.mjs";
+import { PROMPTS_PATH, PROMPT_LANGUAGES, promptChrome, promptPath, promptsIn } from "./prompts.mjs";
+import { dataReportPath, dataReports } from "./data-reports.mjs";
+import { dataStories } from "./data-stories.mjs";
+import { missionTemplates } from "./mission-templates";
+import { PROMISE_LABELS } from "./promises.mjs";
+import { ELON_LABELS } from "./elon-time.mjs";
+
+// The picture each public page shows when its link is shared.
+//
+// On 22 Dec 2026, 163 of 169 public pages had none: a link pasted into
+// WhatsApp, LinkedIn or X was a line of grey text. The words come from the
+// page's own data, so a card cannot say something its page does not, and
+// only these paths have one, so nobody can have the site draw their words.
+
+export type ShareCard = { title: string; points: string[]; lang: string };
+
+const card = (title: string, points: string[] = [], lang = "en"): ShareCard => ({ title, points, lang });
+
+// Pages whose words live in the interface dictionary. English, because a feed
+// reads a link once, without a visitor's language.
+const FIXED: Record<string, ShareCard> = {
+  "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
+  "/extension": card("A checklist button under every ChatGPT, Claude and Gemini answer", ["Free browser extension"]),
+  "/founding-teams": card("Three months of Pro, free, for the first small teams"),
+  "/sop-generator": card("Free SOP generator", ["Paste how a job is done", "Get a clear step-by-step procedure"]),
+  "/meeting-notes-to-action-items": card("Meeting notes to action items", ["Paste your notes", "Get each action with its owner and due date"]),
+  "/work-completion-report": card("Work completion report", ["List what was done, with proof", "Share or print a clean report"]),
+  "/duty-rota-generator": card("Free duty rota generator", ["Tasks and people in", "A fair rotating rota out"]),
+  "/raci-matrix-generator": card("Free RACI matrix generator", ["Set who is responsible and accountable", "Spot gaps at once"]),
+  "/month-end-close-calendar": card("Month-end close calendar", ["Every close step dated by working day", "Ready for your calendar"]),
+  "/excel-to-checklist": card("Turn a spreadsheet into a checklist", ["Paste your rows", "Get steps with owners and dates"]),
+  "/30-60-90-onboarding-plan": card("30-60-90 day onboarding plan", ["A start date in", "A dated plan with owners out"]),
+  "/cost-of-missed-tasks-calculator": card("What do missed tasks cost you in a year?", ["Free calculator, with your own numbers"]),
+  "/handover-template": card("Shift and project handover template", ["A guided handover", "Open items carried forward"]),
+  "/promises": card(PROMISE_LABELS.title),
+  "/promises/elon-time": card(ELON_LABELS.title),
+  [toolComparisonPath()]: card("ZAVQERA next to other checklist tools", TOOL_COMPARISONS.map((item) => item.competitor)),
+  [COMPARE_PATH]: card(compare.title),
+};
+
+const firstSteps = (steps: { heading: string }[]) => steps.slice(0, 3).map((step) => step.heading);
+
+function buildCards(): Map<string, ShareCard> {
+  const cards = new Map(Object.entries(FIXED));
+  for (const lang of CHECKLIST_LANGUAGES) {
+    cards.set(checklistPath(undefined, lang), card(checklistChrome(lang).indexTitle, checklistsIn(lang).slice(0, 3).map((item) => item.short), lang));
+  }
+  for (const item of [...checklists, ...CHECKLIST_LANGUAGES.filter((lang) => lang !== "en").flatMap((lang) => checklistsIn(lang))]) {
+    cards.set(checklistPath(item.slug), card(item.title, firstSteps(item.steps), checklistLanguage(item)));
+  }
+  for (const lang of GUIDE_LANGUAGES) for (const guide of guideLocale(lang).guides) {
+    cards.set(guidePath(lang, guide.slug), card(guide.title, firstSteps(guide.steps), lang));
+  }
+  for (const lang of PROMPT_LANGUAGES) {
+    cards.set(promptPath(undefined, lang), card(promptChrome(lang).hubTitle, [], lang));
+    for (const prompt of promptsIn(lang)) cards.set(promptPath(prompt.slug, lang), card(prompt.title, [], lang));
+  }
+  for (const item of TOOL_COMPARISONS) cards.set(toolComparisonPath(item.slug), card(item.title));
+  for (const list of bestLists) cards.set(bestListPath(list.slug, list.lang), card(list.title, [], list.lang));
+  for (const report of dataReports) cards.set(dataReportPath(report), card(report.title, [], report.lang));
+  for (const story of dataStories) cards.set(`/data/${story.slug}`, card(story.title));
+  for (const template of missionTemplates) cards.set(`/templates/${template.id}`, card(template.shareTitle ?? template.title, template.actions.slice(0, 3)));
+  for (const lang of TASK_TRACKER_LANGUAGES) cards.set(taskTrackerPath(lang), card(TASK_TRACKER_AR.title, TASK_TRACKER_AR.how.slice(0, 3).map((item) => item.heading), lang));
+  return cards;
+}
+
+let cards: Map<string, ShareCard> | null = null;
+export function shareCards() {
+  return cards ??= buildCards();
+}
+
+/**
+ * The `images` of a page's Open Graph block. A path without a card gets the
+ * home page's picture, so a new page is never shared without one.
+ */
+export function sharePicture(path: string) {
+  const known = shareCards().get(path);
+  return [{
+    url: known ? `${SITE_URL}/og${path}` : `${SITE_URL}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: known?.title ?? "ZAVQERA: Done. With proof.",
+  }];
+}

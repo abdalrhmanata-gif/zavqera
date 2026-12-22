@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // The hub of ZAVQERA's free tools: each works without an account and without AI.
 const TOOLS = [
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free tools for checklists, handovers and team work · Zavqera");
   const description = t("Free tools that work without an account: SOP generator, meeting action items, duty rota, RACI matrix, onboarding plan, handover template, month-end close calendar and more.");
-  return { title, description, alternates: { canonical: "/tools" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/tools" }, openGraph: { title, description, type: "website", images: sharePicture("/tools") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function ToolsPage() {

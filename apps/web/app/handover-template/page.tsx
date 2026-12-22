@@ -3,13 +3,14 @@ import Link from "next/link";
 import { HandoverTool } from "../../components/handover-tool";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free shift and project handover template builder.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Free handover template for shifts and projects: nothing left in someone's head · Zavqera");
   const description = t("Fill in a guided shift or project handover: what is done, what is still open, what to watch and who to call. Print it, or turn the open items into steps the next person owns. Free, no account.");
-  return { title, description, alternates: { canonical: "/handover-template" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/handover-template" }, openGraph: { title, description, type: "website", images: sharePicture("/handover-template") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function HandoverPage() {

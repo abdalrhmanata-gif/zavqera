@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { SheetImportTool } from "../../components/sheet-import-tool";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // A free converter for the checklists people already keep in spreadsheets.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Excel to checklist: turn a spreadsheet into steps with owners and proof · Zavqera");
   const description = t("Paste rows from Excel or Google Sheets, or open a CSV, and see them as a checklist with an owner, a deadline and proof on every step. Free, no account, nothing uploaded.");
-  return { title, description, alternates: { canonical: "/excel-to-checklist" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/excel-to-checklist" }, openGraph: { title, description, type: "website", images: sharePicture("/excel-to-checklist") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function SheetImportPage() {

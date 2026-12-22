@@ -4,6 +4,7 @@ import { GoalStarter } from "../../components/goal-starter";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
 import { CHROME_STORE_URL, EDGE_STORE_URL } from "../../lib/extension.mjs";
+import { sharePicture } from "../../lib/share-cards";
 
 // The page the browser extension's store listing links to, and the one to
 // share when telling people about it. It works before the store does: the
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Turn ChatGPT, Claude and Gemini answers into checklists · Zavqera");
   const description = t("A free browser extension: one click under an AI answer turns its plan into a checklist with an owner, a due date and proof on every step.");
-  return { title, description, alternates: { canonical: "/extension" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/extension" }, openGraph: { title, description, type: "website", images: sharePicture("/extension") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function ExtensionPage() {

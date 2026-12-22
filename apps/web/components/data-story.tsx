@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "../lib/guides";
 import { STORIES_CHECKED, STORY_LABELS as L, dataStoryBySlug } from "../lib/data-stories.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // A US data report. Every word and number lives in lib/data-stories.mjs;
 // this file only lays it out, in the same classes as the smilefjes report.
@@ -14,7 +15,7 @@ export function dataStoryMetadata(slug: string): Metadata {
     title: { absolute: `${story.metaTitle} · Zavqera` },
     description: story.metaDescription,
     alternates: { canonical: path },
-    openGraph: { title: story.title, description: story.metaDescription, url: `${SITE_URL}${path}`, type: "article", siteName: "ZAVQERA", locale: "en" },
+    openGraph: { title: story.title, description: story.metaDescription, url: `${SITE_URL}${path}`, type: "article", siteName: "ZAVQERA", locale: "en", images: sharePicture(path) },
     twitter: { card: "summary_large_image", title: story.title, description: story.metaDescription },
   };
 }

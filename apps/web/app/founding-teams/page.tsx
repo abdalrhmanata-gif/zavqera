@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LocalizedText } from "../../components/localized-text";
 import { getTranslate } from "../../lib/i18n-server";
+import { sharePicture } from "../../lib/share-cards";
 
 // Founding Teams: the first small teams get the Pro plan free for three
 // months in return for honest feedback. Applications come by email and are
@@ -12,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();
   const title = t("Founding Teams: three months of ZAVQERA Pro, free · Zavqera");
   const description = t("For the first small teams: run your checklists in ZAVQERA with the Pro plan free for three months, in return for honest feedback.");
-  return { title, description, alternates: { canonical: "/founding-teams" }, openGraph: { title, description, type: "website" } };
+  return { title, description, alternates: { canonical: "/founding-teams" }, openGraph: { title, description, type: "website", images: sharePicture("/founding-teams") }, twitter: { card: "summary_large_image" } };
 }
 
 export default async function FoundingTeamsPage() {

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_URL } from "../lib/guides";
 import { checklistPath, checklistsIn } from "../lib/checklists.mjs";
 import { TASK_TRACKER_AR, taskTrackerPath } from "../lib/task-tracker.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // The employee task tracker landing page. Every visible word comes from
 // lib/task-tracker.mjs, which is written in the page's language; the layout
@@ -24,8 +25,8 @@ export function taskTrackerMetadata(lang: string): Metadata {
     title: { absolute: copy.metaTitle },
     description: copy.metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: copy.metaTitle, description: copy.metaDescription, url, type: "website", siteName: "ZAVQERA", locale: lang },
-    twitter: { card: "summary", title: copy.metaTitle, description: copy.metaDescription },
+    openGraph: { title: copy.metaTitle, description: copy.metaDescription, url, type: "website", siteName: "ZAVQERA", locale: lang, images: sharePicture(taskTrackerPath(lang)) },
+    twitter: { card: "summary_large_image", title: copy.metaTitle, description: copy.metaDescription },
   };
 }
 

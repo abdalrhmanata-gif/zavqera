@@ -17,6 +17,7 @@ import { checklistPdfPath } from "../lib/checklist-pdf.mjs";
 import { checklistSheetPath } from "../lib/checklist-sheet.mjs";
 import { checklistPinterestUrl } from "../lib/checklist-pins.mjs";
 import { checklistTool } from "../lib/checklist-tools.mjs";
+import { sharePicture } from "../lib/share-cards";
 
 // Every visible word comes from the checklist data: lib/checklists.mjs in
 // English, lib/checklists-ar.mjs in Arabic. A checklist carries its own
@@ -44,8 +45,8 @@ export function checklistMetadata(slug: string): Metadata {
       canonical: url,
       ...(alternates ? { languages: Object.fromEntries(Object.entries(alternates).map(([code, path]) => [code, `${SITE_URL}${path}`])) } : {}),
     },
-    openGraph: { title: checklist.metaTitle, description: checklist.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: lang },
-    twitter: { card: "summary", title: checklist.metaTitle, description: checklist.metaDescription },
+    openGraph: { title: checklist.metaTitle, description: checklist.metaDescription, url, type: "article", siteName: "ZAVQERA", locale: lang, images: sharePicture(checklistPath(slug)) },
+    twitter: { card: "summary_large_image", title: checklist.metaTitle, description: checklist.metaDescription },
   };
 }
 
@@ -56,7 +57,7 @@ export function checklistsIndexMetadata(lang = "en"): Metadata {
     title: chrome.indexMetaTitle,
     description: chrome.indexMetaDescription,
     alternates: { canonical: url },
-    openGraph: { title: chrome.indexMetaTitle, description: chrome.indexMetaDescription, url, type: "website", siteName: "ZAVQERA", locale: lang },
+    openGraph: { title: chrome.indexMetaTitle, description: chrome.indexMetaDescription, url, type: "website", siteName: "ZAVQERA", locale: lang, images: sharePicture(checklistPath(undefined, lang)) },
   };
 }
 

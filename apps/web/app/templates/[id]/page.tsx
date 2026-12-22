@@ -8,6 +8,7 @@ import { guidePath, isGuideLanguage } from "../../../lib/guides";
 import { missionTemplateById } from "../../../lib/mission-templates";
 import { PendingSubmitButton } from "../../../components/pending-submit-button";
 import { savePlan } from "../../app/start/actions";
+import { sharePicture } from "../../../lib/share-cards";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const template = missionTemplateById((await params).id);
@@ -19,7 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       title: template.shareTitle ?? template.title,
       description: template.shareDescription ?? template.description,
       type: "website",
+      images: sharePicture(`/templates/${template.id}`),
     },
+    alternates: { canonical: `/templates/${template.id}` },
     twitter: {
       card: "summary_large_image",
       title: template.shareTitle ?? template.title,
