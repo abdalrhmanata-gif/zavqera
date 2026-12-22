@@ -1,5 +1,5 @@
-// The right-click menu ("Turn selection into a ZAVQERA checklist") and the
-// toolbar button. Both read the selection only when the person uses them,
+// The right-click menu ("Turn selection into a checklist") and the print page
+// behind "PDF". The menu reads the selection only when the person uses it,
 // through the page access Chrome grants for that one action.
 importScripts("core.js");
 
@@ -38,7 +38,19 @@ chrome.contextMenus.onClicked.addListener(function (info, tab) {
   readSelection(tab.id).then(function (text) { open(text || info.selectionText || "", tab); });
 });
 
-chrome.action.onClicked.addListener(function (tab) {
-  if (!tab || tab.id === undefined) return open("", tab);
-  readSelection(tab.id).then(function (text) { open(text, tab); });
+// A document waits here, in memory, for the second it takes the print page
+// to open and ask for it. It is never written anywhere.
+var waiting = {};
+chrome.runtime.onMessage.addListener(function (message, sender, reply) {
+  if (!message) return;
+  if (message.zavqera === "print") {
+    var id = crypto.randomUUID();
+    waiting[id] = message.doc;
+    var tab = sender.tab;
+    chrome.tabs.create({ url: chrome.runtime.getURL("print.html") + "#" + id, index: tab ? tab.index + 1 : undefined });
+    setTimeout(function () { delete waiting[id]; }, 25000);
+  } else if (message.zavqera === "take") {
+    reply(waiting[message.id] || null);
+    delete waiting[message.id];
+  }
 });

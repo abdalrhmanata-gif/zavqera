@@ -1,20 +1,44 @@
 {
   "extName": {
-    "message": "ZAVQERA – Gjør KI-planer om til sjekklister"
+    "message": "Lagre som PDF, Word, Excel fra ChatGPT, Claude, Gemini - ZAVQERA"
   },
   "extDescription": {
-    "message": "Ett klikk gjør en plan fra ChatGPT, Claude eller Gemini om til en sjekkliste med ansvarlig, frist og bevis på hvert steg."
-  },
-  "actionTitle": {
-    "message": "Gjør den markerte teksten om til en ZAVQERA-sjekkliste"
+    "message": "Lagre et svar eller en hel samtale som PDF, Word eller Excel, gratis og uten grense. Eller gjør en plan om til sjekkliste."
   },
   "buttonLabel": {
     "message": "Gjør om til sjekkliste"
   },
-  "buttonTitle": {
-    "message": "Åpne dette svaret i ZAVQERA som steg du kan fordele og krysse av"
+  "saveAs": {
+    "message": "Lagre som $1"
+  },
+  "wholeChat": {
+    "message": "Hele samtalen"
+  },
+  "selectedText": {
+    "message": "Markert tekst"
   },
   "menuTitle": {
-    "message": "Gjør markeringen om til en ZAVQERA-sjekkliste"
+    "message": "Gjør markeringen om til sjekkliste"
+  },
+  "nothing": {
+    "message": "Åpne en samtale først, eller marker tekst på en side."
+  },
+  "colStep": {
+    "message": "Steg"
+  },
+  "colOwner": {
+    "message": "Ansvarlig"
+  },
+  "colDue": {
+    "message": "Frist"
+  },
+  "colDone": {
+    "message": "Ferdig"
+  },
+  "colProof": {
+    "message": "Bevis"
+  },
+  "you": {
+    "message": "Du"
   }
 }

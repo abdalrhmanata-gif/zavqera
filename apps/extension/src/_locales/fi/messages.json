@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Vie PDF-, Word-, Excel-muotoon: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Tallenna vastaus tai koko keskustelu PDF-, Word- tai Excel-muodossa, ilmaiseksi ja rajatta. Tai tee tarkistuslista."
+  },
+  "buttonLabel": {
+    "message": "Tee tarkistuslista"
+  },
+  "saveAs": {
+    "message": "Tallenna: $1"
+  },
+  "wholeChat": {
+    "message": "Koko keskustelu"
+  },
+  "selectedText": {
+    "message": "Valittu teksti"
+  },
+  "menuTitle": {
+    "message": "Muuta valinta tarkistuslistaksi"
+  },
+  "nothing": {
+    "message": "Avaa ensin keskustelu tai valitse sivulta tekstiä."
+  },
+  "colStep": {
+    "message": "Vaihe"
+  },
+  "colOwner": {
+    "message": "Vastuuhenkilö"
+  },
+  "colDue": {
+    "message": "Määräaika"
+  },
+  "colDone": {
+    "message": "Valmis"
+  },
+  "colProof": {
+    "message": "Todiste"
+  },
+  "you": {
+    "message": "Sinä"
+  }
+}

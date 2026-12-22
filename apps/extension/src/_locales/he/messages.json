@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "ייצוא ל-PDF, Word, Excel מ-ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "שמרו תשובה או צ'אט שלם כ-PDF, Word או Excel, בחינם וללא הגבלה. או הפכו תוכנית לרשימת משימות."
+  },
+  "buttonLabel": {
+    "message": "הפיכה לרשימת משימות"
+  },
+  "saveAs": {
+    "message": "שמירה כ-$1"
+  },
+  "wholeChat": {
+    "message": "כל הצ'אט"
+  },
+  "selectedText": {
+    "message": "הטקסט שנבחר"
+  },
+  "menuTitle": {
+    "message": "הפיכת הבחירה לרשימת משימות"
+  },
+  "nothing": {
+    "message": "פתחו קודם צ'אט, או בחרו טקסט בדף."
+  },
+  "colStep": {
+    "message": "שלב"
+  },
+  "colOwner": {
+    "message": "אחראי"
+  },
+  "colDue": {
+    "message": "תאריך יעד"
+  },
+  "colDone": {
+    "message": "בוצע"
+  },
+  "colProof": {
+    "message": "הוכחה"
+  },
+  "you": {
+    "message": "אתם"
+  }
+}

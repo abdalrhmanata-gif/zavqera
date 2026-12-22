@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF, Word, Excel olarak kaydet: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Bir yanıtı veya tüm sohbeti PDF, Word ya da Excel olarak ücretsiz ve sınırsız kaydedin. Ya da planı kontrol listesi yapın."
+  },
+  "buttonLabel": {
+    "message": "Kontrol listesi yap"
+  },
+  "saveAs": {
+    "message": "$1 olarak kaydet"
+  },
+  "wholeChat": {
+    "message": "Tüm sohbet"
+  },
+  "selectedText": {
+    "message": "Seçili metin"
+  },
+  "menuTitle": {
+    "message": "Seçimi kontrol listesi yap"
+  },
+  "nothing": {
+    "message": "Önce bir sohbet açın veya sayfada metin seçin."
+  },
+  "colStep": {
+    "message": "Adım"
+  },
+  "colOwner": {
+    "message": "Sorumlu"
+  },
+  "colDue": {
+    "message": "Son tarih"
+  },
+  "colDone": {
+    "message": "Tamamlandı"
+  },
+  "colProof": {
+    "message": "Kanıt"
+  },
+  "you": {
+    "message": "Siz"
+  }
+}

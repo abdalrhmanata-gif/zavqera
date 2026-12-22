@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Экспорт в PDF, Word, Excel для ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Сохраняйте ответ или весь чат в PDF, Word или Excel, бесплатно и без ограничений. Или превратите план в чек-лист."
+  },
+  "buttonLabel": {
+    "message": "Сделать чек-лист"
+  },
+  "saveAs": {
+    "message": "Сохранить как $1"
+  },
+  "wholeChat": {
+    "message": "Весь чат"
+  },
+  "selectedText": {
+    "message": "Выделенный текст"
+  },
+  "menuTitle": {
+    "message": "Сделать чек-лист из выделенного"
+  },
+  "nothing": {
+    "message": "Сначала откройте чат или выделите текст на странице."
+  },
+  "colStep": {
+    "message": "Шаг"
+  },
+  "colOwner": {
+    "message": "Ответственный"
+  },
+  "colDue": {
+    "message": "Срок"
+  },
+  "colDone": {
+    "message": "Готово"
+  },
+  "colProof": {
+    "message": "Подтверждение"
+  },
+  "you": {
+    "message": "Вы"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksportas į PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Išsaugokite atsakymą ar visą pokalbį PDF, Word ar Excel formatu, nemokamai ir be ribų. Arba paverskite planą sąrašu."
+  },
+  "buttonLabel": {
+    "message": "Paversti sąrašu"
+  },
+  "saveAs": {
+    "message": "Išsaugoti kaip $1"
+  },
+  "wholeChat": {
+    "message": "Visas pokalbis"
+  },
+  "selectedText": {
+    "message": "Pažymėtas tekstas"
+  },
+  "menuTitle": {
+    "message": "Paversti pažymėtą tekstą kontroliniu sąrašu"
+  },
+  "nothing": {
+    "message": "Pirmiausia atidarykite pokalbį arba pažymėkite tekstą puslapyje."
+  },
+  "colStep": {
+    "message": "Žingsnis"
+  },
+  "colOwner": {
+    "message": "Atsakingas"
+  },
+  "colDue": {
+    "message": "Terminas"
+  },
+  "colDone": {
+    "message": "Atlikta"
+  },
+  "colProof": {
+    "message": "Įrodymas"
+  },
+  "you": {
+    "message": "Jūs"
+  }
+}

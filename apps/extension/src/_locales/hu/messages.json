@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Mentés PDF, Word, Excel fájlba: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Mentsen el egy választ vagy a teljes csevegést PDF, Word vagy Excel fájlba, ingyen, korlát nélkül. Vagy készítsen listát."
+  },
+  "buttonLabel": {
+    "message": "Legyen ellenőrzőlista"
+  },
+  "saveAs": {
+    "message": "Mentés: $1"
+  },
+  "wholeChat": {
+    "message": "Teljes csevegés"
+  },
+  "selectedText": {
+    "message": "Kijelölt szöveg"
+  },
+  "menuTitle": {
+    "message": "Ellenőrzőlista a kijelölésből"
+  },
+  "nothing": {
+    "message": "Előbb nyisson meg egy csevegést, vagy jelöljön ki szöveget az oldalon."
+  },
+  "colStep": {
+    "message": "Lépés"
+  },
+  "colOwner": {
+    "message": "Felelős"
+  },
+  "colDue": {
+    "message": "Határidő"
+  },
+  "colDone": {
+    "message": "Kész"
+  },
+  "colProof": {
+    "message": "Bizonyíték"
+  },
+  "you": {
+    "message": "Ön"
+  }
+}

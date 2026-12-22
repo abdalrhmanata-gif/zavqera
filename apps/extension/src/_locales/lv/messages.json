@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksports uz PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Saglabājiet atbildi vai visu sarunu kā PDF, Word vai Excel, bez maksas un ierobežojumiem. Vai pārvērtiet plānu sarakstā."
+  },
+  "buttonLabel": {
+    "message": "Pārvērst sarakstā"
+  },
+  "saveAs": {
+    "message": "Saglabāt kā $1"
+  },
+  "wholeChat": {
+    "message": "Visa saruna"
+  },
+  "selectedText": {
+    "message": "Atlasītais teksts"
+  },
+  "menuTitle": {
+    "message": "Pārvērst atlasīto kontrolsarakstā"
+  },
+  "nothing": {
+    "message": "Vispirms atveriet sarunu vai atlasiet tekstu lapā."
+  },
+  "colStep": {
+    "message": "Solis"
+  },
+  "colOwner": {
+    "message": "Atbildīgais"
+  },
+  "colDue": {
+    "message": "Termiņš"
+  },
+  "colDone": {
+    "message": "Izdarīts"
+  },
+  "colProof": {
+    "message": "Pierādījums"
+  },
+  "you": {
+    "message": "Jūs"
+  }
+}

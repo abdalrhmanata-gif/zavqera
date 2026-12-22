@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Export în PDF, Word, Excel pentru ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Salvează un răspuns sau tot chatul ca PDF, Word sau Excel, gratuit și fără limită. Sau fă dintr-un plan o listă."
+  },
+  "buttonLabel": {
+    "message": "Transformă în listă"
+  },
+  "saveAs": {
+    "message": "Salvează ca $1"
+  },
+  "wholeChat": {
+    "message": "Tot chatul"
+  },
+  "selectedText": {
+    "message": "Text selectat"
+  },
+  "menuTitle": {
+    "message": "Transformă selecția într-o listă de verificare"
+  },
+  "nothing": {
+    "message": "Deschide mai întâi un chat sau selectează text în pagină."
+  },
+  "colStep": {
+    "message": "Pas"
+  },
+  "colOwner": {
+    "message": "Responsabil"
+  },
+  "colDue": {
+    "message": "Termen"
+  },
+  "colDone": {
+    "message": "Gata"
+  },
+  "colProof": {
+    "message": "Dovadă"
+  },
+  "you": {
+    "message": "Tu"
+  }
+}

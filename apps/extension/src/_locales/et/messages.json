@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksport PDF, Word, Excel: ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Salvesta vastus või kogu vestlus PDF-, Wordi või Exceli failina, tasuta ja piiranguta. Või muuda plaan kontroll-loendiks."
+  },
+  "buttonLabel": {
+    "message": "Muuda kontroll-loendiks"
+  },
+  "saveAs": {
+    "message": "Salvesta: $1"
+  },
+  "wholeChat": {
+    "message": "Kogu vestlus"
+  },
+  "selectedText": {
+    "message": "Valitud tekst"
+  },
+  "menuTitle": {
+    "message": "Muuda valik kontroll-loendiks"
+  },
+  "nothing": {
+    "message": "Ava esmalt vestlus või vali lehel tekst."
+  },
+  "colStep": {
+    "message": "Samm"
+  },
+  "colOwner": {
+    "message": "Vastutaja"
+  },
+  "colDue": {
+    "message": "Tähtaeg"
+  },
+  "colDone": {
+    "message": "Tehtud"
+  },
+  "colProof": {
+    "message": "Tõend"
+  },
+  "you": {
+    "message": "Sina"
+  }
+}

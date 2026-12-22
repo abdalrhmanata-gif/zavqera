@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "PDF・Word・Excelに保存 ChatGPT、Claude、Gemini対応 - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "回答やチャット全体をPDF、Word、Excelで保存。無料で回数制限なし。計画をチームのチェックリストにすることもできます。"
+  },
+  "buttonLabel": {
+    "message": "チェックリストにする"
+  },
+  "saveAs": {
+    "message": "$1で保存"
+  },
+  "wholeChat": {
+    "message": "チャット全体"
+  },
+  "selectedText": {
+    "message": "選択したテキスト"
+  },
+  "menuTitle": {
+    "message": "選択部分をチェックリストにする"
+  },
+  "nothing": {
+    "message": "先にチャットを開くか、ページのテキストを選択してください。"
+  },
+  "colStep": {
+    "message": "手順"
+  },
+  "colOwner": {
+    "message": "担当者"
+  },
+  "colDue": {
+    "message": "期限"
+  },
+  "colDone": {
+    "message": "完了"
+  },
+  "colProof": {
+    "message": "証拠"
+  },
+  "you": {
+    "message": "あなた"
+  }
+}

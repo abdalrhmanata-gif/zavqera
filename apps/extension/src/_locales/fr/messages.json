@@ -1,20 +1,44 @@
 {
   "extName": {
-    "message": "ZAVQERA – Transformez les plans d'IA en checklists"
+    "message": "Exporter en PDF, Word, Excel pour ChatGPT, Claude, Gemini - ZAVQERA"
   },
   "extDescription": {
-    "message": "Un clic transforme un plan de ChatGPT, Claude ou Gemini en checklist avec responsable, échéance et preuve à chaque étape."
-  },
-  "actionTitle": {
-    "message": "Transformer le texte sélectionné en checklist ZAVQERA"
+    "message": "Enregistrez une réponse ou tout le chat en PDF, Word ou Excel, gratuit et sans limite. Ou faites d'un plan une checklist."
   },
   "buttonLabel": {
     "message": "Transformer en checklist"
   },
-  "buttonTitle": {
-    "message": "Ouvrir cette réponse dans ZAVQERA en étapes à confier et à cocher"
+  "saveAs": {
+    "message": "Enregistrer en $1"
+  },
+  "wholeChat": {
+    "message": "Tout le chat"
+  },
+  "selectedText": {
+    "message": "Texte sélectionné"
   },
   "menuTitle": {
-    "message": "Transformer la sélection en checklist ZAVQERA"
+    "message": "Transformer la sélection en checklist"
+  },
+  "nothing": {
+    "message": "Ouvrez d'abord un chat ou sélectionnez du texte sur la page."
+  },
+  "colStep": {
+    "message": "Étape"
+  },
+  "colOwner": {
+    "message": "Responsable"
+  },
+  "colDue": {
+    "message": "Échéance"
+  },
+  "colDone": {
+    "message": "Fait"
+  },
+  "colProof": {
+    "message": "Preuve"
+  },
+  "you": {
+    "message": "Vous"
   }
 }

@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Export do PDF, Word, Excel pre ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Uložte odpoveď alebo celý čet ako PDF, Word či Excel, zadarmo a bez limitu. Alebo zmeňte plán na kontrolný zoznam."
+  },
+  "buttonLabel": {
+    "message": "Zmeniť na zoznam úloh"
+  },
+  "saveAs": {
+    "message": "Uložiť ako $1"
+  },
+  "wholeChat": {
+    "message": "Celý čet"
+  },
+  "selectedText": {
+    "message": "Vybraný text"
+  },
+  "menuTitle": {
+    "message": "Zmeniť výber na zoznam úloh"
+  },
+  "nothing": {
+    "message": "Najprv otvorte čet alebo na stránke vyberte text."
+  },
+  "colStep": {
+    "message": "Krok"
+  },
+  "colOwner": {
+    "message": "Zodpovedá"
+  },
+  "colDue": {
+    "message": "Termín"
+  },
+  "colDone": {
+    "message": "Hotovo"
+  },
+  "colProof": {
+    "message": "Dôkaz"
+  },
+  "you": {
+    "message": "Vy"
+  }
+}

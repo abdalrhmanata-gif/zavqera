@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Xuất ra PDF, Word, Excel cho ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Lưu câu trả lời hoặc cả cuộc trò chuyện thành PDF, Word hay Excel, miễn phí, không giới hạn. Hoặc biến kế hoạch thành checklist."
+  },
+  "buttonLabel": {
+    "message": "Chuyển thành checklist"
+  },
+  "saveAs": {
+    "message": "Lưu dạng $1"
+  },
+  "wholeChat": {
+    "message": "Cả cuộc trò chuyện"
+  },
+  "selectedText": {
+    "message": "Văn bản đã chọn"
+  },
+  "menuTitle": {
+    "message": "Chuyển phần đã chọn thành checklist"
+  },
+  "nothing": {
+    "message": "Hãy mở một cuộc trò chuyện hoặc chọn văn bản trên trang trước."
+  },
+  "colStep": {
+    "message": "Bước"
+  },
+  "colOwner": {
+    "message": "Phụ trách"
+  },
+  "colDue": {
+    "message": "Hạn"
+  },
+  "colDone": {
+    "message": "Xong"
+  },
+  "colProof": {
+    "message": "Bằng chứng"
+  },
+  "you": {
+    "message": "Bạn"
+  }
+}

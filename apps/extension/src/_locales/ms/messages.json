@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksport ke PDF, Word, Excel untuk ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Simpan jawapan atau seluruh sembang sebagai PDF, Word atau Excel, percuma tanpa had. Atau tukar pelan jadi senarai semak."
+  },
+  "buttonLabel": {
+    "message": "Jadikan senarai semak"
+  },
+  "saveAs": {
+    "message": "Simpan sebagai $1"
+  },
+  "wholeChat": {
+    "message": "Seluruh sembang"
+  },
+  "selectedText": {
+    "message": "Teks dipilih"
+  },
+  "menuTitle": {
+    "message": "Jadikan pilihan senarai semak"
+  },
+  "nothing": {
+    "message": "Buka sembang dahulu, atau pilih teks pada halaman."
+  },
+  "colStep": {
+    "message": "Langkah"
+  },
+  "colOwner": {
+    "message": "Penanggungjawab"
+  },
+  "colDue": {
+    "message": "Tarikh akhir"
+  },
+  "colDone": {
+    "message": "Selesai"
+  },
+  "colProof": {
+    "message": "Bukti"
+  },
+  "you": {
+    "message": "Anda"
+  }
+}

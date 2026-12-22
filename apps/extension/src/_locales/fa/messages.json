@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "خروجی PDF، Word و Excel از ChatGPT، Claude و Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "پاسخ یا کل گفتگو را رایگان و بدون محدودیت به‌صورت PDF، Word یا Excel ذخیره کنید. یا برنامه را به چک‌لیست تبدیل کنید."
+  },
+  "buttonLabel": {
+    "message": "تبدیل به چک‌لیست"
+  },
+  "saveAs": {
+    "message": "ذخیره به‌صورت $1"
+  },
+  "wholeChat": {
+    "message": "کل گفتگو"
+  },
+  "selectedText": {
+    "message": "متن انتخاب‌شده"
+  },
+  "menuTitle": {
+    "message": "تبدیل متن انتخاب‌شده به چک‌لیست"
+  },
+  "nothing": {
+    "message": "ابتدا یک گفتگو باز کنید یا متنی را در صفحه انتخاب کنید."
+  },
+  "colStep": {
+    "message": "مرحله"
+  },
+  "colOwner": {
+    "message": "مسئول"
+  },
+  "colDue": {
+    "message": "مهلت"
+  },
+  "colDone": {
+    "message": "انجام شد"
+  },
+  "colProof": {
+    "message": "مدرک"
+  },
+  "you": {
+    "message": "شما"
+  }
+}

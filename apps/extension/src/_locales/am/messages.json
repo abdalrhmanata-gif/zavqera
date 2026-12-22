@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "ወደ PDF, Word, Excel ላክ ለ ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "መልስን ወይም ሙሉ ውይይትን በ PDF፣ Word ወይም Excel ያስቀምጡ፣ በነጻ እና ያለ ገደብ። ወይም ዕቅድን ወደ ማረጋገጫ ዝርዝር ይቀይሩ።"
+  },
+  "buttonLabel": {
+    "message": "ወደ ማረጋገጫ ዝርዝር ቀይር"
+  },
+  "saveAs": {
+    "message": "እንደ $1 አስቀምጥ"
+  },
+  "wholeChat": {
+    "message": "ሙሉ ውይይት"
+  },
+  "selectedText": {
+    "message": "የተመረጠ ጽሑፍ"
+  },
+  "menuTitle": {
+    "message": "ምርጫውን ወደ ማረጋገጫ ዝርዝር ቀይር"
+  },
+  "nothing": {
+    "message": "መጀመሪያ ውይይት ይክፈቱ ወይም በገጹ ላይ ጽሑፍ ይምረጡ።"
+  },
+  "colStep": {
+    "message": "ደረጃ"
+  },
+  "colOwner": {
+    "message": "ኃላፊ"
+  },
+  "colDue": {
+    "message": "ቀነ ገደብ"
+  },
+  "colDone": {
+    "message": "ተጠናቋል"
+  },
+  "colProof": {
+    "message": "ማስረጃ"
+  },
+  "you": {
+    "message": "እርስዎ"
+  }
+}

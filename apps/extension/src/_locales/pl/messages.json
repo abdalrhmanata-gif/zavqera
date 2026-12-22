@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "Eksport do PDF, Word, Excel dla ChatGPT, Claude, Gemini - ZAVQERA"
+  },
+  "extDescription": {
+    "message": "Zapisz odpowiedź lub cały czat jako PDF, Word lub Excel, za darmo i bez limitu. Albo zamień plan w listę kontrolną."
+  },
+  "buttonLabel": {
+    "message": "Zamień w listę kontrolną"
+  },
+  "saveAs": {
+    "message": "Zapisz jako $1"
+  },
+  "wholeChat": {
+    "message": "Cały czat"
+  },
+  "selectedText": {
+    "message": "Zaznaczony tekst"
+  },
+  "menuTitle": {
+    "message": "Zamień zaznaczenie w listę kontrolną"
+  },
+  "nothing": {
+    "message": "Najpierw otwórz czat lub zaznacz tekst na stronie."
+  },
+  "colStep": {
+    "message": "Krok"
+  },
+  "colOwner": {
+    "message": "Odpowiedzialny"
+  },
+  "colDue": {
+    "message": "Termin"
+  },
+  "colDone": {
+    "message": "Gotowe"
+  },
+  "colProof": {
+    "message": "Dowód"
+  },
+  "you": {
+    "message": "Ty"
+  }
+}
