@@ -4,9 +4,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { handleMcpMessage, handleMcpPayload, negotiateProtocolVersion, LATEST_PROTOCOL_VERSION, SERVER_INSTRUCTIONS } from "../lib/mcp/protocol.mjs";
-import { TOOLS, callTool, toolDescriptors, BOUNDS } from "../lib/mcp/tools.mjs";
+import { PUBLIC_TOOLS, TOOLS, callTool, needsAccount, toolDescriptors, BOUNDS } from "../lib/mcp/tools.mjs";
 import { nextSteps, missionSummary } from "../lib/mcp/format.mjs";
-import { authChallenge, bearerToken, protectedResourceMetadata, authorizationServerFor } from "../lib/mcp/http.mjs";
+import { assistantSource, authChallenge, bearerToken, signInResult, protectedResourceMetadata, authorizationServerFor } from "../lib/mcp/http.mjs";
 
 const webRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(webRoot, path), "utf8");
@@ -63,6 +63,9 @@ function fakeApi() {
     async completeStep(input) { calls.push(["complete", input]); },
     async setStepProof(input) { calls.push(["proof", input]); },
     async updateStepStatus(input) { calls.push(["status", input]); },
+    async updateObjective(input) { calls.push(["objective", input]); },
+    async removeStep(missionId, actionId) { calls.push(["remove", missionId, actionId]); return "removed"; },
+    async stopSharing(id) { calls.push(["stopSharing", id]); return true; },
     async setTargetDate(id, date) { calls.push(["target", id, date]); },
     async setStepDates(id, changes) { calls.push(["stepDates", id, changes]); },
     async shareMission(m) { calls.push(["share", m.id]); return `${ORIGIN}/share/m/44444444-4444-4444-8444-444444444444`; },
@@ -104,17 +107,19 @@ test("every tool meets the directories' rules: name, title, description, annotat
     for (const hint of ["readOnlyHint", "destructiveHint", "openWorldHint"]) assert.equal(typeof tool.annotations[hint], "boolean", `${tool.name}.${hint} must be an explicit boolean`);
     assert.equal(tool.inputSchema.type, "object");
     assert.equal(tool.inputSchema.additionalProperties, false);
-    assert.deepEqual(tool.securitySchemes, [{ type: "oauth2", scopes: ["openid"] }]);
+    const signedIn = { type: "oauth2", scopes: ["openid"] };
+    assert.deepEqual(tool.securitySchemes, PUBLIC_TOOLS.includes(tool.name) ? [{ type: "noauth" }, signedIn] : [signedIn], tool.name);
     assert.deepEqual(tool._meta.securitySchemes, tool.securitySchemes);
     // Union types such as ["string","null"] are not accepted by every client.
     assert.doesNotMatch(JSON.stringify(tool.inputSchema), /"type":\[/, `${tool.name} uses a union type`);
   }
   const hints = Object.fromEntries(toolDescriptors().map((tool) => [tool.name, tool.annotations]));
   for (const name of ["list_missions", "get_mission", "get_next_steps", "list_templates"]) assert.equal(hints[name].readOnlyHint, true, name);
-  for (const name of ["complete_step", "update_step_status", "set_dates"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
-  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
+  for (const name of ["complete_step", "update_step_status", "set_dates", "edit_mission", "remove_step", "stop_sharing_mission"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
+  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission", "create_checklist_link"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
   assert.equal(hints.share_mission.openWorldHint, true, "sharing publishes a public link");
-  assert.equal(Object.values(hints).filter((h) => h.openWorldHint).length, 1, "nothing else leaves the private workspace");
+  assert.equal(hints.create_checklist_link.openWorldHint, true, "so does a checklist link");
+  assert.equal(Object.values(hints).filter((h) => h.openWorldHint).length, 2, "nothing else leaves the private workspace");
 });
 
 test("list_missions and get_mission give the assistant the ids and facts it needs", async () => {
@@ -172,7 +177,7 @@ test("create_mission saves the plan the assistant wrote, once, with a target dat
   assert.match(objective, /Success criteria:\nRegistered at the Bürgeramt$/);
   assert.deepEqual(steps, ["Find a flat", "Register the address"], "blank steps are dropped");
   assert.ok(api.calls.some((call) => call[0] === "target" && call[2] === "2027-03-31"));
-  assert.match(result.content[0].text, /Saved as a new Mission with 2 steps/);
+  assert.match(result.content[0].text, /Saved as a new checklist with 2 steps/);
 
   const again = await run(api, "create_mission", { name: "Move to Berlin now", intent: "Move to Berlin in March and be registered on time.", success_criteria: ["Registered at the Bürgeramt"], steps: ["Find a flat", "Register the address"] });
   assert.match(again.content[0].text, /already saved a moment ago/, "a retry does not make a copy");
@@ -272,9 +277,66 @@ test("OAuth discovery points at the project's Supabase Auth and a 401 says where
   assert.equal(bearerToken(undefined), null);
 });
 
-test("the route requires a token on every POST, answers notifications with 202, and has no session or stream", () => {
+test("only connecting, listing and the public tools work without a token; every other tool asks for sign-in", () => {
+  const call = (name) => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: {} } });
+  assert.deepEqual([...PUBLIC_TOOLS].sort(), ["create_checklist_link", "list_templates"], "adding a public tool is a decision, not an accident");
+  for (const tool of TOOLS) assert.equal(needsAccount(call(tool.name)), !PUBLIC_TOOLS.includes(tool.name), tool.name);
+  for (const method of ["initialize", "ping", "tools/list", "resources/list", "prompts/list", "notifications/initialized"]) assert.equal(needsAccount({ jsonrpc: "2.0", id: 1, method }), false, method);
+  assert.equal(needsAccount([call("list_templates"), call("list_missions")]), true, "one private call in a batch is enough");
+  assert.equal(needsAccount(null), false);
+  const result = signInResult(7, ORIGIN);
+  assert.equal(result.id, 7);
+  assert.equal(result.result.isError, true);
+  assert.match(result.result._meta["mcp/www_authenticate"][0], /resource_metadata=".+", scope="openid", error="invalid_token", error_description="/);
+  assert.equal(assistantSource("openai-mcp/1.0.0"), "chatgpt");
+  assert.equal(assistantSource("Claude-User"), "claude");
+  assert.equal(assistantSource(null), "mcp");
+  const data = read("lib/mcp/data.ts");
+  const open = data.slice(data.indexOf("export function createPublicMcpApi"), data.indexOf("export function createMcpApi"));
+  assert.match(open, /return \{ templates, createPlanLink: /, "the public side holds nothing else");
+});
+
+test("create_checklist_link gives a link to a clean plan, and says who can open it", async () => {
+  const made = [];
+  const api = { templates: [], async createPlanLink(plan) { made.push(plan); return { url: `${ORIGIN}/p/abcdefgh2345`, expiresInDays: 30 }; } };
+  const link = await run(api, "create_checklist_link", { title: "Open a cafe", steps: ["1. **Write a budget**", "Check permits", "Check permits"] });
+  assert.equal(link.isError, undefined, link.content[0].text);
+  assert.deepEqual(made[0].steps, ["Write a budget", "Check permits"], "markdown and repeats go");
+  assert.equal(link.structuredContent.url, `${ORIGIN}/p/abcdefgh2345`);
+  assert.match(link.content[0].text, /Anyone with the link can open it, without an account\. It works for 30 days\./);
+  assert.match((await run(api, "create_checklist_link", { title: "One", steps: ["Only this", "Only this"] })).content[0].text, /at least two/);
+  assert.match((await run(api, "create_checklist_link", { title: "Many", steps: Array.from({ length: 26 }, (_, i) => `Step number ${i}`) })).content[0].text, /at most 25/);
+  assert.equal((await run({ ...api, async createPlanLink() { return null; } }, "create_checklist_link", { title: "A", steps: ["One thing", "Two things"] })).isError, true);
+});
+
+test("edit_mission keeps what it is not given, and refuses a completed checklist", async () => {
+  const api = fakeApi();
+  const edited = await run(api, "edit_mission", { mission_id: M1, name: "Renew two passports" });
+  assert.equal(edited.isError, undefined, edited.content[0].text);
+  assert.deepEqual(api.calls.find((entry) => entry[0] === "objective")[1], { missionId: M1, objective: "Renew two passports\n\nGet renew passport done properly.\n\nSuccess criteria:\nIt is done", expectedVersion: 1 });
+  await run(api, "edit_mission", { mission_id: M1, success_criteria: [] });
+  assert.equal(api.calls.filter((entry) => entry[0] === "objective")[1][1].objective, "Renew passport\n\nGet renew passport done properly.");
+  assert.match((await run(api, "edit_mission", { mission_id: M1 })).content[0].text, /Give a new name/);
+  assert.match((await run(api, "edit_mission", { mission_id: M2, name: "X" })).content[0].text, /complete/);
+});
+
+test("remove_step removes only a step nobody has started; stop_sharing_mission withdraws the link", async () => {
+  const api = fakeApi();
+  assert.equal((await run(api, "remove_step", { mission_id: M1, step_id: S2 })).isError, undefined);
+  assert.deepEqual(api.calls.find((entry) => entry[0] === "remove"), ["remove", M1, S2]);
+  assert.match((await run(api, "remove_step", { mission_id: M1, step_id: S1 })).content[0].text, /stays on record/);
+  for (const [outcome, says] of [["history", /stays on record/], ["refused", /owner or admin/]]) {
+    const other = { ...fakeApi(), async removeStep() { return outcome; } };
+    assert.match((await run(other, "remove_step", { mission_id: M1, step_id: S2 })).content[0].text, says);
+  }
+  assert.match((await run(api, "stop_sharing_mission", { mission_id: M1 })).content[0].text, /no longer shared/);
+  assert.match((await run({ ...fakeApi(), async stopSharing() { return false; } }, "stop_sharing_mission", { mission_id: M1 })).content[0].text, /had no public link/);
+});
+
+test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {
   const route = read("app/mcp/route.ts");
-  assert.match(route, /const token = bearerToken\(request\.headers\.get\("authorization"\)\);\s+if \(!token\) return unauthorized\(origin\);/);
+  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);\s+const client = clientForToken\(token\);/);
+  assert.match(route, /if \(needsAccount\(payload\)\) \{[\s\S]*?return unauthorized\(origin\);\s+\}/, "HTTP 401 is what starts sign-in in Claude");
   assert.match(route, /if \(!user\) return unauthorized\(origin, /);
   assert.match(route, /status: 401, headers: \{ \.\.\.BASE_HEADERS, "WWW-Authenticate": authChallenge\(origin, error\) \}/);
   assert.match(route, /if \(answer === null\) return new NextResponse\(null, \{ status: 202/);

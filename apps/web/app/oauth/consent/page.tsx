@@ -23,10 +23,10 @@ function describeError(error: unknown) {
   return { name: e?.name, status: e?.status, code: e?.code, message: e?.message?.slice(0, 200) };
 }
 
-function Problem({ text }: { text: string }) {
+function Problem({ text, ready = false }: { text: string; ready?: boolean }) {
   return <div className="container consent-page">
     <div className="card consent-card">
-      <h1 className="detail-title"><LocalizedText en="This connection request cannot be used" /></h1>
+      <h1 className="detail-title">{ready ? <LocalizedText en="Your account is ready. One press left." /> : <LocalizedText en="This connection request cannot be used" />}</h1>
       <p><LocalizedText en={text} /></p>
       <p><LocalizedText en="Go back to your assistant and connect ZAVQERA again." /></p>
       <Link className="button button-quiet" href="/ai"><LocalizedText en="How to connect an assistant" /></Link>
@@ -52,7 +52,9 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
     console.error("oauth consent: authorization details threw", describeError(error));
     details = null;
   }
-  if (!details) return <Problem text="The link is incomplete or has expired." />;
+  // They are signed in, so the account works; only the request ran out (it
+  // lasts 10 minutes, less than some confirmation emails take).
+  if (!details) return <Problem ready text="The request from your assistant ran out: each one lasts 10 minutes." />;
   // Already allowed before: Supabase hands back the address to continue to.
   if (!("authorization_id" in details)) redirect(details.redirect_url);
 
@@ -75,7 +77,8 @@ export default async function ConsentPage({ searchParams }: { searchParams: Prom
         <li><LocalizedText en="See your Missions, their steps, proof and dates." /></li>
         <li><LocalizedText en="Create Missions and add steps." /></li>
         <li><LocalizedText en="Mark steps done with proof, change a step's status and set dates." /></li>
-        <li><LocalizedText en="Create a public link to a Mission when you ask it to." /></li>
+        <li><LocalizedText en="Change a checklist's name or goal, and remove steps nobody has started." /></li>
+        <li><LocalizedText en="Create or stop a public link to a checklist when you ask it to." /></li>
       </ul>
       <p><LocalizedText en="It cannot see your password or your card details, and it works with your permissions only, as you do on the website." /></p>
       <p><LocalizedText en="What it reads from ZAVQERA becomes part of your conversation with that assistant." /> <Link href="/ai#privacy"><LocalizedText en="Privacy and control" /></Link></p>

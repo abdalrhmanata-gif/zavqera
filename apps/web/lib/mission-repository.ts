@@ -13,6 +13,8 @@ export interface MissionRepository {
   updateAction?(input: UpdateAction): Promise<MissionAction>;
   completeAction?(input: CompleteAction): Promise<MissionAction>;
   setActionProof?(input: ActionProof): Promise<MissionAction>;
+  /** Removes a step that was never worked on; one with history is kept. */
+  removeAction?(input: { missionId: string; actionId: string }): Promise<"removed" | "history" | "refused">;
   recordVerification?(input: NewVerification): Promise<MissionVerification>;
   commitOutcome?(input: NewOutcome): Promise<MissionOutcome>;
 }

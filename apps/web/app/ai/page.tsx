@@ -23,6 +23,7 @@ const EXAMPLES = [
   "“Mark ‘Book an appointment’ as done. The reference is 48213.”",
   "“Start a ZAVQERA Mission from the event template for my sister's wedding.”",
   "“Share my launch Mission so I can send it to my partner.”",
+  "“Turn this plan into a ZAVQERA checklist link I can send to my team.”",
 ];
 
 const ABILITIES = [
@@ -31,7 +32,9 @@ const ABILITIES = [
   "Show your Missions, a Mission's steps and proof, and what is late or due next.",
   "Add steps, mark a step done with its proof, or change a step's status.",
   "Set a target date and due dates for steps.",
-  "Create a public link to a Mission's result when you ask.",
+  "Create a public link to a Mission's result when you ask, and stop it again.",
+  "Turn a plan into a checklist link you can open or send, without an account.",
+  "Change a checklist's name or goal, and remove steps nobody has started.",
 ];
 
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).

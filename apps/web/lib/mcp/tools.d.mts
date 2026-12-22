@@ -6,6 +6,8 @@ export type McpMissionDates = { targetDate: string | null; dueDates: Record<stri
 export type McpTemplate = { id: string; title: string; description: string; intent: string; criteria: string[]; actions: string[] };
 export type McpStepChange = { actionId: string; expectedVersion: number; evidenceNote?: string | null; evidenceUrl?: string | null; missionId: string };
 
+export type McpPlanLink = { url: string; expiresInDays: number | null };
+
 /** Everything the tools need from the person's workspace. Every call runs with their own token. */
 export type McpApi = {
   templates: McpTemplate[];
@@ -21,10 +23,18 @@ export type McpApi = {
   setTargetDate(missionId: string, date: string | null): Promise<void>;
   setStepDates(missionId: string, changes: { actionId: string; dueOn: string | null; basis: "law" | null }[]): Promise<void>;
   shareMission(mission: Mission): Promise<string | null>;
+  stopSharing(missionId: string): Promise<boolean>;
+  updateObjective(input: { missionId: string; objective: string; expectedVersion: number }): Promise<unknown>;
+  removeStep(missionId: string, actionId: string): Promise<"removed" | "history" | "refused">;
+  createPlanLink(plan: { title: string; steps: string[] }): Promise<McpPlanLink | null>;
 };
+/** What the tools in PUBLIC_TOOLS need: nothing that belongs to a person. */
+export type McpPublicApi = Pick<McpApi, "templates" | "createPlanLink">;
 export type McpToolContext = { api: McpApi; origin: string; today: string };
 
 export declare const TOOL_SCOPES: readonly string[];
+export declare const PUBLIC_TOOLS: readonly string[];
+export declare function needsAccount(payload: unknown): boolean;
 export declare const BOUNDS: Readonly<Record<string, number>>;
 export declare const TOOLS: { name: string; title: string; description: string; inputSchema: Record<string, unknown>; annotations: Record<string, unknown> }[];
 export declare function toolDescriptors(): Record<string, unknown>[];

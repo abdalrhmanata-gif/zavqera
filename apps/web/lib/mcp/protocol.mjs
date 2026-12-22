@@ -25,7 +25,7 @@ export const SERVER_INFO = Object.freeze({
  * behave beyond that, as both directories require.
  */
 export const SERVER_INSTRUCTIONS = [
-  "ZAVQERA stores the person's Missions: a goal with an intent, optional success criteria, ordered steps, proof recorded on finished steps, and optional dates.",
+  "ZAVQERA stores the person's checklists and plans, each called a Mission: a goal, optional success criteria, ordered steps, proof recorded on finished steps, and optional due dates.",
   "Mission and step ids are UUIDs that appear in ZAVQERA's results.",
 ].join(" ");
 

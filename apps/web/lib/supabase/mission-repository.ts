@@ -414,6 +414,17 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
       if (result.error) throwMutationError(result.error);
       return toAction(result.data as ActionRow);
     },
+    async removeAction(input) {
+      // The database keeps any step whose status ever changed, and lets only
+      // the workspace's owner or an admin remove one (row level security
+      // answers the others with zero rows).
+      const result = await supabase.from("mission_actions").delete().eq("id", input.actionId).eq("mission_id", input.missionId).select("id");
+      if (result.error) {
+        if (result.error.message === "ACTION_DELETE_FORBIDDEN_HISTORY") return "history";
+        throw result.error;
+      }
+      return result.data.length ? "removed" : "refused";
+    },
     async recordVerification(input: NewVerification) {
       // Recording verification is the user saying "the work is done, check
       // it". The Mission is walked to Checking first instead of asking the
