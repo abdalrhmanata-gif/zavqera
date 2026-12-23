@@ -30,7 +30,8 @@
   <textarea id="text" dir="auto" placeholder="<?= words.pasteHint ?>"></textarea>
   <button class="wide" id="add"><?= words.add ?></button>
 </div>
-<p class="part gray"><a href="https://zavqera.com/?utm_source=tidy-paste"><?= words.by ?></a></p>
+<p class="part gray"><?= words.help3 ?></p>
+<p class="gray"><a href="https://zavqera.com/privacy#tidy-paste"><?= words.privacy ?></a> · <a href="https://zavqera.com/?utm_source=tidy-paste"><?= words.by ?></a></p>
 <script>
   var w = <?!= JSON.stringify(words).replace(/</g, '\\u003c') ?>;
   var start = <?!= JSON.stringify(start).replace(/</g, '\\u003c') ?>;
