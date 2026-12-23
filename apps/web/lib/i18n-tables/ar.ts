@@ -1282,6 +1282,7 @@ const AR: Record<string, string> = {
   "Google Calendar is not connected yet": "تقويم Google غير متصل بعد",
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "هل ترى تقاويم Google داخل تقويم Apple أصلاً؟ قد يكون ZAVQERA بينها. أضِفه هنا فقط إن لم تجده، وإلا ظهر كل موعد مرتين.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "هل على الآيفون تقويم ZAVQERA قديم لا يعرض شيئاً؟ رابطه استُبدل. احذفه ثم أضِف هذا.",
+  "API documentation": "توثيق الـ API",
 };
 
 export default AR;

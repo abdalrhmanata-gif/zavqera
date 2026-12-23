@@ -1282,6 +1282,7 @@ const NB: Record<string, string> = {
   "Google Calendar is not connected yet": "Google Kalender er ikke tilkoblet ennå",
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "Ser du allerede Google-kalenderne dine i Apple Kalender? Da kan ZAVQERA være blant dem. Legg den til her bare hvis den mangler, ellers vises hver dato to ganger.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "Ligger det en eldre ZAVQERA-kalender på iPhonen som ikke viser noe? Lenken dens er byttet ut. Slett den, og legg til denne.",
+  "API documentation": "API-dokumentasjon",
 };
 
 export default NB;

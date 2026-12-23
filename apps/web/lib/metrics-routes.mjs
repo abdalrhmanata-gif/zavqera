@@ -107,6 +107,7 @@ export const COUNTED_ROUTES = [
   "/who-quits-first/tapped",
   "/who-quits-first/shared",
   "/integrations/zapier",
+  "/integrations/zapier/api",
   "/privacy",
   "/terms",
   "/auth/sign-in",

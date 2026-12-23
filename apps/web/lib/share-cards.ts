@@ -10,6 +10,7 @@ import { dataStories } from "./data-stories.mjs";
 import { missionTemplates } from "./mission-templates";
 import { PROMISE_LABELS } from "./promises.mjs";
 import { ELON_LABELS } from "./elon-time.mjs";
+import { ZAPIER_API_DOCS } from "./zapier-api-docs.mjs";
 
 // The picture each public page shows when its link is shared.
 //
@@ -41,6 +42,7 @@ const FIXED: Record<string, ShareCard> = {
   "/handover-template": card("Shift and project handover template", ["A guided handover", "Open items carried forward"]),
   "/promises": card(PROMISE_LABELS.title),
   "/promises/elon-time": card(ELON_LABELS.title),
+  [ZAPIER_API_DOCS.path]: card(ZAPIER_API_DOCS.title),
   [toolComparisonPath()]: card("ZAVQERA next to other checklist tools", TOOL_COMPARISONS.map((item) => item.competitor)),
   [COMPARE_PATH]: card(compare.title),
 };

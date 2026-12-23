@@ -1285,6 +1285,7 @@ const ES: Record<string, string> = {
   "Google Calendar is not connected yet": "Google Calendar aún no está conectado",
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "¿Ya ves tus calendarios de Google en Apple Calendar? Entonces ZAVQERA puede estar entre ellos. Añádelo aquí solo si falta, o cada fecha saldrá dos veces.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "¿Hay en el iPhone un calendario ZAVQERA antiguo que no muestra nada? Su enlace se reemplazó. Elimínalo y añade este.",
+  "API documentation": "Documentación de la API",
 };
 
 export default ES;

@@ -5,7 +5,7 @@ import { todayIn } from "../../../../lib/plan-dates.mjs";
 import { callTool } from "../../../../lib/mcp/tools.mjs";
 import { bearerToken } from "../../../../lib/mcp/http.mjs";
 import { clientForToken, createMcpApi, userForToken } from "../../../../lib/mcp/data";
-import { ZAPIER_ACTIONS, isAction, nextOpenStepId, shapeResult, toolArgs } from "../../../../lib/zapier.mjs";
+import { ZAPIER_ACTIONS, accountLabel, isAction, nextOpenStepId, shapeResult, toolArgs } from "../../../../lib/zapier.mjs";
 
 // ZAVQERA's REST API for Zapier: one path per trigger, action or search.
 // The token is the person's own OAuth token from zavqera.com, checked with
@@ -33,7 +33,12 @@ async function handle(request: NextRequest, { params }: Context, method: "GET" |
   if (user === "unavailable") return fail(503, "ZAVQERA could not check the connection just now. Try again in a moment.", { "Retry-After": "5" });
   if (!user) return fail(401, "The connection to ZAVQERA expired or was removed. Reconnect your ZAVQERA account.");
 
-  if (action === "me") return NextResponse.json({ id: user.id }, { headers: HEADERS });
+  if (action === "me") {
+    // The label tells two connected accounts apart in Zapier. If the address
+    // cannot be read just now the connection still works, with a plain label.
+    const { data } = await client.auth.getUser(token).catch(() => ({ data: { user: null } }));
+    return NextResponse.json({ id: user.id, label: accountLabel(data.user?.email) }, { headers: HEADERS });
+  }
 
   let input: Record<string, unknown> = {};
   if (method === "POST") {

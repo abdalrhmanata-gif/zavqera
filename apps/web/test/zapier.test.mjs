@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ZAPIER_ACTIONS, isAction, lines, nextOpenStepId, shapeResult, toolArgs } from "../lib/zapier.mjs";
-import { TOOLS } from "../lib/mcp/tools.mjs";
+import { ZAPIER_ACTIONS, accountLabel, isAction, lines, nextOpenStepId, shapeResult, toolArgs } from "../lib/zapier.mjs";
+import { BOUNDS, TOOLS } from "../lib/mcp/tools.mjs";
+import { missionDetail } from "../lib/mcp/format.mjs";
+import { ZAPIER_API_DOCS as DOCS } from "../lib/zapier-api-docs.mjs";
+import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 
 test("every action maps to a real tool and a method", () => {
   const names = new Set(TOOLS.map((tool) => tool.name));
@@ -33,4 +36,23 @@ test("answers carry an id, lists stay arrays", () => {
   assert.deepEqual(shapeResult("missions", undefined), []);
   assert.equal(nextOpenStepId({ steps: [{ step_id: "1", status: "done" }, { step_id: "2", status: "not_started" }] }), "2");
   assert.equal(nextOpenStepId({ steps: [{ step_id: "1", status: "done" }] }), "");
+});
+
+test("the account label never shows the whole address", () => {
+  assert.equal(accountLabel("someone@example.com"), "so***@example.com");
+  assert.equal(accountLabel(undefined), "ZAVQERA account");
+});
+
+test("the API documentation covers every endpoint, with its real method, and nothing else", () => {
+  assert.deepEqual(Object.fromEntries(DOCS.endpoints.map((e) => [e.action, e.method])), Object.fromEntries(Object.entries(ZAPIER_ACTIONS).map(([action, [method]]) => [action, method])));
+  assert.ok(COUNTED_ROUTES.includes("/integrations/zapier/api"));
+});
+
+test("the documented fields and limits are the real ones", () => {
+  const sample = missionDetail({ id: "m", name: "n", status: "ACTIVE", progress: 0, actionsCompleted: 0, actionsTotal: 1, intent: "i", criteria: [], outcomes: [], actions: [{ id: "s", title: "t", status: "PENDING" }] }, undefined, "https://zavqera.com", "2026-12-23");
+  const documented = JSON.parse(DOCS.missionExample);
+  assert.deepEqual(Object.keys(documented).sort(), ["id", ...Object.keys(sample)].sort());
+  assert.deepEqual(Object.keys(documented.steps[0]).sort(), Object.keys(sample.steps[0]).sort());
+  const all = JSON.stringify(DOCS);
+  for (const value of [BOUNDS.name, BOUNDS.steps, BOUNDS.criteria]) assert.ok(all.includes(`${value}`), String(value));
 });

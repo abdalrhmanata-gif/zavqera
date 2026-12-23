@@ -4,3 +4,4 @@ export declare function lines(value: unknown): string[];
 export declare function toolArgs(action: string, input?: Record<string, unknown>): Record<string, unknown>;
 export declare function shapeResult(action: string, structured: unknown, input?: Record<string, unknown>): unknown;
 export declare function nextOpenStepId(mission: unknown): string;
+export declare function accountLabel(email: unknown): string;
