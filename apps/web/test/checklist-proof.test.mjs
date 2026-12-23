@@ -17,45 +17,43 @@ function load(...files) {
 }
 const { ChecklistProof: core } = load("core.js");
 const plain = (value) => JSON.parse(JSON.stringify(value));
-const lists = [{ name: "Launch", checkItems: [
-  { id: "b", name: "Second", state: "incomplete", pos: 2 },
-  { id: "a", name: "First", state: "complete", pos: 1 },
-  { id: "c", name: "Third", state: "incomplete", pos: 3, idMember: "m9", due: "2026-12-30T12:00:00.000Z" },
-] }];
+const saved = [["a", "First", "m1", "2026-12-01", 1, "Signed"], ["b", "Second", "", "2026-12-21", 0, ""], ["c", "Third", "", "2026-12-22", 0, ""]];
 
-test("items keep Trello's order, state and own dates, and get what the team added", () => {
-  const steps = core.stepsOf(lists, { a: ["m1", "2026-12-01", "Signed"], gone: ["m1", "", "x"] });
-  assert.deepEqual(plain(steps.map((step) => step.id)), ["a", "b", "c"]);
-  assert.deepEqual([steps[0].done, steps[0].owner, steps[0].due, steps[0].proof], [true, "m1", "2026-12-01", "Signed"]);
-  assert.deepEqual([steps[2].owner, steps[2].due], ["m9", "2026-12-30"]);
+test("a step survives being kept and read again, in its order", () => {
+  const steps = core.stepsOf(saved);
+  assert.deepEqual(plain(steps[0]), { id: "a", name: "First", owner: "m1", due: "2026-12-01", done: true, proof: "Signed" });
+  assert.deepEqual(plain(core.toSave(steps)), saved);
+  assert.equal(core.toSave([{ ...steps[0], proof: "x".repeat(999) }])[0][5].length, core.PROOF_LENGTH);
 });
 
-test("only items that exist and have something are kept, within Trello's limit", () => {
-  const steps = core.stepsOf(lists, { a: ["m1", "2026-12-01", "x".repeat(999)], gone: ["m1", "", "x"] });
-  const saved = plain(core.toSave(steps));
-  assert.deepEqual(Object.keys(saved), ["a", "c"]);
-  assert.equal(saved.a[2].length, core.PROOF_LENGTH);
-  assert.equal(core.fits(saved), true);
-  assert.equal(core.fits({ a: ["", "", "x".repeat(4000)] }), false);
+test("a card holds what Trello allows and no more", () => {
+  const plainSteps = Array.from({ length: 40 }, (_, n) => core.newStep(`Check the temperature of fridge number ${n}`));
+  assert.equal(core.fits(core.toSave(plainSteps)), true);
+  assert.equal(core.fits([["a", "x".repeat(4000)]]), false);
+  assert.equal(new Set(plainSteps.map((step) => step.id)).size, 40);
 });
 
-test("a cleared field stays cleared, even where Trello has a member and a date", () => {
-  const steps = core.stepsOf(lists, { c: ["", "2026-12-31", ""] });
-  assert.deepEqual([steps[2].owner, steps[2].due], ["", "2026-12-31"]);
+test("a pasted list becomes one step for each line, without its marks", () => {
+  assert.deepEqual(plain(core.namesIn("- [ ] Open the door\r\n* [x] Lights on\n\n3. Count the till\n4) 2 coffees\n☐ Alarm\n24 chairs out\n-5 degrees in the freezer")),
+    ["Open the door", "Lights on", "Count the till", "2 coffees", "Alarm", "24 chairs out", "-5 degrees in the freezer"]);
+  assert.deepEqual(plain(core.namesIn(" \n ")), []);
 });
 
 test("late means open and past its day; today is not late", () => {
-  const steps = core.stepsOf(lists, { a: ["", "2026-12-01", ""], b: ["", "2026-12-21", ""], c: ["", "2026-12-22", ""] });
-  const count = core.countOf(steps, "2026-12-22");
-  assert.deepEqual([count.total, count.done, count.late, count.unproven, count.next.id], [3, 1, 1, 1, "b"]);
+  const count = core.countOf(core.stepsOf(saved), "2026-12-22");
+  assert.deepEqual([count.total, count.done, count.late, count.next.id], [3, 1, 1, "b"]);
 });
 
 test("data that is not ours cannot break the page or become a script link", () => {
-  assert.deepEqual(plain(core.clean("x")), { owner: "", due: "", proof: "" });
-  assert.deepEqual(plain(core.clean([1, "tomorrow", {}])), { owner: "", due: "", proof: "" });
+  for (const odd of ["x", null, {}, [1], [[]], [["a"]], [["a", " "]], [[1, "x"]]]) assert.deepEqual(plain(core.stepsOf(odd)), []);
+  assert.deepEqual(plain(core.stepsOf([["a", "x", 1, "tomorrow", "yes", {}]])), [{ id: "a", name: "x", owner: "", due: "", done: false, proof: "" }]);
   assert.equal(core.linkIn("javascript:alert(1)"), "");
   assert.equal(core.linkIn("see https://example.com/a?b=1 ok"), "https://example.com/a?b=1");
   for (const file of ["section.js", "board.js", "welcome.js", "connector.js"]) assert.doesNotMatch(read(file), /innerHTML|insertAdjacentHTML|fetch\(|XMLHttpRequest|localStorage|getRestApi/);
+});
+
+test("nothing relies on Trello's checklist items, which a real board does not give", () => {
+  for (const file of ["section.js", "board.js", "connector.js", "core.js"]) assert.doesNotMatch(read(file), /checkItems|["']checklists["']/);
 });
 
 test("every language has every word", () => {
@@ -65,6 +63,8 @@ test("every language has every word", () => {
     assert.deepEqual(plain(Object.keys(list).sort()), plain(keys), language);
     assert.match(list.lateCount, /\{n\}/, language);
   }
+  const used = new Set(["section.js", "board.js", "connector.js", "welcome.js"].flatMap((file) => [...read(file).matchAll(/\bw\.(\w+)/g)].map((found) => found[1])));
+  for (const word of used) assert.ok(words.all.en[word], word);
   assert.equal(words.pick("pt-BR"), "pt");
   assert.equal(words.pick("no"), "nb");
   assert.equal(words.pick("ja"), "en");

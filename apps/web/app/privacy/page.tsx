@@ -248,9 +248,9 @@ export default function PrivacyPage() {
     <section>
       <h2>6b. Checklist Proof, the Power-Up for Trello</h2>
       <p>
-        Checklist Proof adds an owner, a due date and proof to the items of a Trello checklist. What you write is kept
-        by Trello, as shared Power-Up data on the card, and can be read by everyone who can see that card. It is not
-        sent to ZAVQERA: we have no copy of your boards, cards, names or notes, and we ask for no Trello account
+        Checklist Proof adds steps to a Trello card, each with an owner, a due date and proof. What you write, and which
+        board member owns a step, is kept by Trello as shared Power-Up data on the card, and can be read by everyone who
+        can see that card. It is not sent to ZAVQERA: we have no copy of your boards, cards, names or notes, and we ask for no Trello account
         access or token.
       </p>
       <p>
