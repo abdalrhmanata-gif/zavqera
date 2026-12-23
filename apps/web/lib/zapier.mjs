@@ -108,3 +108,12 @@ export function nextOpenStepId(mission) {
   const step = (mission?.steps ?? []).find((candidate) => !["done", "cancelled"].includes(candidate.status));
   return step?.step_id ?? mission?.next_step?.step_id ?? "";
 }
+
+/**
+ * How a connected account is named in Zapier: enough of the address for its
+ * owner to recognise it, never the address itself.
+ */
+export function accountLabel(email) {
+  const match = /^([^@\s]+)@([^@\s]+)$/.exec(text(email));
+  return match ? `${match[1].slice(0, 2)}***@${match[2]}` : "ZAVQERA account";
+}

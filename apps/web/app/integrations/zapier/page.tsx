@@ -71,7 +71,7 @@ export default function ZapierIntegrationPage() {
         <li><LocalizedText en="Everything it does runs with your permissions, exactly as on the website." /></li>
         <li><LocalizedText en="You can remove Zapier at any time, and it stops at once." /> <Link href="/app/connections"><LocalizedText en="Connected AI apps" /></Link></li>
       </ul>
-      <p className="action-hint"><Link href="/ai"><LocalizedText en="ZAVQERA for AI assistants" /></Link> · <Link href="/privacy"><LocalizedText en="Privacy" /></Link> · <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
+      <p className="action-hint"><Link href="/integrations/zapier/api"><LocalizedText en="API documentation" /></Link> · <Link href="/ai"><LocalizedText en="ZAVQERA for AI assistants" /></Link> · <Link href="/privacy"><LocalizedText en="Privacy" /></Link> · <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></p>
     </section>
   </div>;
 }
