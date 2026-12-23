@@ -33,6 +33,7 @@
 <p class="part gray"><a href="https://zavqera.com/?utm_source=tidy-paste"><?= words.by ?></a></p>
 <script>
   var w = <?!= JSON.stringify(words).replace(/</g, '\\u003c') ?>;
+  var start = <?!= JSON.stringify(start).replace(/</g, '\\u003c') ?>;
   var $ = function (id) { return document.getElementById(id); };
   var buttons = ['all', 'selection', 'again', 'add'];
 
@@ -49,27 +50,29 @@
     $('steps').hidden = true;
     google.script.run
       .withSuccessHandler(function (result) { busy(false); done(result); })
-      .withFailureHandler(function () { busy(false); say(w.failed, true); $('again').hidden = false; })[name](argument);
+      .withFailureHandler(function (error) {
+        busy(false);
+        say(/PERMISSION_DENIED/.test(String(error && error.message)) ? w.accounts : w.failed, true);
+        $('again').hidden = false;
+      })[name](argument);
   }
 
-  function look() {
-    say(w.looking);
-    run('look', null, function (result) {
-      $('again').hidden = true;
-      var count = result.all;
-      $('all').hidden = $('selection').hidden = !count.total;
-      if (!count.total) { say(w.clean); $('again').hidden = false; return; }
-      say(w.found);
-      var list = document.createElement('ul');
-      ['headings', 'lists', 'tables', 'formulas', 'code', 'other'].forEach(function (key) {
-        if (!count[key]) return;
-        var item = document.createElement('li');
-        item.textContent = w[key] + ': ' + count[key];
-        list.appendChild(item);
-      });
-      $('state').appendChild(list);
+  function looked(result) {
+    var count = result.all;
+    $('again').hidden = Boolean(count.total);
+    $('all').hidden = $('selection').hidden = !count.total;
+    if (!count.total) { say(w.clean); return; }
+    say(w.found);
+    var list = document.createElement('ul');
+    ['headings', 'lists', 'tables', 'formulas', 'code', 'other'].forEach(function (key) {
+      if (!count[key]) return;
+      var item = document.createElement('li');
+      item.textContent = w[key] + ': ' + count[key];
+      list.appendChild(item);
     });
+    $('state').appendChild(list);
   }
+  function look() { say(w.looking); run('look', null, looked); }
 
   // Opening the link sends the steps to zavqera.com; the note under it says so.
   function offerSteps(steps) {
@@ -102,7 +105,8 @@
       offerSteps(result.steps);
     });
   };
-  look();
+  busy(false);
+  if (start.tidied) tidied(start.tidied); else looked(start.looked);
 </script>
 </body>
 </html>
