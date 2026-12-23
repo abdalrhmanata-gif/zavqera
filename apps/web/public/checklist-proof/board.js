@@ -1,10 +1,10 @@
-// The board's list: every open item that has an owner or a date, late first.
+// The board's list: every step on its cards, late first.
 (function () {
   "use strict";
   var core = window.ChecklistProof;
-  var w = window.ChecklistProofWords.get();
-  var t = window.TrelloPowerUp.iframe({ appName: "Checklist Proof" });
-  document.documentElement.lang = window.ChecklistProofWords.current();
+  var t = window.TrelloPowerUp.iframe();
+  var w = window.ChecklistProofWords.get(t);
+  document.documentElement.lang = window.ChecklistProofWords.current(t);
   document.documentElement.dir = document.documentElement.lang === "ar" ? "rtl" : "ltr";
   document.getElementById("by").textContent = w.by;
   var rows = document.getElementById("rows");
@@ -77,21 +77,19 @@
 
   /** Reads the cards a few at a time, so that a large board stays quick. */
   function readCards(cards) {
-    var waiting = cards.filter(function (card) { return (card.checklists || []).some(function (list) { return (list.checkItems || []).length; }); });
+    var waiting = cards.slice();
     function worker() {
       var card = waiting.shift();
       if (!card) return Promise.resolve();
-      return t.get(card.id, "shared", core.KEY, {}).catch(function () { return {}; }).then(function (saved) {
-        core.stepsOf(card.checklists, saved).forEach(function (step) {
-          if (step.owner || step.due || step.proof) { step.card = card; items.push(step); }
-        });
+      return t.get(card.id, "shared", core.KEY, []).catch(function () { return []; }).then(function (saved) {
+        core.stepsOf(saved).forEach(function (step) { step.card = card; items.push(step); });
         return worker();
       });
     }
     return Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
   }
 
-  Promise.all([t.cards("id", "name", "checklists"), t.board("members"), t.member("id")]).then(function (all) {
+  Promise.all([t.cards("id", "name"), t.board("members"), t.member("id")]).then(function (all) {
     (all[1].members || []).forEach(function (member) { names[member.id] = member.fullName || member.username; });
     me = all[2].id;
     return readCards(all[0]);
