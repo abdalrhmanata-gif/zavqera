@@ -5,7 +5,7 @@ function onOpen() {
   DocumentApp.getUi().createAddonMenu()
     .addItem(words.all, 'tidyFromMenu').addItem(words.selection, 'tidySelectionFromMenu')
     .addSeparator().addItem(words.open, 'showSidebar').addItem(words.help, 'showHelp')
-    .addItem('TEST fill', 'fillTest').addToUi();
+    .addItem('TEST fill', 'fillTest').addItem('TEST add', 'addTest').addItem('TEST picture', 'fillForPicture').addToUi();
 }
 function fillTest() {
   var body = bodyNow();
@@ -28,4 +28,22 @@ function fillTest() {
   body.appendParagraph('   2. inner two');
   body.appendParagraph('2. two');
   body.appendParagraph('   1. inner again');
+}
+/** What the paste box in the sidebar does: adds text below the cursor. */
+function addTest() { DocumentApp.getUi().alert(JSON.stringify(addText('## Added\n\nFirst paragraph.\n\nSecond with **bold**.\n\n1. a\n2. b\n3. c\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\nAfter the table.'))); }
+/** The text in the store's screenshots. */
+function fillForPicture() {
+  var body = bodyNow();
+  body.appendParagraph('');
+  body.clear();
+  ['# Opening a small café', '', 'Here is a **six-week plan** for a café with *two people*.', '', '## First steps', '',
+    '1. **Budget**: write one page', '   - rent and deposit', '   - coffee machine', '2. **Permits**: ask the city what you need', '3. **Location**: visit three places', '',
+    '## Who does what', '', '| Task | Owner | Week |', '|:-----|:------|-----:|', '| Budget | Sara | **1** |', '| Permits | Omar | 2 |', '| Location | Sara | 3 |', '',
+    '## Price of a cup', '', '$$', '\\text{Margin} = \\frac{price - cost}{price}', '$$', '',
+    '- [x] Choose a name', '- [ ] Order the first beans'
+  ].forEach(function (line, index) {
+    var paragraph = index ? body.appendParagraph(line) : body.getChild(0).asParagraph();
+    if (!index) paragraph.setText(line);
+    if (line) paragraph.editAsText().setFontFamily('Arial').setFontSize(11).setBold(false).setForegroundColor('#000000');
+  });
 }
