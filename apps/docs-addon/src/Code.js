@@ -371,7 +371,8 @@ function writeBlocks(body, at, blocks, lists, source) {
     var mine = kind + (block.level ? block.level : '');
     var goesOn;
     if (block.level) goesOn = lists[mine];
-    else if (lists.open === kind) goesOn = lists[kind];
+    // Some answers number every item "1."; after a "3.", a "1." is a new list.
+    else if (lists.open === kind && (!block.ordered || block.number === lists.count + 1 || (block.number === 1 && lists.number === 1))) goesOn = lists[kind];
     else if (block.ordered && block.number > 1) {
       goesOn = numberedBefore(block.number);
       if (!goesOn) return null;
@@ -390,7 +391,7 @@ function writeBlocks(body, at, blocks, lists, source) {
     writeRuns(item, block.runs, source);
     lists[mine] = item;
     if (block.level === 0) lists.open = kind;
-    if (block.level === 0 && block.ordered) lists.count = goesOn ? lists.count + 1 : 1;
+    if (block.level === 0 && block.ordered) { lists.count = goesOn ? lists.count + 1 : 1; lists.number = block.number; }
     // A numbered sub-list starts again below each step.
     [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (level) { if (level > block.level) delete lists['ordered' + level]; });
     return item;
