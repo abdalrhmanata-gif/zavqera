@@ -69,3 +69,10 @@ test("the add-on asks for the open document only, and has every word in every la
   for (const file of ["Sidebar.html", "Help.html", "Code.js"]) for (const [, key] of addon(file).matchAll(/\b(?:words|w)\.(\w+)/g)) assert.ok(["language", "rtl"].includes(key) || words.all.en[key], `${file}: ${key}`);
   assert.ok(LINK_SOURCES.includes("tidy-paste") && COUNTED_ROUTES.includes("/tidy-paste/copied"));
 });
+
+test("the menu does the work, and no test code is in the add-on", () => {
+  const code = addon("Code.js");
+  for (const name of ["tidyFromMenu", "tidySelectionFromMenu", "showSidebar", "showHelp"]) assert.match(code, new RegExp(`function ${name}\\(\\)[\\s\\S]*`), name);
+  for (const [, name] of code.matchAll(/addItem\(words\.\w+, '(\w+)'\)/g)) assert.ok(code.includes(`function ${name}(`), name);
+  assert.doesNotMatch(code, /TEST|fillTest/);
+});

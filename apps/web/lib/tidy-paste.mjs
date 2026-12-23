@@ -39,10 +39,10 @@ export const TIDY_PASTE = {
   addonStatus: "We are still testing it: it is not in the Google Workspace Marketplace™ yet. The tool above works today.",
   addonText: "The add-on does the same inside your document, also for text you pasted earlier.",
   addonSteps: [
-    "Open a document and choose Extensions, Tidy Paste, Open.",
-    "The sidebar shows what it found: headings, lists, tables, formulas and other marks.",
-    "Tidy the whole document, or only the text you selected. Nothing changes until you press a button, and Undo brings the old text back.",
-    "Or paste an answer into the sidebar, and it is added clean where your cursor is.",
+    "Open a document and choose Extensions, Tidy Paste, Tidy the document. To clean only a part, select it and choose Tidy only the selected text.",
+    "A sidebar tells you how many places were tidied. Undo in the document brings the old text back.",
+    "To look before anything changes, choose Open the sidebar. It shows what it found: headings, lists, tables, formulas and other marks.",
+    "You can also paste an answer into the sidebar. It is added clean below your cursor.",
   ],
   addonDataTitle: "What the add-on can see",
   addonData: [
@@ -56,6 +56,8 @@ export const TIDY_PASTE = {
   questions: [
     ["Can Google Docs™ do this by itself?", "Partly. It has \"Paste from Markdown\" for text you are about to paste. Tidy Paste also cleans text that is already in the document, and it handles simple formulas and leftover citation marks."],
     ["It changed something it should not have.", "Use Undo in your document. Then write to us and tell us which text it was, so we can correct the rule."],
+    ["The add-on says Google refused a button.", "This happens when several Google accounts are signed in to one browser: Google then runs the sidebar's buttons as the wrong account. The commands in the menu work with any number of accounts."],
+    ["What happens to bold text and links I already had?", "They stay, and so do your font and colours. A paragraph with a picture in it is never rewritten."],
     ["How do I get help?", "Write to hello@zavqera.com."],
   ],
   trademark: "Google Docs, Google Workspace and Google Workspace Marketplace are trademarks of Google LLC. ZAVQERA is not affiliated with Google, OpenAI, Anthropic or Microsoft.",
