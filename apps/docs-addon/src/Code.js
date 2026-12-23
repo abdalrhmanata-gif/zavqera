@@ -77,6 +77,24 @@ function isOnlyText(element) {
 }
 
 /**
+ * An empty line next to a heading or a list was only there for the marks; the
+ * space is written with the block. Between ordinary paragraphs it stays, and
+ * around a table too, because a table has no space of its own.
+ */
+function dropBlanks(blocks) {
+  var OWN_SPACE = { heading: true, item: true, quote: true, formula: true, rule: true };
+  function spaced(block) { return Boolean(block && block.marked && OWN_SPACE[block.type]); }
+  blocks.forEach(function (block, index) {
+    if (block.type !== 'blank') return;
+    var before = blocks[index - 1];
+    var after = blocks[index + 1];
+    var afterTable = Boolean(before && (before.type === 'table' || before.type === 'code'));
+    block.gone = afterTable ? Boolean(after && after.type === 'heading') : spaced(before) || spaced(after);
+  });
+  return blocks;
+}
+
+/**
  * What there is to do, in the order of the document. Nothing is changed yet.
  *   { elements, blocks }  these elements become these blocks
  *   { element, runs }     this element keeps its place and gets clean text
@@ -94,14 +112,7 @@ function planFor(body, chosen) {
       element.getText().split(/[\n\r\u000b]/).forEach(function (line) { lines.push(line); owner.push(index); });
     });
     var blocks = TidyParser.parseLines(lines);
-    blocks.forEach(function (block, index) {
-      // An empty line next to a heading, a list or a table was only there
-      // for the marks. Between two ordinary paragraphs it stays.
-      if (block.type !== 'blank') return;
-      var before = blocks[index - 1];
-      var after = blocks[index + 1];
-      block.gone = Boolean((before && before.marked && before.type !== 'paragraph') || (after && after.marked && after.type !== 'paragraph'));
-    });
+    dropBlanks(blocks);
     // Blocks that share a paragraph are written together.
     var segments = [];
     blocks.forEach(function (block) {
@@ -181,10 +192,10 @@ function tidy(onlySelection) {
   var lists = {};
   var written = [];
   jobs.forEach(function (job) {
-    if (job.element) { writeRuns(job.element, job.runs); return; }
+    if (job.element) { writeRuns(job.element, job.runs, looksOf([job.element])); return; }
     var at = body.getChildIndex(job.elements[0]);
     written = written.concat(job.blocks);
-    writeBlocks(body, at, job.blocks, lists);
+    writeBlocks(body, at, job.blocks, lists, looksOf(job.elements));
     job.elements.forEach(function (element) {
       // A document must end with a paragraph, so the last one is emptied
       // when it cannot be taken away.
@@ -197,14 +208,14 @@ function tidy(onlySelection) {
 /** Puts a pasted answer where the cursor is, or at the end. */
 function addText(text) {
   var blocks = TidyParser.parseLines(String(text || '').replace(/\r\n?/g, '\n').slice(0, 200000).split('\n'));
-  blocks = blocks.filter(function (block) { return block.type !== 'blank'; });
-  if (!blocks.length) return { empty: true };
+  if (!blocks.some(function (block) { return block.type !== 'blank'; })) return { empty: true };
+  dropBlanks(blocks);
   var body = bodyNow();
   var cursor = DocumentApp.getActiveDocument().getCursor();
   var top = cursor ? topOf(cursor.getElement(), body) : null;
   var at = top ? body.getChildIndex(top) + 1 : body.getNumChildren();
   var isEmpty = top && top.getType() === DocumentApp.ElementType.PARAGRAPH && top.getNumChildren() === 0;
-  writeBlocks(body, at, blocks, {});
+  writeBlocks(body, at, blocks, {}, null);
   if (isEmpty) { try { top.removeFromParent(); } catch (error) { /* the only paragraph */ } }
   return { count: blocks.length, steps: stepsIn(blocks) };
 }
@@ -216,37 +227,78 @@ function stepsIn(blocks) {
   return steps.slice(0, 40);
 }
 
-function writeBlocks(body, at, blocks, lists) {
+/**
+ * How the old text looked: { text, parts: [{ from, to, looks }], at }. Real
+ * bold, links, fonts and colours that were there before are written again.
+ */
+function looksOf(elements) {
+  var source = { text: '', parts: [], at: 0 };
+  elements.forEach(function (element) {
+    var text = element.editAsText();
+    var value = text.getText();
+    var start = source.text.length;
+    source.text += value + '\n';
+    if (!value) return;
+    var starts = text.getTextAttributeIndices();
+    if (!starts.length || starts[0] !== 0) starts.unshift(0);
+    starts.forEach(function (from, index) {
+      var to = index + 1 < starts.length ? starts[index + 1] : value.length;
+      if (to > from) source.parts.push({ from: start + from, to: start + to, looks: text.getAttributes(from) });
+    });
+  });
+  return source;
+}
+
+function writeBlocks(body, at, blocks, lists, source) {
   var Heading = DocumentApp.ParagraphHeading;
+  var Glyph = DocumentApp.GlyphType;
   var HEADINGS = [Heading.HEADING1, Heading.HEADING2, Heading.HEADING3, Heading.HEADING4, Heading.HEADING5, Heading.HEADING6];
+  var GAP = 8;
   blocks = blocks.filter(function (block) { return !block.gone; });
 
-  function paragraph(runs) {
+  // A new paragraph copies its neighbour, so everything it may copy is set.
+  function paragraph(runs, heading) {
     var element = body.insertParagraph(at, '');
     at += 1;
-    element.setHeading(Heading.NORMAL);
-    writeRuns(element, runs);
+    element.setHeading(heading || Heading.NORMAL);
+    element.setAlignment(null);
+    element.setIndentStart(0).setIndentFirstLine(0);
+    if (!heading) element.setSpacingBefore(0).setSpacingAfter(0);
+    writeRuns(element, runs, source, Boolean(heading));
     return element;
   }
+  function isItem(block) { return Boolean(block && block.type === 'item'); }
+  function gaps(element, before, after) { element.setSpacingBefore(before ? GAP : 0).setSpacingAfter(after ? GAP : 0); }
 
   blocks.forEach(function (block, index) {
+    var previous = blocks[index - 1];
+    var next = blocks[index + 1];
     if (block.type === 'blank') { paragraph([]); return; }
-    if (block.type === 'heading') { paragraph(block.runs).setHeading(HEADINGS[block.level - 1]); return; }
+    if (block.type === 'heading') { paragraph(block.runs, HEADINGS[block.level - 1]); return; }
     if (block.type === 'paragraph') {
       var element = paragraph(block.runs);
-      if (block.level) { element.setIndentStart(36 * block.level); element.setIndentFirstLine(36 * block.level); }
+      if (block.level) element.setIndentStart(36 * block.level).setIndentFirstLine(36 * block.level);
       return;
     }
-    if (block.type === 'formula') { paragraph(block.runs).setAlignment(DocumentApp.HorizontalAlignment.CENTER); return; }
+    if (block.type === 'formula') {
+      var formula = paragraph(block.runs);
+      formula.setAlignment(DocumentApp.HorizontalAlignment.CENTER);
+      gaps(formula, true, true);
+      return;
+    }
     if (block.type === 'quote') {
       var quote = paragraph(block.runs);
-      quote.setIndentStart(28);
-      quote.setIndentFirstLine(28);
+      quote.setIndentStart(28).setIndentFirstLine(28);
+      gaps(quote, !previous || previous.type !== 'quote', !next || next.type !== 'quote');
       if (quote.getText()) quote.editAsText().setForegroundColor('#5f6368');
       return;
     }
     if (block.type === 'rule') { body.insertHorizontalRule(at); at += 1; return; }
-    if (block.type === 'item') { writeItem(block); return; }
+    if (block.type === 'item') {
+      var first = !isItem(previous) && !(previous && previous.type === 'heading');
+      gaps(block.ticked === null ? listItem(block) : tickItem(block), first, !isItem(next));
+      return;
+    }
 
     var table = body.insertTable(at, block.type === 'code' ? [[block.text]] : block.rows.map(function (row) { return row.map(function () { return ''; }); }));
     at += 1;
@@ -254,53 +306,77 @@ function writeBlocks(body, at, blocks, lists) {
     if (block.type === 'code') {
       var box = table.getRow(0).getCell(0);
       box.setBackgroundColor(SHADE);
-      if (block.text) box.editAsText().setFontFamily(MONO).setFontSize(9);
+      if (block.text) box.editAsText().setAttributes(plainLooks()).setFontFamily(MONO).setFontSize(9);
     } else {
       block.rows.forEach(function (row, down) {
         row.forEach(function (runs, across) {
           var cell = table.getRow(down).getCell(across);
           var line = cell.getChild(0).asParagraph();
-          writeRuns(line, runs);
+          writeRuns(line, runs, source);
           if (block.align[across]) line.setAlignment(block.align[across] === 'center' ? DocumentApp.HorizontalAlignment.CENTER : DocumentApp.HorizontalAlignment.RIGHT);
           if (down === 0) { cell.setBackgroundColor(SHADE); if (line.getText()) line.editAsText().setBold(true); }
         });
       });
     }
-    // Two tables that touch become one, so a small space goes between them.
-    var next = blocks[index + 1];
-    if (next && (next.type === 'table' || next.type === 'code')) paragraph([]);
+    // A table has no space of its own, and two that touch become one.
+    if (next && next.type !== 'blank' && next.type !== 'heading') paragraph([]);
   });
 
-  function writeItem(block) {
-    var Glyph = DocumentApp.GlyphType;
-    var runs = block.ticked === null ? block.runs : [{ text: block.ticked ? '☑ ' : '☐ ' }].concat(block.runs);
+  /** "- [ ] task": the box is the marker, so it needs no bullet beside it. */
+  function tickItem(block) {
+    var line = paragraph([{ text: block.ticked ? '☑ ' : '☐ ' }].concat(block.runs));
+    line.setIndentFirstLine(18 + 36 * block.level).setIndentStart(36 + 36 * block.level);
+    lists.open = null;
+    return line;
+  }
+
+  function listItem(block) {
     var item = body.insertListItem(at, '');
     at += 1;
-    item.setHeading(Heading.NORMAL);
+    item.setHeading(Heading.NORMAL).setAlignment(null);
     var kind = block.ordered ? 'ordered' : 'plain';
+    // Bullets below a numbered step are a list of their own: in one list,
+    // Google Docs gives the lower level letters whatever is asked for.
+    var mine = kind + (block.level ? block.level : '');
+    var goesOn;
+    if (block.level) goesOn = lists[mine];
     // "2." after a paragraph goes on with the list that "1." began.
-    var goesOn = block.level > 0 ? lists.last : block.ordered && block.number > 1 ? lists.ordered : lists.open === kind ? lists[kind] : null;
+    else goesOn = block.ordered && block.number > 1 ? lists.ordered : lists.open === kind ? lists[kind] : null;
     if (goesOn) { try { item.setListId(goesOn); } catch (error) { /* a list of its own */ } }
     item.setNestingLevel(block.level);
     item.setGlyphType(block.ordered ? [Glyph.NUMBER, Glyph.LATIN_LOWER, Glyph.ROMAN_LOWER][block.level % 3] : [Glyph.BULLET, Glyph.HOLLOW_BULLET, Glyph.SQUARE_BULLET][block.level % 3]);
-    writeRuns(item, runs);
-    lists.last = item;
-    if (block.level === 0) { lists[kind] = item; lists.open = kind; }
+    writeRuns(item, block.runs, source);
+    lists[mine] = item;
+    if (block.level === 0) lists.open = kind;
+    // A numbered sub-list starts again below each step.
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (level) { if (level > block.level) delete lists['ordered' + level]; });
+    return item;
   }
 }
 
+function plainLooks() {
+  var Attribute = DocumentApp.Attribute;
+  var looks = {};
+  [Attribute.BOLD, Attribute.ITALIC, Attribute.UNDERLINE, Attribute.STRIKETHROUGH, Attribute.FOREGROUND_COLOR, Attribute.BACKGROUND_COLOR,
+    Attribute.LINK_URL, Attribute.FONT_FAMILY, Attribute.FONT_SIZE].forEach(function (name) { looks[name] = null; });
+  return looks;
+}
+
 /** Writes runs into a paragraph or list item and clears what was there. */
-function writeRuns(element, runs) {
+function writeRuns(element, runs, source, isHeading) {
   var Align = DocumentApp.TextAlignment;
   var whole = TidyParser.plain(runs);
   element.setText(whole);
   if (!whole) return;
-  if (TidyParser.isRtl(whole)) element.setLeftToRight(false);
+  element.setLeftToRight(!TidyParser.isRtl(whole));
   var text = element.editAsText();
+  text.setAttributes(plainLooks());
+  text.setTextAlignment(Align.NORMAL);
   var at = 0;
   runs.forEach(function (run) {
     var end = at + run.text.length - 1;
     if (run.text) {
+      if (source) oldLooks(text, run.text, at, source, isHeading);
       if (run.bold) text.setBold(at, end, true);
       if (run.italic) text.setItalic(at, end, true);
       if (run.strike) text.setStrikethrough(at, end, true);
@@ -309,5 +385,26 @@ function writeRuns(element, runs) {
       if (run.link) text.setLinkUrl(at, end, run.link);
     }
     at = end + 1;
+  });
+}
+
+/** Finds a run's words in the old text and gives them the looks they had. */
+function oldLooks(text, words, at, source, isHeading) {
+  var Attribute = DocumentApp.Attribute;
+  var found = source.text.indexOf(words, source.at);
+  // A formula or a box to tick is not in the old text: it gets the font there.
+  if (found >= 0) source.at = found + words.length;
+  source.parts.forEach(function (part) {
+    var from = found < 0 ? 0 : Math.max(part.from, found) - found;
+    var to = found < 0 ? words.length : Math.min(part.to, found + words.length) - found;
+    if (found < 0 ? !(part.from <= source.at && source.at <= part.to) : to <= from) return;
+    var looks = {};
+    Object.keys(part.looks).forEach(function (name) {
+      if (part.looks[name] === null || part.looks[name] === false) return;
+      if (isHeading && (name === String(Attribute.FONT_SIZE) || name === String(Attribute.BOLD))) return;
+      if (found < 0 && name !== String(Attribute.FONT_SIZE) && name !== String(Attribute.FONT_FAMILY) && name !== String(Attribute.FOREGROUND_COLOR)) return;
+      looks[name] = part.looks[name];
+    });
+    if (Object.keys(looks).length) text.setAttributes(at + from, at + to - 1, looks);
   });
 }
