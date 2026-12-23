@@ -7,8 +7,6 @@
 var MONO = 'Roboto Mono';
 var SHADE = '#f1f3f4';
 var LINE = '#c4c7c5';
-// Google also reports this colour for the words after a link, where it is not seen.
-var LINK_BLUE = '#1155cc';
 
 function onInstall(e) { onOpen(e); }
 
@@ -453,7 +451,7 @@ function oldLooks(text, words, at, source, isHeading, links) {
     // The font first: setting it takes bold away. A link brings its own colour.
     if (looks.family) text.setFontFamily(from, to, looks.family);
     if (looks.size && !isHeading) text.setFontSize(from, to, looks.size);
-    if (looks.color && !looks.link && looks.color.toLowerCase() !== LINK_BLUE) text.setForegroundColor(from, to, looks.color);
+    if (looks.color && !looks.link) text.setForegroundColor(from, to, looks.color);
     if (found < 0) return;
     if (looks.back) text.setBackgroundColor(from, to, looks.back);
     if (looks.bold && !isHeading) text.setBold(from, to, true);
