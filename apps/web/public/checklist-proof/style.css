@@ -42,3 +42,4 @@ li { margin-bottom: 8px; }
   .row.head { display: none; }
 }
 html[dir="rtl"] input:placeholder-shown { direction: rtl; }
+#content { padding: 2px; }

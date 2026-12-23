@@ -17,8 +17,14 @@
   }
   root.ChecklistProofWords = {
     all: WORDS, pick: pick,
-    /** The language Trello shows, or the browser's. */
-    current: function () { return pick(root.locale || (root.navigator && root.navigator.language)); },
-    get: function () { return WORDS[this.current()]; }
+    /**
+     * The language Trello shows this person, or else the browser's. Trello
+     * sends it with each request, so ask only once there is a `t`.
+     */
+    current: function (t) {
+      var context = t && t.getContext ? t.getContext() : null;
+      return pick((context && context.locale) || root.locale || (root.navigator && root.navigator.language));
+    },
+    get: function (t) { return WORDS[this.current(t)]; }
   };
 })(typeof self !== "undefined" ? self : globalThis);

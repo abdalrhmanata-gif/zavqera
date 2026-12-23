@@ -2,9 +2,9 @@
 (function () {
   "use strict";
   var core = window.ChecklistProof;
-  var w = window.ChecklistProofWords.get();
   var t = window.TrelloPowerUp.iframe();
-  document.documentElement.lang = window.ChecklistProofWords.current();
+  var w = window.ChecklistProofWords.get(t);
+  document.documentElement.lang = window.ChecklistProofWords.current(t);
   document.documentElement.dir = document.documentElement.lang === "ar" ? "rtl" : "ltr";
   document.getElementById("by").textContent = w.by;
   var rows = document.getElementById("rows");

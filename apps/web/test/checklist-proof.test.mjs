@@ -63,8 +63,9 @@ test("every language has every word", () => {
     assert.deepEqual(plain(Object.keys(list).sort()), plain(keys), language);
     assert.match(list.lateCount, /\{n\}/, language);
   }
-  const used = new Set(["section.js", "board.js", "connector.js", "welcome.js"].flatMap((file) => [...read(file).matchAll(/\bw\.(\w+)/g)].map((found) => found[1])));
+  const used = new Set(["section.js", "board.js", "connector.js", "welcome.js"].flatMap((file) => [...read(file).matchAll(/(?:\bw|get\((?:t|now)\))\.(\w+)/g)].map((found) => found[1])));
   for (const word of used) assert.ok(words.all.en[word], word);
+  assert.equal(words.current({ getContext: () => ({ locale: "nb" }) }), "nb");
   assert.equal(words.pick("pt-BR"), "pt");
   assert.equal(words.pick("no"), "nb");
   assert.equal(words.pick("ja"), "en");
