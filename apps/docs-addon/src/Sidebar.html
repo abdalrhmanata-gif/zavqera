@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="<?= words.language ?>" dir="<?= rtl ? 'rtl' : 'ltr' ?>">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://ssl.gstatic.com/docs/script/css/add-ons1.css">
+<style>
+  body { margin: 0; padding: 14px; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+  p { margin: 0 0 10px; line-height: 1.45; }
+  ul { margin: 0 0 12px; padding-inline-start: 18px; line-height: 1.6; }
+  .wide { display: block; width: 100%; margin: 0 0 8px; height: auto; min-height: 32px; white-space: normal; }
+  .part { padding-top: 14px; margin-top: 14px; border-top: 1px solid #e0e0e0; }
+  textarea { box-sizing: border-box; width: 100%; height: 110px; margin: 0 0 8px; font: inherit; }
+  .card { background: #eef7f6; border-radius: 6px; padding: 10px; margin: 12px 0; }
+  .card p:last-child { margin: 6px 0 0; }
+  .bad { color: #b3261e; }
+  a { color: #0b7a73; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="state" role="status" aria-live="polite"><p><?= words.looking ?></p></div>
+<div class="card" id="steps" hidden><p id="stepsText"></p><a id="stepsLink" href="#"><?= words.stepsLink ?></a><p class="gray"><?= words.stepsNote ?></p></div>
+<button class="wide action" id="all" disabled><?= words.all ?></button>
+<button class="wide" id="selection" disabled><?= words.selection ?></button>
+<button class="wide" id="again" hidden><?= words.again ?></button>
+<div class="part">
+  <h2><label for="text"><?= words.pasteTitle ?></label></h2>
+  <textarea id="text" dir="auto" placeholder="<?= words.pasteHint ?>"></textarea>
+  <button class="wide" id="add"><?= words.add ?></button>
+</div>
+<p class="part gray"><a href="https://zavqera.com/?utm_source=tidy-paste"><?= words.by ?></a></p>
+<script>
+  var w = <?!= JSON.stringify(words).replace(/</g, '\\u003c') ?>;
+  var $ = function (id) { return document.getElementById(id); };
+  var buttons = ['all', 'selection', 'again', 'add'];
+
+  function say(text, bad) {
+    var line = document.createElement('p');
+    line.textContent = text;
+    if (bad) line.className = 'bad';
+    $('state').textContent = '';
+    $('state').appendChild(line);
+  }
+  function busy(on) { buttons.forEach(function (id) { $(id).disabled = on; }); }
+  function run(name, argument, done) {
+    busy(true);
+    $('steps').hidden = true;
+    google.script.run
+      .withSuccessHandler(function (result) { busy(false); done(result); })
+      .withFailureHandler(function () { busy(false); say(w.failed, true); $('again').hidden = false; })[name](argument);
+  }
+
+  function look() {
+    say(w.looking);
+    run('look', null, function (result) {
+      $('again').hidden = true;
+      var count = result.all;
+      $('all').hidden = $('selection').hidden = !count.total;
+      if (!count.total) { say(w.clean); $('again').hidden = false; return; }
+      say(w.found);
+      var list = document.createElement('ul');
+      ['headings', 'lists', 'tables', 'formulas', 'code', 'other'].forEach(function (key) {
+        if (!count[key]) return;
+        var item = document.createElement('li');
+        item.textContent = w[key] + ': ' + count[key];
+        list.appendChild(item);
+      });
+      $('state').appendChild(list);
+    });
+  }
+
+  // Opening the link sends the steps to zavqera.com; the note under it says so.
+  function offerSteps(steps) {
+    if (!steps || steps.length < 3) return;
+    var bytes = new TextEncoder().encode(steps.map(function (step) { return '- ' + step; }).join('\n').slice(0, 6000));
+    var binary = '';
+    bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+    $('stepsText').textContent = w.steps.replace('{n}', steps.length);
+    $('stepsLink').href = 'https://zavqera.com/try/import?utm_source=tidy-paste#t=' + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    $('steps').hidden = false;
+  }
+
+  function tidied(result) {
+    if (result.noSelection) { say(w.noSelection, true); return; }
+    say(result.count ? w.done.replace('{n}', result.count) : w.clean);
+    $('again').hidden = false;
+    offerSteps(result.steps);
+  }
+  $('all').onclick = function () { say(w.working); run('tidy', false, tidied); };
+  $('selection').onclick = function () { say(w.working); run('tidy', true, tidied); };
+  $('again').onclick = look;
+  $('add').onclick = function () {
+    if (!$('text').value.trim()) { say(w.empty, true); return; }
+    say(w.working);
+    run('addText', $('text').value, function (result) {
+      if (result.empty) { say(w.empty, true); return; }
+      $('text').value = '';
+      say(w.added);
+      $('again').hidden = false;
+      offerSteps(result.steps);
+    });
+  };
+  look();
+</script>
+</body>
+</html>

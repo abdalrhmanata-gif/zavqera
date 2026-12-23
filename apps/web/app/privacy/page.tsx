@@ -234,9 +234,9 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>Turn into checklist.</strong> This opens ZAVQERA in a new tab with the text after &ldquo;#&rdquo; in
-        the address, a part of the address that browsers do not send to any server. The ZAVQERA page removes it from
-        the address bar, reads it and shows it to you as steps; nothing is stored on our side until you press Save,
-        and then only as described for missions above.
+        the address. The ZAVQERA page then sends the text to our server, which reads it and shows it to you as steps.
+        The steps are also in the address of that page, so they can appear in our hosting provider&rsquo;s request
+        logs. Nothing is saved to an account until you press Save, and then only as described for missions above.
       </p>
       <p>
         The extension has no server of its own, sends nothing anywhere else, sets no cookie and keeps no history. It
@@ -258,6 +258,38 @@ export default function PrivacyPage() {
         request, such as the IP address, as described for the website in this notice. They set no cookie and count no
         visits. A board admin can remove the Power-Up and its data in Trello at any time. Checklist Proof is made by
         ZAVQERA, and is not made or endorsed by Trello or Atlassian.
+      </p>
+    </section>
+
+    <section id="tidy-paste">
+      <h2>6c. Tidy Paste, the add-on for Google Docs™</h2>
+      <p>
+        Tidy Paste cleans up text that was pasted from an AI assistant. It asks Google for two permissions: to view and
+        change the document you open it in (<code>documents.currentonly</code>), and to show a menu and a sidebar inside
+        Google Docs (<code>script.container.ui</code>). It cannot open your other files.
+      </p>
+      <p>
+        It reads the text of that document only to find marks such as ** and #, and changes it only when you press a
+        button. This happens on Google&apos;s servers as part of your document. The add-on has no permission to contact any
+        other server: unless you send us steps as described below, ZAVQERA receives no part of your document, and it
+        never receives your name or email address. We keep no copy of your document, do not sell or share Google user
+        data, and do not use it for advertising or to train AI models.
+        If something fails, Google may record a technical error message that we can see; it holds no text from your
+        document.
+      </p>
+      <p>
+        If you press &quot;Open them as a checklist&quot;, your browser opens zavqera.com with the steps you chose, and our
+        server reads them to show them as a list. They are also in the address of that page, so they can appear in our
+        hosting provider&rsquo;s request logs. Nothing is saved to an account until you press Save.
+      </p>
+      <p>
+        You can remove the add-on at any time in Google Docs under Extensions, or withdraw its access in your Google
+        Account. The use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+        Policy</a>, including the Limited Use requirements.
+      </p>
+      <p>
+        The free tool at <Link href="/tidy-paste">zavqera.com/tidy-paste</Link> cleans text in your own browser. The text is
+        not sent to us, unless you press &quot;Open them as a checklist&quot; there.
       </p>
     </section>
 

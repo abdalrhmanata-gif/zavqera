@@ -32,7 +32,7 @@ Press "Turn into checklist" and the plan opens in ZAVQERA as clean steps. Give e
 PRIVATE BY DESIGN
 • Files are made inside your browser. Their text is not sent to us or anyone else.
 • The extension reads a page only when you press one of its buttons.
-• "Turn into checklist" passes the text to zavqera.com after "#" in the address, a part browsers never send to a server. Nothing is saved until you press Save.
+• "Turn into checklist" sends the text to zavqera.com, which shows it to you as steps. Nothing is saved to an account until you press Save.
 
 GOOD TO KNOW
 • PDF opens Chrome's own print window: choose "Save as PDF".

@@ -29,6 +29,7 @@ const FIXED: Record<string, ShareCard> = {
   "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("A checklist button under every ChatGPT, Claude and Gemini answer", ["Free browser extension"]),
+  "/tidy-paste": card("Paste an AI answer. Get a clean document.", ["No more ** and # in Google Docs or Word", "Free, nothing is uploaded"]),
   "/founding-teams": card("Three months of Pro, free, for the first small teams"),
   "/sop-generator": card("Free SOP generator", ["Paste how a job is done", "Get a clear step-by-step procedure"]),
   "/meeting-notes-to-action-items": card("Meeting notes to action items", ["Paste your notes", "Get each action with its owner and due date"]),

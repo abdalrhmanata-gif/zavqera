@@ -69,7 +69,7 @@ export default async function ExtensionPage() {
 
     <section className="card extension-privacy">
       <h2><LocalizedText en="Private by design" /></h2>
-      <p><LocalizedText en="The extension reads an answer only when you press its button or use its menu. It has no server of its own, keeps no history and stores nothing in your browser. The text travels to ZAVQERA after “#” in the address, a part browsers never send to a server, and nothing is saved until you press Save." /></p>
+      <p><LocalizedText en="The extension reads an answer only when you press its button or use its menu, and it keeps no history. “Turn into checklist” sends that text to ZAVQERA, which shows it to you as steps. Nothing is saved to an account until you press Save." /></p>
       <p><Link href="/privacy"><LocalizedText en="Read the privacy policy" /> <span aria-hidden="true">→</span></Link></p>
     </section>
 

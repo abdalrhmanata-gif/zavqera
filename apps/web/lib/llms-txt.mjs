@@ -87,6 +87,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     { title: "Free ChatGPT and Claude prompts", url: "/prompts", description: "Prompts for restaurant openings, onboarding, month-end close, launches and more that return a clean step-by-step plan, ready to paste into ZAVQERA as a checklist." },
     { title: "Agent skills (GitHub)", url: "https://github.com/abdalrhmanata-gif/business-checklists", description: "Two free skills for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents: plan-to-checklist and business-checklists. Install: npx skills add abdalrhmanata-gif/business-checklists" },
     { title: "Browser extension", url: "/extension", description: "A free extension that adds \"Turn into checklist\" under ChatGPT, Claude and Gemini answers." },
+    { title: "Tidy Paste", url: "/tidy-paste", description: "Free tool: paste an answer from an AI assistant and copy it into Google Docs or Word with real headings, lists, tables and simple formulas instead of Markdown marks. Runs in the browser; nothing is uploaded." },
     { title: "All checklists", url: "/checklists", description: "Ready-made checklists for people, clients, finance and property." },
     { title: "Templates", url: "/templates", description: "Plans for common goals, ready to copy into your account." },
     {

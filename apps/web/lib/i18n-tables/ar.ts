@@ -2,6 +2,7 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const AR: Record<string, string> = {
   "Deadline Study":"دراسة المواعيد",
+  "Tidy Paste":"Tidy Paste", "Paste an AI answer and copy it into Google Docs or Word without the ** and #.":"الصق إجابة من الذكاء الاصطناعي وانسخها إلى Google Docs أو Word بدون ** و#.",
   "Resolution Receipts":"إيصال أهداف السنة الجديدة", "New Year 2027":"السنة الجديدة 2027", "Turn your resolution into a receipt":"حوّل هدفك للسنة الجديدة إلى إيصال", "Type your 2027 goal and get 12 monthly check-ins with proof, plus a receipt to share. Free, no account.":"اكتب هدفك لعام 2027 واحصل على 12 محطة شهرية مع الإثبات، وإيصال تشاركه. مجانًا وبلا حساب.", "Make my receipt":"اصنع إيصالي","Daily game":"لعبة اليوم", "Took Longer, the daily game":"«أيهما أطول؟» اللعبة اليومية", "Which took longer? Seven pairs a day, ten seconds each, every answer with its sources.":"أيهما استغرق وقتًا أطول؟ سبعة أسئلة كل يوم، وعشر ثوانٍ لكل سؤال، ولكل إجابة مصادرها.", "Resolutions 2027":"أهداف 2027", "Resolution Receipts 2027":"إيصال أهداف 2027", "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out.":"تكتب هدفك للسنة الجديدة، فتحصل على 12 محطة شهرية مع الإثبات وإيصال تشاركه.",
   "Promise Tracker":"متعقّب الوعود", "Promise Tracker: did big companies ship on the date they promised?":"متعقّب الوعود: هل سلّمت الشركات الكبرى في الموعد الذي وعدت به؟",
   "MENA Startup Digest":"MENA Startup Digest",
@@ -146,7 +147,7 @@ const AR: Record<string, string> = {
   "Sara · Friday": "سارة · الجمعة",
   "Save it, give each step an owner and a date, and keep proof when it is done.": "احفظها، وأعطِ كل خطوة مسؤولاً وموعداً، واحتفظ بالإثبات عند إنجازها.",
   "Shortlist three locations": "اختر ثلاثة مواقع",
-  "The extension reads an answer only when you press its button or use its menu. It has no server of its own, keeps no history and stores nothing in your browser. The text travels to ZAVQERA after “#” in the address, a part browsers never send to a server, and nothing is saved until you press Save.": "لا تقرأ الإضافة أي إجابة إلا عندما تضغط زرها أو تستخدم قائمتها. ليس لها خادم خاص، ولا تحفظ سجلاً، ولا تخزّن شيئاً في متصفحك. ينتقل النص إلى ZAVQERA بعد «#» في العنوان، وهو جزء لا ترسله المتصفحات إلى أي خادم، ولا يُحفظ شيء حتى تضغط «احفظ».",
+  "The extension reads an answer only when you press its button or use its menu, and it keeps no history. “Turn into checklist” sends that text to ZAVQERA, which shows it to you as steps. Nothing is saved to an account until you press Save.": "لا تقرأ الإضافة أي إجابة إلا عندما تضغط زرها أو تستخدم قائمتها، ولا تحفظ سجلاً. زر «حوّل إلى قائمة مهام» يرسل ذلك النص إلى ZAVQERA ليعرضه لك كخطوات. ولا يُحفظ شيء في أي حساب حتى تضغط «احفظ».",
   "Try it now, without the extension": "جرّبها الآن، دون الإضافة",
   "Turn ChatGPT, Claude and Gemini answers into checklists · Zavqera": "حوّل إجابات ChatGPT وClaude وGemini إلى قوائم مهام · Zavqera",
   "Turn any AI answer into a checklist.": "حوّل أي إجابة من الذكاء الاصطناعي إلى قائمة مهام.",
