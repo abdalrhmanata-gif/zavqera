@@ -243,7 +243,10 @@ function looksOf(elements) {
     if (!starts.length || starts[0] !== 0) starts.unshift(0);
     starts.forEach(function (from, index) {
       var to = index + 1 < starts.length ? starts[index + 1] : value.length;
-      if (to > from) source.parts.push({ from: start + from, to: start + to, looks: text.getAttributes(from) });
+      if (to > from) source.parts.push({ from: start + from, to: start + to, looks: {
+        family: text.getFontFamily(from), size: text.getFontSize(from), color: text.getForegroundColor(from), back: text.getBackgroundColor(from),
+        bold: text.isBold(from), italic: text.isItalic(from), underline: text.isUnderline(from), strike: text.isStrikethrough(from), link: text.getLinkUrl(from)
+      } });
     });
   });
   return source;
@@ -254,6 +257,7 @@ function writeBlocks(body, at, blocks, lists, source) {
   var Glyph = DocumentApp.GlyphType;
   var HEADINGS = [Heading.HEADING1, Heading.HEADING2, Heading.HEADING3, Heading.HEADING4, Heading.HEADING5, Heading.HEADING6];
   var GAP = 8;
+  var sublists = [];
   blocks = blocks.filter(function (block) { return !block.gone; });
 
   // A new paragraph copies its neighbour, so everything it may copy is set.
@@ -322,6 +326,9 @@ function writeBlocks(body, at, blocks, lists, source) {
     if (next && next.type !== 'blank' && next.type !== 'heading') paragraph([]);
   });
 
+  // The next first-level item gives a sub-list back its letters, so its marks are set again.
+  sublists.forEach(function (sub) { sub.item.setGlyphType(sub.glyph); });
+
   /** "- [ ] task": the box is the marker, so it needs no bullet beside it. */
   function tickItem(block) {
     var line = paragraph([{ text: block.ticked ? '☑ ' : '☐ ' }].concat(block.runs));
@@ -347,7 +354,9 @@ function writeBlocks(body, at, blocks, lists, source) {
     item.setHeading(Heading.NORMAL).setAlignment(null);
     if (goesOn) { try { item.setListId(goesOn); } catch (error) { /* a list of its own */ } }
     item.setNestingLevel(block.level);
-    item.setGlyphType(block.ordered ? [Glyph.NUMBER, Glyph.LATIN_LOWER, Glyph.ROMAN_LOWER][block.level % 3] : [Glyph.BULLET, Glyph.HOLLOW_BULLET, Glyph.SQUARE_BULLET][block.level % 3]);
+    var glyph = block.ordered ? [Glyph.NUMBER, Glyph.LATIN_LOWER, Glyph.ROMAN_LOWER][block.level % 3] : [Glyph.BULLET, Glyph.HOLLOW_BULLET, Glyph.SQUARE_BULLET][block.level % 3];
+    item.setGlyphType(glyph);
+    if (block.level) sublists.push({ item: item, glyph: glyph });
     writeRuns(item, block.runs, source);
     lists[mine] = item;
     if (block.level === 0) lists.open = kind;
@@ -393,23 +402,26 @@ function writeRuns(element, runs, source, isHeading) {
 
 /** Finds a run's words in the old text and gives them the looks they had. */
 function oldLooks(text, words, at, source, isHeading) {
-  var Attribute = DocumentApp.Attribute;
   var found = source.text.indexOf(words, source.at);
   // A formula or a box to tick is not in the old text: it gets the font there.
   if (found >= 0) source.at = found + words.length;
   source.parts.forEach(function (part) {
     var from = found < 0 ? 0 : Math.max(part.from, found) - found;
     var to = found < 0 ? words.length : Math.min(part.to, found + words.length) - found;
-    if (found < 0 ? !(part.from <= source.at && source.at <= part.to) : to <= from) return;
-    var looks = {};
-    // Google also gives the paragraph's attributes here. Its heading, written
-    // back, would wipe out bold and links, so only those of text are used.
-    Object.keys(plainLooks()).forEach(function (name) {
-      if (!part.looks[name]) return;
-      if (isHeading && (name === String(Attribute.FONT_SIZE) || name === String(Attribute.BOLD))) return;
-      if (found < 0 && name !== String(Attribute.FONT_SIZE) && name !== String(Attribute.FONT_FAMILY) && name !== String(Attribute.FOREGROUND_COLOR)) return;
-      looks[name] = part.looks[name];
-    });
-    if (Object.keys(looks).length) text.setAttributes(at + from, at + to - 1, looks);
+    if (found < 0 ? !(part.from <= source.at && source.at < part.to) : to <= from) return;
+    var looks = part.looks;
+    from += at;
+    to += at - 1;
+    // The font first: setting it takes bold away. The link last: it brings its own colour.
+    if (looks.family) text.setFontFamily(from, to, looks.family);
+    if (looks.size && !isHeading) text.setFontSize(from, to, looks.size);
+    if (looks.color) text.setForegroundColor(from, to, looks.color);
+    if (found < 0) return;
+    if (looks.back) text.setBackgroundColor(from, to, looks.back);
+    if (looks.bold && !isHeading) text.setBold(from, to, true);
+    if (looks.italic) text.setItalic(from, to, true);
+    if (looks.underline) text.setUnderline(from, to, true);
+    if (looks.strike) text.setStrikethrough(from, to, true);
+    if (looks.link) text.setLinkUrl(from, to, looks.link);
   });
 }

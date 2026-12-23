@@ -44,5 +44,6 @@ function looksTest() {
   var gap = body.appendParagraph(''); var b = body.insertListItem(body.getNumChildren(), 'sub'); gap.removeFromParent();
   out.push('same list ' + (a.getListId() === b.getListId()) + ' ' + b.getGlyphType()); b.setNestingLevel(1); out.push('nest ' + b.getGlyphType()); b.setGlyphType(G.HOLLOW_BULLET); out.push('glyph ' + b.getGlyphType() + ' a ' + a.getGlyphType());
   var c = body.appendListItem('num2'); c.setListId(a); c.setNestingLevel(0); out.push('c ' + c.getGlyphType()+' b '+b.getGlyphType());
+  b.setGlyphType(G.HOLLOW_BULLET); out.push('again c ' + c.getGlyphType() + ' b ' + b.getGlyphType() + ' a ' + a.getGlyphType());
   DocumentApp.getUi().alert(out.join('\n'));
 }
