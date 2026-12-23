@@ -39,7 +39,7 @@ export const TIDY_PASTE = {
   addonStatus: "It is not in the Google Workspace Marketplace™ yet: Google still has to review it. The tool above works today.",
   addonText: "The add-on does the same inside your document, also for text you pasted earlier.",
   addonSteps: [
-    "Open a document and choose Extensions, Tidy Paste, Tidy the document. To clean only a part, select it and choose Tidy only the selected text.",
+    "Open a document and choose Extensions, Tidy Paste for AI Answers, Tidy the document. To clean only a part, select it and choose Tidy only the selected text.",
     "A sidebar tells you how many places were tidied. Undo in the document brings the old text back.",
     "To look before anything changes, choose Open the sidebar. It shows what it found: headings, lists, tables, formulas and other marks.",
     "You can also paste an answer into the sidebar. It is added clean below your cursor.",
