@@ -305,8 +305,8 @@ function writeBlocks(body, at, blocks, lists, source) {
     table.setBorderColor(LINE);
     if (block.type === 'code') {
       var box = table.getRow(0).getCell(0);
-      box.setBackgroundColor(SHADE);
       if (block.text) box.editAsText().setAttributes(plainLooks()).setFontFamily(MONO).setFontSize(9);
+      box.setBackgroundColor(SHADE);
     } else {
       block.rows.forEach(function (row, down) {
         row.forEach(function (runs, across) {
