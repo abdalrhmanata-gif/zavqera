@@ -136,6 +136,18 @@ export const timedThings = [
     sources: [["Guinness World Records", "https://www.guinnessworldrecords.jp/world-records/most-protracted-game-development"], ["Twinfinite", "https://twinfinite.net/features/10-way-gaming-world-changed-since-ffxv-announced/4/"]] },
   { id: "concorde", since: FIRST, kind: "product", emoji: "✈️", name: { en: "Concorde’s passenger years", ar: "رحلات كونكورد مع الركاب" }, what: { en: "first commercial flight to last", ar: "من أول رحلة تجارية إلى آخرها" }, from: "1976-01-21", to: "2003-10-24",
     sources: [["Flightradar24", "https://www.flightradar24.com/blog/aircraft-stories/need-for-speed-the-concorde-story/"], ["The Register", "https://www.theregister.com/2026/01/21/50_years_concorde/"]] },
+
+  // Added 23 Dec 2026, in play from the 25th.
+  { id: "voyager-interstellar", since: "2026-12-25", kind: "space", emoji: "📡", name: { en: "Voyager 1 leaving for the stars", ar: "وصول فوياجر 1 إلى ما بين النجوم" }, what: { en: "from launch to interstellar space", ar: "من الإطلاق إلى الفضاء بين النجوم" }, from: "1977-09-05", to: "2012-08-25",
+    sources: [["NASA", "https://www.nasa.gov/technology/45-years-ago-voyager-1-begins-its-epic-journey-to-the-outer-planets-and-beyond"], ["Space.com", "https://www.space.com/17688-voyager-1.html"]] },
+  { id: "jupiter-trip", since: "2026-12-25", kind: "space", emoji: "🛸", name: { en: "Flying to Jupiter", ar: "الرحلة إلى المشتري" }, what: { en: "the Juno spacecraft, launch to arrival", ar: "مركبة جونو، من الإطلاق إلى الوصول" }, from: "2011-08-05", to: "2016-07-04",
+    sources: [["NASA", "https://www.nasa.gov/image-article/this-week-nasa-history-juno-arrives-jupiter-july-4-2016"], ["Smithsonian Air and Space Museum", "https://www.airandspace.si.edu/stories/editorial/day-juno-begins-journey-jupiter"]] },
+  { id: "minecraft", since: "2026-12-25", kind: "game", emoji: "⛏️", name: { en: "Minecraft, the game", ar: "لعبة Minecraft" }, what: { en: "from first public version to version 1.0", ar: "من أول نسخة عامة إلى الإصدار 1.0" }, from: "2009-05-17", to: "2011-11-18",
+    sources: [["Beebom", "https://beebom.com/when-did-minecraft-come-out/"], ["GAMES.GG", "https://games.gg/minecraft/guides/when-was-minecraft-made-release-date-and-age/"]] },
+  { id: "breaking-bad", since: "2026-12-25", kind: "screen", emoji: "🧪", name: { en: "Breaking Bad", ar: "مسلسل Breaking Bad" }, what: { en: "first episode to last", ar: "من أول حلقة إلى آخر حلقة" }, from: "2008-01-20", to: "2013-09-29",
+    sources: [["Television Academy", "https://interviews.televisionacademy.com/shows/breaking-bad"], ["Wikipedia", "https://en.wikipedia.org/wiki/Breaking_Bad"]] },
+  { id: "brooklyn-bridge", since: "2026-12-25", kind: "build", emoji: "🌁", name: { en: "Brooklyn Bridge", ar: "جسر بروكلين" }, what: BUILD, from: "1870-01", to: "1883-05-24",
+    sources: [["Untapped Cities", "https://www.untappedcities.com/vintage-photos-brooklyn-bridge/"], ["Structurae", "https://structurae.net/structures/brooklyn-bridge"]] },
 ];
 
 const DAY = 86_400_000;
