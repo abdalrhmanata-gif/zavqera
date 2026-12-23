@@ -437,14 +437,14 @@ function writeRuns(element, runs, source, isHeading) {
 }
 
 /** Finds a run's words in the old text and gives them the looks they had. */
-function oldLooks(text, words, at, source, isHeading, links) {
-  var found = source.text.indexOf(words, source.at);
+function oldLooks(text, sought, at, source, isHeading, links) {
+  var found = source.text.indexOf(sought, source.at);
   // A formula or a box to tick is not in the old text: it gets the font there.
-  if (found >= 0) source.at = found + words.length;
+  if (found >= 0) source.at = found + sought.length;
   var near = source.parts.filter(function (part) { return part.to > source.at; })[0] || source.parts[source.parts.length - 1];
   source.parts.forEach(function (part) {
     var from = found < 0 ? 0 : Math.max(part.from, found) - found;
-    var to = found < 0 ? words.length : Math.min(part.to, found + words.length) - found;
+    var to = found < 0 ? sought.length : Math.min(part.to, found + sought.length) - found;
     if (found < 0 ? part !== near : to <= from) return;
     var looks = part.looks;
     from += at;
