@@ -123,6 +123,19 @@
     return row;
   }
 
+  /**
+   * Gemini centres each paragraph inside an answer as wide as the window, so
+   * the row would sit at the window's edge. It takes the paragraph's width.
+   */
+  function lineUp(row, answer) {
+    var text = answer.querySelector("p, h1, h2, h3, h4, ul, ol");
+    if (!text) return;
+    var width = getComputedStyle(text).maxWidth;
+    if (!/px$/.test(width) || Math.abs(text.getBoundingClientRect().left - row.getBoundingClientRect().left) < 8) return;
+    row.style.maxWidth = width;
+    row.style.marginInline = "auto";
+  }
+
   function decorate() {
     [shapeOf(ANSWER_SELECTORS)].filter(Boolean).forEach(function (selector) {
       document.querySelectorAll(selector).forEach(function (answer) {
@@ -133,7 +146,9 @@
         if (!core.isUsable(answer.innerText)) return;
         var next = answer.nextElementSibling;
         if (next && next.getAttribute(MARK) === "button") return;
-        answer.insertAdjacentElement("afterend", makeButton(answer));
+        var row = makeButton(answer);
+        answer.insertAdjacentElement("afterend", row);
+        lineUp(row, answer);
       });
     });
   }

@@ -5,6 +5,11 @@ export const CHROME_STORE_URL = "https://chromewebstore.google.com/detail/ljhcge
 // Edge: approved and live since 8 Dec 2026 (product anbapenbophbpeedjlfehhjbedmmfglh).
 export const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail/anbapenbophbpeedjlfehhjbedmmfglh";
 
+// Version 1.1.0 saves answers as PDF, Word and Excel. Live in Chrome since
+// 23 Dec 2026; Edge was still reviewing it that day. Set to true when it is live
+// there, and the pages stop saying otherwise.
+export const EDGE_SAVES_FILES = false;
+
 // Where the store shows its reviews, for the one-time "a review helps" note.
 export const CHROME_REVIEWS_URL = `${CHROME_STORE_URL}/reviews`;
 

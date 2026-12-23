@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CHROME_STORE_URL, EXTENSION_KEYS, extensionStore, shouldAskForReview, shouldOfferExtension } from "../lib/extension.mjs";
+import { CHROME_STORE_URL, EDGE_SAVES_FILES, EXTENSION_KEYS, extensionStore, shouldAskForReview, shouldOfferExtension } from "../lib/extension.mjs";
 import { LocalizedText } from "./localized-text";
 
 function read(key: string) {
@@ -43,7 +43,9 @@ export function ExtensionNote() {
   </aside>;
 
   return <aside className="extension-note" aria-live="polite">
-    <p><strong><LocalizedText en="Next time, skip the copy and paste." /></strong> <LocalizedText en="The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer." /></p>
+    <p><strong><LocalizedText en="Next time, skip the copy and paste." /></strong> {store.browser === "edge" && !EDGE_SAVES_FILES
+      ? <LocalizedText en="The free ZAVQERA extension adds a “Turn into checklist” button under every ChatGPT, Claude and Gemini answer." />
+      : <LocalizedText en="The free ZAVQERA extension adds buttons under every ChatGPT, Claude and Gemini answer: turn it into a checklist, or save it as PDF, Word or Excel." />}</p>
     <div className="extension-note-actions">
       <a className="button" href={store.url ?? undefined} target="_blank" rel="noopener">{store.browser === "edge" ? <LocalizedText en="Add to Edge, free" /> : <LocalizedText en="Add to Chrome, free" />}</a>
       <button type="button" className="link-button" onClick={() => { write(EXTENSION_KEYS.dismissed, "1"); setMode(null); }}><LocalizedText en="Not now" /></button>
