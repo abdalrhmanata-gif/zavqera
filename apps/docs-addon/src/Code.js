@@ -13,7 +13,9 @@ function onInstall(e) { onOpen(e); }
 /** Runs without permissions when another document opens, so it only adds the menu. */
 function onOpen() {
   var words = getWords();
-  DocumentApp.getUi().createAddonMenu().addItem(words.open, 'showSidebar').addItem(words.help, 'showHelp').addToUi();
+  DocumentApp.getUi().createAddonMenu()
+    .addItem(words.all, 'tidyFromMenu').addItem(words.selection, 'tidySelectionFromMenu')
+    .addSeparator().addItem(words.open, 'showSidebar').addItem(words.help, 'showHelp').addToUi();
 }
 
 function getWords() {
@@ -22,8 +24,17 @@ function getWords() {
   return TidyWords.get(locale);
 }
 
-function showSidebar() {
+// With more than one Google account in the browser, Google runs a sidebar's
+// buttons as the first account and refuses them (PERMISSION_DENIED). Menu items
+// always run as the right person. So the menu does the work, and the sidebar
+// arrives with its first answer already in it.
+function tidyFromMenu() { openSidebar({ tidied: tidy(false) }); }
+function tidySelectionFromMenu() { openSidebar({ tidied: tidy(true) }); }
+function showSidebar() { openSidebar({ looked: look() }); }
+
+function openSidebar(start) {
   var page = HtmlService.createTemplateFromFile('Sidebar');
+  page.start = start;
   page.words = getWords();
   page.rtl = page.words.rtl;
   DocumentApp.getUi().showSidebar(page.evaluate().setTitle('Tidy Paste'));
@@ -156,7 +167,7 @@ function countOf(jobs) {
   return count;
 }
 
-/** Called by the sidebar when it opens: what is there to tidy? */
+/** What is there to tidy? Changes nothing. */
 function look() {
   var body = bodyNow();
   return { all: countOf(planFor(body, null)) };
