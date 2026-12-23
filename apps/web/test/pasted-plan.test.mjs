@@ -43,6 +43,18 @@ test("sub-points stay details of their step; sections give their own lists", () 
   assert.deepEqual(sections.steps, ["Register the company", "Get the food licence", "Sign the lease"]);
 });
 
+test("a table, code or a note beside the list adds no steps", () => {
+  // As the extension sends a real ChatGPT answer (23 Dec 2026): one cell per line.
+  const answer = parsePastedPlan("Opening a coffee shop needs a clear budget.\n### 5 Steps to Open a Small Coffee Shop\n1. Market Research: study competitors\n2. Business Plan: set your budget\n3. Setup: buy machines\n### Task Plan\nTask\nOwner\nWeek\nMarket research\nBusiness owner\nWeek 1\nBuy equipment\nBusiness owner\nWeek 2\n### Python Code\ntotal = 35 + 45");
+  assert.equal(answer.title, "5 Steps to Open a Small Coffee Shop");
+  assert.deepEqual(answer.steps, ["Market Research: study competitors", "Business Plan: set your budget", "Setup: buy machines"]);
+  // A bare "Week 1" over a list says when; on its own it is all there is.
+  assert.deepEqual(parsePastedPlan("Week 1\n- Sign the lease\nWeek 2\n- Hire a barista").steps, ["Sign the lease", "Hire a barista"]);
+  assert.deepEqual(parsePastedPlan("Week 1: research\nWeek 2: build").steps, ["Week 1: research", "Week 2: build"]);
+  // Lists in several sections: a section without one is still a step.
+  assert.deepEqual(parsePastedPlan("## Paperwork\n- Register\n- Get a licence\n## Space\n- Sign the lease\n## Open the doors").steps, ["Register", "Get a licence", "Sign the lease", "Open the doors"]);
+});
+
 test("plain lines are steps, repeats are dropped, and one line is not a plan", () => {
   assert.deepEqual(parsePastedPlan("Book the venue\nSend invitations\nBook the venue").steps, ["Book the venue", "Send invitations"]);
   assert.deepEqual(parsePastedPlan("Call the bank; open the account; set up invoicing").steps, ["Call the bank", "Open the account", "Set up invoicing"]);

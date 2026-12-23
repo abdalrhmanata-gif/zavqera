@@ -26,6 +26,8 @@ const TIME_WORDS = "phase|stage|day|week|month|tag|woche|monat|semaine|jour|mois
 const BULLET = /^([-*+•·▪▫◦‣⁃–—»►▶✓✔☐☑✅⬜🔲]|\[[ xX✓]?\])\s+/u;
 const NUMBERED = new RegExp(`^(\\(?[${DIGITS}]{1,3}(?:[.):،]|-(?=\\s))|\\(?[a-zA-Z][.)]|[①-⑳]|(?:${STEP_WORDS})\\s*[${DIGITS}]{1,3}\\s*[:.)\\-–—]?)\\s*`, "iu");
 const TIMED = new RegExp(`^(?:${TIME_WORDS})\\s*[${DIGITS}]{1,3}\\b`, "iu");
+/** "Week 1" alone: a cell of the plan's table, or a label over a list. Not work. */
+const ONLY_TIME = new RegExp(`^(?:${TIME_WORDS})\\s*[${DIGITS}]{1,3}\\s*[:：]?$`, "iu");
 const HEADING = /^#{1,6}\s+/;
 const CHATTER = /^(sure|certainly|absolutely|of course|great|here('s| is| are)|below is|i hope|hope this|let me know|if you('d| would)? like|would you like|feel free|good luck|note:|tip:|بالتأكيد|بالطبع|إليك|اليك|هذه خطة|أتمنى|اتمنى|هل تريد|هل ترغب|إذا أردت|اذا أردت|بالتوفيق|claro|aquí|aqui|espero|por supuesto|bien sûr|voici|j'espère|n'hésitez|gerne|hier ist|ich hoffe|viel erfolg|selvfølgelig|her er|håper|lykke til)(?=[\s!,.:،؛]|$)/iu;
 
@@ -113,6 +115,11 @@ export function parsePastedPlan(value) {
     .map((line) => ({ ...line, kind: kindOf(line.trimmed) }));
   if (lines.length === 0) return null;
 
+  // Beside a real list, a bare "Week 1" says when, not what. An assistant's
+  // table arrives with one cell per line, and its last column is often that.
+  const listed = lines.filter((line) => line.kind === "item" && !ONLY_TIME.test(stripInline(line.trimmed)));
+  if (listed.length >= PASTE_MIN_STEPS) for (const line of lines) if (line.kind === "item" && !listed.includes(line)) line.kind = "text";
+
   const items = lines.filter((line) => line.kind === "item");
   const headings = lines.filter((line) => line.kind === "heading");
   let title = "";
@@ -151,8 +158,14 @@ export function parsePastedPlan(value) {
       const topItems = items.filter((line) => line.indent <= top + 1);
       const nested = items.filter((line) => line.indent > top + 1);
       const chosen = topItems.length < 3 && nested.length >= 3 ? nested : topItems;
-      // Under headings, a section with no list of its own is a step too.
-      const orphanSections = sections.filter((heading) => {
+      // Under headings, a section with no list of its own is a step too, when
+      // the lists are spread over sections. When one section holds the whole
+      // list, the others are a table, some code or a note beside the plan.
+      const sectionOf = (line) => sections.findLast((heading) => lines.indexOf(heading) < lines.indexOf(line));
+      const listSections = new Set(chosen.map(sectionOf));
+      const home = listSections.size === 1 ? [...listSections][0] : undefined;
+      if (home && !title && looksLikeTitle(home) && /\S\s+\S/u.test(cleanStep(home.trimmed))) title = cleanStep(home.trimmed);
+      const orphanSections = home ? [] : sections.filter((heading) => {
         const at = lines.indexOf(heading);
         const next = lines.slice(at + 1).find((line) => line.kind !== "text");
         return !next || next.kind === "heading";

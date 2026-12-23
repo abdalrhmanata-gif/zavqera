@@ -4,6 +4,8 @@ Live:
 - Chrome Web Store (since 1 Dec 2026): https://chromewebstore.google.com/detail/ljhcgepihnadgoihfacefknmcoonencn
 - Microsoft Edge Add-ons (since 8 Dec 2026): https://microsoftedge.microsoft.com/addons/detail/anbapenbophbpeedjlfehhjbedmmfglh
 
+Version 1.1.1 (23 Dec 2026): in Gemini the buttons line up with the answer. Nothing else changed.
+
 Upload `apps/extension/dist/zavqera-extension-<version>.zip` (built by `apps/extension/build.sh`).
 
 ## Listing

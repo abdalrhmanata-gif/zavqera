@@ -1933,6 +1933,7 @@ html[dir="rtl"] .activation-star { align-items:flex-start; }
 .extension-demo-answer { font-size:14px; line-height:1.55; }
 .extension-demo-answer ol { margin:6px 0 12px; padding-inline-start:22px; }
 .extension-demo-button { display:inline-flex; align-items:center; gap:6px; padding:4px 11px 4px 8px; border:1px solid rgba(10,122,114,.45); border-radius:99px; color:var(--teal); background:rgba(10,122,114,.07); font-size:12.5px; font-weight:700; }
+.extension-demo-file { padding:4px 11px; margin-inline-start:6px; }
 .extension-demo-button span { display:inline-grid; place-items:center; width:16px; height:16px; border-radius:5px; background:var(--teal); color:#fff; font-size:12px; }
 .extension-demo-arrow { font-size:28px; color:var(--teal); }
 html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
