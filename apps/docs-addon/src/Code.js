@@ -37,14 +37,14 @@ function openSidebar(start) {
   page.start = start;
   page.words = getWords();
   page.rtl = page.words.rtl;
-  DocumentApp.getUi().showSidebar(page.evaluate().setTitle('Tidy Paste'));
+  DocumentApp.getUi().showSidebar(page.evaluate().setTitle('Tidy Paste for AI Answers'));
 }
 
 function showHelp() {
   var page = HtmlService.createTemplateFromFile('Help');
   page.words = getWords();
   page.rtl = page.words.rtl;
-  DocumentApp.getUi().showModalDialog(page.evaluate().setWidth(420).setHeight(330), 'Tidy Paste');
+  DocumentApp.getUi().showModalDialog(page.evaluate().setWidth(420).setHeight(330), 'Tidy Paste for AI Answers');
 }
 
 function bodyNow() { return DocumentApp.getActiveDocument().getActiveTab().asDocumentTab().getBody(); }
