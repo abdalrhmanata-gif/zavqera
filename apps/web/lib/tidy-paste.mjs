@@ -8,7 +8,7 @@ export const TIDY_PASTE_PATH = "/tidy-paste";
 export const TIDY_PASTE = {
   metaTitle: "Paste an AI answer into Google Docs or Word, without the ** and #",
   metaDescription: "Free: turn text from ChatGPT, Claude or Gemini into clean headings, lists, tables and simple formulas, then copy it into Google Docs™ or Word. Nothing is uploaded.",
-  eyebrow: "Free tool, no account",
+  eyebrow: "Tidy Paste for AI Answers · free, no account",
   title: "Paste an AI answer. Get a clean document.",
   lead: "AI assistants write marks such as **, # and | that end up in your document. Paste the answer here, then copy it clean into Google Docs™ or Word.",
   input: "Paste the answer",
@@ -35,8 +35,8 @@ export const TIDY_PASTE = {
     ["【4†source】, [cite: 1]", "Nothing: leftover citation marks are taken out"],
     ["```code```", "A box in a typewriter font"],
   ],
-  addonTitle: "Tidy Paste for Google Docs™",
-  addonStatus: "We are still testing it: it is not in the Google Workspace Marketplace™ yet. The tool above works today.",
+  addonTitle: "Tidy Paste for AI Answers, the add-on for Google Docs™",
+  addonStatus: "It is not in the Google Workspace Marketplace™ yet: Google still has to review it. The tool above works today.",
   addonText: "The add-on does the same inside your document, also for text you pasted earlier.",
   addonSteps: [
     "Open a document and choose Extensions, Tidy Paste, Tidy the document. To clean only a part, select it and choose Tidy only the selected text.",
