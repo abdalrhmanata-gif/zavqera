@@ -288,7 +288,7 @@ export default function PrivacyPage() {
         Policy</a>, including the Limited Use requirements.
       </p>
       <p>
-        The free tool at <a href="/tidy-paste">zavqera.com/tidy-paste</a> cleans text in your own browser. The text is
+        The free tool at <Link href="/tidy-paste">zavqera.com/tidy-paste</Link> cleans text in your own browser. The text is
         not sent to us, unless you press &quot;Open them as a checklist&quot; there.
       </p>
     </section>
