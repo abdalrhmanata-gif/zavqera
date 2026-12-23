@@ -33,7 +33,8 @@ test("day counts are computed, not typed", () => {
   const today = new Date("2026-12-08T12:00:00Z");
   const gta = trackedPromises.find((entry) => entry.id === "gta-6");
   assert.equal(daysLate(gta, today), 323);
-  const open = trackedPromises.find((entry) => entry.status === "open");
+  // Made up here, because every real promise may be decided one day.
+  const open = { ...gta, status: "open", due: "2026-12-31", outcomeDate: undefined };
   assert.equal(daysLate(open, today), 0);
   assert.ok(daysLeft(open, today) > 0);
   const counts = promiseCounts();
@@ -45,5 +46,14 @@ test("the headline numbers add up", async () => {
   const s = promiseSummary(trackedPromises, new Date("2026-12-08T12:00:00Z"));
   assert.equal(s.onTime + s.lateShipped + s.notShipped, s.decided);
   assert.equal(s.decided + s.open, trackedPromises.length);
-  assert.equal(sortedPromises()[0].status, "open");
+  if (s.open > 0) assert.equal(sortedPromises()[0].status, "open");
+});
+
+test("the headline still reads well when no promise is open", async () => {
+  const { PROMISE_LABELS, promiseSummary } = await import("../lib/promises.mjs");
+  const allDecided = trackedPromises.map((entry) => (entry.status === "open" ? { ...entry, status: "missed" } : entry));
+  const s = promiseSummary(allDecided);
+  assert.equal(s.open, 0);
+  assert.doesNotMatch(PROMISE_LABELS.summary(s), /still open/);
+  assert.match(PROMISE_LABELS.summary({ ...s, open: 1 }), /1 is still open/);
 });
