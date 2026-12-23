@@ -5,7 +5,7 @@ function onOpen() {
   DocumentApp.getUi().createAddonMenu()
     .addItem(words.all, 'tidyFromMenu').addItem(words.selection, 'tidySelectionFromMenu')
     .addSeparator().addItem(words.open, 'showSidebar').addItem(words.help, 'showHelp')
-    .addItem('TEST fill', 'fillTest').addItem('TEST looks', 'looksTest').addToUi();
+    .addItem('TEST fill', 'fillTest').addToUi();
 }
 function fillTest() {
   var body = bodyNow();
@@ -27,15 +27,4 @@ function fillTest() {
   body.appendParagraph('   2. inner two');
   body.appendParagraph('2. two');
   body.appendParagraph('   1. inner again');
-}
-function looksTest() {
-  var body = bodyNow();
-  for (var at = 0; at < body.getNumChildren(); at += 1) {
-    var child = body.getChild(at);
-    if (child.getText && child.getText().indexOf('A real link') === 0) {
-      var source = looksOf([child]);
-      DocumentApp.getUi().alert(JSON.stringify(child.editAsText().getTextAttributeIndices()) + JSON.stringify(source).slice(0, 1500));
-      return;
-    }
-  }
 }

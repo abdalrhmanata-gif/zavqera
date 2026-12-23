@@ -402,8 +402,10 @@ function oldLooks(text, words, at, source, isHeading) {
     var to = found < 0 ? words.length : Math.min(part.to, found + words.length) - found;
     if (found < 0 ? !(part.from <= source.at && source.at <= part.to) : to <= from) return;
     var looks = {};
-    Object.keys(part.looks).forEach(function (name) {
-      if (part.looks[name] === null || part.looks[name] === false) return;
+    // Google also gives the paragraph's attributes here. Its heading, written
+    // back, would wipe out bold and links, so only those of text are used.
+    Object.keys(plainLooks()).forEach(function (name) {
+      if (!part.looks[name]) return;
       if (isHeading && (name === String(Attribute.FONT_SIZE) || name === String(Attribute.BOLD))) return;
       if (found < 0 && name !== String(Attribute.FONT_SIZE) && name !== String(Attribute.FONT_FAMILY) && name !== String(Attribute.FOREGROUND_COLOR)) return;
       looks[name] = part.looks[name];
