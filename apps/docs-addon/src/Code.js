@@ -417,35 +417,38 @@ function writeRuns(element, runs, source, isHeading) {
   text.setAttributes(plainLooks());
   text.setTextAlignment(Align.NORMAL);
   var at = 0;
+  // Links come last: whatever is written after one takes on its blue.
+  var links = [];
   runs.forEach(function (run) {
     var end = at + run.text.length - 1;
     if (run.text) {
-      if (source) oldLooks(text, run.text, at, source, isHeading);
+      if (source) oldLooks(text, run.text, at, source, isHeading, links);
       if (run.bold) text.setBold(at, end, true);
       if (run.italic) text.setItalic(at, end, true);
       if (run.strike) text.setStrikethrough(at, end, true);
       if (run.code) { text.setFontFamily(at, end, MONO); text.setBackgroundColor(at, end, SHADE); }
       if (run.sup || run.sub) text.setTextAlignment(at, end, run.sup ? Align.SUPERSCRIPT : Align.SUBSCRIPT);
-      if (run.link) text.setLinkUrl(at, end, run.link);
+      if (run.link) links.push([at, end, run.link]);
     }
     at = end + 1;
   });
+  links.forEach(function (link) { text.setLinkUrl(link[0], link[1], link[2]); });
 }
 
 /** Finds a run's words in the old text and gives them the looks they had. */
-function oldLooks(text, words, at, source, isHeading) {
+function oldLooks(text, words, at, source, isHeading, links) {
   var found = source.text.indexOf(words, source.at);
   // A formula or a box to tick is not in the old text: it gets the font there.
   if (found >= 0) source.at = found + words.length;
+  var near = source.parts.filter(function (part) { return part.to > source.at; })[0] || source.parts[source.parts.length - 1];
   source.parts.forEach(function (part) {
     var from = found < 0 ? 0 : Math.max(part.from, found) - found;
     var to = found < 0 ? words.length : Math.min(part.to, found + words.length) - found;
-    if (found < 0 ? !(part.from <= source.at && source.at < part.to) : to <= from) return;
+    if (found < 0 ? part !== near : to <= from) return;
     var looks = part.looks;
     from += at;
     to += at - 1;
-    // The font first: setting it takes bold away. A link brings its own colour
-    // and line; written by hand, that colour runs on into the words after it.
+    // The font first: setting it takes bold away. A link brings its own colour.
     if (looks.family) text.setFontFamily(from, to, looks.family);
     if (looks.size && !isHeading) text.setFontSize(from, to, looks.size);
     if (looks.color && !looks.link) text.setForegroundColor(from, to, looks.color);
@@ -455,6 +458,6 @@ function oldLooks(text, words, at, source, isHeading) {
     if (looks.italic) text.setItalic(from, to, true);
     if (looks.underline && !looks.link) text.setUnderline(from, to, true);
     if (looks.strike) text.setStrikethrough(from, to, true);
-    if (looks.link) text.setLinkUrl(from, to, looks.link);
+    if (looks.link) links.push([from, to, looks.link]);
   });
 }
