@@ -189,9 +189,10 @@ export const trackedPromises = [
     promised: "End of 2026",
     due: "2026-12-31",
     status: "open",
-    outcome: "More than 925,000 rides in one week in mid-December, up from 500,000 a week in March. Waymo reported that on 22 December. Result due 31 December 2026.",
+    outcome: "More than 925,000 rides in one week in mid-December, up from 500,000 paid rides a week in March. Waymo reported that on 22 December, without saying how many were paid. Result due 31 December 2026.",
     sources: [
       ["Waymo: more than 925,000 rides last week", "https://waymo.com/blog/2026/12/2026-year-in-review/"],
+      ["TechCrunch: 500,000 paid rides a week in March", "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"],
       ["TechCrunch: the 1 million weekly trips goal", "https://techcrunch.com/2025/11/03/waymos-robotaxi-expansion-accelerates-with-3-new-cities"],
       ["AP via Star Tribune: 10 US markets in February 2026", "https://www.startribune.com/waymos-robotaxis-now-being-dispatched-in-10-major-us-markets-with-expansion-in-texas-and-florida/601587703"],
     ],
