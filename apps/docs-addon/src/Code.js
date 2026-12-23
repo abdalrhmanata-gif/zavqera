@@ -331,17 +331,20 @@ function writeBlocks(body, at, blocks, lists, source) {
   }
 
   function listItem(block) {
-    var item = body.insertListItem(at, '');
-    at += 1;
-    item.setHeading(Heading.NORMAL).setAlignment(null);
     var kind = block.ordered ? 'ordered' : 'plain';
     // Bullets below a numbered step are a list of their own: in one list,
     // Google Docs gives the lower level letters whatever is asked for.
+    // A new item joins the list above it, unless a paragraph is between them.
     var mine = kind + (block.level ? block.level : '');
     var goesOn;
     if (block.level) goesOn = lists[mine];
     // "2." after a paragraph goes on with the list that "1." began.
     else goesOn = block.ordered && block.number > 1 ? lists.ordered : lists.open === kind ? lists[kind] : null;
+    var apart = goesOn ? null : body.insertParagraph(at, '');
+    var item = body.insertListItem(apart ? at + 1 : at, '');
+    if (apart) apart.removeFromParent();
+    at += 1;
+    item.setHeading(Heading.NORMAL).setAlignment(null);
     if (goesOn) { try { item.setListId(goesOn); } catch (error) { /* a list of its own */ } }
     item.setNestingLevel(block.level);
     item.setGlyphType(block.ordered ? [Glyph.NUMBER, Glyph.LATIN_LOWER, Glyph.ROMAN_LOWER][block.level % 3] : [Glyph.BULLET, Glyph.HOLLOW_BULLET, Glyph.SQUARE_BULLET][block.level % 3]);
