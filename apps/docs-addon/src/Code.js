@@ -412,15 +412,16 @@ function oldLooks(text, words, at, source, isHeading) {
     var looks = part.looks;
     from += at;
     to += at - 1;
-    // The font first: setting it takes bold away. The link last: it brings its own colour.
+    // The font first: setting it takes bold away. A link brings its own colour
+    // and line; written by hand, that colour runs on into the words after it.
     if (looks.family) text.setFontFamily(from, to, looks.family);
     if (looks.size && !isHeading) text.setFontSize(from, to, looks.size);
-    if (looks.color) text.setForegroundColor(from, to, looks.color);
+    if (looks.color && !looks.link) text.setForegroundColor(from, to, looks.color);
     if (found < 0) return;
     if (looks.back) text.setBackgroundColor(from, to, looks.back);
     if (looks.bold && !isHeading) text.setBold(from, to, true);
     if (looks.italic) text.setItalic(from, to, true);
-    if (looks.underline) text.setUnderline(from, to, true);
+    if (looks.underline && !looks.link) text.setUnderline(from, to, true);
     if (looks.strike) text.setStrikethrough(from, to, true);
     if (looks.link) text.setLinkUrl(from, to, looks.link);
   });
