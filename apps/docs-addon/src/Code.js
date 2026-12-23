@@ -410,8 +410,9 @@ function plainLooks() {
 function writeRuns(element, runs, source, isHeading) {
   var Align = DocumentApp.TextAlignment;
   var whole = TidyParser.plain(runs);
+  // Google Docs refuses to write an empty text, as in an empty table cell.
+  if (!whole) { if (element.getText()) element.clear(); return; }
   element.setText(whole);
-  if (!whole) return;
   element.setLeftToRight(!TidyParser.isRtl(whole));
   var text = element.editAsText();
   text.setAttributes(plainLooks());
