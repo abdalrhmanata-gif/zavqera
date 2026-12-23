@@ -262,11 +262,13 @@ export default function PrivacyPage() {
     </section>
 
     <section id="tidy-paste">
-      <h2>6c. Tidy Paste, the add-on for Google Docs™</h2>
+      <h2>6c. Tidy Paste for AI Answers, the add-on for Google Docs™</h2>
       <p>
-        Tidy Paste cleans up text that was pasted from an AI assistant. It asks Google for two permissions: to view and
+        Tidy Paste for AI Answers (&quot;Tidy Paste&quot;) cleans up text that was pasted from an AI assistant. It uses two permissions: to view and
         change the document you open it in (<code>documents.currentonly</code>), and to show a menu and a sidebar inside
-        Google Docs (<code>script.container.ui</code>). It cannot open your other files.
+        Google Docs (<code>script.container.ui</code>). It cannot open your other files. The Google Workspace
+        Marketplace may also list your email address and basic profile, which it includes for every add-on; Tidy Paste
+        does not read them.
       </p>
       <p>
         It reads the text of that document only to find marks such as ** and #, and changes it only when you press a
