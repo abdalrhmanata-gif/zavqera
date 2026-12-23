@@ -2,6 +2,7 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const NB: Record<string, string> = {
   "Deadline Study":"Deadline-studien",
+  "Tidy Paste":"Tidy Paste", "Paste an AI answer and copy it into Google Docs or Word without the ** and #.":"Lim inn et KI-svar og kopier det til Google Docs eller Word uten ** og #.",
   "Resolution Receipts":"Nyttårsforsett-kvittering", "New Year 2027":"Nyttår 2027", "Turn your resolution into a receipt":"Gjør nyttårsforsettet ditt om til en kvittering", "Type your 2027 goal and get 12 monthly check-ins with proof, plus a receipt to share. Free, no account.":"Skriv målet ditt for 2027 og få 12 månedlige sjekkpunkter med bevis, pluss en kvittering du kan dele. Gratis, uten konto.", "Make my receipt":"Lag kvitteringen min","Daily game":"Dagens spill", "Took Longer, the daily game":"Took Longer, det daglige spillet", "Which took longer? Seven pairs a day, ten seconds each, every answer with its sources.":"Hva tok lengst tid? Sju par om dagen, ti sekunder på hvert, og kilder til alle svar.", "Resolutions 2027":"Nyttårsforsett 2027", "Resolution Receipts 2027":"Nyttårsforsett-kvittering 2027", "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out.":"Nyttårsforsettet ditt inn, 12 månedlige sjekkpunkter med bevis og en kvittering å dele ut.",
   "Promise Tracker":"Løftesporing", "Promise Tracker: did big companies ship on the date they promised?":"Løftesporing: leverte store selskaper på datoen de lovet?",
   "MENA Startup Digest":"MENA Startup Digest",
@@ -146,7 +147,7 @@ const NB: Record<string, string> = {
   "Sara · Friday": "Sara · fredag",
   "Save it, give each step an owner and a date, and keep proof when it is done.": "Lagre den, gi hvert steg en ansvarlig og en dato, og ta vare på bevis når det er gjort.",
   "Shortlist three locations": "Velg ut tre lokaler",
-  "The extension reads an answer only when you press its button or use its menu. It has no server of its own, keeps no history and stores nothing in your browser. The text travels to ZAVQERA after “#” in the address, a part browsers never send to a server, and nothing is saved until you press Save.": "Utvidelsen leser et svar bare når du trykker på knappen eller bruker menyen. Den har ingen egen server, lagrer ingen historikk og lagrer ingenting i nettleseren. Teksten går til ZAVQERA etter «#» i adressen, en del nettlesere aldri sender til en server, og ingenting lagres før du trykker Lagre.",
+  "The extension reads an answer only when you press its button or use its menu, and it keeps no history. “Turn into checklist” sends that text to ZAVQERA, which shows it to you as steps. Nothing is saved to an account until you press Save.": "Utvidelsen leser et svar bare når du trykker på knappen eller bruker menyen, og lagrer ingen historikk. Sjekklisteknappen sender teksten til ZAVQERA, som viser den som steg. Ingenting lagres i en konto før du trykker Lagre.",
   "Try it now, without the extension": "Prøv nå, uten utvidelsen",
   "Turn ChatGPT, Claude and Gemini answers into checklists · Zavqera": "Gjør svar fra ChatGPT, Claude og Gemini om til sjekklister · Zavqera",
   "Turn any AI answer into a checklist.": "Gjør ethvert KI-svar om til en sjekkliste.",

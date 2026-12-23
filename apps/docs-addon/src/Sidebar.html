@@ -71,7 +71,7 @@
     });
   }
 
-  // The steps travel after "#", which a browser does not send to a server.
+  // Opening the link sends the steps to zavqera.com; the note under it says so.
   function offerSteps(steps) {
     if (!steps || steps.length < 3) return;
     var bytes = new TextEncoder().encode(steps.map(function (step) { return '- ' + step; }).join('\n').slice(0, 6000));

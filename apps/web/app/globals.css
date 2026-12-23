@@ -2613,3 +2613,24 @@ html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; tex
 /* The API documentation (/integrations/zapier/api). */
 .api-code { overflow-x:auto; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper); font-size:13px; line-height:1.5; }
 .api-endpoint { margin-top:32px; scroll-margin-top:90px; }
+
+/* /tidy-paste: the answer on one side, the clean version on the other. */
+.tidy-tool { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:22px; margin:8px 0 36px; }
+.tidy-side { display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; }
+.tidy-side label, .tidy-side h2 { margin:0; font-size:15px; font-weight:600; letter-spacing:0; line-height:1.4; }
+.tidy-side textarea, .tidy-result { width:100%; height:380px; margin:0; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--white); color:inherit; overflow:auto; overflow-wrap:anywhere; }
+.tidy-side textarea { font:14px/1.6 ui-monospace, Consolas, monospace; resize:vertical; }
+.tidy-result h1, .tidy-result h2, .tidy-result h3, .tidy-result h4, .tidy-result h5, .tidy-result h6 { margin:14px 0 6px; font-size:17px; font-weight:600; letter-spacing:0; line-height:1.35; }
+.tidy-result h1 { font-size:22px; }
+.tidy-result h2 { font-size:19px; }
+.tidy-result > :first-child { margin-top:0; }
+.tidy-result p, .tidy-result ul, .tidy-result ol, .tidy-result table, .tidy-result pre, .tidy-result blockquote { margin:0 0 12px; }
+.tidy-result ul, .tidy-result ol { padding-inline-start:26px; }
+.tidy-result li { margin:3px 0; }
+.tidy-result blockquote { padding-inline-start:14px; border-inline-start:3px solid var(--line); }
+.tidy-result th, .tidy-result pre, .tidy-result code { color:#1f2a30; }
+.tidy-empty { color:#5c7184; }
+.tidy-link { padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:underline; cursor:pointer; }
+:root[data-theme="dark"] .tidy-empty { color:#8d9faf; }
+.tidy-cleans table { min-width:0; }
+.tidy-cleans th, .tidy-cleans td { white-space:normal; overflow-wrap:anywhere; }

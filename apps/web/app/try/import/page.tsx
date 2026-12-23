@@ -3,8 +3,8 @@ import { ImportPlan } from "../../../components/import-plan";
 import { getTranslate } from "../../../lib/i18n-server";
 
 // Where the ZAVQERA browser extension sends an assistant's answer. The text
-// arrives after "#", which browsers never send to a server, so it reaches us
-// only when this page posts it to be read, exactly as if it had been pasted
+// arrives after "#", so it is not in the request for this page; it reaches us
+// when this page posts it to be read, exactly as if it had been pasted
 // into the box on /try. Nothing about it is stored before Save.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslate();

@@ -2,6 +2,7 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const ES: Record<string, string> = {
   "Deadline Study":"Estudio de plazos",
+  "Tidy Paste":"Tidy Paste", "Paste an AI answer and copy it into Google Docs or Word without the ** and #.":"Pega una respuesta de IA y cópiala en Google Docs o Word sin los ** ni #.",
   "Resolution Receipts":"Recibo de propósitos", "New Year 2027":"Año Nuevo 2027", "Turn your resolution into a receipt":"Convierte tu propósito en un recibo", "Type your 2027 goal and get 12 monthly check-ins with proof, plus a receipt to share. Free, no account.":"Escribe tu meta para 2027 y obtén 12 revisiones mensuales con prueba, más un recibo para compartir. Gratis, sin cuenta.", "Make my receipt":"Crear mi recibo","Daily game":"Juego diario", "Took Longer, the daily game":"Took Longer, el juego diario", "Which took longer? Seven pairs a day, ten seconds each, every answer with its sources.":"¿Qué tardó más? Siete parejas al día, diez segundos cada una y fuentes en cada respuesta.", "Resolutions 2027":"Propósitos 2027", "Resolution Receipts 2027":"Recibo de propósitos 2027", "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out.":"Tu propósito de Año Nuevo dentro; 12 revisiones mensuales con prueba y un recibo para compartir fuera.",
   "Promise Tracker":"Rastreador de promesas", "Promise Tracker: did big companies ship on the date they promised?":"Rastreador de promesas: ¿cumplieron las grandes empresas la fecha que prometieron?",
   "MENA Startup Digest":"MENA Startup Digest",
@@ -146,7 +147,7 @@ const ES: Record<string, string> = {
   "Sara · Friday": "Sara · viernes",
   "Save it, give each step an owner and a date, and keep proof when it is done.": "Guárdalo, da a cada paso un responsable y una fecha, y guarda la prueba cuando esté hecho.",
   "Shortlist three locations": "Elige tres locales",
-  "The extension reads an answer only when you press its button or use its menu. It has no server of its own, keeps no history and stores nothing in your browser. The text travels to ZAVQERA after “#” in the address, a part browsers never send to a server, and nothing is saved until you press Save.": "La extensión solo lee una respuesta cuando pulsas su botón o usas su menú. No tiene servidor propio, no guarda historial ni almacena nada en tu navegador. El texto llega a ZAVQERA tras «#» en la dirección, una parte que los navegadores nunca envían a un servidor, y no se guarda nada hasta que pulses Guardar.",
+  "The extension reads an answer only when you press its button or use its menu, and it keeps no history. “Turn into checklist” sends that text to ZAVQERA, which shows it to you as steps. Nothing is saved to an account until you press Save.": "La extensión solo lee una respuesta cuando pulsas su botón o usas su menú, y no guarda historial. El botón de lista envía ese texto a ZAVQERA, que te lo muestra como pasos. No se guarda nada en una cuenta hasta que pulses Guardar.",
   "Try it now, without the extension": "Pruébalo ahora, sin la extensión",
   "Turn ChatGPT, Claude and Gemini answers into checklists · Zavqera": "Convierte respuestas de ChatGPT, Claude y Gemini en checklists · Zavqera",
   "Turn any AI answer into a checklist.": "Convierte cualquier respuesta de IA en una checklist.",
