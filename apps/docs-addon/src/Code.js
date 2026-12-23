@@ -258,6 +258,8 @@ function writeBlocks(body, at, blocks, lists, source) {
   var HEADINGS = [Heading.HEADING1, Heading.HEADING2, Heading.HEADING3, Heading.HEADING4, Heading.HEADING5, Heading.HEADING6];
   var GAP = 8;
   var sublists = [];
+  // Only items that follow each other belong together without saying so.
+  lists.open = null;
   blocks = blocks.filter(function (block) { return !block.gone; });
 
   // A new paragraph copies its neighbour, so everything it may copy is set.
@@ -277,6 +279,7 @@ function writeBlocks(body, at, blocks, lists, source) {
   blocks.forEach(function (block, index) {
     var previous = blocks[index - 1];
     var next = blocks[index + 1];
+    if (block.type !== 'item' && block.type !== 'blank') lists.open = null;
     if (block.type === 'blank') { paragraph([]); return; }
     if (block.type === 'heading') { paragraph(block.runs, HEADINGS[block.level - 1]); return; }
     if (block.type === 'paragraph') {
@@ -300,7 +303,7 @@ function writeBlocks(body, at, blocks, lists, source) {
     if (block.type === 'rule') { body.insertHorizontalRule(at); at += 1; return; }
     if (block.type === 'item') {
       var first = !isItem(previous) && !(previous && previous.type === 'heading');
-      gaps(block.ticked === null ? listItem(block) : tickItem(block), first, !isItem(next));
+      gaps(block.ticked === null ? listItem(block) || markedItem(block, block.number + '. ') : markedItem(block, block.ticked ? '☑ ' : '☐ '), first, !isItem(next));
       return;
     }
 
@@ -329,12 +332,35 @@ function writeBlocks(body, at, blocks, lists, source) {
   // The next first-level item gives a sub-list back its letters, so its marks are set again.
   sublists.forEach(function (sub) { sub.item.setGlyphType(sub.glyph); });
 
-  /** "- [ ] task": the box is the marker, so it needs no bullet beside it. */
-  function tickItem(block) {
-    var line = paragraph([{ text: block.ticked ? '☑ ' : '☐ ' }].concat(block.runs));
+  /** An item whose marker is text: a box to tick, or a number no list can show. */
+  function markedItem(block, marker) {
+    var line = paragraph([{ text: marker }].concat(block.runs));
     line.setIndentFirstLine(18 + 36 * block.level).setIndentStart(36 + 36 * block.level);
     lists.open = null;
     return line;
+  }
+
+  /**
+   * "2." goes on with the list that has "1.", also when a paragraph is between
+   * them. A script cannot begin a list at "3.", so without its list this gives
+   * null and the number is written as text, rather than a wrong number.
+   */
+  function numberedBefore(number) {
+    if (lists.ordered && lists.count === number - 1) return lists.ordered;
+    for (var up = at - 1; up >= 0; up -= 1) {
+      var above = body.getChild(up);
+      if (above.getType() !== DocumentApp.ElementType.LIST_ITEM) continue;
+      above = above.asListItem();
+      if (above.getNestingLevel() || above.getGlyphType() !== Glyph.NUMBER) continue;
+      var id = above.getListId();
+      var count = 0;
+      for (var look = up; look >= 0; look -= 1) {
+        var one = body.getChild(look);
+        if (one.getType() === DocumentApp.ElementType.LIST_ITEM && one.asListItem().getListId() === id && !one.asListItem().getNestingLevel()) count += 1;
+      }
+      return count === number - 1 ? above : null;
+    }
+    return null;
   }
 
   function listItem(block) {
@@ -345,8 +371,12 @@ function writeBlocks(body, at, blocks, lists, source) {
     var mine = kind + (block.level ? block.level : '');
     var goesOn;
     if (block.level) goesOn = lists[mine];
-    // "2." after a paragraph goes on with the list that "1." began.
-    else goesOn = block.ordered && block.number > 1 ? lists.ordered : lists.open === kind ? lists[kind] : null;
+    else if (lists.open === kind) goesOn = lists[kind];
+    else if (block.ordered && block.number > 1) {
+      goesOn = numberedBefore(block.number);
+      if (!goesOn) return null;
+      lists.count = block.number - 1;
+    }
     var apart = goesOn ? null : body.insertParagraph(at, '');
     var item = body.insertListItem(apart ? at + 1 : at, '');
     if (apart) apart.removeFromParent();
@@ -360,6 +390,7 @@ function writeBlocks(body, at, blocks, lists, source) {
     writeRuns(item, block.runs, source);
     lists[mine] = item;
     if (block.level === 0) lists.open = kind;
+    if (block.level === 0 && block.ordered) lists.count = goesOn ? lists.count + 1 : 1;
     // A numbered sub-list starts again below each step.
     [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (level) { if (level > block.level) delete lists['ordered' + level]; });
     return item;

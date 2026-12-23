@@ -19,6 +19,7 @@ function fillTest() {
     '$$', 'x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}', '$$', '', 'See [the guide](https://zavqera.com/guides?utm_source=chatgpt.com).', '',
     '### العربية', '', '- **مهم:** افتح الباب', '- أطفئ الإنذار', '', 'This paragraph is ordinary and stays. It costs $5 and 2 * 3 is 6.'
   ].forEach(function (line, index) { if (index) body.appendParagraph(line); else body.getChild(0).asParagraph().setText(line); });
+  ['## A new list', '1. first', '2. second', '', '7. seven has no list'].forEach(function (line) { body.appendParagraph(line); });
   // Real formatting that must survive.
   var real = body.appendParagraph('A real link and real bold beside **new bold** here.').editAsText();
   real.setFontFamily('Georgia').setFontSize(13).setLinkUrl(2, 10, 'https://zavqera.com/tools').setBold(16, 24, true);
