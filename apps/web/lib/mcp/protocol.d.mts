@@ -6,6 +6,8 @@ export type McpToolResult = {
 export type McpContext = {
   listTools: () => unknown[];
   callTool: (name: string, args: Record<string, unknown>) => Promise<McpToolResult | null>;
+  serverInfo?: Readonly<Record<string, unknown>>;
+  instructions?: string;
 };
 export declare const PROTOCOL_VERSIONS: readonly string[];
 export declare const LATEST_PROTOCOL_VERSION: string;
