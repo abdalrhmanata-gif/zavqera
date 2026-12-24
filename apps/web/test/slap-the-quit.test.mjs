@@ -49,8 +49,8 @@ test("dates run from 1 January to 31 December and the year speeds up", () => {
 
 test("the hand gets quicker and never waits for the player", () => {
   for (let t = 0; t < 150; t += 5) {
-    assert.ok(spawnEvery(t + 5) <= spawnEvery(t) && spawnEvery(t) >= 0.2);
-    assert.ok(reachTime(t + 5) <= reachTime(t) && reachTime(t) >= 0.55);
+    assert.ok(spawnEvery(t + 5) <= spawnEvery(t) && spawnEvery(t) >= 0.15);
+    assert.ok(reachTime(t + 5) <= reachTime(t) && reachTime(t) >= 0.45);
     assert.ok(maxHands(t + 5) >= maxHands(t));
   }
 });
@@ -71,8 +71,8 @@ test("a slow player lasts a while, a usual one longer, and few reach the end", (
   const usual = seeds.map((seed) => play({ notice: 0.55, move: 0.55, miss: 0.18 }, seed));
   const slowTime = median(slow.map((game) => game.time));
   const usualTime = median(usual.map((game) => game.time));
-  assert.ok(slowTime > 30 && slowTime < 65, `slow ${slowTime}`);
-  assert.ok(usualTime > slowTime + 12 && usualTime < 110, `usual ${usualTime}`);
+  assert.ok(slowTime > 22 && slowTime < 45, `slow ${slowTime}`);
+  assert.ok(usualTime > slowTime + 8 && usualTime < 65, `usual ${usualTime}`);
   assert.ok(usual.filter((game) => game.won).length <= 2);
   assert.ok(slow.every((game) => game.day > QUITTERS_DAY));
 });

@@ -46,13 +46,13 @@ export function dayAt(seconds) {
 
 const ramp = (t, from, to, seconds) => from + (to - from) * Math.min(1, Math.max(0, t / seconds));
 /** Seconds between two hands. */
-export const spawnEvery = (t) => (t < 40 ? ramp(t, 1.4, 0.56, 40) : ramp(t - 40, 0.56, 0.2, 80));
+export const spawnEvery = (t) => (t < 28 ? ramp(t, 1.2, 0.46, 28) : ramp(t - 28, 0.46, 0.16, 70));
 /** Seconds a hand needs from the edge to the thing. */
-export const reachTime = (t) => (t < 40 ? ramp(t, 1.8, 1.0, 40) : ramp(t - 40, 1.0, 0.56, 80));
-export const maxHands = (t) => (t < 6 ? 1 : t < 14 ? 2 : t < 30 ? 3 : t < 50 ? 4 : t < 75 ? 5 : 7);
+export const reachTime = (t) => (t < 28 ? ramp(t, 1.6, 0.9, 28) : ramp(t - 28, 0.9, 0.46, 70));
+export const maxHands = (t) => (t < 4 ? 1 : t < 9 ? 2 : t < 18 ? 3 : t < 32 ? 4 : t < 50 ? 5 : 8);
 
 export const GRAB_TIME = 0.2;
-export const PULL_TIME = 0.5;
+export const PULL_TIME = 0.42;
 
 /**
  * @param {{ random?: () => number }} [options]
@@ -75,7 +75,7 @@ export function createGame({ random = Math.random } = {}) {
     const free = (kind === "friend" ? lost() : home()).filter((k) => !taken.has(k));
     if (!free.length) return false;
     const t = game.time;
-    const styles = kind === "friend" || t < 6 ? ["plain"] : t < 20 ? ["plain", "plain", "sneak"] : ["plain", "plain", "sneak", "fake"];
+    const styles = kind === "friend" || t < 6 ? ["plain"] : t < 13 ? ["plain", "plain", "sneak"] : ["plain", "plain", "sneak", "fake"];
     game.hands.push({
       id: game.nextId++, kind, slot: one(free), phase: "in", time: 0, reach: 0, style: one(styles),
       length: (kind === "friend" ? 1.9 : reachTime(t)) * (0.9 + random() * 0.25), hits: kind === "glove" ? 2 : 1, side: random(), tilt: random(),
@@ -118,7 +118,7 @@ export function createGame({ random = Math.random } = {}) {
       if (send("friend")) game.friendWait = 15 + random() * 6;
     }
     if (game.wait <= 0 && thieves < maxHands(game.time)) {
-      send(game.time > 30 && random() < Math.min(0.28, (game.time - 30) / 160) ? "glove" : "thief");
+      send(game.time > 18 && random() < Math.min(0.3, (game.time - 18) / 110) ? "glove" : "thief");
       game.wait = spawnEvery(game.time) * (0.75 + random() * 0.5);
     }
 
