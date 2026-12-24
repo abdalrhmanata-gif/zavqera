@@ -2738,3 +2738,31 @@ html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 @media (max-width:460px) { .ask-pair { grid-template-columns:1fr; gap:18px; } }
 /* A line that holds only a <bdi> or a link has no letter of its own to take its side from, so it takes the page's. */
 html .ask-page :is(h1, h2, p, div) { unicode-bidi:isolate; }
+/* The live checklist (/live-checklist and /p/<code>): the /ask look, plus a row for each step. */
+.live-count { margin:14px 0 6px; font-size:17px; font-weight:750; }
+.live-bar { height:8px; border-radius:99px; background:var(--line); overflow:hidden; }
+.live-bar span { display:block; height:100%; border-radius:inherit; background:var(--a-done); transition:inline-size .25s ease; }
+.live-list > .ask-hint { margin:14px 0 0; }
+.live-list .ask-send { margin:22px 0 0; }
+.live-steps { list-style:none; margin:20px 0 0; padding:0; display:grid; gap:10px; }
+.live-steps li { border:2px solid var(--line); border-radius:18px; background:var(--white); }
+.live-steps .live-done { border-color:var(--a-done); }
+.live-tick { display:flex; align-items:flex-start; gap:14px; width:100%; min-height:60px; padding:14px; border:0; border-radius:16px; background:none; color:var(--ink); font:inherit; font-size:18px; line-height:1.4; text-align:start; cursor:pointer; }
+.live-box { display:grid; place-items:center; flex:none; width:30px; height:30px; border:2px solid var(--muted); border-radius:10px; font-size:18px; font-weight:800; line-height:1; color:var(--a-ink); }
+.live-done .live-box { border-color:var(--a-done); background:var(--a-done); }
+.live-text { flex:1; min-width:0; padding-top:2px; overflow-wrap:anywhere; }
+.live-by { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px; margin:-8px 0 0; padding:0 14px 8px; padding-inline-start:58px; color:var(--muted); font-size:15px; }
+.live-by strong { color:var(--ink); overflow-wrap:anywhere; min-width:0; }
+.live-by .live-note { flex-basis:100%; color:var(--ink); overflow-wrap:anywhere; }
+.live-by .ask-second { min-height:44px; font-size:15px; }
+.live-detail { display:grid; gap:12px; padding:2px 14px 14px; }
+.live-detail label { display:grid; gap:5px; font-size:15px; font-weight:700; }
+.live-detail input { width:100%; min-height:48px; padding:9px 12px; border:1px solid var(--muted); border-radius:12px; background:var(--white); color:var(--ink); font:inherit; font-size:16px; font-weight:400; }
+.live-detail > div { display:flex; align-items:center; gap:16px; }
+.live-again { display:block; margin:8px auto 0; }
+.live-save { margin-top:32px; padding-top:22px; border-top:1px solid var(--line); }
+.live-save h2 { margin:0 0 6px; font-size:21px; }
+.live-save p { margin:0 0 14px; font-size:16px; line-height:1.5; }
+.try-live { margin:16px 0 0; }
+.try-live p { margin:6px 0 0; font-size:14px; color:var(--muted); }
+@media (prefers-reduced-motion:reduce) { .live-bar span { transition:none; } }

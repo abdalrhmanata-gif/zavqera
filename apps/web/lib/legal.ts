@@ -178,6 +178,12 @@ export const PURPOSES: PurposeRow[] = [
     retention: "Until whoever asked presses \"Delete this request\", or 60 days after the last change",
   },
   {
+    purpose: "Keeping a shared checklist under its link, with what is ticked",
+    data: "The list's title and steps, where it was made, when each step was ticked, and the name and note typed with it, if any. Everyone with the link can see them. No email and no account",
+    basis: "Article 6(1)(b) — this is what you asked us to keep and show. For a person whose name somebody else types: Article 6(1)(f), our legitimate interest in letting people share a list",
+    retention: "Until 30 days after the last tick, and a year after the list was made at the latest, or until you ask us to delete it",
+  },
+  {
     purpose: "Seeing how the public pages are found and used, with Umami",
     data: "Address of the public page, domain of the referring website, screen size, browser language, page title; IP address and browser details in transit. Nothing from the signed-in workspace",
     basis: "Article 6(1)(f) — our legitimate interest in knowing whether the public pages are found and used",

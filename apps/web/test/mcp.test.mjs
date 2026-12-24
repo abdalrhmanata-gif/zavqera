@@ -306,7 +306,7 @@ test("create_checklist_link gives a link to a clean plan, and says who can open 
   assert.equal(link.isError, undefined, link.content[0].text);
   assert.deepEqual(made[0].steps, ["Write a budget", "Check permits"], "markdown and repeats go");
   assert.equal(link.structuredContent.url, `${ORIGIN}/p/abcdefgh2345`);
-  assert.match(link.content[0].text, /Anyone with the link can open it, without an account\. It works for 30 days\./);
+  assert.match(link.content[0].text, /Anyone with the link can open it and tick steps off, without an account, and everyone sees what is done\. It works for 30 days after the last tick\./);
   assert.match((await run(api, "create_checklist_link", { title: "One", steps: ["Only this", "Only this"] })).content[0].text, /at least two/);
   assert.match((await run(api, "create_checklist_link", { title: "Many", steps: Array.from({ length: 26 }, (_, i) => `Step number ${i}`) })).content[0].text, /at most 25/);
   assert.equal((await run({ ...api, async createPlanLink() { return null; } }, "create_checklist_link", { title: "A", steps: ["One thing", "Two things"] })).isError, true);
@@ -355,7 +355,7 @@ test("reopen_step, reorder_steps and archive_mission change only what they say",
   assert.deepEqual(seen, [{ archived: true }]);
   // The website offers the same, and the short link never carries more than the plan.
   assert.match(read("app/app/missions/[id]/page.tsx"), /<ArchiveBox /);
-  assert.match(read("app/p/[code]/route.ts"), /"X-Robots-Tag": "noindex"/);
+  assert.match(read("app/p/[code]/page.tsx"), /robots: \{ index: false, follow: false \}/);
   const actions = read("app/app/missions/[id]/archive-actions.ts");
   assert.equal((actions.match(/revalidatePath\(`\/app\/missions\/\$\{missionId\}`\)/g) ?? []).length, 2, "staying on the page refreshes it instead of redirecting to itself");
 });
