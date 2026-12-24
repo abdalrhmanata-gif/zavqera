@@ -58,7 +58,8 @@ const isId = (value) => typeof value === "string" || (typeof value === "number" 
  *
  * `context.listTools()` returns the tool descriptors; `context.callTool(name,
  * args)` runs one and returns an MCP CallToolResult, or null when there is no
- * tool by that name.
+ * tool by that name. `context.serverInfo` and `context.instructions` replace
+ * ZAVQERA's own for a second, smaller server on the same site.
  */
 export async function handleMcpMessage(message, context) {
   if (!isObject(message) || message.jsonrpc !== "2.0") {
@@ -78,8 +79,8 @@ export async function handleMcpMessage(message, context) {
       return success(id, {
         protocolVersion: negotiateProtocolVersion(params.protocolVersion),
         capabilities: { tools: { listChanged: false } },
-        serverInfo: SERVER_INFO,
-        instructions: SERVER_INSTRUCTIONS,
+        serverInfo: context.serverInfo ?? SERVER_INFO,
+        instructions: context.instructions ?? SERVER_INSTRUCTIONS,
       });
     case "ping":
       return success(id, {});
