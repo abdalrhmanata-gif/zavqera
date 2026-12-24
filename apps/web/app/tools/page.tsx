@@ -6,6 +6,7 @@ import { sharePicture } from "../../lib/share-cards";
 
 // The hub of ZAVQERA's free tools: each works without an account and without AI.
 const TOOLS = [
+  { href: "/live-checklist", name: "Shared checklist", text: "Write the steps, send one link. Everyone ticks, everyone sees it, no account." },
   { href: "/ask", name: "Ask someone", text: "Write what you need, send one link and get the answer with proof." },
   { href: "/resolutions", name: "Resolution Receipts 2027", text: "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out." },
   { href: "/sop-generator", name: "SOP generator", text: "Paste how a job is done and get a clear step-by-step procedure." },

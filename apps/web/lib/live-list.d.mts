@@ -1,0 +1,13 @@
+export type LiveTick = { step: number; who: string | null; note: string | null; at: string | null };
+export type LiveList = { title: string; steps: string[]; ticks: LiveTick[]; source: string };
+export declare const LIST_PATH: string;
+export declare const LIST_NAME_MAX: number;
+export declare const LIST_NOTE_MAX: number;
+export declare const LIST_TITLE_MAX: number;
+export declare const LIST_VIAS: readonly string[];
+export declare function isListCode(value: unknown): value is string;
+export declare function listLink(code: string, origin?: string): string;
+type Word = "metaTitle" | "metaDescription" | "title" | "lead" | "small" | "name" | "nameExample" | "steps" | "stepsExample" | "make" | "working" | "mine" | "hint" | "progress" | "allDone" | "detail" | "addNote" | "who" | "note" | "save" | "back" | "untick" | "untickYes" | "keep" | "ready" | "message" | "send" | "copy" | "copied" | "copyFailed" | "loopTitle" | "loopText" | "loopNew" | "loopCopy" | "saveTitle" | "saveText" | "saveButton" | "tryButton" | "tryText" | "careful" | "report" | "whoSees" | "goneTitle" | "goneText" | "errorSteps" | "errorLong" | "errorLink" | "errorBusy" | "errorUnavailable";
+export declare const LIST_WORDS: Readonly<Record<Word, string>>;
+export declare const LIST_ERRORS: Readonly<Record<string, string>>;
+export declare function parseLiveList(data: unknown): LiveList | null;

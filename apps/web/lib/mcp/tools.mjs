@@ -668,8 +668,11 @@ export const TOOLS = [
       if (!plan) throw new InvalidInput("steps needs at least two different steps.");
       const link = await context.api.createPlanLink(plan);
       if (!link) return refuse("The link could not be made just now. Try again in a moment.");
-      const expiry = link.expiresInDays ? ` It works for ${link.expiresInDays} days.` : "";
-      return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\nAnyone with the link can open it, without an account.${expiry}`, { url: link.url, title: plan.title, steps: plan.steps });
+      // A short link opens a live list; the fallback only shows the plan.
+      const use = link.expiresInDays
+        ? `Anyone with the link can open it and tick steps off, without an account, and everyone sees what is done. It works for ${link.expiresInDays} days after the last tick.`
+        : "Anyone with the link can open it, without an account.";
+      return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\n${use}`, { url: link.url, title: plan.title, steps: plan.steps });
     },
   },
 ];

@@ -69,7 +69,8 @@ export const COUNTED_ROUTES = [
   "/try/import",
   // A plan opened from a link someone shared (?from=share).
   "/try/shared",
-  // A plan opened from a link ChatGPT, Claude or another assistant made.
+  // A plan opened from a link ChatGPT, Claude or another assistant made, when
+  // the link carries the plan itself. Short links are "/live-checklist/opened".
   "/try/assistant",
   // A client opened a proof report (/proof/<token>; the token is never stored).
   "/proof/opened",
@@ -119,6 +120,13 @@ export const COUNTED_ROUTES = [
   "/ask/made",
   "/ask/answered",
   "/ask/turn",
+  // The live checklist: its own page, a list opened by its link, made, and
+  // the first tick of a visit. A list's own address is never counted: its code
+  // is what keeps it private.
+  "/live-checklist",
+  "/live-checklist/opened",
+  "/live-checklist/made",
+  "/live-checklist/ticked",
   // The hand game: opened, one round finished, date shared.
   "/slap-the-quit",
   "/slap-the-quit/finished",

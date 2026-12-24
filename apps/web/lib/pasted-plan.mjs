@@ -197,6 +197,21 @@ export function parsePastedPlan(value) {
 }
 
 /**
+ * The steps in a box that asks for one on each line. Text without a blank
+ * line, a heading or an indented line was typed that way, so every line
+ * counts, numbered or not; anything else is a paste and read as one.
+ */
+export function parseTypedList(value) {
+  const source = String(value ?? "").slice(0, PASTE_MAX_LENGTH).replace(/\r\n?/g, "\n").trim();
+  const lines = source.split("\n");
+  if (lines.length < PASTE_MIN_STEPS || lines.some((line) => !line.trim() || indentOf(line) > 0 || HEADING.test(line) || line.includes("|"))) return parsePastedPlan(source);
+  const kept = lines.filter((line, index) => !CHATTER.test(stripInline(line)) && !(index === 0 && kindOf(line.trim()) === "text" && /[:：]\s*$/u.test(line)));
+  const steps = unique(kept.map(cleanStep).filter((step) => step.length >= 2));
+  if (steps.length < PASTE_MIN_STEPS) return parsePastedPlan(source);
+  return { title: "", steps: steps.slice(0, PASTE_MAX_STEPS), dropped: Math.max(0, steps.length - PASTE_MAX_STEPS) };
+}
+
+/**
  * A decoded plan checked again on the way in: the same limits as the parser,
  * so a link written by hand cannot carry more than a paste could.
  */

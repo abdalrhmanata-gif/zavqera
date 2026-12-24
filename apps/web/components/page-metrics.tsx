@@ -33,12 +33,13 @@ export function PageMetrics() {
  * Counts one moment that is not a page of its own, under a name listed in
  * lib/metrics-routes.mjs: a plan shown on /try from a goal ("/try/goal") or
  * from a pasted plan ("/try/pasted"). Same counter, same rules: no cookie,
- * no identifier, nothing about what the plan says.
+ * no identifier, nothing about what the plan says. `source` names the
+ * assistant a list was made in, when its short link does not say so itself.
  */
-export function CountView({ path }: { path: string }) {
+export function CountView({ path, source }: { path: string; source?: string }) {
   useEffect(() => {
-    report(path);
-  }, [path]);
+    report(path, source);
+  }, [path, source]);
   return null;
 }
 
@@ -47,7 +48,7 @@ export function countMoment(path: string) {
   report(path);
 }
 
-function report(path: string) {
+function report(path: string, source = "") {
   // Browsers driven by a program say so.
   if (navigator.webdriver) return;
   // Once the visitor has moved on, the rest of the visit is "internal".
@@ -55,7 +56,7 @@ function report(path: string) {
   const body = JSON.stringify({
     path,
     referrer: landing ? landing.referrer : window.location.origin,
-    source: landing ? landing.source : "",
+    source: landing ? landing.source || source : "",
   });
   try {
     // sendBeacon survives the page being closed straight away, which is

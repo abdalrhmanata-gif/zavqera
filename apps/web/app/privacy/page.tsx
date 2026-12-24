@@ -181,6 +181,11 @@ export default function PrivacyPage() {
           that you can find the answers again. A request leaves the list when you delete it.
         </li>
         <li>
+          <strong><code>zavqera-lists</code></strong> and <strong><code>zavqera-list-name</code></strong> — the first is
+          set only when you make a shared checklist, and holds the links and titles of your last 30, so that you can find
+          them again. The second is set only when you type a name on a tick, so that you need not type it again.
+        </li>
+        <li>
           <strong><code>zavqera.opportunity-intelligence.v1.uploaded</code></strong> — written once, in a browser
           that held opportunities from before they moved to your account, to record that they have been copied so
           they are not copied again. It holds a date and nothing else.
@@ -352,9 +357,16 @@ export default function PrivacyPage() {
         provider&apos;s own privacy policy, as a separate controller. We do not receive your conversation, only the
         tool requests the assistant sends. We keep a record of which assistants you have approved and when, until you
         remove them. You can remove an assistant at any time under Connected AI apps, and its access ends at once.
-        An assistant can also make a link to a plan without an account. The plan&apos;s title and steps are then kept
-        under that link for 30 days, or carried in the link itself, and saved to no account. We store no name, email or
-        network address with them. Anyone who has the link can open it.
+        An assistant can also make a link to a plan without an account. The link then opens a shared checklist, described
+        next, or carries the plan itself, and is saved to no account.
+      </p>
+      <p id="shared-checklists">
+        <strong>Shared checklists.</strong> A list made on our Shared checklist page, from a plan you pasted, or by an
+        assistant is kept under its link: its title, its steps and where it was made. When someone ticks a step we store
+        when, and the name and note they typed, if they typed any. Everyone who has the link can see all of it, tick
+        steps and take ticks back. We store no account, email or network address with it. The link stops working 30 days
+        after the last tick, or a year after the list was made at the latest, and the list is then deleted. To have a
+        list deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p>
         <strong>No automated decision-making.</strong> Nothing here produces a decision with legal or similarly

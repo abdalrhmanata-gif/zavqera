@@ -13,6 +13,8 @@ import { buildStartPlan, readStartRequest, type StartPlan } from "../../lib/star
 import { guidePath } from "../../lib/guides";
 import { savePlan } from "../app/start/actions";
 import { CountView } from "../../components/page-metrics";
+import { LiveListButton } from "../../components/live-list-form";
+import { LIST_WORDS } from "../../lib/live-list.mjs";
 import { ExtensionNote } from "../../components/extension-note";
 
 type TrySearchParams = { goal?: string | string[]; plan?: string | string[]; lang?: string | string[]; pasted?: string; cut?: string; from?: string; link?: string };
@@ -99,6 +101,11 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
         <StartPlanFields plan={plan} />
         <PendingSubmitButton label={signedIn ? "Save to my workspace" : "Save this plan, free"} pendingLabel="Saving…" />
       </form>
+      {/* For somebody who wants to send the steps, not to keep them. */}
+      {isPasted && <div className="try-live">
+        <LiveListButton from={{ plan: plan.request.value, title: plan.name, via: "try" }} label={LIST_WORDS.tryButton} className="button button-quiet" />
+        <p>{t(LIST_WORDS.tryText)}</p>
+      </div>}
       <ShareRow title={plan.name} text="a plan with owners, due dates and proof on every step, made with ZAVQERA" />
       <p className="try-save-note">
         {signedIn
