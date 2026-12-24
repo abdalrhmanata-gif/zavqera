@@ -9,6 +9,7 @@ import { BrandMark } from "./brand-mark";
 import { MobileNavToggle } from "./mobile-nav-toggle";
 import { cache } from "react";
 import { PLAN_LIMITS } from "../lib/billing-plans.mjs";
+import { SLAP_LABELS } from "../lib/slap-the-quit.mjs";
 import { ThemeSwitcher } from "./theme-switcher";
 import { isSupabaseConfigured } from "../lib/supabase/config";
 import { createSupabaseServerClient, getAuthenticatedUser, readBillingOverview } from "../lib/supabase/server";
@@ -235,6 +236,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
           <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>
           <Link href="/who-quits-first" prefetch={false} hrefLang="en"><bdi lang="en">Who quits first?</bdi></Link>
+          <Link href="/slap-the-quit" prefetch={false} hrefLang="en"><bdi lang="en">{SLAP_LABELS.title}</bdi></Link>
           <Link href={gameHref} prefetch={false}><LocalizedText en="Daily game" /></Link>
         </FooterGroup>
         <FooterGroup heading={<LocalizedText en="Learn" />}>

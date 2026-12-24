@@ -33,6 +33,12 @@ const securityHeaders = [
 // X-Frame-Options, which browsers ignore where frame-ancestors is given.
 const powerUpHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestors https://trello.com https://*.trello.com" }];
 
+// Slap the Quit may be shown by Bored Button, a site whose red button opens a
+// random page inside its own frame. Only this page: it has no form, no account
+// button that acts, and nothing on it changes anything on zavqera.com. A
+// browser sends no session cookie into another site's frame.
+const gameHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestors 'self' https://boredbutton.com https://www.boredbutton.com" }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -58,6 +64,7 @@ const nextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/checklist-proof/:path*", headers: powerUpHeaders },
+      { source: "/slap-the-quit", headers: gameHeaders },
       ...publicCacheHeaders(process.env.NEXT_PUBLIC_SUPABASE_URL),
     ];
   },
