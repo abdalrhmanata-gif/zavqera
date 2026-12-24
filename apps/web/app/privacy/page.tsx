@@ -176,6 +176,11 @@ export default function PrivacyPage() {
           removed when you leave the room.
         </li>
         <li>
+          <strong><code>zavqera-asks</code></strong> — set only when you make a request with &ldquo;Ask someone&rdquo;.
+          It holds the codes of your last 30 requests, what you asked for and the keys that let you delete them, so
+          that you can find the answers again. A request leaves the list when you delete it.
+        </li>
+        <li>
           <strong><code>zavqera.opportunity-intelligence.v1.uploaded</code></strong> — written once, in a browser
           that held opportunities from before they moved to your account, to record that they have been copied so
           they are not copied again. It holds a date and nothing else.

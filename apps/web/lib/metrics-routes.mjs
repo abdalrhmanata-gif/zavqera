@@ -112,6 +112,13 @@ export const COUNTED_ROUTES = [
   "/who-quits-first/joined",
   "/who-quits-first/tapped",
   "/who-quits-first/shared",
+  // One request, one link: opened, link made, answered, and "Ask someone"
+  // pressed by somebody who had just answered. A request's own address is
+  // never counted: its code is what keeps it private.
+  "/ask",
+  "/ask/made",
+  "/ask/answered",
+  "/ask/turn",
   // The hand game: opened, one round finished, date shared.
   "/slap-the-quit",
   "/slap-the-quit/finished",
@@ -165,7 +172,7 @@ export function normaliseReferrer(referrer, selfHost) {
  * cannot invent rows or put a word about a person into the table.
  */
 export const LINK_SOURCES = [
-  "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
+  "ask-addon", "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
   "facebook", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "reddit", "resolutions-plugin", "shared-checklist", "skill",
   "sheet", "slap-the-quit", "tidy-paste", "tiktok", "took-longer", "x", "youtube", "zapier",
