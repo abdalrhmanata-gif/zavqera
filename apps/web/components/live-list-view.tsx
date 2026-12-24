@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_WORDS as W, listLink } from "../lib/live-list.mjs";
 import type { LiveList, LiveTick } from "../lib/live-list.mjs";
 import { callList, forgetList, saveName, savedLists, savedName } from "./live-list-client";
-import { LiveListButton } from "./live-list-form";
+import { LiveListButton } from "./live-list-button";
 import { fill, useTranslate } from "./localized-text";
 import { countMoment } from "./page-metrics";
 

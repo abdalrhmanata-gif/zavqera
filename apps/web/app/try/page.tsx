@@ -13,7 +13,7 @@ import { buildStartPlan, readStartRequest, type StartPlan } from "../../lib/star
 import { guidePath } from "../../lib/guides";
 import { savePlan } from "../app/start/actions";
 import { CountView } from "../../components/page-metrics";
-import { LiveListButton } from "../../components/live-list-form";
+import { LiveListButton } from "../../components/live-list-button";
 import { LIST_WORDS } from "../../lib/live-list.mjs";
 import { ExtensionNote } from "../../components/extension-note";
 
