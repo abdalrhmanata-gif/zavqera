@@ -76,6 +76,10 @@ export const ASK_WORDS = {
   removeSure: "Yes, delete it for both of you",
   keep: "Keep it",
   yours: "Your requests",
+  gmailTitle: "The same, inside Gmail™",
+  gmailText: "A free add-on puts your request and the three buttons into the email you are writing, and shows the answer beside your inbox. It can't read your mail.",
+  gmailState: "It is not in Google's store yet. We are asking Google to review it.",
+  gmailPrivacy: "What the add-on does with your data",
   careful: "Don't know this person? Don't answer. Never write passwords or card numbers here.",
   report: "Report this request",
   whoSees: "Everyone with this link can see the request and the answer. Both are deleted 60 days after the last change.",
@@ -87,6 +91,9 @@ export const ASK_WORDS = {
   errorUnavailable: "That did not work. Check your connection and try again.",
   errorAlready: "This was already answered as done.",
 };
+
+/** The Gmail add-on in apps/ask-addon. The name is the same on Google's permission page and in its store. */
+export const ASK_ADDON = { name: "One-tap Answers: Request and Follow Up", privacy: "/privacy#one-tap-answers" };
 
 /** The words in the picture a sent link shows. It is one picture, so it is English for everybody. */
 export const ASK_CARD = { title: "One question. One tap.", small: "No account needed.", answers: ["Done", "On it", "Can't"], site: "zavqera.com/ask" };

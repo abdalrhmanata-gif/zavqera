@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import vm from "node:vm";
-import { ASK_VIAS, ASK_WORDS } from "../lib/ask.mjs";
+import { ASK_ADDON, ASK_VIAS, ASK_WORDS } from "../lib/ask.mjs";
 
 // One-tap Answers: the Gmail add-on in apps/ask-addon.
 const source = (file) => readFileSync(new URL(`../../ask-addon/src/${file}`, import.meta.url), "utf8");
@@ -84,4 +84,12 @@ test("every function the manifest and the buttons name exists", () => {
   const code = source("Code.js");
   const names = [manifest.addOns.common.homepageTrigger.runFunction, manifest.addOns.gmail.composeTrigger.selectActions[0].runFunction, "insertAsk", "draftAsk", ...[...code.matchAll(/setFunctionName\('(\w+)'\)/g)].map((match) => match[1])];
   for (const name of names) assert.match(code, new RegExp(`\\nfunction ${name}\\(`), name);
+});
+
+test("one name everywhere, and the privacy notice covers every permission", () => {
+  assert.equal(manifest.addOns.common.name, ASK_ADDON.name);
+  const notice = readFileSync(new URL("../app/privacy/page.tsx", import.meta.url), "utf8");
+  assert.ok(notice.includes(`${ASK_ADDON.name}, the add-on for Gmail`) && notice.includes('id="one-tap-answers"'));
+  for (const scope of manifest.oauthScopes) assert.ok(notice.includes(scope.split("/").pop()), scope);
+  assert.ok(source("Code.js").includes(`https://zavqera.com${ASK_ADDON.privacy}`));
 });

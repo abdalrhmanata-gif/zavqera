@@ -8,6 +8,7 @@
 
 var API = 'https://zavqera.com/api/ask';
 var PAGE = 'https://zavqera.com/ask/';
+var PRIVACY = 'https://zavqera.com/privacy#one-tap-answers';
 var KEPT = 20;
 var SHOWN = 10;
 var STATES = { waiting: 'No answer yet', doing: 'On it', done: 'Done', cannot: 'Can\'t do it' };
@@ -38,7 +39,7 @@ function formCard_(action, label) {
   if (action === 'draftAsk') button.setComposeAction(press, CardService.ComposedEmailType.STANDALONE_DRAFT);
   else button.setOnClickAction(press);
   section.addWidget(button)
-    .addWidget(CardService.newTextParagraph().setText('They answer with one tap: Done, On it, or Can\'t. No account for them. Anyone who gets the email can see the request and answer it. It is kept on zavqera.com and deleted 60 days after the last change.'));
+    .addWidget(CardService.newTextParagraph().setText('They answer with one tap: Done, On it, or Can\'t. No account for them. Anyone who gets the email can see the request and answer it. It is kept on zavqera.com and deleted 60 days after the last change. <a href="' + PRIVACY + '">Privacy</a>'));
   return CardService.newCardBuilder()
     .setHeader(CardService.newCardHeader().setTitle('Stop chasing. Ask once.'))
     .addSection(section).build();
@@ -48,7 +49,7 @@ function homeCard_() {
   var asks = saved_();
   var card = CardService.newCardBuilder().setHeader(CardService.newCardHeader().setTitle('Stop chasing. Ask once.'));
   card.addSection(CardService.newCardSection()
-    .addWidget(CardService.newTextParagraph().setText('Put one request with three buttons into an email: Done, On it, Can\'t. The answer shows up here.'))
+    .addWidget(CardService.newTextParagraph().setText('Put one request with three buttons into an email: Done, On it, Can\'t. The answer shows up here. This add-on can\'t read your mail. <a href="' + PRIVACY + '">Privacy</a>'))
     .addWidget(CardService.newTextButton().setText('Ask someone').setTextButtonStyle(CardService.TextButtonStyle.FILLED)
       .setOnClickAction(CardService.newAction().setFunctionName('openForm'))));
   if (asks.length) {

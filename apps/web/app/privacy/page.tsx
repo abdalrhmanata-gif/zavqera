@@ -300,6 +300,36 @@ export default function PrivacyPage() {
       </p>
     </section>
 
+    <section id="one-tap-answers">
+      <h2>6d. One-tap Answers: Request and Follow Up, the add-on for Gmail™</h2>
+      <p>
+        One-tap Answers puts one request with three buttons (Done, On it, Can&apos;t) into an email you are writing, and
+        shows you the answer in Gmail&apos;s side panel. It uses three permissions: to run inside Gmail
+        (<code>gmail.addons.execute</code>), to write into the draft you have open or start a new draft when you press its
+        button (<code>gmail.addons.current.action.compose</code>), and to contact zavqera.com
+        (<code>script.external_request</code>). It cannot read your emails, your drafts, your contacts or who you write to,
+        and it never sends an email: you press Send yourself. The Google Workspace Marketplace may also list your email
+        address and basic profile, which it includes for every add-on; One-tap Answers does not read them.
+      </p>
+      <p>
+        When you press &quot;Put it in my email&quot; or &quot;Write the email&quot;, the four things you typed go to zavqera.com:
+        what you need, the name you gave, the day and the proof you ask for. We store them with the answer, as described for
+        &quot;Ask someone&quot; in this notice. Everyone who has the link in the email can see the request and answer it. The
+        request is deleted when you press &quot;Delete for both&quot;, or 60 days after the last change.
+      </p>
+      <p>
+        Your name and the codes of your last 20 requests are kept in the add-on&apos;s own storage in your Google Account, so
+        that the panel can show the answers. We receive no other Google user data. We do not sell or share Google user data,
+        and do not use it for advertising or to train AI models. If something fails, Google may record a technical error
+        message that we can see; it does not hold your request.
+      </p>
+      <p>
+        You can remove the add-on at any time in Gmail under Settings, Add-ons, or withdraw its access in your Google
+        Account. The use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+        Policy</a>, including the Limited Use requirements.
+      </p>
+    </section>
+
     <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>

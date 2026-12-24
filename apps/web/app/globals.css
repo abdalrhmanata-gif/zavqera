@@ -2726,6 +2726,11 @@ html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 .ask-quiet { margin-top:32px; color:var(--muted); font-size:15px; line-height:1.55; }
 .ask-quiet p { margin:0 0 8px; }
 .ask-quiet a { text-decoration:underline; }
+.ask-gmail { margin-top:36px; padding-top:22px; border-top:1px solid var(--line); font-size:16px; line-height:1.55; }
+.ask-gmail h2 { margin:0 0 6px; font-size:22px; }
+.ask-gmail p { margin:0 0 8px; }
+.ask-gmail bdi { font-weight:700; }
+.ask-gmail a { color:var(--guide-link); text-decoration:underline; }
 .ask-mine { margin-top:34px; padding-top:20px; border-top:1px solid var(--line); }
 .ask-mine h2 { margin:0 0 6px; font-size:19px; }
 .ask-mine ul { list-style:none; margin:0; padding:0; }

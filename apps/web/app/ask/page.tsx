@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AskForm } from "../../components/ask-form";
-import { ASK_PATH, ASK_WORDS as W } from "../../lib/ask.mjs";
+import { ASK_ADDON, ASK_PATH, ASK_WORDS as W } from "../../lib/ask.mjs";
 import { SITE_URL } from "../../lib/guides";
 import { getTranslate } from "../../lib/i18n-server";
 
@@ -32,5 +33,12 @@ export default async function AskPage() {
     </header>
     <AskForm />
     <p className="ask-quiet">{t(W.whoSees)}</p>
+    <section id="gmail" className="ask-gmail">
+      <h2>{t(W.gmailTitle)}</h2>
+      <p><bdi lang="en">{ASK_ADDON.name}</bdi></p>
+      <p>{t(W.gmailText)}</p>
+      <p>{t(W.gmailState)}</p>
+      <p><Link href={ASK_ADDON.privacy} prefetch={false}>{t(W.gmailPrivacy)}</Link></p>
+    </section>
   </div>;
 }
