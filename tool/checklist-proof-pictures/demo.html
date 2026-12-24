@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:960px;height:600px;overflow:hidden;font:14px/1.45 -apple-system,"Segoe UI",Roboto,"Noto Sans","Liberation Sans",sans-serif;color:#172b4d;background:linear-gradient(135deg,#0b7a73,#2f9d8f 60%,#7cc7a6)}
+.list{position:absolute;left:24px;top:28px;width:250px;background:#f1f2f4;border-radius:12px;padding:12px}
+.list h3{margin:0 0 10px 6px;font-size:14px}.front{background:#fff;border-radius:8px;padding:10px 12px;box-shadow:0 1px 1px rgba(9,30,66,.25);font-weight:500;margin-bottom:8px}
+.badges{display:flex;gap:6px;margin-top:7px;min-height:22px;font-size:12px;font-weight:500;color:#44546f}.badges span{display:flex;gap:4px;align-items:center;padding:2px 6px;border-radius:4px}.badges .green{background:#4bce97;color:#164b35}.badges .red{background:#f87168;color:#5d1f1a}.badges img{width:13px;height:13px}
+.open{position:absolute;left:298px;top:28px;width:638px;min-height:544px;background:#fff;border-radius:14px;box-shadow:0 12px 34px rgba(9,30,66,.35);padding:22px 26px}
+.open h2{margin:0 0 3px;font-size:21px}.open .in{color:#5e6c84;margin-bottom:18px}.head{display:flex;gap:9px;align-items:center;font-size:16px;font-weight:600;margin-bottom:10px}.head img{width:20px}
+iframe{border:0;width:100%;height:80px;display:block}
+#cur{pointer-events:none;position:absolute;left:0;top:0;width:26px;z-index:9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));transform:translate(860px,560px)}
+#say{position:absolute;left:24px;bottom:28px;width:250px;color:#fff;font-size:21px;line-height:1.25;font-weight:700;text-shadow:0 1px 3px rgba(0,40,30,.5)}
+</style>
+<div class="list"><h3>To do</h3><div class="front">Open the café<div class="badges" id="b"></div></div><div class="front">Weekly stock count</div></div>
+<div id="say"></div>
+<div class="open"><h2 id="ti">Open the café</h2><div class="in" id="inl">in list To do</div><div class="head" id="hd"><img src="icon-gray.svg">Checklist Proof</div><iframe id="f"></iframe></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M5 2l14 11.500-6.300.700 3.600 6.900-2.900 1.400-3.500-7L5 20z" fill="#111" stroke="#fff" stroke-width="1.500"/></svg>
+<script src="core.js"></script><script>
+// Stand-in for Trello itself: keeps the shared data and answers the Power-Up's questions.
+const people=[{id:'m1',fullName:'Maya Lind'},{id:'m2',fullName:'Tom Berg'},{id:'m3',fullName:'Ana Ruiz'}];
+const store={c1:[]};const f=document.getElementById('f');
+window.badges=()=>{const c=ChecklistProof.countOf(ChecklistProof.stepsOf(store.c1),ChecklistProof.today());b.innerHTML=c.total?`<span class="${c.done===c.total?'green':''}"><img src="${c.done===c.total?'icon-white':'icon-gray'}.svg">${c.done}/${c.total}</span>`+(c.late?`<span class="red">${c.late} late</span>`:''):''};
+window.host={iframe:()=>({get:(a,s,k,d)=>Promise.resolve(JSON.parse(JSON.stringify(store[a==='card'?'c1':a]||d))),set:(a,s,k,v)=>{store.c1=JSON.parse(JSON.stringify(v));badges();return Promise.resolve()},sizeTo:()=>{const d=f.contentDocument;f.style.height=d.getElementById('content')?d.getElementById('content').offsetHeight+6+'px':'440px';return Promise.resolve()},memberCanWriteToModel:()=>true,board:()=>Promise.resolve({members:people}),render:g=>g(),cards:()=>Promise.resolve([{id:'c1',name:'Open the café'},{id:'c2',name:'Weekly stock count'},{id:'c3',name:'Order supplies'}]),member:()=>Promise.resolve({id:'m1'}),showCard(){},args:[{}],getContext:()=>({})})};
+window.store=store;window.openPage=u=>new Promise(r=>{f.onload=r;f.src=u});
+</script></html>
