@@ -103,7 +103,7 @@ export default async function TryPage({ searchParams }: { searchParams: Promise<
       </form>
       {/* For somebody who wants to send the steps, not to keep them. */}
       {isPasted && <div className="try-live">
-        <LiveListButton from={{ plan: plan.request.value, title: plan.name, via: "try" }} label={LIST_WORDS.tryButton} className="button button-secondary" />
+        <LiveListButton from={{ plan: plan.request.value, title: plan.name, via: "try" }} label={LIST_WORDS.tryButton} className="button button-quiet" />
         <p>{t(LIST_WORDS.tryText)}</p>
       </div>}
       <ShareRow title={plan.name} text="a plan with owners, due dates and proof on every step, made with ZAVQERA" />
