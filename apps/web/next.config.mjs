@@ -36,6 +36,11 @@ const powerUpHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestor
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Next.js loads every page of the site when a server starts. On a server
+  // that stays up that is a saving; on a function that wakes for one request
+  // the visitor waits for all 140 entries. Measured on 24 December 2026, start
+  // to first /mcp answer on one core: 1.7-2.1 s with it, 0.6 s without.
+  experimental: { preloadEntriesOnStart: false },
   // The commit this build was made from (Netlify sets COMMIT_REF). /api/status
   // shows it, so tool/warm-pages.mjs knows when a deploy is live.
   env: { ZAVQERA_RELEASE: process.env.COMMIT_REF ?? "" },
