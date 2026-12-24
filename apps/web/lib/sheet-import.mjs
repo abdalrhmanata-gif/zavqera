@@ -7,7 +7,7 @@ import { planHeading } from "./plan-heading.mjs";
 export const IMPORT_LIMITS = Object.freeze({ chars: 60000, rows: 60, cell: 160 });
 
 const COLUMNS = {
-  task: /^(task|tasks|step|steps|item|action|activity|to ?do|what|description|title|oppgave|steg|aufgabe|schritt|tâche|étape|tarea|paso|المهمة|الخطوة|البند)$/iu,
+  task: /^(task name|task|tasks|step|steps|item|action|activity|to ?do|what|description|title|oppgave|steg|aufgabe|schritt|tâche|étape|tarea|paso|المهمة|الخطوة|البند)$/iu,
   owner: /^(owner|assignee|assigned to|responsible|who|person|ansvarlig|hvem|verantwortlich|wer|responsable|qui|quién|المسؤول|من)$/iu,
   due: /^(due|due date|deadline|date|when|by|frist|dato|når|termin|datum|fällig|échéance|date limite|quand|fecha|fecha límite|cuándo|الموعد|التاريخ|متى)$/iu,
   proof: /^(proof|evidence|proof to keep|notes?|comment|bevis|nachweis|preuve|prueba|الإثبات|ملاحظة)$/iu,

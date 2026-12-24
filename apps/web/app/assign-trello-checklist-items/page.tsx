@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { AssignAnswer } from "../../components/assign-answer";
 import { SITE_URL } from "../../lib/guides";
+import { PLANNER_STEPS, PLANNER_STEPS_PATH } from "../../lib/planner-steps.mjs";
 import { sharePicture } from "../../lib/share-cards";
 import { POWER_UP_URL, TRELLO_FREE as W, TRELLO_FREE_PATH } from "../../lib/trello-free.mjs";
 
@@ -14,28 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function TrelloFreePage() {
-  return <div className="container extension-page" lang="en" dir="ltr">
-    <section className="try-hero extension-hero">
-      <h1>{W.title}</h1>
-      <p className="landing-lede">{W.answer}</p>
-      <p className="goal-starter-note">{W.checked}</p>
-    </section>
-
-    <section className="best-section">
-      <h2>{W.waysTitle}</h2>
-      <ol>{W.ways.map(([name, text]) => <li key={name}><strong>{name}.</strong> {text}</li>)}</ol>
-    </section>
-
-    <section className="best-section">
-      <h2>{W.compareTitle}</h2>
-      <div className="best-table-wrap" tabIndex={0} role="region" aria-label={W.compareTitle}>
-        <table className="best-table">
-          <thead><tr>{W.columns.map((column) => column ? <th key={column} scope="col">{column}</th> : <td key="corner" />)}</tr></thead>
-          <tbody>{W.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, place) => <td key={W.columns[place + 1]}>{cell}</td>)}</tr>)}</tbody>
-        </table>
-      </div>
-    </section>
-
+  return <AssignAnswer words={W}>
     <section className="best-section" id="checklist-proof">
       <h2>{W.powerTitle}</h2>
       <p>{W.powerText}</p>
@@ -47,22 +29,7 @@ export default function TrelloFreePage() {
       <p className="goal-starter-note">{W.pictureNote}</p>
       <h3>{W.limitsTitle}</h3>
       <ul>{W.limits.map((line) => <li key={line}>{line}</li>)}</ul>
+      <p><Link href={PLANNER_STEPS_PATH}>{PLANNER_STEPS.title}</Link></p>
     </section>
-
-    <section className="best-section">
-      <h2>{W.payTitle}</h2>
-      <p>{W.pay}</p>
-    </section>
-
-    <section className="best-section">
-      <h2>{W.questionsTitle}</h2>
-      {W.questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
-    </section>
-
-    <section className="best-section">
-      <h2>{W.sourcesTitle}</h2>
-      <ul>{W.sources.map(([name, url]) => <li key={url}><a href={url} rel="noopener">{name}</a></li>)}</ul>
-      <p className="goal-starter-note">{W.trademark}</p>
-    </section>
-  </div>;
+  </AssignAnswer>;
 }

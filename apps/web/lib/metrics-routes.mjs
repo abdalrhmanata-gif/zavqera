@@ -79,6 +79,7 @@ export const COUNTED_ROUTES = [
   "/tidy-paste/copied",
   // The answer for Trello's free plan, with the Power-Up.
   "/assign-trello-checklist-items",
+  "/assign-planner-checklist-items",
   ...PROMPT_ROUTES,
   ...BEST_ROUTES,
   "/pricing",
