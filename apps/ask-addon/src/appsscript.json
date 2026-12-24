@@ -1,0 +1,26 @@
+{
+  "timeZone": "Etc/UTC",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "urlFetchWhitelist": ["https://zavqera.com/"],
+  "addOns": {
+    "common": {
+      "name": "One-tap Answers by ZAVQERA",
+      "logoUrl": "https://zavqera.com/brand/zavqera-icon-512.png",
+      "layoutProperties": { "primaryColor": "#0b7a73", "secondaryColor": "#0f2f3a" },
+      "homepageTrigger": { "runFunction": "onHome" }
+    },
+    "gmail": {
+      "composeTrigger": {
+        "selectActions": [{ "text": "Add one-tap answers", "runFunction": "onCompose" }],
+        "draftAccess": "NONE"
+      }
+    }
+  }
+}

@@ -25,8 +25,10 @@ export function AskForm() {
     if (busy) return;
     setBusy(true);
     setError("");
-    // Somebody who has just answered a request arrives with ?from=turn.
-    const via = new URLSearchParams(window.location.search).get("from") === "turn" ? "turn" : "web";
+    // Somebody who has just answered a request arrives with ?from=turn, and
+    // somebody who pressed the small line under the buttons in an email with
+    // ?from=email.
+    const via = { turn: "turn", email: "link" }[new URLSearchParams(window.location.search).get("from") ?? ""] ?? "web";
     const made = await callAsk<{ code: string; secret: string }>({ action: "make", asker, what, due, proof, via });
     if (made.error || !made.code || !made.secret) {
       setError(ASK_ERRORS[made.error ?? ""] ?? W.errorUnavailable);
