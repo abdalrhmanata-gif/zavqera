@@ -1,0 +1,111 @@
+// "Ask someone": one request, one link, one answer. The pure part.
+//
+// The database (migration of 24 Dec 2026) decides everything that matters:
+// lengths, no web addresses in a request, what may follow what. The words
+// below are the English source; the other five languages are in i18n-tables.
+
+export const ASK_PATH = "/ask";
+export const ASKER_MAX = 40;
+export const WHAT_MAX = 200;
+export const PROOF_MAX = 80;
+export const NOTE_MAX = 280;
+export const ASK_STATES = ["waiting", "doing", "done", "cannot"];
+/** Where a request was made: this page, by somebody who had just answered one, or in Google Workspace. */
+export const ASK_VIAS = ["web", "turn", "studio", "gmail", "link"];
+
+const CODE = /^[a-z2-9]{12}$/;
+const SECRET = /^[0-9a-f]{64}$/;
+
+export const isAskCode = (value) => typeof value === "string" && CODE.test(value);
+export const isAskSecret = (value) => typeof value === "string" && SECRET.test(value);
+
+export function isAskDay(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+/** One line of text, or "" when there is nothing in it. */
+export const askText = (value, max) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "");
+
+/** The link to send. The private key is never part of it. */
+export const askLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}${ASK_PATH}/${code}`;
+
+export const ASK_WORDS = {
+  metaTitle: "Ask someone, get an answer with proof",
+  metaDescription: "Write what you need, send one link, and see when it is on its way and when it is done. Free, no account for you or for them.",
+  title: "Stop chasing. Ask once.",
+  lead: "Write what you need and send one link. They answer with one tap: on it, done, or can't.",
+  small: "Free. No account for you or for them.",
+  asker: "Your name",
+  what: "What do you need from them?",
+  whatExample: "For example: Send me the signed lease",
+  due: "By when? (optional)",
+  proof: "What will show it is done? (optional)",
+  proofExample: "For example: the receipt number",
+  make: "Make my link",
+  working: "One moment…",
+  asksYou: "{name} asks you",
+  by: "By",
+  wants: "To show it is done:",
+  onIt: "On it",
+  // A word after "|" only tells two uses of one English word apart.
+  done: "Done|answer",
+  cannot: "Can't",
+  noteDone: "What shows it is done? (optional)",
+  noteCannot: "Why not? (optional)",
+  send: "Send answer",
+  back: "Back",
+  sent: "{name} can see your answer.",
+  stateWaiting: "No answer yet",
+  stateDoing: "On it|state",
+  stateDone: "Done|answer",
+  stateCannot: "Can't do it",
+  turnTitle: "Who owes you an answer?",
+  turnText: "Ask them the same way. It takes ten seconds and no account.",
+  turnButton: "Ask someone",
+  ready: "Your link is ready. Send it.",
+  message: "{name} needs one thing from you. You can answer with one tap, no account needed:",
+  sendLink: "Send the link",
+  copy: "Copy the link",
+  copied: "Copied",
+  copyFailed: "Copy the link by hand:",
+  watch: "This page shows the answer as soon as it comes.",
+  another: "Ask for something else",
+  remove: "Delete this request",
+  removeSure: "Yes, delete it for both of you",
+  keep: "Keep it",
+  yours: "Your requests",
+  careful: "Don't know this person? Don't answer. Never write passwords or card numbers here.",
+  report: "Report this request",
+  whoSees: "Everyone with this link can see the request and the answer. Both are deleted 60 days after the last change.",
+  goneTitle: "This request is gone",
+  goneText: "It was deleted, or nobody touched it for 60 days.",
+  errorInvalid: "Write your name and what you need.",
+  errorLink: "A request can't hold a web address. That protects people from fraud.",
+  errorBusy: "Too many requests are being made right now. Try again in a little while.",
+  errorUnavailable: "That did not work. Check your connection and try again.",
+  errorAlready: "This was already answered as done.",
+};
+
+/** The words in the picture a sent link shows. It is one picture, so it is English for everybody. */
+export const ASK_CARD = { title: "One question. One tap.", small: "No account needed.", answers: ["Done", "On it", "Can't"], site: "zavqera.com/ask" };
+
+export const ASK_ERRORS = {
+  INVALID: ASK_WORDS.errorInvalid,
+  LINK: ASK_WORDS.errorLink,
+  BUSY: ASK_WORDS.errorBusy,
+  UNAVAILABLE: ASK_WORDS.errorUnavailable,
+  ALREADY: ASK_WORDS.errorAlready,
+  NOT_FOUND: ASK_WORDS.goneText,
+};
+
+export const STATE_WORDS = { waiting: ASK_WORDS.stateWaiting, doing: ASK_WORDS.stateDoing, done: ASK_WORDS.stateDone, cannot: ASK_WORDS.stateCannot };
+
+/** What the database returned, in a shape a page can trust. */
+export function parseAsk(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data) || !ASK_STATES.includes(data.state)) return null;
+  const text = (value) => (typeof value === "string" && value ? value : null);
+  if (!text(data.asker) || !text(data.what)) return null;
+  return { asker: data.asker, what: data.what, proof: text(data.proof), due: isAskDay(data.due) ? data.due : null, state: data.state, note: text(data.note), answeredAt: text(data.answeredAt) };
+}

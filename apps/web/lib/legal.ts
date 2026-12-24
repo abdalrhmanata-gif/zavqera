@@ -14,7 +14,7 @@ export const LEGAL = {
   supportEmail: "hello@zavqera.com",
 
   /** Updated whenever either document changes materially. */
-  lastUpdated: "23 December 2026",
+  lastUpdated: "24 December 2026",
 
   /** Supervisory authority for a controller established in Norway. */
   authority: {
@@ -170,6 +170,12 @@ export const PURPOSES: PurposeRow[] = [
     data: "Which daily thing you picked, the day you joined, how many days you tapped and the last of them, and a made-up name. In a room you open or join for a group: the name or nickname and the daily thing you type, which everyone with the room's link can see. No email and no account",
     basis: "Article 6(1)(b) — this is the game you asked to join",
     retention: "Until you press \"Leave and delete me\", or 60 days after anyone in the room last joined or tapped",
+  },
+  {
+    purpose: "Passing on a request made with \"Ask someone\", and its answer",
+    data: "The name you type, what you ask for, the day and the proof you ask for if you add them, the answer and its note, and when it came. Everyone with the link can see them. No email and no account",
+    basis: "Article 6(1)(b) — this is what you asked us to pass on. For the person who answers: Article 6(1)(f), our legitimate interest in delivering the answer they chose to give",
+    retention: "Until whoever asked presses \"Delete this request\", or 60 days after the last change",
   },
   {
     purpose: "Seeing how the public pages are found and used, with Umami",
