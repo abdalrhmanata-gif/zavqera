@@ -19,6 +19,7 @@ const TOOLS = [
   { href: "/handover-template", name: "Handover template", text: "A guided shift or project handover, with open items carried forward." },
   { href: "/tidy-paste", name: "Tidy Paste", text: "Paste an AI answer and copy it into Google Docs or Word without the ** and #." },
   { href: "/assign-trello-checklist-items", name: "Trello checklist owners", text: "Three free ways to give a Trello checklist item an owner and a due date." },
+  { href: "/assign-planner-checklist-items", name: "Planner checklist owners", text: "Four ways to give a Microsoft Planner checklist item an owner and a due date." },
   { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
   { href: "/who-quits-first", name: "Who quits first?", text: "One thing to do every day, a room of people trying too. Miss three days and you are out." },
   { href: "/slap-the-quit", name: "Slap the Quit", text: "Eight New Year's resolutions, one sneaky hand. Slap it away and see which date you reach." },

@@ -57,7 +57,7 @@ const NOT_STORED_WITH = [
 const OTHER_LANGUAGES = "ar|es|fr|de|nb";
 
 const CONTENT_PATHS = [
-  "/", "/features", "/pricing", "/ai", "/extension", "/tidy-paste", "/assign-trello-checklist-items", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier", "/integrations/zapier/api",
+  "/", "/features", "/pricing", "/ai", "/extension", "/tidy-paste", "/assign-trello-checklist-items", "/assign-planner-checklist-items", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier", "/integrations/zapier/api",
   "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator",
   "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template",
   "/deadlines", "/deadlines/leaderboard", "/took-longer", "/slap-the-quit",

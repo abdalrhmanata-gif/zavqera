@@ -1976,6 +1976,7 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .best-section, .best-entry { margin:28px 0; }
 .best-section h2, .best-entry h2 { font-size:22px; margin:0 0 10px; }
 .best-section ul { padding-inline-start:20px; line-height:1.7; }
+.best-section li > a, .best-section p > a:not(.button) { color:var(--teal); text-decoration:underline; text-underline-offset:3px; }
 .best-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
 .best-table { width:100%; min-width:760px; border-collapse:collapse; font-size:14px; }
 .best-table th, .best-table td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:start; vertical-align:top; }
