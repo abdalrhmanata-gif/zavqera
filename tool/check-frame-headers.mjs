@@ -1,11 +1,12 @@
 // Who may show our pages inside a frame, as the host really sends it.
 //   node tool/check-frame-headers.mjs https://zavqera.com
-// Trello must be able to frame Checklist Proof, and nobody the rest. Waits
+// Trello must be able to frame Checklist Proof, Bored Button our hand game, and nobody the rest. Waits
 // for a deploy that is still being built (up to 12 minutes).
 const base = (process.argv[2] || "https://zavqera.com").replace(/\/$/, "");
 const TRELLO = "frame-ancestors https://trello.com https://*.trello.com";
 const EXPECTED = {
   "/checklist-proof/index.html": TRELLO, "/checklist-proof/section.html": TRELLO, "/checklist-proof/board.html": TRELLO, "/checklist-proof/welcome.html": TRELLO,
+  "/slap-the-quit": "frame-ancestors 'self' https://boredbutton.com https://www.boredbutton.com",
   "/": "frame-ancestors 'none'", "/auth/sign-in": "frame-ancestors 'none'", "/privacy": "frame-ancestors 'none'",
 };
 async function look() {

@@ -71,7 +71,7 @@ test("every language has every word", () => {
   assert.equal(words.pick("ja"), "en");
 });
 
-test("only Trello may frame these files, and nobody may frame the rest", async () => {
+test("only Trello may frame these files, only Bored Button the hand game, and nobody the rest", async () => {
   const rules = await nextConfig.headers();
   const everywhere = rules.findIndex((rule) => rule.source === "/:path*");
   const powerUp = rules.findIndex((rule) => rule.source === "/checklist-proof/:path*");
@@ -79,5 +79,6 @@ test("only Trello may frame these files, and nobody may frame the rest", async (
   assert.ok(powerUp > everywhere);
   assert.deepEqual(rules[powerUp].headers, [{ key: "Content-Security-Policy", value: "frame-ancestors https://trello.com https://*.trello.com" }]);
   const loose = rules.filter((rule) => rule.headers.some((header) => header.key === "Content-Security-Policy" && !header.value.includes("'none'")));
-  assert.deepEqual(loose.map((rule) => rule.source), ["/checklist-proof/:path*"]);
+  assert.deepEqual(loose.map((rule) => rule.source), ["/checklist-proof/:path*", "/slap-the-quit"]);
+  assert.ok(rules.findIndex((rule) => rule.source === "/slap-the-quit") > everywhere);
 });

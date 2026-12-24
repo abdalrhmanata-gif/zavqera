@@ -20,6 +20,7 @@ const TOOLS = [
   { href: "/tidy-paste", name: "Tidy Paste", text: "Paste an AI answer and copy it into Google Docs or Word without the ** and #." },
   { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
   { href: "/who-quits-first", name: "Who quits first?", text: "One thing to do every day, a room of people trying too. Miss three days and you are out." },
+  { href: "/slap-the-quit", name: "Slap the Quit", text: "Eight New Year's resolutions, one sneaky hand. Slap it away and see which date you reach." },
   { href: "/took-longer", name: "Took Longer, the daily game", text: "Which took longer? Seven pairs a day, ten seconds each, every answer with its sources." },
 ] as const;
 

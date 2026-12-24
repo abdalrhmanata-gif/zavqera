@@ -109,6 +109,10 @@ export const COUNTED_ROUTES = [
   "/who-quits-first/joined",
   "/who-quits-first/tapped",
   "/who-quits-first/shared",
+  // The hand game: opened, one round finished, date shared.
+  "/slap-the-quit",
+  "/slap-the-quit/finished",
+  "/slap-the-quit/shared",
   "/integrations/zapier",
   "/integrations/zapier/api",
   "/privacy",
@@ -161,7 +165,7 @@ export const LINK_SOURCES = [
   "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
   "facebook", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "reddit", "resolutions-plugin", "shared-checklist", "skill",
-  "sheet", "tidy-paste", "tiktok", "took-longer", "x", "youtube", "zapier",
+  "sheet", "slap-the-quit", "tidy-paste", "tiktok", "took-longer", "x", "youtube", "zapier",
 ];
 
 /** "Proof_Report" → "utm.proof-report"; "chatgpt.com" → "utm.chatgpt"; unknown → null. */

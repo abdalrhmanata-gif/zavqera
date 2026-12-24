@@ -60,7 +60,7 @@ const CONTENT_PATHS = [
   "/", "/features", "/pricing", "/ai", "/extension", "/tidy-paste", "/founding-teams", "/tools", "/privacy", "/terms", "/integrations/zapier", "/integrations/zapier/api",
   "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator",
   "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template",
-  "/deadlines", "/deadlines/leaderboard", "/took-longer",
+  "/deadlines", "/deadlines/leaderboard", "/took-longer", "/slap-the-quit",
   "/guides/:slug?", "/checklists/:slug?", "/templates/:slug?", "/compare/:slug?", "/prompts/:slug?", "/best/:slug", "/data/:slug",
   `/:lang(${OTHER_LANGUAGES})/:section(guides|checklists|prompts)/:slug?`,
   `/:lang(${OTHER_LANGUAGES})/:section(best|data)/:slug`,
