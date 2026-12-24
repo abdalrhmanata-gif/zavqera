@@ -30,6 +30,7 @@ const FIXED: Record<string, ShareCard> = {
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
   "/tidy-paste": card("Paste an AI answer. Get a clean document.", ["No more ** and # in Google Docs or Word", "Free, nothing is uploaded"]),
+  "/assign-trello-checklist-items": card("Assign a Trello checklist item on the free plan", ["Three free ways", "What each one cannot do"]),
   "/founding-teams": card("Three months of Pro, free, for the first small teams"),
   "/sop-generator": card("Free SOP generator", ["Paste how a job is done", "Get a clear step-by-step procedure"]),
   "/meeting-notes-to-action-items": card("Meeting notes to action items", ["Paste your notes", "Get each action with its owner and due date"]),
