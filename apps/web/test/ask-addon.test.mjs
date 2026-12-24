@@ -14,7 +14,7 @@ test("the add-on can't read mail and talks to zavqera.com only", () => {
   assert.deepEqual(manifest.oauthScopes, ["https://www.googleapis.com/auth/gmail.addons.execute", "https://www.googleapis.com/auth/gmail.addons.current.action.compose", "https://www.googleapis.com/auth/script.external_request"]);
   assert.deepEqual(manifest.urlFetchWhitelist, ["https://zavqera.com/"]);
   assert.equal(manifest.addOns.gmail.composeTrigger.draftAccess, "NONE");
-  assert.doesNotMatch(source("Code.js"), /getMessage|GmailApp\.(?!createDraft)|sendEmail|DriveApp|console\.|Logger\.|getActiveUser/);
+  assert.doesNotMatch(source("Code.js"), /getMessage|GmailApp\.(?!createDraft|setCurrentMessageAccessToken)|sendEmail|DriveApp|console\.|Logger\.|getActiveUser/);
 });
 
 test("the block carries the request, the three answers and nothing that runs", () => {
@@ -39,7 +39,7 @@ function google(reply) {
     CardService: new Proxy({}, { get: (_, key) => (/^[A-Z]/.test(key) ? new Proxy({}, { get: (__, value) => value }) : (...args) => { calls.push(["CardService", key, ...args]); return builder(key); }) }),
     PropertiesService: { getUserProperties: () => ({ getProperty: (key) => kept[key] ?? null, setProperty: (key, value) => { kept[key] = value; } }) },
     UrlFetchApp: { fetch: (_, request) => answer(request), fetchAll: (requests) => requests.map(answer) },
-    GmailApp: { createDraft: (...args) => { calls.push(["draft", ...args]); return {}; } },
+    GmailApp: { setCurrentMessageAccessToken: (token) => { calls.push(["token", token]); }, createDraft: (...args) => { calls.push(["draft", ...args]); return {}; } },
   };
   vm.createContext(context);
   vm.runInContext(source("Code.js"), context);
@@ -58,7 +58,10 @@ test("a request goes into the open draft and is remembered for the answer", () =
   assert.equal(JSON.parse(kept.asks)[0].code, MADE.code);
   context.onHome();
   assert.ok(calls.some(([, name, text]) => name === "setBottomLabel" && text === "Done: Receipt 4471"));
-  context.draftAsk(form({ what: "Again", asker: "Sara" }));
+  const before = sent.length;
+  assert.throws(() => context.draftAsk(form({ what: "Again", asker: "Sara" })), /Press Compose/);
+  assert.equal(sent.length, before);
+  context.draftAsk({ ...form({ what: "Again", asker: "Sara" }), gmail: { accessToken: "t" } });
   assert.ok(calls.some(([name, to, subject]) => name === "draft" && to === "" && subject === "Again"));
   context.deleteAsk({ commonEventObject: { parameters: { code: MADE.code } } });
   assert.equal(sent.at(-1).action, "delete");
