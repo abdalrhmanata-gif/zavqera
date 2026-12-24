@@ -66,3 +66,9 @@ test("only the first page of a visit carries where it came from", () => {
   assert.match(beacon, /if \(landing && landing\.path !== window\.location\.pathname\) landing = null;/);
   assert.match(beacon, /referrer: landing \? landing\.referrer : window\.location\.origin/);
 });
+
+test("visits from the New Year's Resolutions plugin in ChatGPT are counted by name", () => {
+  // Every link in that plugin's skill carries this name; a rename here would
+  // send its visitors back to "direct".
+  assert.equal(normaliseLinkSource("resolutions-plugin"), "utm.resolutions-plugin");
+});
