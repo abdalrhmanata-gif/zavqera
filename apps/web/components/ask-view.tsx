@@ -18,7 +18,7 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
   const [ask, setAsk] = useState(initial);
   // Unknown until this browser's own list has been read.
   const [secret, setSecret] = useState<string | null | undefined>(undefined);
-  const [step, setStep] = useState<"done" | "cannot" | null>(null);
+  const [step, setStep] = useState<"done" | "doing" | "cannot" | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -33,7 +33,11 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
     const own = savedAsks().find((item) => item.code === code)?.secret ?? null;
     setSecret(own);
     setWatching(Boolean(own) || window.location.hash === "#watch");
-  }, [code]);
+    // The buttons in an email end in the answer they stand for. They choose it
+    // here and no more: mail filters open every link, so a link never answers.
+    const chosen = window.location.hash.slice(1);
+    if (!own && (chosen === "done" || chosen === "doing" || chosen === "cannot") && chosen !== initial.state) setStep(chosen);
+  }, [code, initial.state]);
   useEffect(() => { if (step) field.current?.focus(); }, [step]);
   useEffect(() => { if (answered) status.current?.focus(); }, [answered]);
 
@@ -109,7 +113,9 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
         {ask.state !== "cannot" && <button type="button" className="ask-no" onClick={() => { setError(""); setStep("cannot"); }}><span aria-hidden="true">×</span>{t(W.cannot)}</button>}
       </div>}
       {open && step && <form className="ask-form" onSubmit={(event) => { event.preventDefault(); void reply(step); }}>
-        <label><span>{step === "done" ? t(W.noteDone) : t(W.noteCannot)}</span><textarea ref={field} rows={2} value={note} maxLength={NOTE_MAX} onChange={(event) => setNote(event.target.value)} /></label>
+        {step === "doing"
+          ? <p className="ask-chosen"><span aria-hidden="true">→</span>{t(W.onIt)}</p>
+          : <label><span>{step === "done" ? t(W.noteDone) : t(W.noteCannot)}</span><textarea ref={field} rows={2} value={note} maxLength={NOTE_MAX} onChange={(event) => setNote(event.target.value)} /></label>}
         <button type="submit" className="ask-main" aria-disabled={busy}>{t(busy ? W.working : W.send)}</button>
         <button type="button" className="ask-text" onClick={() => setStep(null)}>{t(W.back)}</button>
       </form>}

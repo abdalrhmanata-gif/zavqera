@@ -2704,6 +2704,8 @@ a.ask-main:hover { color:#fff; text-decoration:underline; }
 .ask-buttons .ask-no { background:none; border-color:var(--muted); color:var(--ink); }
 .ask-buttons .ask-yes:last-child, .ask-buttons button:last-child:nth-child(2) { grid-column:1 / -1; }
 html[dir="rtl"] .ask-onit span, html[dir="rtl"] .ask-state-doing .ask-mark { transform:scaleX(-1); }
+.ask-chosen { display:flex; align-items:center; justify-content:center; gap:10px; min-height:72px; margin:0; border-radius:20px; background:var(--a-on); color:var(--a-ink); font-size:24px; font-weight:800; }
+html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 .ask-state { display:flex; align-items:center; gap:16px; margin-top:24px; padding:16px 18px; border-radius:20px; background:var(--line); }
 .ask-state p { margin:0; font-size:22px; font-weight:800; outline:none; }
 .ask-state .ask-note { margin-top:2px; font-size:17px; font-weight:400; overflow-wrap:anywhere; }
