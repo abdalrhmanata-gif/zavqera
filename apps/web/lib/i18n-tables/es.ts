@@ -1,6 +1,7 @@
 // ES: one language per file, so a browser downloads only the one it shows.
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const ES: Record<string, string> = {
+  "Turn a plan into a checklist link that anyone can tick, without an account.":"Convertir un plan en un enlace a una lista que cualquiera puede marcar, sin cuenta.",
   "Add a note":"Añadir una nota",
   "A list holds up to 25 steps. Take some out, or make two lists.":"Una lista admite hasta 25 pasos. Quita algunos o haz dos listas.",
   "Shared checklist, no account, live for everyone":"Lista compartida en vivo y sin cuenta",
@@ -31,7 +32,7 @@ const ES: Record<string, string> = {
   "Save a copy, free":"Guardar una copia gratis",
   "Get a link everyone can tick":"Obtener un enlace que todos marcan",
   "No account: they tick the steps, and you see it live.":"Sin cuenta: marcan los pasos y tú lo ves al momento.",
-  "ZAVQERA did not write or check this list. Never write passwords or card numbers here.":"ZAVQERA no ha escrito ni revisado esta lista. Nunca escribas aquí contraseñas ni números de tarjeta.",
+  "Anyone can make a list here, and ZAVQERA does not check them. Never write passwords or card numbers in it.":"Cualquiera puede crear una lista aquí y ZAVQERA no las revisa. Nunca escribas en ella contraseñas ni números de tarjeta.",
   "Report this list":"Denunciar esta lista",
   "Everyone with this link can see the list, tick it and take a tick back. It is deleted 30 days after the last tick, and after a year at the latest.":"Todos los que tengan este enlace pueden ver la lista, marcar pasos y desmarcarlos. Se borra 30 días después de la última marca y, como máximo, al cabo de un año.",
   "This list is gone":"Esta lista ya no existe",

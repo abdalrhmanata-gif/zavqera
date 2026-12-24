@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { askText } from "../../../lib/ask.mjs";
+import { checklistBySlug, checklistMission } from "../../../lib/checklists.mjs";
 import { LIST_NAME_MAX, LIST_NOTE_MAX, LIST_TITLE_MAX, LIST_VIAS, isListCode, listLink, parseLiveList } from "../../../lib/live-list.mjs";
 import { parseTypedList, sanitisePlan } from "../../../lib/pasted-plan.mjs";
 import { decodePlan } from "../../../lib/pasted-plan-codec.mjs";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 const answer = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const failed = (error: { code?: string }) => (error.code === "22023" ? answer({ error: "INVALID" }, 400) : answer({ error: "UNAVAILABLE" }, 503));
 
-/** What the new list holds: typed steps, the plan in a /try link, or another list's steps. */
+/** What the new list holds: typed steps, the plan in a /try link, one of our checklists, or another list's steps. */
 async function planOf(body: Record<string, unknown>) {
   if (typeof body.plan === "string") {
     const plan = decodePlan(body.plan);
@@ -22,6 +23,12 @@ async function planOf(body: Record<string, unknown>) {
   if (isListCode(body.copy)) {
     const list = await readLiveList(body.copy);
     return list === "unavailable" ? list : list && { title: list.title, steps: list.steps };
+  }
+  if (typeof body.checklist === "string") {
+    const checklist = checklistBySlug(body.checklist);
+    if (!checklist) return null;
+    const { name, actions } = checklistMission(checklist);
+    return { title: name, steps: actions };
   }
   const pasted = parseTypedList(body.steps);
   if (pasted?.dropped) return "too long";

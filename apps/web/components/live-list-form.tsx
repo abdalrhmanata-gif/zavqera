@@ -42,21 +42,3 @@ export function LiveListForm() {
     </nav>}
   </>;
 }
-
-/** One press on a plan already on the screen: /try's steps, or a finished list's. */
-export function LiveListButton({ from, label, className }: { from: { plan: string; title: string; via: "try" } | { copy: string; via: "copy" }; label: string; className: string }) {
-  const t = useTranslate();
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  async function make() {
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    const problem = await makeList(from);
-    if (problem) { setError(LIST_ERRORS[problem] ?? W.errorUnavailable); setBusy(false); }
-  }
-  return <>
-    <button type="button" className={className} aria-disabled={busy} onClick={() => void make()}>{t(busy ? W.working : label)}</button>
-    <p className="ask-error" role="alert">{error && t(error)}</p>
-  </>;
-}

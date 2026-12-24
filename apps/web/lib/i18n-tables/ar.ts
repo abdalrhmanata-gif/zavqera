@@ -1,6 +1,7 @@
 // AR: one language per file, so a browser downloads only the one it shows.
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const AR: Record<string, string> = {
+  "Turn a plan into a checklist link that anyone can tick, without an account.":"تحويل خطة إلى رابط قائمة يستطيع أي شخص وضع العلامات فيها، بلا حساب.",
   "Add a note":"أضف ملاحظة",
   "A list holds up to 25 steps. Take some out, or make two lists.":"تتسع القائمة لـ 25 خطوة. احذف بعضها أو أنشئ قائمتين.",
   "Shared checklist, no account, live for everyone":"قائمة مهام مشتركة وحيّة، بلا حساب",
@@ -31,7 +32,7 @@ const AR: Record<string, string> = {
   "Save a copy, free":"احفظ نسخة مجانًا",
   "Get a link everyone can tick":"احصل على رابط يعلّم فيه الجميع",
   "No account: they tick the steps, and you see it live.":"بلا حساب: يعلّمون الخطوات وترى ذلك مباشرة.",
-  "ZAVQERA did not write or check this list. Never write passwords or card numbers here.":"لم تكتب ZAVQERA هذه القائمة ولم تراجعها. لا تكتب هنا كلمات مرور أو أرقام بطاقات أبدًا.",
+  "Anyone can make a list here, and ZAVQERA does not check them. Never write passwords or card numbers in it.":"يستطيع أي شخص إنشاء قائمة هنا، وZAVQERA لا تراجعها. لا تكتب فيها كلمات مرور أو أرقام بطاقات أبدًا.",
   "Report this list":"أبلغ عن هذه القائمة",
   "Everyone with this link can see the list, tick it and take a tick back. It is deleted 30 days after the last tick, and after a year at the latest.":"كل من لديه هذا الرابط يستطيع رؤية القائمة ووضع العلامات وإزالتها. تُحذف بعد 30 يومًا من آخر علامة، وبعد سنة كحد أقصى.",
   "This list is gone":"لم تعد هذه القائمة موجودة",

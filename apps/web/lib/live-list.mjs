@@ -12,7 +12,7 @@ export const LIST_NAME_MAX = 40;
 export const LIST_NOTE_MAX = 140;
 export const LIST_TITLE_MAX = 90;
 /** Where a list was made on our own pages; an assistant's own name stands there for the others. */
-export const LIST_VIAS = ["web", "list", "copy", "try"];
+export const LIST_VIAS = ["web", "list", "copy", "try", "library"];
 
 const CODE = /^[a-z2-9]{12}$/;
 export const isListCode = (value) => typeof value === "string" && CODE.test(value);
@@ -58,7 +58,7 @@ export const LIST_WORDS = {
   saveButton: "Save a copy, free",
   tryButton: "Get a link everyone can tick",
   tryText: "No account: they tick the steps, and you see it live.",
-  careful: "ZAVQERA did not write or check this list. Never write passwords or card numbers here.",
+  careful: "Anyone can make a list here, and ZAVQERA does not check them. Never write passwords or card numbers in it.",
   report: "Report this list",
   whoSees: "Everyone with this link can see the list, tick it and take a tick back. It is deleted 30 days after the last tick, and after a year at the latest.",
   goneTitle: "This list is gone",

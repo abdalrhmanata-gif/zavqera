@@ -2766,3 +2766,7 @@ html .ask-page :is(h1, h2, p, div) { unicode-bidi:isolate; }
 .try-live { margin:16px 0 0; }
 .try-live p { margin:6px 0 0; font-size:14px; color:var(--muted); }
 @media (prefers-reduced-motion:reduce) { .live-bar span { transition:none; } }
+.checklist-live { margin:12px 0 6px; }
+.checklist-live-button { width:100%; min-height:48px; padding:8px 14px; border:1px solid currentColor; border-radius:10px; background:none; color:inherit; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+.checklist-live-button:hover { background:rgba(255, 255, 255, .1); }
+.checklist-live .ask-error { color:#ffb4a2; }

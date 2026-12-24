@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_VIAS, LIST_WORDS as W, isListCode, listLink, parseLiveList } from "../lib/live-list.mjs";
+import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_TITLE_MAX, LIST_VIAS, LIST_WORDS as W, isListCode, listLink, parseLiveList } from "../lib/live-list.mjs";
 import { COUNTED_ROUTES, normaliseLinkSource, normaliseRoute } from "../lib/metrics-routes.mjs";
-import { parseTypedList } from "../lib/pasted-plan.mjs";
+import { CHECKLIST_LANGUAGES, checklistMission, checklistsIn } from "../lib/checklists.mjs";
+import { PASTE_MAX_STEPS, PASTE_MIN_STEPS, PASTE_STEP_MAX_LENGTH, parseTypedList } from "../lib/pasted-plan.mjs";
 import { umamiPageFor } from "../lib/umami.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -61,6 +62,14 @@ test("a box with one step on each line loses none of them", () => {
   assert.deepEqual(parseTypedList("Sure! Here is a plan:\n\n1. One thing\n2. Two things\n\nGood luck with it.").steps, ["One thing", "Two things"], "a paste is still read as a paste");
   assert.equal(parseTypedList("Only one"), null);
   assert.equal(parseTypedList(Array.from({ length: 30 }, (_, index) => `Do thing ${index}`).join("\n")).dropped, 5);
+});
+
+test("every ready-made checklist fits into a live list as it is", () => {
+  for (const lang of CHECKLIST_LANGUAGES) for (const checklist of checklistsIn(lang)) {
+    const { name, actions } = checklistMission(checklist);
+    assert.ok(name.length <= LIST_TITLE_MAX, checklist.slug);
+    assert.ok(actions.length >= PASTE_MIN_STEPS && actions.length <= PASTE_MAX_STEPS && actions.every((step) => step.length <= PASTE_STEP_MAX_LENGTH), checklist.slug);
+  }
 });
 
 test("every word is there in all five other languages, with its places", () => {

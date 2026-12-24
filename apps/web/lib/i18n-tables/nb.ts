@@ -1,6 +1,7 @@
 // NB: one language per file, so a browser downloads only the one it shows.
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const NB: Record<string, string> = {
+  "Turn a plan into a checklist link that anyone can tick, without an account.":"Gjøre en plan om til en sjekklistelenke alle kan hake av i, uten konto.",
   "Add a note":"Legg til et notat",
   "A list holds up to 25 steps. Take some out, or make two lists.":"En liste har plass til 25 steg. Ta bort noen, eller lag to lister.",
   "Shared checklist, no account, live for everyone":"Delt sjekkliste, uten konto, live for alle",
@@ -31,7 +32,7 @@ const NB: Record<string, string> = {
   "Save a copy, free":"Lagre en kopi gratis",
   "Get a link everyone can tick":"Få en lenke alle kan hake av i",
   "No account: they tick the steps, and you see it live.":"Uten konto: de haker av, og du ser det med en gang.",
-  "ZAVQERA did not write or check this list. Never write passwords or card numbers here.":"ZAVQERA har verken skrevet eller sjekket denne listen. Skriv aldri passord eller kortnumre her.",
+  "Anyone can make a list here, and ZAVQERA does not check them. Never write passwords or card numbers in it.":"Hvem som helst kan lage en liste her, og ZAVQERA sjekker dem ikke. Skriv aldri passord eller kortnumre i den.",
   "Report this list":"Rapporter denne listen",
   "Everyone with this link can see the list, tick it and take a tick back. It is deleted 30 days after the last tick, and after a year at the latest.":"Alle med lenken kan se listen, hake av og angre avhaking. Den slettes 30 dager etter siste avhaking, og senest etter ett år.",
   "This list is gone":"Denne listen er borte",

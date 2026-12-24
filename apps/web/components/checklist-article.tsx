@@ -11,6 +11,9 @@ import {
   checklistsIn,
 } from "../lib/checklists.mjs";
 import { SITE_URL } from "../lib/guides";
+import { LiveListButton } from "./live-list-button";
+import { translate } from "../lib/i18n";
+import { LIST_WORDS } from "../lib/live-list.mjs";
 import { savePlan } from "../app/app/start/actions";
 import { taskTrackerPath } from "../lib/task-tracker.mjs";
 import { checklistPdfPath } from "../lib/checklist-pdf.mjs";
@@ -76,6 +79,11 @@ function SaveChecklist({ slug, compact = false }: { slug: string; compact?: bool
         <input type="hidden" name="lang" value={lang} />
         <button className="button guide-cta-button" type="submit">{chrome.ctaButton} <span aria-hidden="true">{chrome.dir === "rtl" ? "←" : "→"}</span></button>
       </form>
+      {/* For somebody who wants to send it: a list of its own that everyone with the link ticks. */}
+      <div className="checklist-live">
+        <LiveListButton from={{ checklist: checklist.slug, via: "library" }} label={translate(LIST_WORDS.tryButton, lang)} className="checklist-live-button" />
+        <small>{translate(LIST_WORDS.tryText, lang)}</small>
+      </div>
       <Link className="checklist-edit-link" href={checklistMissionHref(checklist)} prefetch={false}>{chrome.ctaEdit}</Link>
       <small>{chrome.ctaFree}</small>
       {/* The same checklist as a file, for teams that print it. A plain link:
