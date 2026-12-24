@@ -77,6 +77,8 @@ export const COUNTED_ROUTES = [
   // The free cleaner, and a clean version copied from it.
   "/tidy-paste",
   "/tidy-paste/copied",
+  // The answer for Trello's free plan, with the Power-Up.
+  "/assign-trello-checklist-items",
   ...PROMPT_ROUTES,
   ...BEST_ROUTES,
   "/pricing",
