@@ -12,7 +12,7 @@
   "addOns": {
     "common": {
       "name": "One-tap Answers: Request and Follow Up",
-      "logoUrl": "https://zavqera.com/brand/zavqera-icon-512.png",
+      "logoUrl": "https://zavqera.com/brand/one-tap-answers-128.png",
       "layoutProperties": { "primaryColor": "#0b7a73", "secondaryColor": "#0f2f3a" },
       "homepageTrigger": { "runFunction": "onHome" }
     },
