@@ -101,6 +101,10 @@ function insertAsk(event) {
 
 /** From the side panel: a new draft. The person adds who it goes to and sends it. */
 function draftAsk(event) {
+  // Without this token Google refuses the draft, so nothing is made before it.
+  var token = (event.gmail && event.gmail.accessToken) || (event.messageMetadata && event.messageMetadata.accessToken);
+  if (!token) throw new Error('Press Compose in Gmail, then the green ZAVQERA button beside Send.');
+  GmailApp.setCurrentMessageAccessToken(token);
   var made = make_(event);
   if (made.error) throw new Error(ERRORS[made.error] || ERRORS.UNAVAILABLE);
   var draft = GmailApp.createDraft('', made.ask.what.slice(0, 120), made.ask.what + '\n\nAnswer with one tap: ' + made.link, { htmlBody: AskBlock.html(made.ask, made.link) });
