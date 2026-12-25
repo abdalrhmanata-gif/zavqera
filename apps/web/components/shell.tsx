@@ -167,6 +167,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
             <NavMenu label={<LocalizedText en="More" />} icon={<NavIcon name="more" />}>
               <NavMenuItem href="/app/opportunities" icon={<NavIcon name="opportunities" />} name={<LocalizedText en="Opportunity Intelligence" />} />
               <NavMenuItem href="/app/team" icon={<NavIcon name="team" />} name={<LocalizedText en="Team" />} />
+              <NavMenuItem href="/app/lists" icon={<NavIcon name="steps" />} name={<LocalizedText en="Shared lists" />} />
               <NavMenuItem href="/checklists" icon={<NavIcon name="steps" />} name={<LocalizedText en="Checklists" />} />
               <NavMenuItem href="/tools" icon={<NavIcon name="templates" />} name={<LocalizedText en="Free tools" />} />
               <NavMenuItem href="/ai" icon={<NavIcon name="assistant" />} name={<LocalizedText en="AI assistants" />} />
@@ -234,6 +235,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/tools" prefetch={false}><LocalizedText en="All free tools" /></Link>
         </FooterGroup>
         <FooterGroup heading={<LocalizedText en="Research and play" />}>
+          <Link href="/shared-list" prefetch={false}><LocalizedText en="Shared list" /></Link>
           <Link href="/live-checklist" prefetch={false}><LocalizedText en="Shared checklist" /></Link>
           <Link href="/ask" prefetch={false}><LocalizedText en="Ask someone" /></Link>
           <Link href="/deadlines" prefetch={false}><LocalizedText en="Deadline Study" /></Link>

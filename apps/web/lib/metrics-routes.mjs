@@ -1,6 +1,8 @@
 import { BEST_ROUTES } from "./best-lists.mjs";
 import { PROMPT_ROUTES } from "./prompts.mjs";
 import { DATA_ROUTES } from "./data-reports.mjs";
+import { PLANNER_SHARE_PATH } from "./planner-share.mjs";
+import { TODO_MOVE_LANGUAGES, todoMovePath } from "./todo-move/index.mjs";
 import { STORY_ROUTES } from "./data-stories.mjs";
 // The set of pages worth counting, and nothing else.
 //
@@ -129,6 +131,14 @@ export const COUNTED_ROUTES = [
   "/live-checklist/opened",
   "/live-checklist/made",
   "/live-checklist/ticked",
+  // The shared list: where it is made, a list opened by its link, made, and
+  // the first change of a visit. A list's own address is never counted.
+  "/shared-list",
+  "/shared-list/opened",
+  "/shared-list/made",
+  "/shared-list/used",
+  PLANNER_SHARE_PATH,
+  ...TODO_MOVE_LANGUAGES.map(todoMovePath),
   // The hand game: opened, one round finished, date shared.
   "/slap-the-quit",
   "/slap-the-quit/finished",
@@ -146,6 +156,7 @@ export const COUNTED_ROUTES = [
   "/app/business",
   "/app/opportunities",
   "/app/notifications",
+  "/app/lists",
   "/app/missions/new",
 ];
 

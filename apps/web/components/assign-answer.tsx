@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import type { AssignAnswer as Words } from "../lib/trello-free.mjs";
 
-/** "Can I give a checklist item its own person in X?": the answer, the ways, the table; `children` is our own part. */
-export function AssignAnswer({ words: W, children }: { words: Words; children: ReactNode }) {
+/** "Can I give a checklist item its own person in X?": the answer, the ways, the table; `children` is our own part, and `tool` a tool worth meeting before the reading. */
+export function AssignAnswer({ words: W, tool, children }: { words: Words; tool?: ReactNode; children: ReactNode }) {
   return <div className="container extension-page" lang="en" dir="ltr">
     <section className="try-hero extension-hero">
       <h1>{W.title}</h1>
       <p className="landing-lede">{W.answer}</p>
       <p className="goal-starter-note">{W.checked}</p>
     </section>
+
+    {tool}
 
     <section className="best-section">
       <h2>{W.waysTitle}</h2>

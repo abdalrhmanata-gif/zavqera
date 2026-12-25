@@ -1387,6 +1387,7 @@ const AR: Record<string, string> = {
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "هل ترى تقاويم Google داخل تقويم Apple أصلاً؟ قد يكون ZAVQERA بينها. أضِفه هنا فقط إن لم تجده، وإلا ظهر كل موعد مرتين.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "هل على الآيفون تقويم ZAVQERA قديم لا يعرض شيئاً؟ رابطه استُبدل. احذفه ثم أضِف هذا.",
   "API documentation": "توثيق الـ API",
+  "Shared lists":"القوائم المشتركة", "Shared list":"قائمة مشتركة", "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account.":"مشتريات أو أعمال البيت أو خطة. أرسل رابطًا واحدًا، والكل يضيف ويعلّم بلا حساب.", "Moving from Microsoft To Do":"الانتقال من Microsoft To Do", "Paste a shared To Do list and get everyone back on it with one link.":"الصق قائمة To Do مشتركة، فيعود الجميع إليها برابط واحد.", "Planner for outsiders":"Planner لمن هم خارج المؤسسة", "Give a customer or contractor their Planner tasks with one link, no guest account.":"أعطِ العميل أو المتعاقد مهامه من Planner برابط واحد، بلا حساب ضيف.",
 };
 
 export default AR;

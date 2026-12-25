@@ -186,6 +186,17 @@ export default function PrivacyPage() {
           them again. The second is set only when you type a name on a tick, so that you need not type it again.
         </li>
         <li>
+          <strong><code>zavqera-shared-lists</code></strong> and <strong><code>zavqera-shared-list:</code></strong> followed
+          by a list&apos;s code — set when you make or open a shared list. They hold the links and names of the last 40, and a
+          copy of each with the changes that are still to be sent, so that a list opens and can be changed without a
+          connection. On those pages your browser also keeps the page itself and its code for the same reason (cache{" "}
+          <code>zavqera-lists-1</code>). Remove a list under &ldquo;Your lists&rdquo;, or clear the site&apos;s data in your browser.
+        </li>
+        <li>
+          <strong><code>zavqera-list-language</code></strong> — a cookie set only when you choose a language on a shared
+          list. One year.
+        </li>
+        <li>
           <strong><code>zavqera.opportunity-intelligence.v1.uploaded</code></strong> — written once, in a browser
           that held opportunities from before they moved to your account, to record that they have been copied so
           they are not copied again. It holds a date and nothing else.
@@ -367,6 +378,16 @@ export default function PrivacyPage() {
         steps and take ticks back. We store no account, email or network address with it. The link stops working 30 days
         after the last tick, or a year after the list was made at the latest, and the list is then deleted. To have a
         list deleted sooner, write to {LEGAL.privacyEmail} with its link.
+      </p>
+      <p id="shared-lists">
+        <strong>Shared lists.</strong> A list made on our Shared list page is kept under its link: its name, the language
+        and page it was made on, and its items, each with the person, the date and the repeat somebody gave it. When someone
+        ticks an item we store when, and the name they typed, if they typed one. We also count on how many days a list was
+        changed. Everyone who has the link can see and change all of it. A file you choose is read in your browser, and only
+        its items are sent. We store no email or network address with a list. An item is deleted at once when someone removes
+        it, and a list is deleted a year after its last change. If you keep a list in your account, we store that you keep
+        it, and the list is not deleted while anyone does; &ldquo;Don&apos;t keep it&rdquo; or deleting your account ends that.
+        To have a list deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p>
         <strong>No automated decision-making.</strong> Nothing here produces a decision with legal or similarly

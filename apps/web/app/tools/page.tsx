@@ -6,6 +6,7 @@ import { sharePicture } from "../../lib/share-cards";
 
 // The hub of ZAVQERA's free tools: each works without an account and without AI.
 const TOOLS = [
+  { href: "/shared-list", name: "Shared list", text: "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account." },
   { href: "/live-checklist", name: "Shared checklist", text: "Write the steps, send one link. Everyone ticks, everyone sees it, no account." },
   { href: "/ask", name: "Ask someone", text: "Write what you need, send one link and get the answer with proof." },
   { href: "/resolutions", name: "Resolution Receipts 2027", text: "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out." },
@@ -23,6 +24,8 @@ const TOOLS = [
   { href: "/tidy-paste", name: "Tidy Paste", text: "Paste an AI answer and copy it into Google Docs or Word without the ** and #." },
   { href: "/assign-trello-checklist-items", name: "Trello checklist owners", text: "Three free ways to give a Trello checklist item an owner and a due date." },
   { href: "/assign-planner-checklist-items", name: "Planner checklist owners", text: "Four ways to give a Microsoft Planner checklist item an owner and a due date." },
+  { href: "/microsoft-to-do-shared-list", name: "Moving from Microsoft To Do", text: "Paste a shared To Do list and get everyone back on it with one link." },
+  { href: "/share-planner-plan-outside-organization", name: "Planner for outsiders", text: "Give a customer or contractor their Planner tasks with one link, no guest account." },
   { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
   { href: "/who-quits-first", name: "Who quits first?", text: "One thing to do every day, a room of people trying too. Miss three days and you are out." },
   { href: "/slap-the-quit", name: "Slap the Quit", text: "Eight New Year's resolutions, one sneaky hand. Slap it away and see which date you reach." },

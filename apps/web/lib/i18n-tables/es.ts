@@ -1390,6 +1390,7 @@ const ES: Record<string, string> = {
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "¿Ya ves tus calendarios de Google en Apple Calendar? Entonces ZAVQERA puede estar entre ellos. Añádelo aquí solo si falta, o cada fecha saldrá dos veces.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "¿Hay en el iPhone un calendario ZAVQERA antiguo que no muestra nada? Su enlace se reemplazó. Elimínalo y añade este.",
   "API documentation": "Documentación de la API",
+  "Shared lists":"Listas en común", "Shared list":"Lista en común", "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account.":"La compra, la casa o un plan. Envía un enlace y todos añaden y marcan, sin cuenta.", "Moving from Microsoft To Do":"Salir de Microsoft To Do", "Paste a shared To Do list and get everyone back on it with one link.":"Pega una lista compartida de To Do y vuelve a tener a todos dentro con un enlace.", "Planner for outsiders":"Planner para gente de fuera", "Give a customer or contractor their Planner tasks with one link, no guest account.":"Da a un cliente o proveedor sus tareas de Planner con un enlace, sin cuenta de invitado.",
 };
 
 export default ES;

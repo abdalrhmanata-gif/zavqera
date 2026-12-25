@@ -1,0 +1,35 @@
+export type Repeat = "day" | "weekday" | "week" | "month" | "year";
+export type SharedItem = { id: string; place: number; text: string; head?: true; person?: string; due?: string; every?: Repeat; done?: string; who?: string };
+export type SharedList = { title: string; items: SharedItem[]; source: string; lang: string };
+/** An item before it has a list: from a paste, a file or another list. */
+export type LooseItem = { text: string; head?: boolean; person?: string; due?: string; every?: Repeat; done?: boolean | string; who?: string };
+export type Change = {
+  do: "add" | "set" | "drop" | "title"; id?: string; place?: number; text?: string; head?: boolean;
+  person?: string | null; due?: string | null; every?: Repeat | null; done?: boolean; who?: string | null;
+};
+export declare const SHARED_PATH: string;
+export declare const SHARED_LIMITS: Readonly<{ title: number; text: number; name: number; items: number; lists: number; changes: number }>;
+export declare const REPEATS: readonly Repeat[];
+export declare const SHARED_VIAS: readonly string[];
+export declare function isSharedCode(value: unknown): value is string;
+export declare function sharedLink(code: string, origin?: string): string;
+export declare function setLink(codes: readonly string[], origin?: string): string;
+export declare function codesInHash(hash: string): string[];
+export declare function codeInText(text: string): string | null;
+export declare function cleanText(value: unknown, max: number): string;
+export declare function cleanName(value: unknown): string;
+export declare function newItemId(random?: (size: number) => Uint8Array): string;
+export declare function isDay(value: unknown): value is string;
+export declare function dayOf(date?: Date): string;
+export declare function addDays(day: string, count: number): string;
+export declare function nextDue(due: string | undefined, every: Repeat, today: string): string;
+export declare function isDone(item: SharedItem, today: string): boolean;
+export declare function tickChange(item: SharedItem, done: boolean, who: string, today: string): Change;
+export declare function applyChanges(list: SharedList, changes: readonly Change[], now?: string): SharedList;
+export declare function addChanges(items: readonly LooseItem[], after?: number, makeId?: () => string): Change[];
+export declare function returnChange(item: SharedItem): Change;
+export declare function lastPlace(list: SharedList): number;
+export declare function placeBeside(items: readonly SharedItem[], id: string, step: 1 | -1): number | null;
+export declare function parseSharedList(data: unknown): SharedList | null;
+export declare function lookAfter(idleMs: number): number;
+export declare function sentChanges(value: unknown): Record<string, unknown>[] | null;

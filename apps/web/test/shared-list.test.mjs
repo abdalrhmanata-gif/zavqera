@@ -1,0 +1,179 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
+import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
+import { PUBLIC_PAGES } from "../lib/public-cache.mjs";
+import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
+import { LIST_WORDS_BY_LANG, listLanguage } from "../lib/shared-list-words/index.mjs";
+import { TODO_MOVE_LANGUAGES, TODO_MOVE_SOURCES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
+import { dayInCell, listsFrom, readImport, readWorkbook } from "../lib/shared-list-import.mjs";
+
+const NOW = "2027-01-02T10:00:00.000Z";
+const list = () => ({ title: "Groceries", source: "web", lang: "en", items: [{ id: "aaaaaaaa1", place: 1, text: "Milk" }, { id: "aaaaaaaa2", place: 2, text: "Rent", every: "month", due: "2027-01-31" }] });
+
+test("a change that is sent twice means the same thing", () => {
+  const changes = [{ do: "add", id: "bbbbbbbb1", place: 3, text: "Bread" }, tickChange(list().items[0], true, "Sara", "2027-01-02"), { do: "drop", id: "aaaaaaaa2" }, { do: "title", text: "Weekly" }];
+  const once = applyChanges(list(), changes, NOW);
+  assert.deepEqual(applyChanges(once, changes, NOW), once);
+  assert.deepEqual(once.items, [{ id: "aaaaaaaa1", place: 1, text: "Milk", done: NOW, who: "Sara" }, { id: "bbbbbbbb1", place: 3, text: "Bread" }]);
+  assert.equal(once.title, "Weekly");
+});
+
+test("a change to an item that is gone does nothing, and null empties a field", () => {
+  assert.deepEqual(applyChanges(list(), [{ do: "set", id: "zzzzzzzz1", text: "x" }]), list());
+  assert.equal(applyChanges(list(), [{ do: "set", id: "aaaaaaaa2", every: null }]).items[1].every, undefined);
+});
+
+test("a repeating item comes back on its next day", () => {
+  assert.equal(nextDue("2027-01-31", "month", "2027-01-31"), "2027-02-28");
+  assert.equal(nextDue("2027-01-31", "month", "2027-03-01"), "2027-03-31");
+  assert.equal(nextDue("2027-01-04", "week", "2027-01-20"), "2027-01-25");
+  assert.equal(nextDue("2027-01-01", "weekday", "2027-01-01"), "2027-01-04");
+  assert.equal(nextDue("2027-01-09", "day", "2027-01-05"), "2027-01-10");
+  assert.equal(nextDue("2028-02-29", "year", "2028-02-29"), "2029-02-28");
+  const rent = applyChanges(list(), [tickChange(list().items[1], true, "", "2027-01-31")], NOW).items[1];
+  assert.equal(rent.due, "2027-02-28");
+  assert.equal(isDone(rent, "2027-02-27"), true);
+  assert.equal(isDone(rent, "2027-02-28"), false);
+  assert.equal(tickChange(rent, false, "", "2027-02-01").due, "2027-02-01");
+  assert.equal(addDays("2027-12-31", 1), "2028-01-01");
+});
+
+test("a removed item can come back as it was, and an item moves one step", () => {
+  const items = applyChanges(list(), [{ do: "add", id: "cccccccc1", place: 3, text: "Tea" }]).items;
+  const gone = applyChanges({ ...list(), items }, [{ do: "drop", id: "aaaaaaaa2" }]);
+  assert.deepEqual(applyChanges(gone, [returnChange(items[1])]).items, items);
+  assert.equal(placeBeside(items, "cccccccc1", -1), 1.5);
+  assert.equal(placeBeside(items, "aaaaaaaa1", 1), 2.5);
+  assert.equal(placeBeside(items, "aaaaaaaa1", -1), null);
+  assert.equal(lastPlace({ items }), 3);
+});
+
+test("links, codes and names", () => {
+  const codes = ["abcdefghijkm", "23456789abcd"];
+  assert.equal(sharedLink(codes[0]), "https://zavqera.com/l/abcdefghijkm");
+  assert.deepEqual(codesInHash(new URL(setLink(codes)).hash), codes);
+  assert.deepEqual(codesInHash("#add=nope.<script>"), []);
+  assert.equal(codeInText(`Our list: ${sharedLink(codes[0])} see you`), codes[0]);
+  assert.equal(codeInText("https://zavqera.com/shared-list"), null);
+  assert.match(newItemId(), /^[a-z0-9]{12}$/);
+  assert.equal(cleanName("Sara www.x.com"), "");
+  assert.equal(cleanName("  Sara\n Ali "), "Sara Ali");
+  assert.equal([...cleanText("😀".repeat(300), 255)].length, 255);
+});
+
+test("what comes from outside is checked before it is shown or sent", () => {
+  assert.equal(parseSharedList({ title: "", items: [] }), null);
+  assert.deepEqual(parseSharedList({ title: "A", items: [{ id: "x", place: 2, text: "b", every: "hour", due: "soon" }, { text: "no id" }, { id: "y", place: 1, text: "a", head: true }] }).items, [{ id: "y", place: 1, text: "a", head: true }, { id: "x", place: 2, text: "b" }]);
+  assert.equal(sentChanges("x"), null);
+  assert.deepEqual(sentChanges([{ do: "drop", id: "a", evil: 1 }]), [{ do: "drop", id: "a" }]);
+});
+
+test("plain lines: bullets, ticks and numbers go, quantities stay", () => {
+  const found = readImport("Groceries:\n☐ Milk\n- [x] Bread\n• 1.5 l juice\n2 eggs\n- **Tea**");
+  assert.equal(found.title, "Groceries");
+  assert.deepEqual(found.sections[0].items, [{ text: "Milk" }, { text: "Bread", done: true }, { text: "1.5 l juice" }, { text: "2 eggs" }, { text: "Tea" }]);
+  assert.deepEqual(readImport("1. Januar feiern\nMilch").sections[0].items[0], { text: "1. Januar feiern" });
+  assert.deepEqual(readImport("1. Pack\n2. Drive").sections[0].items, [{ text: "Pack" }, { text: "Drive" }]);
+  assert.equal(readImport(" \n "), null);
+});
+
+test("several names become headings in one list, or lists of their own", () => {
+  const found = readImport("# Home\n## Kitchen\nWipe the table\n## Bath\nTowels\nSoap");
+  assert.equal(found.title, "Home");
+  assert.deepEqual(listsFrom(found, "Home")[0].items, [{ text: "Kitchen", head: true }, { text: "Wipe the table" }, { text: "Bath", head: true }, { text: "Towels" }, { text: "Soap" }]);
+  assert.deepEqual(listsFrom(found, "Home", { apart: true }).map((one) => [one.title, one.items.length]), [["Kitchen", 1], ["Bath", 2]]);
+  assert.deepEqual(listsFrom(readImport(Array.from({ length: 301 }, (_, n) => `Thing ${n}`).join("\n")), "Big").map((one) => [one.title, one.items.length]), [["Big", 300], ["Big 2", 1]]);
+});
+
+test("a table brings people, dates and what was done", () => {
+  const found = readImport("List Name,Title,Due Date,Status\nHome,\"Pay, rent\",13/01/2027,Completed\nWork,Call,02/01/2027,");
+  assert.deepEqual(found.sections, [{ name: "Home", items: [{ text: "Pay, rent", due: "2027-01-13", done: true }] }, { name: "Work", items: [{ text: "Call", due: "2027-01-02" }] }]);
+  assert.equal(readImport("Task\tDue\nA\t3/4/2027", { monthFirst: true }).sections[0].items[0].due, "2027-03-04");
+  assert.equal(dayInCell("46391", false), "2027-01-04");
+  assert.equal(dayInCell("24.12.2026", true), "2026-12-24");
+  assert.equal(dayInCell("31/02/2027", false), undefined);
+});
+
+test("the Excel file Planner makes comes in with buckets, people, dates and checklist items", async () => {
+  const sheets = await readWorkbook(readFileSync(new URL("./fixtures/planner-export.xlsx", import.meta.url)));
+  const found = readImport(sheets);
+  assert.equal(found.title, "Onboarding Lina");
+  assert.equal(found.planner, true);
+  assert.deepEqual(found.sections[0], { name: "Before day 1", items: [
+    { text: "Order the laptop & bag", person: "Maya Ali, Tom Berg", due: "2027-01-05", checks: ["Ask IT", "Check the address"] },
+    { text: "Create the account", due: "2026-12-20", done: true },
+  ] });
+  assert.deepEqual(listsFrom(found, found.title, { done: false })[0].items.map((item) => item.text), ["Before day 1", "Order the laptop & bag", "Order the laptop & bag: Ask IT", "Order the laptop & bag: Check the address", "Day 1", "Walk through the office"]);
+  // The same file from a Planner in a language whose heads we do not know.
+  sheets[0][0] = sheets[0][0].map((_, index) => `頭${index}`);
+  assert.deepEqual(readImport(sheets).sections.map((section) => section.name), ["Before day 1", "Day 1"]);
+  await assert.rejects(readWorkbook(new Uint8Array(40)), /NOT_A_WORKBOOK/);
+});
+
+test("an item keeps its repeat only with a date to count from", () => {
+  assert.deepEqual(addChanges([{ text: "A", every: "week" }, { text: "B", head: true }], 4, () => "aaaaaaaa1"), [{ do: "add", id: "aaaaaaaa1", place: 5, text: "A" }, { do: "add", id: "aaaaaaaa1", place: 6, text: "B", head: true }]);
+});
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+
+test("fourteen languages say the same things, with the same places to fill in", () => {
+  assert.equal(Object.keys(LIST_WORDS_BY_LANG).length, 14);
+  assert.deepEqual(Object.keys(LIST_LANGUAGE_NAMES), Object.keys(LIST_WORDS_BY_LANG));
+  const slots = (text) => (text.match(/\{\w+\}/g) ?? []).sort().join();
+  const en = LIST_WORDS_BY_LANG.en;
+  for (const [lang, words] of Object.entries(LIST_WORDS_BY_LANG)) {
+    assert.deepEqual(Object.keys(words).sort(), Object.keys(en).sort(), lang);
+    for (const key of Object.keys(en)) { assert.ok(words[key].trim(), `${lang}.${key}`); assert.equal(slots(words[key]), slots(en[key]), `${lang}.${key}`); }
+    assert.ok(words.metaDescription.length <= 160, lang);
+  }
+  for (const key of read("../lib/shared-list-words/en.d.mts").matchAll(/^ {2}(\w+): string;/gm)) assert.ok(en[key[1]], key[1]);
+});
+
+test("the reader's own choice comes first, then the browser, then the language of the list", () => {
+  assert.equal(listLanguage({ own: "ja", site: "nb", header: "de" }), "ja");
+  assert.equal(listLanguage({ site: "nb", header: "pt-BR" }), "nb");
+  assert.equal(listLanguage({ header: "zh-CN,pt-BR;q=0.8,en;q=0.5" }), "pt");
+  assert.equal(listLanguage({ header: "nn-NO" }), "nb");
+  assert.equal(listLanguage({ header: null, fallback: "tr" }), "tr");
+  assert.equal(listLanguage({ own: "constructor", header: "zh" }), "en");
+});
+
+test("the pages about moving can be found, counted and shared, and cite Microsoft", () => {
+  for (const lang of TODO_MOVE_LANGUAGES) {
+    const W = TODO_MOVE_WORDS[lang];
+    assert.ok(COUNTED_ROUTES.includes(todoMovePath(lang)), lang);
+    assert.deepEqual([W.how.length, W.facts.length, W.questions.length], [3, 3, 3], lang);
+    assert.ok(W.metaTitle.length <= 60 && W.metaDescription.length <= 160, lang);
+    assert.match(W.trademark, /ZAVQERA/);
+    assert.match(W.lead, /2027/);
+  }
+  for (const path of [PLANNER_SHARE_PATH, "/shared-list"]) {
+    assert.ok(COUNTED_ROUTES.includes(path), path);
+    for (const file of ["../app/sitemap.ts", "../lib/share-cards.ts", "../lib/llms-txt.mjs", "../app/tools/page.tsx"]) assert.ok(read(file).includes(path), `${file} ${path}`);
+  }
+  assert.ok(PLANNER_SHARE.metaTitle.length <= 60 && PLANNER_SHARE.metaDescription.length <= 160);
+  for (const row of PLANNER_SHARE.rows) assert.equal(row.length, PLANNER_SHARE.columns.length);
+  for (const url of [...TODO_MOVE_SOURCES, ...PLANNER_SHARE.sources.map(([, link]) => link)]) assert.match(url, /^https:\/\/support\.microsoft\.com\//);
+});
+
+test("a list's page stays out of search engines and stores, and its worker stays inside /l/", () => {
+  const page = read("../app/l/[code]/page.tsx");
+  assert.match(page, /robots: \{ index: false, follow: false \}, referrer: "no-referrer"/);
+  assert.doesNotMatch(read("../app/sitemap.ts"), /\/l\//);
+  assert.ok(!PUBLIC_PAGES.some(({ source }) => source.startsWith("/l/") || source === "/shared-list"));
+  const worker = read("../public/l/sw.js");
+  assert.match(worker, /request\.method !== "GET"\) return/);
+  assert.doesNotMatch(worker, /api\/lists/);
+});
+
+test("the database refuses what the page would not send", () => {
+  const sql = read("../../../supabase/migrations/20261225200000_shared_lists.sql");
+  for (const table of ["shared_lists", "shared_items", "shared_list_keeps"]) assert.match(sql, new RegExp(`create table if not exists private\\.${table}`));
+  assert.match(sql, /revoke all on private\.shared_lists, private\.shared_items, private\.shared_list_keeps from public, anon, authenticated/);
+  assert.match(sql, /then 90 else 255 end/);
+  assert.match(sql, />= 300/);
+  for (const name of ["keep_shared_lists(text[])", "leave_shared_list(text)", "my_shared_lists()"]) assert.ok(sql.includes(`revoke all on function public.${name} from public, anon;`), name);
+});
