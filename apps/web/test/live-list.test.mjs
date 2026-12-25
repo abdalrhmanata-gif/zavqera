@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_TITLE_MAX, LIST_VIAS, LIST_WORDS as W, isListCode, listLink, parseLiveList } from "../lib/live-list.mjs";
+import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_TITLE_MAX, LIST_VIAS, LIST_WORDS as W, isListCode, listLink, listSource, parseLiveList } from "../lib/live-list.mjs";
 import { COUNTED_ROUTES, normaliseLinkSource, normaliseRoute } from "../lib/metrics-routes.mjs";
 import { CHECKLIST_LANGUAGES, checklistMission, checklistsIn } from "../lib/checklists.mjs";
 import { PASTE_MAX_STEPS, PASTE_MIN_STEPS, PASTE_STEP_MAX_LENGTH, parseTypedList } from "../lib/pasted-plan.mjs";
@@ -53,6 +53,15 @@ test("what the database returned is checked before it is shown", () => {
   });
   for (const code of ["INVALID", "TOO_LONG", "LINK", "BUSY", "UNAVAILABLE", "NOT_FOUND"]) assert.ok(LIST_ERRORS[code]);
   assert.ok(W.metaTitle.length <= 50 && W.metaDescription.length <= 160);
+});
+
+test("our own tries are kept apart from other people's lists", () => {
+  assert.equal(listSource("ZAVQERA test: new wording", "chatgpt"), "test");
+  assert.equal(listSource(" zavqera TEST", "web"), "test");
+  for (const title of ["Test the smoke alarms", "ZAVQERA testing plan", "My ZAVQERA test"]) assert.equal(listSource(title, "claude"), "claude", title);
+  assert.match(read("../lib/mcp/data.ts"), /p_source: listSource\(/);
+  assert.match(read("../app/api/live/route.ts"), /p_source: listSource\(/);
+  assert.match(read("../app/p/[code]/page.tsx"), /list\.source !== TEST_SOURCE && <CountView/);
 });
 
 test("a box with one step on each line loses none of them", () => {

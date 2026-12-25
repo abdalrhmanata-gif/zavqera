@@ -14,6 +14,14 @@ export const LIST_TITLE_MAX = 90;
 /** Where a list was made on our own pages; an assistant's own name stands there for the others. */
 export const LIST_VIAS = ["web", "list", "copy", "try", "library"];
 
+/**
+ * Where a list came from, as it is kept with the list. Our own tries have a
+ * title that starts with "ZAVQERA test" and are kept apart, so that the other
+ * numbers are lists made by other people.
+ */
+export const TEST_SOURCE = "test";
+export const listSource = (title, source) => (/^zavqera test\b/i.test(String(title).trim()) ? TEST_SOURCE : source);
+
 const CODE = /^[a-z2-9]{12}$/;
 export const isListCode = (value) => typeof value === "string" && CODE.test(value);
 export const listLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}/p/${code}`;

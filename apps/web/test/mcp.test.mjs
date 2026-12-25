@@ -312,6 +312,15 @@ test("create_checklist_link gives a link to a clean plan, and says who can open 
   assert.equal((await run({ ...api, async createPlanLink() { return null; } }, "create_checklist_link", { title: "A", steps: ["One thing", "Two things"] })).isError, true);
 });
 
+test("the link everyone can tick is listed first and says so; saving asks for an account", () => {
+  const tools = toolDescriptors();
+  assert.equal(tools[0].name, "create_checklist_link");
+  assert.match(tools[0].description, /Anyone who opens the link can tick steps off/);
+  assert.match(tools[0].description, /nobody needs an account/);
+  assert.match(tools[0].description, /whoever has it can see and tick/, "the person learns who gets in");
+  assert.match(tools.find((tool) => tool.name === "create_mission").description, /asks to save a plan to their account/);
+});
+
 test("edit_mission keeps what it is not given, and refuses a completed checklist", async () => {
   const api = fakeApi();
   const edited = await run(api, "edit_mission", { mission_id: M1, name: "Renew two passports" });
