@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Delad lista utan app och utan konto",
-  metaDescription: "Gör en lista, skicka en länk, så kan alla lägga till, bocka av och ändra. Fungerar även utan nät. Gratis, utan app och utan konto.",
-  title: "En lista. En länk. Alla är med.",
+  metaTitle: "Delad inköpslista utan inloggning och utan app",
+  metaDescription: "Gör en inköpslista, skicka en länk, så kan alla lägga till och bocka av. Fungerar även utan täckning, även för sysslor och planer. Gratis, utan konto.",
+  title: "Delad inköpslista. En länk, alla är med.",
   lead: "Inköp, hushållssysslor eller en plan. Den som öppnar länken kan lägga till, bocka av och ändra.",
   small: "Gratis. Ingen app, inget konto.",
   name: "Listans namn",

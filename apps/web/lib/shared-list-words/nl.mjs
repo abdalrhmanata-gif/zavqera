@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Gedeelde lijst zonder app en zonder account",
-  metaDescription: "Maak een lijst, stuur één link en iedereen kan toevoegen, afvinken en wijzigen. Werkt ook zonder internet. Gratis, zonder app en zonder account.",
-  title: "Eén lijst. Eén link. Iedereen doet mee.",
+  metaTitle: "Gedeelde boodschappenlijst zonder account of app",
+  metaDescription: "Maak een boodschappenlijst, stuur één link en iedereen kan toevoegen en afvinken. Ook zonder bereik, ook voor klusjes en plannen. Gratis, zonder account.",
+  title: "Gedeelde boodschappenlijst. Eén link, iedereen doet mee.",
   lead: "Boodschappen, klusjes of een plan. Wie de link opent, kan toevoegen, afvinken en wijzigen.",
   small: "Gratis. Geen app, geen account.",
   name: "Naam van de lijst",

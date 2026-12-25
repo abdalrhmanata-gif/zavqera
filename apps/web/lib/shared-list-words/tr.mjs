@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Uygulamasız, hesapsız ortak liste",
-  metaDescription: "Bir liste yap, tek bir bağlantı gönder; herkes ekleyebilir, işaretleyebilir ve değiştirebilir. İnternetsiz de çalışır. Ücretsiz, uygulama ve hesap gerekmez.",
-  title: "Tek liste. Tek bağlantı. Herkes içeride.",
+  metaTitle: "Üyeliksiz, uygulamasız ortak alışveriş listesi",
+  metaDescription: "Alışveriş listesi yap, tek bir bağlantı gönder; herkes ekleyebilir ve işaretleyebilir. İnternetsiz de çalışır, ev işleri ve planlar için de. Ücretsiz.",
+  title: "Ortak alışveriş listesi. Tek bağlantı, herkes içeride.",
   lead: "Alışveriş, ev işleri ya da bir plan. Bağlantıyı açan herkes ekleyebilir, işaretleyebilir ve değiştirebilir.",
   small: "Ücretsiz. Uygulama yok, hesap yok.",
   name: "Listenin adı",

@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Lista compartilhada sem app e sem conta",
-  metaDescription: "Crie uma lista, envie um link e todos podem adicionar, marcar e alterar itens. Funciona também sem internet. Grátis, sem app e sem conta.",
-  title: "Uma lista. Um link. Todo mundo dentro.",
+  metaTitle: "Lista de compras compartilhada, sem cadastro nem app",
+  metaDescription: "Faça uma lista de compras, envie um link e todos podem adicionar e marcar. Também sem internet, e para tarefas ou planos. Grátis, sem app e sem conta.",
+  title: "Lista de compras compartilhada. Um link e todo mundo dentro.",
   lead: "Compras, tarefas de casa ou um plano. Quem abre o link pode adicionar, marcar e alterar itens.",
   small: "Grátis. Sem app e sem conta.",
   name: "Nome da lista",
