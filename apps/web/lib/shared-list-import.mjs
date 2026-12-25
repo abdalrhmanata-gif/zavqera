@@ -8,16 +8,20 @@ import { splitRows } from "./sheet-import.mjs";
 
 /** Heads of columns, in the languages the page is written in. */
 const COLUMNS = {
-  item: /^(task name|task title|task|title|item|name|subject|to ?do|what|oppgavenavn|oppgave|tittel|emne|vorgangsname|aufgabenname|aufgabe|titel|betreff|nom de la tâche|tâche|titre|objet|nombre de (la )?tarea|tarea|título|asunto|nome da tarefa|tarefa|nome attività|attività|titolo|oggetto|taaknaam|taak|onderwerp|nazwa zadania|zadanie|tytuł|temat|görev adı|görev|başlık|konu|aktivitetsnamn|uppgiftsnamn|uppgift|rubrik|ämne|opgavenavn|opgave|タスク名|タスク|件名|タイトル|اسم المهمة|المهمة|العنوان|الموضوع|البند)$/iu,
-  group: /^(bucket name|bucket|list name|list|project|category|section|bøttenavn|samling|liste|listenavn|bucketname|listenname|projekt|kategorie|nom du compartiment|compartiment|catégorie|projet|nombre del depósito|depósito|lista|proyecto|categoría|nome do bucket|projeto|categoria|nome bucket|elenco|progetto|bucketnaam|lijst|project ?naam|categorie|nazwa zasobnika|zasobnik|kategoria|demet adı|demet|proje|kategori|bucketnamn|lista ?namn|バケット名|バケット|リスト|اسم المستودع|القائمة|القسم)$/iu,
-  person: /^(assigned to|assignee|assignees|assigned|owner|responsible|who|person|tilordnet til|tilordnet|ansvarlig|hvem|zugewiesen an|zugewiesen|verantwortlich|wer|attribué à|affecté à|assigné à|responsable|qui|asignado a|asignada a|quién|atribuído a|atribuída a|responsável|quem|assegnato a|assegnata a|responsabile|chi|toegewezen aan|verantwoordelijke|wie|przypisano do|przypisane do|osoba|kto|atanan|atanan kişi|sorumlu|kim|tilldelad till|tilldelat|ansvarig|vem|tildelt til|tildelt|担当者|割り当て先|مسند إلى|معين إلى|المسؤول|من)$/iu,
+  item: /^(task name|aufgabentitel|task title|task|title|item|name|subject|to ?do|what|oppgavenavn|oppgave|tittel|emne|vorgangsname|aufgabenname|aufgabe|titel|betreff|nom de la tâche|tâche|titre|objet|nombre de (la )?tarea|tarea|título|asunto|nome da tarefa|tarefa|nome attività|attività|titolo|oggetto|taaknaam|taak|onderwerp|nazwa zadania|zadanie|tytuł|temat|görev adı|görev|başlık|konu|aktivitetsnamn|uppgiftsnamn|uppgift|rubrik|ämne|opgavenavn|opgave|タスク名|タスク|件名|タイトル|اسم المهمة|المهمة|العنوان|الموضوع|البند)$/iu,
+  group: /^(bucket[- ]name|bucket|list name|list|project|category|section|bøttenavn|samling|liste|listenavn|bucketname|listenname|projekt|kategorie|nom du compartiment|compartiment|catégorie|projet|nombre del depósito|depósito|lista|proyecto|categoría|nome do bucket|projeto|categoria|nome bucket|elenco|progetto|bucketnaam|lijst|project ?naam|categorie|nazwa zasobnika|zasobnik|kategoria|demet adı|demet|proje|kategori|bucketnamn|lista ?namn|バケット名|バケット|リスト|اسم المستودع|القائمة|القسم)$/iu,
+  person: /^(assigned to|assignments|assignee|assignees|assigned|owner|responsible|who|person|tilordnet til|tilordnet|ansvarlig|hvem|zugewiesen an|zugewiesen|verantwortlich|wer|attribué à|affecté à|assigné à|responsable|qui|asignado a|asignada a|quién|atribuído a|atribuída a|responsável|quem|assegnato a|assegnata a|responsabile|chi|toegewezen aan|verantwoordelijke|wie|przypisano do|przypisane do|osoba|kto|atanan|atanan kişi|sorumlu|kim|tilldelad till|tilldelat|ansvarig|vem|tildelt til|tildelt|担当者|割り当て先|مسند إلى|معين إلى|المسؤول|من)$/iu,
   due: /^(due date|due|deadline|date|when|by|forfallsdato|frist|dato|når|fälligkeitsdatum|fällig am|fällig|termin|datum|date d['’]échéance|échéance|date limite|quand|fecha de vencimiento|vencimiento|fecha límite|fecha|cuándo|data de conclusão|data de vencimento|prazo|data|quando|data di scadenza|scadenza|einddatum|vervaldatum|deadline ?datum|wanneer|data ukończenia|termin wykonania|kiedy|son tarih|bitiş tarihi|tarih|ne zaman|förfallodatum|slutdatum|när|期限|期日|日付|تاريخ الاستحقاق|الاستحقاق|الموعد|التاريخ|متى)$/iu,
   state: /^(progress|status|state|completed|done|fremdrift|framdrift|fullført|ferdig|fortschritt|erledigt|abgeschlossen|progression|avancement|état|statut|terminé|progreso|estado|completado|completada|progresso|concluído|concluída|stato|completata|completato|voortgang|voltooid|postęp|stan|ukończone|ilerleme|durum|tamamlandı|förlopp|slutfört|klar|fremskridt|fuldført|進捗|進捗状況|状態|完了|التقدم|الحالة|مكتمل)$/iu,
+  /** Planner in Teams names the finished ones; the older export only counts them ("2/5"). */
+  checked: /^completed checklist items$/iu,
   checks: /^(checklist items|sjekklisteelementer|prüflistenelemente|checklistenelemente|éléments de la liste de contrôle|éléments de (la )?check-?list|elementos de la lista de comprobación|elementos da lista de verificação|elementi dell['’]elenco di controllo|controlelijstitems|elementy listy kontrolnej|denetim listesi öğeleri|checklisteobjekt|tjeklisteelementer|チェックリスト アイテム|عناصر قائمة الاختيار)$/iu,
 };
 const FINISHED = /^(completed?|done|yes|true|x|✓|100 ?%|fullført|ferdig|ja|abgeschlossen|erledigt|terminée?|oui|completad[oa]|sí|concluíd[oa]|sim|completat[oa]|sì|voltooid|gereed|ukończone|zakończone|tak|tamamlandı|evet|slutförd|slutfört|klar|fuldført|færdig|完了|完了済み|はい|مكتملة?|نعم)$/iu;
 /** The number Planner gives a task: its export starts every row with one. */
 const PLANNER_ID = /^[A-Za-z0-9_-]{28}$/;
+/** What Planner in Teams writes for a bucket or a person on one of its sheets: a number that says nothing to a reader. */
+const OPAQUE = /^(?:[A-Za-z0-9_-]{28}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i;
 /** The columns of Planner's export, for a language whose heads are not known here. */
 const PLANNER_ORDER = { item: 1, group: 2, state: 3, person: 5, due: 9 };
 
@@ -119,9 +123,11 @@ export function readTable(rows, monthHabit = false) {
   for (const row of body) {
     const name = cleanText(cell(row, "group"), SHARED_LIMITS.title);
     const item = { text: cleanText(cell(row, "item"), SHARED_LIMITS.text) };
-    const person = cleanName(cell(row, "person").split(/\s*;\s*/).filter(Boolean).join(", "));
+    const person = cleanName(cell(row, "person").split(/\s*;\s*/).filter((one) => one && !OPAQUE.test(one)).join(", "));
     const due = dayInCell(cell(row, "due"), months);
-    const checks = cell(row, "checks").split(/\s*;\s*/).map((text) => cleanText(text, SHARED_LIMITS.text)).filter(Boolean);
+    const parts = (key) => cell(row, key).split(/\s*;\s*/).map((text) => cleanText(text, SHARED_LIMITS.text)).filter((text) => text && !/^\d+(?:\s*\/\s*\d+)?$/.test(text));
+    const checked = parts("checked");
+    const checks = parts("checks").map((text) => (checked.includes(text) ? { text, done: true } : { text }));
     if (person) item.person = person;
     if (due) item.due = due;
     if (FINISHED.test(cell(row, "state"))) item.done = true;
@@ -132,10 +138,18 @@ export function readTable(rows, monthHabit = false) {
   return { sections: [...sections.values()], planner };
 }
 
-const titleIn = (rows) => {
-  const named = rows.slice(0, 6).find((row) => /^(plan name|plannavn|planname|nom du plan|nombre del plan|nome do plano|nome piano|naam van plan|nazwa planu|plan adı|plannamn|プラン名|اسم الخطة)$/iu.test(row[0] ?? ""));
-  return cleanText(named?.[1] ?? "", SHARED_LIMITS.title);
-};
+const PLAN_NAME = /^(plan name|plannavn|planname|nom du plan|nombre del plan|nome do plano|nome piano|naam van plan|nazwa planu|plan adı|plannamn|プラン名|اسم الخطة)$/iu;
+/** The plan's name stands beside its label in the older export, and under it in the newer one. */
+function titleIn(rows) {
+  for (const [at, row] of rows.slice(0, 6).entries()) {
+    const column = row.findIndex((cell) => PLAN_NAME.test(cell));
+    if (column < 0) continue;
+    return cleanText((column === 0 && row.filter(Boolean).length === 2 ? row[1] : rows[at + 1]?.[column]) ?? "", SHARED_LIMITS.title);
+  }
+  return "";
+}
+/** Numbers that another sheet gives a name ("Bucket ID", "Bucket Name"). */
+const namesIn = (sheets) => new Map(sheets.flatMap((rows) => rows.filter((row) => OPAQUE.test(row[0] ?? "") && row[1] && row.filter(Boolean).length <= 4).map((row) => [row[0], row[1]])));
 
 /**
  * Text or the sheets of a workbook → { title, sections, planner }, or null
@@ -143,9 +157,12 @@ const titleIn = (rows) => {
  */
 export function readImport(source, { monthFirst: habit = false } = {}) {
   const sheets = typeof source === "string" ? [splitRows(source)] : source;
-  for (const rows of sheets) {
-    const table = rows.some((row) => row.length > 1) && readTable(rows, habit);
-    if (!table || !table.sections.length) continue;
+  const opaque = (table) => table.sections.filter((section) => OPAQUE.test(section.name)).length;
+  // Planner in Teams writes the tasks twice: once with numbers for buckets and people, once with their names.
+  const [table] = sheets.map((rows) => rows.some((row) => row.length > 1) && readTable(rows, habit)).filter((one) => one && one.sections.length).sort((a, b) => opaque(a) - opaque(b));
+  if (table) {
+    const names = namesIn(sheets);
+    for (const section of table.sections) if (OPAQUE.test(section.name)) section.name = cleanText(names.get(section.name) ?? "", SHARED_LIMITS.title);
     const title = sheets.map(titleIn).find(Boolean) ?? "";
     const one = table.sections.length === 1;
     return { title: title || (one ? table.sections[0].name : ""), sections: one ? [{ ...table.sections[0], name: "" }] : table.sections, planner: table.planner };
@@ -165,7 +182,7 @@ export function listsFrom(found, title, { apart = false, done = true, checks = t
     name: section.name,
     items: section.items.filter((item) => done || !item.done).flatMap(({ checks: inside = [], ...item }) => [
       item,
-      ...(checks ? inside.map((text) => ({ text: cleanText(`${item.text}: ${text}`, SHARED_LIMITS.text), ...(item.person ? { person: item.person } : {}), ...(item.done ? { done: true } : {}) })) : []),
+      ...(checks ? inside.filter((check) => done || !check.done).map((check) => ({ text: cleanText(`${item.text}: ${check.text}`, SHARED_LIMITS.text), ...(item.person ? { person: item.person } : {}), ...(item.done || check.done ? { done: true } : {}) })) : []),
     ]),
   })).filter((section) => section.items.length);
   const lists = apart

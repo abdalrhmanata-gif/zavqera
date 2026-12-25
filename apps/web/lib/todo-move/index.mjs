@@ -20,7 +20,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "How to move it",
     how: [
       "In To Do, open the list, open its menu and choose Email list. Copy the text from that message. A list you type yourself works too.",
-      "Paste it above. Each line becomes an item. What was already ticked can stay behind.",
+      "Paste it above. Each line becomes an item, and you see how many were found. If some are missing (people have reported this with long lists), use Print list, save it as a PDF and copy the text from there. What was already ticked can stay behind.",
       "Send the link by WhatsApp, text or email. Whoever opens it can add and tick at once.",
     ],
     factsTitle: "What Microsoft has said",
@@ -30,7 +30,7 @@ export const TODO_MOVE_WORDS = {
       "Tasks and lists don't move by themselves, and the people on a shared list don't come along. Microsoft promises a way to export before the end, but has given no details yet.",
     ],
     limitsTitle: "What this is not",
-    limits: "It is a list, not a whole task app. It sends no reminders and has no steps inside a task and no attachments. If you need those, look at Todoist or TickTick. For shopping, chores and bills that come back, a list is enough.",
+    limits: "It is a list, not a whole task app. It has no steps inside a task and no attachments. It doesn't remind you itself, but it can put an item with a date in your phone's calendar, which does. If you need those, look at Todoist or TickTick. For shopping, chores and bills that come back, a list is enough.",
     questionsTitle: "Questions",
     questions: [
       ["Do the others need a Microsoft account?", "No. They need the link and a browser. Even a name is optional."],
@@ -48,7 +48,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Cómo moverla",
     how: [
       "En To Do, abre la lista, abre su menú y elige enviarla por correo. Copia el texto de ese mensaje. También sirve una lista escrita a mano.",
-      "Pégala arriba. Cada línea se convierte en un elemento. Lo que ya estaba marcado puede quedarse fuera.",
+      "Pégala arriba. Cada línea se convierte en un elemento y ves cuántos hay. Si falta alguno (hay quien lo ha contado con listas largas), imprime la lista, guárdala como PDF y copia el texto desde ahí. Lo que ya estaba marcado puede quedarse fuera.",
       "Envía el enlace por WhatsApp, SMS o correo. Quien lo abra puede añadir y marcar al momento.",
     ],
     factsTitle: "Lo que ha dicho Microsoft",
@@ -58,7 +58,7 @@ export const TODO_MOVE_WORDS = {
       "Las tareas y las listas no se mueven solas, y las personas de una lista compartida tampoco. Microsoft promete una forma de exportar antes del final, pero aún no ha dado detalles.",
     ],
     limitsTitle: "Lo que no es",
-    limits: "Es una lista, no una app de tareas completa. No envía recordatorios y no tiene pasos dentro de una tarea ni archivos adjuntos. Si los necesitas, mira Todoist o TickTick. Para la compra, las tareas de casa y las facturas que se repiten, basta con una lista.",
+    limits: "Es una lista, no una app de tareas completa. No tiene pasos dentro de una tarea ni archivos adjuntos. No avisa por sí misma, pero puede poner un elemento con fecha en el calendario del móvil, que sí avisa. Si los necesitas, mira Todoist o TickTick. Para la compra, las tareas de casa y las facturas que se repiten, basta con una lista.",
     questionsTitle: "Preguntas",
     questions: [
       ["¿Los demás necesitan una cuenta de Microsoft?", "No. Necesitan el enlace y un navegador. Hasta el nombre es opcional."],
@@ -76,7 +76,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Como mover",
     how: [
       "No To Do, abra a lista, abra o menu dela e escolha enviar por e-mail. Copie o texto dessa mensagem. Uma lista digitada por você também serve.",
-      "Cole acima. Cada linha vira um item. O que já estava marcado pode ficar para trás.",
+      "Cole acima. Cada linha vira um item, e você vê quantos foram encontrados. Se faltar algum (há relatos disso com listas longas), imprima a lista, salve em PDF e copie o texto de lá. O que já estava marcado pode ficar para trás.",
       "Envie o link por WhatsApp, SMS ou e-mail. Quem abrir pode adicionar e marcar na hora.",
     ],
     factsTitle: "O que a Microsoft disse",
@@ -86,7 +86,7 @@ export const TODO_MOVE_WORDS = {
       "Tarefas e listas não mudam sozinhas, e as pessoas de uma lista compartilhada também não vão junto. A Microsoft promete uma forma de exportar antes do fim, mas ainda não deu detalhes.",
     ],
     limitsTitle: "O que isto não é",
-    limits: "É uma lista, não um app de tarefas completo. Não envia lembretes e não tem etapas dentro de uma tarefa nem anexos. Se você precisa disso, veja o Todoist ou o TickTick. Para compras, tarefas de casa e contas que se repetem, uma lista basta.",
+    limits: "É uma lista, não um app de tarefas completo. Não tem etapas dentro de uma tarefa nem anexos. Ela não lembra você sozinha, mas pode colocar um item com data no calendário do celular, que lembra. Se você precisa disso, veja o Todoist ou o TickTick. Para compras, tarefas de casa e contas que se repetem, uma lista basta.",
     questionsTitle: "Perguntas",
     questions: [
       ["Os outros precisam de uma conta da Microsoft?", "Não. Precisam do link e de um navegador. Até o nome é opcional."],
@@ -104,7 +104,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Comment la déplacer",
     how: [
       "Dans To Do, ouvrez la liste, puis son menu, et choisissez de l'envoyer par e-mail. Copiez le texte de ce message. Une liste tapée à la main convient aussi.",
-      "Collez-la ci-dessus. Chaque ligne devient un élément. Ce qui était déjà coché peut rester de côté.",
+      "Collez-la ci-dessus. Chaque ligne devient un élément, et vous voyez combien il y en a. S'il en manque (cela a été signalé pour de longues listes), imprimez la liste, enregistrez-la en PDF et copiez le texte depuis ce fichier. Ce qui était déjà coché peut rester de côté.",
       "Envoyez le lien par WhatsApp, SMS ou e-mail. Toute personne qui l'ouvre peut ajouter et cocher aussitôt.",
     ],
     factsTitle: "Ce que Microsoft a annoncé",
@@ -114,7 +114,7 @@ export const TODO_MOVE_WORDS = {
       "Les tâches et les listes ne sont pas transférées d'elles-mêmes, et les membres d'une liste partagée non plus. Microsoft promet un moyen d'exporter avant la fin, sans détails pour l'instant.",
     ],
     limitsTitle: "Ce que ce n'est pas",
-    limits: "C'est une liste, pas une appli de tâches complète. Elle n'envoie pas de rappels et n'a ni étapes dans une tâche ni pièces jointes. S'il vous les faut, regardez Todoist ou TickTick. Pour les courses, la maison et les factures qui reviennent, une liste suffit.",
+    limits: "C'est une liste, pas une appli de tâches complète. Elle n'a ni étapes dans une tâche ni pièces jointes. Elle ne vous rappelle rien elle-même, mais peut mettre un élément daté dans l'agenda du téléphone, qui le fait. S'il vous les faut, regardez Todoist ou TickTick. Pour les courses, la maison et les factures qui reviennent, une liste suffit.",
     questionsTitle: "Questions",
     questions: [
       ["Les autres ont-ils besoin d'un compte Microsoft ?", "Non. Il leur faut le lien et un navigateur. Même le prénom est facultatif."],
@@ -132,7 +132,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "So ziehst du um",
     how: [
       "Öffne in To Do die Liste und ihr Menü und schick sie per E-Mail. Kopiere den Text aus dieser Nachricht. Eine selbst getippte Liste geht auch.",
-      "Füge sie oben ein. Jede Zeile wird ein Eintrag. Was schon abgehakt war, kann zurückbleiben.",
+      "Füge sie oben ein. Jede Zeile wird ein Eintrag, und du siehst, wie viele es sind. Fehlen welche (das wurde bei langen Listen berichtet), druck die Liste als PDF und kopiere den Text von dort. Was schon abgehakt war, kann zurückbleiben.",
       "Schick den Link per WhatsApp, SMS oder E-Mail. Wer ihn öffnet, kann sofort hinzufügen und abhaken.",
     ],
     factsTitle: "Was Microsoft gesagt hat",
@@ -142,7 +142,7 @@ export const TODO_MOVE_WORDS = {
       "Aufgaben und Listen ziehen nicht von selbst um, und die Mitglieder einer geteilten Liste auch nicht. Microsoft verspricht vorher einen Export, nennt aber noch keine Einzelheiten.",
     ],
     limitsTitle: "Was das hier nicht ist",
-    limits: "Es ist eine Liste, keine ganze Aufgaben-App. Sie schickt keine Erinnerungen und hat keine Unterschritte und keine Anhänge. Wenn du das brauchst, sieh dir Todoist oder TickTick an. Für Einkauf, Haushalt und wiederkehrende Rechnungen reicht eine Liste.",
+    limits: "Es ist eine Liste, keine ganze Aufgaben-App. Sie hat keine Unterschritte und keine Anhänge. Sie erinnert nicht selbst, kann aber einen Eintrag mit Datum in den Kalender deines Handys legen, der dich erinnert. Wenn du das brauchst, sieh dir Todoist oder TickTick an. Für Einkauf, Haushalt und wiederkehrende Rechnungen reicht eine Liste.",
     questionsTitle: "Fragen",
     questions: [
       ["Brauchen die anderen ein Microsoft-Konto?", "Nein. Sie brauchen den Link und einen Browser. Selbst der Name ist freiwillig."],
@@ -160,7 +160,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Come spostarla",
     how: [
       "In To Do apri la lista, apri il suo menu e scegli di inviarla per email. Copia il testo del messaggio. Va bene anche una lista scritta a mano.",
-      "Incollala qui sopra. Ogni riga diventa una voce. Ciò che era già spuntato può restare indietro.",
+      "Incollala qui sopra. Ogni riga diventa una voce e vedi quante sono. Se ne manca qualcuna (è stato segnalato con liste lunghe), stampa la lista, salvala come PDF e copia il testo da lì. Ciò che era già spuntato può restare indietro.",
       "Manda il link con WhatsApp, SMS o email. Chi lo apre può aggiungere e spuntare subito.",
     ],
     factsTitle: "Che cosa ha detto Microsoft",
@@ -170,7 +170,7 @@ export const TODO_MOVE_WORDS = {
       "Attività e liste non si spostano da sole, e nemmeno le persone di una lista condivisa. Microsoft promette un modo per esportare prima della fine, ma non ha ancora dato dettagli.",
     ],
     limitsTitle: "Che cosa non è",
-    limits: "È una lista, non un'app completa per le attività. Non manda promemoria e non ha passaggi dentro un'attività né allegati. Se ti servono, guarda Todoist o TickTick. Per la spesa, le faccende e le bollette che tornano, basta una lista.",
+    limits: "È una lista, non un'app completa per le attività. Non ha passaggi dentro un'attività né allegati. Non ti avvisa da sola, ma può mettere una voce con data nel calendario del telefono, che lo fa. Se ti servono, guarda Todoist o TickTick. Per la spesa, le faccende e le bollette che tornano, basta una lista.",
     questionsTitle: "Domande",
     questions: [
       ["Agli altri serve un account Microsoft?", "No. Servono il link e un browser. Anche il nome è facoltativo."],
@@ -188,7 +188,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Zo verhuis je",
     how: [
       "Open in To Do de lijst en het menu ervan en kies voor versturen per e-mail. Kopieer de tekst uit dat bericht. Een lijst die je zelf typt, werkt ook.",
-      "Plak hem hierboven. Elke regel wordt een item. Wat al was afgevinkt, kan achterblijven.",
+      "Plak hem hierboven. Elke regel wordt een item, en je ziet hoeveel het er zijn. Ontbreken er een paar (dat is gemeld bij lange lijsten), druk de lijst dan af als pdf en kopieer de tekst daaruit. Wat al was afgevinkt, kan achterblijven.",
       "Stuur de link via WhatsApp, sms of e-mail. Wie hem opent, kan meteen toevoegen en afvinken.",
     ],
     factsTitle: "Wat Microsoft heeft gezegd",
@@ -198,7 +198,7 @@ export const TODO_MOVE_WORDS = {
       "Taken en lijsten verhuizen niet vanzelf, en de mensen op een gedeelde lijst ook niet. Microsoft belooft vooraf een manier om te exporteren, maar geeft nog geen details.",
     ],
     limitsTitle: "Wat dit niet is",
-    limits: "Het is een lijst, geen complete takenapp. Hij stuurt geen herinneringen en heeft geen stappen binnen een taak en geen bijlagen. Heb je die nodig, kijk dan naar Todoist of TickTick. Voor boodschappen, klusjes en terugkerende rekeningen is een lijst genoeg.",
+    limits: "Het is een lijst, geen complete takenapp. Hij heeft geen stappen binnen een taak en geen bijlagen. Hij herinnert je niet zelf, maar kan een item met een datum in de agenda van je telefoon zetten, die dat wel doet. Heb je die nodig, kijk dan naar Todoist of TickTick. Voor boodschappen, klusjes en terugkerende rekeningen is een lijst genoeg.",
     questionsTitle: "Vragen",
     questions: [
       ["Hebben de anderen een Microsoft-account nodig?", "Nee. Ze hebben de link en een browser nodig. Zelfs een naam is niet verplicht."],
@@ -216,7 +216,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Jak ją przenieść",
     how: [
       "W To Do otwórz listę, a potem jej menu, i wybierz wysłanie e-mailem. Skopiuj tekst z tej wiadomości. Lista wpisana ręcznie też się nada.",
-      "Wklej ją powyżej. Każdy wiersz stanie się pozycją. To, co było już odhaczone, można pominąć.",
+      "Wklej ją powyżej. Każdy wiersz stanie się pozycją, a Ty zobaczysz, ile ich jest. Jeśli czegoś brakuje (zgłaszano to przy długich listach), wydrukuj listę do PDF i skopiuj tekst stamtąd. To, co było już odhaczone, można pominąć.",
       "Wyślij link przez WhatsApp, SMS lub e-mail. Kto go otworzy, od razu może dodawać i odhaczać.",
     ],
     factsTitle: "Co powiedział Microsoft",
@@ -226,7 +226,7 @@ export const TODO_MOVE_WORDS = {
       "Zadania i listy nie przeniosą się same, podobnie jak osoby z udostępnionej listy. Microsoft obiecuje wcześniej możliwość eksportu, ale nie podał jeszcze szczegółów.",
     ],
     limitsTitle: "Czym to nie jest",
-    limits: "To lista, a nie pełna aplikacja do zadań. Nie wysyła przypomnień, nie ma kroków w zadaniu ani załączników. Jeśli ich potrzebujesz, zobacz Todoist albo TickTick. Na zakupy, obowiązki domowe i powtarzające się rachunki lista wystarczy.",
+    limits: "To lista, a nie pełna aplikacja do zadań. Nie ma kroków w zadaniu ani załączników. Sama nie przypomina, ale może wstawić pozycję z datą do kalendarza w telefonie, który przypomni. Jeśli ich potrzebujesz, zobacz Todoist albo TickTick. Na zakupy, obowiązki domowe i powtarzające się rachunki lista wystarczy.",
     questionsTitle: "Pytania",
     questions: [
       ["Czy inni potrzebują konta Microsoft?", "Nie. Wystarczy link i przeglądarka. Nawet imię jest opcjonalne."],
@@ -244,7 +244,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Nasıl taşınır",
     how: [
       "To Do'da listeyi aç, menüsünden listeyi e-postayla göndermeyi seç. O iletideki metni kopyala. Kendi yazdığın bir liste de olur.",
-      "Yukarıya yapıştır. Her satır bir madde olur. Zaten işaretlenmiş olanlar geride kalabilir.",
+      "Yukarıya yapıştır. Her satır bir madde olur ve kaç tane bulunduğunu görürsün. Eksik varsa (uzun listelerde bildirilmiş), listeyi yazdırıp PDF olarak kaydet ve metni oradan kopyala. Zaten işaretlenmiş olanlar geride kalabilir.",
       "Bağlantıyı WhatsApp, SMS ya da e-postayla gönder. Açan herkes hemen ekleyip işaretleyebilir.",
     ],
     factsTitle: "Microsoft ne dedi",
@@ -254,7 +254,7 @@ export const TODO_MOVE_WORDS = {
       "Görevler ve listeler kendiliğinden taşınmıyor, paylaşılan listedeki kişiler de. Microsoft son tarihten önce bir dışa aktarma yolu sözü veriyor ama henüz ayrıntı vermedi.",
     ],
     limitsTitle: "Bu ne değil",
-    limits: "Bu bir liste, tam bir görev uygulaması değil. Hatırlatma göndermez, görev içinde adımlar ve ekler yoktur. Bunlara ihtiyacın varsa Todoist ya da TickTick'e bak. Alışveriş, ev işleri ve düzenli faturalar için liste yeter.",
+    limits: "Bu bir liste, tam bir görev uygulaması değil. Görev içinde adımlar ve ekler yoktur. Kendisi hatırlatmaz ama tarihi olan bir maddeyi telefonunun takvimine koyabilir, takvim hatırlatır. Bunlara ihtiyacın varsa Todoist ya da TickTick'e bak. Alışveriş, ev işleri ve düzenli faturalar için liste yeter.",
     questionsTitle: "Sorular",
     questions: [
       ["Diğerlerine Microsoft hesabı gerekir mi?", "Hayır. Bağlantı ve bir tarayıcı yeter. İsim bile isteğe bağlı."],
@@ -272,7 +272,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Slik flytter du den",
     how: [
       "Åpne listen i To Do, åpne menyen og velg å sende den på e-post. Kopier teksten fra meldingen. En liste du skriver selv, går også fint.",
-      "Lim den inn over. Hver linje blir et punkt. Det som alt var haket av, kan bli igjen.",
+      "Lim den inn over. Hver linje blir et punkt, og du ser hvor mange det er. Mangler det noen (det er meldt om med lange lister), skriv ut listen som PDF og kopier teksten derfra. Det som alt var haket av, kan bli igjen.",
       "Send lenken på WhatsApp, SMS eller e-post. Den som åpner den, kan legge til og hake av med en gang.",
     ],
     factsTitle: "Dette har Microsoft sagt",
@@ -282,7 +282,7 @@ export const TODO_MOVE_WORDS = {
       "Oppgaver og lister flytter ikke av seg selv, og det gjør heller ikke de som er på en delt liste. Microsoft lover en måte å eksportere på før slutten, men har ikke gitt detaljer ennå.",
     ],
     limitsTitle: "Dette er det ikke",
-    limits: "Det er en liste, ikke en hel oppgaveapp. Den sender ingen påminnelser og har verken deloppgaver eller vedlegg. Trenger du det, se på Todoist eller TickTick. Til handling, husarbeid og regninger som kommer igjen, holder det med en liste.",
+    limits: "Det er en liste, ikke en hel oppgaveapp. Den har verken deloppgaver eller vedlegg. Den minner deg ikke på noe selv, men kan legge et punkt med dato i kalenderen på mobilen, som gjør det. Trenger du det, se på Todoist eller TickTick. Til handling, husarbeid og regninger som kommer igjen, holder det med en liste.",
     questionsTitle: "Spørsmål",
     questions: [
       ["Trenger de andre en Microsoft-konto?", "Nei. De trenger lenken og en nettleser. Selv navnet er valgfritt."],
@@ -300,7 +300,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Så flyttar du den",
     how: [
       "Öppna listan i To Do, öppna dess meny och välj att skicka den med e-post. Kopiera texten från meddelandet. En lista du skriver själv går också bra.",
-      "Klistra in den ovan. Varje rad blir en punkt. Det som redan var avbockat kan stanna kvar.",
+      "Klistra in den ovan. Varje rad blir en punkt, och du ser hur många det är. Saknas några (det har rapporterats med långa listor), skriv ut listan som PDF och kopiera texten därifrån. Det som redan var avbockat kan stanna kvar.",
       "Skicka länken via WhatsApp, sms eller e-post. Den som öppnar den kan lägga till och bocka av direkt.",
     ],
     factsTitle: "Det här har Microsoft sagt",
@@ -310,7 +310,7 @@ export const TODO_MOVE_WORDS = {
       "Uppgifter och listor flyttar inte av sig själva, och inte heller de som är med på en delad lista. Microsoft lovar ett sätt att exportera före slutet men har inte gett några detaljer än.",
     ],
     limitsTitle: "Det här är det inte",
-    limits: "Det är en lista, inte en hel uppgiftsapp. Den skickar inga påminnelser och har varken delsteg eller bilagor. Behöver du det, titta på Todoist eller TickTick. För inköp, hushållssysslor och räkningar som återkommer räcker en lista.",
+    limits: "Det är en lista, inte en hel uppgiftsapp. Den har varken delsteg eller bilagor. Den påminner dig inte själv, men kan lägga en punkt med datum i mobilens kalender, som gör det. Behöver du det, titta på Todoist eller TickTick. För inköp, hushållssysslor och räkningar som återkommer räcker en lista.",
     questionsTitle: "Frågor",
     questions: [
       ["Behöver de andra ett Microsoft-konto?", "Nej. De behöver länken och en webbläsare. Till och med namnet är valfritt."],
@@ -328,7 +328,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "Sådan flytter du den",
     how: [
       "Åbn listen i To Do, åbn dens menu, og vælg at sende den med e-mail. Kopiér teksten fra mailen. En liste, du selv skriver, kan også bruges.",
-      "Indsæt den ovenfor. Hver linje bliver et punkt. Det, der allerede var krydset af, kan blive tilbage.",
+      "Indsæt den ovenfor. Hver linje bliver et punkt, og du kan se, hvor mange der er. Mangler der nogen (det er blevet meldt med lange lister), så udskriv listen som PDF, og kopiér teksten derfra. Det, der allerede var krydset af, kan blive tilbage.",
       "Send linket på WhatsApp, sms eller e-mail. Den, der åbner det, kan tilføje og krydse af med det samme.",
     ],
     factsTitle: "Det har Microsoft sagt",
@@ -338,7 +338,7 @@ export const TODO_MOVE_WORDS = {
       "Opgaver og lister flytter ikke af sig selv, og det gør de personer, der er på en delt liste, heller ikke. Microsoft lover en måde at eksportere på inden slutningen, men har ikke givet detaljer endnu.",
     ],
     limitsTitle: "Det er det ikke",
-    limits: "Det er en liste, ikke en hel opgaveapp. Den sender ingen påmindelser og har hverken deltrin eller vedhæftede filer. Har du brug for det, så se på Todoist eller TickTick. Til indkøb, huslige pligter og regninger, der kommer igen, er en liste nok.",
+    limits: "Det er en liste, ikke en hel opgaveapp. Den har hverken deltrin eller vedhæftede filer. Den minder dig ikke om noget selv, men kan lægge et punkt med dato i telefonens kalender, som gør det. Har du brug for det, så se på Todoist eller TickTick. Til indkøb, huslige pligter og regninger, der kommer igen, er en liste nok.",
     questionsTitle: "Spørgsmål",
     questions: [
       ["Skal de andre have en Microsoft-konto?", "Nej. De skal bruge linket og en browser. Selv navnet er valgfrit."],
@@ -356,7 +356,7 @@ export const TODO_MOVE_WORDS = {
     howTitle: "移し方",
     how: [
       "To Do でリストを開き、メニューからメールで送信します。届いたメールの本文をコピーしてください。自分で入力したリストでもかまいません。",
-      "上の欄に貼り付けます。1行が1つの項目になります。完了済みのものは除くことができます。",
+      "上の欄に貼り付けます。1行が1つの項目になり、見つかった件数が表示されます。長いリストでは一部が抜けるという報告があります。足りないときは、リストを印刷してPDFに保存し、そこから文字をコピーしてください。完了済みのものは除くことができます。",
       "リンクを LINE や WhatsApp、メールで送ります。開いた人は、すぐに追加やチェックができます。",
     ],
     factsTitle: "Microsoft の発表",
@@ -366,7 +366,7 @@ export const TODO_MOVE_WORDS = {
       "タスクやリストは自動では移らず、共有リストのメンバーも引き継がれません。終了までにエクスポートの方法が用意される予定ですが、詳細はまだ発表されていません。",
     ],
     limitsTitle: "できないこと",
-    limits: "これはリストであり、多機能なタスク管理アプリではありません。リマインダーの通知、タスク内のステップ、添付ファイルはありません。必要な方は Todoist や TickTick をご覧ください。買い物、家事、毎月の支払いなら、リストで十分です。",
+    limits: "これはリストであり、多機能なタスク管理アプリではありません。タスク内のステップと添付ファイルはありません。このページから通知は届きませんが、日付のある項目をスマホのカレンダーに入れて、通知を受け取れます。必要な方は Todoist や TickTick をご覧ください。買い物、家事、毎月の支払いなら、リストで十分です。",
     questionsTitle: "よくある質問",
     questions: [
       ["ほかの人に Microsoft アカウントは必要ですか？", "いいえ。リンクとブラウザがあれば使えます。名前の入力も任意です。"],

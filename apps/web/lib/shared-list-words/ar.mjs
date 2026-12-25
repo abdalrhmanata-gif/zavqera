@@ -49,6 +49,7 @@ export default {
   week: "كل أسبوع",
   month: "كل شهر",
   year: "كل سنة",
+  calendar: "أضفه إلى تقويم هاتفي مع تذكير",
   save: "حفظ",
   cancel: "إلغاء",
   remove: "إزالة",

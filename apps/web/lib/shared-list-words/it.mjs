@@ -49,6 +49,7 @@ export default {
   week: "Ogni settimana",
   month: "Ogni mese",
   year: "Ogni anno",
+  calendar: "Mettilo nel mio calendario, con promemoria",
   save: "Salva",
   cancel: "Annulla",
   remove: "Togli",

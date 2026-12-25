@@ -1,5 +1,5 @@
 import type { LooseItem } from "./shared-list.mjs";
-export type FoundItem = LooseItem & { checks?: string[] };
+export type FoundItem = LooseItem & { checks?: { text: string; done?: true }[] };
 export type Found = { title: string; sections: { name: string; items: FoundItem[] }[]; planner: boolean };
 export declare function monthFirst(cells: readonly string[], habit: boolean): boolean;
 export declare function dayInCell(cell: string, monthBefore: boolean): string | undefined;

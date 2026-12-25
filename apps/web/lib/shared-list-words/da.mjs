@@ -49,6 +49,7 @@ export default {
   week: "Hver uge",
   month: "Hver måned",
   year: "Hvert år",
+  calendar: "Læg i min kalender, med påmindelse",
   save: "Gem",
   cancel: "Annuller",
   remove: "Fjern",

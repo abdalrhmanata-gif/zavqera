@@ -8,6 +8,8 @@ import { countMoment } from "./page-metrics";
 
 const STORAGE = "zavqera-shared-lists";
 const COPY = "zavqera-shared-list:";
+/** The store of public/l/sw.js. */
+const PAGES = "zavqera-lists-1";
 export type KnownList = { code: string; title: string };
 export type LocalCopy = { list: SharedList; waiting: Change[] };
 
@@ -29,6 +31,8 @@ export const rememberLists = (lists: KnownList[]) => write([...lists, ...knownLi
 export function forgetSharedList(code: string) {
   write(knownLists().filter((item) => item.code !== code));
   try { window.localStorage.removeItem(COPY + code); } catch { /* private mode */ }
+  // The page the worker kept for use without a connection holds the list too.
+  if ("caches" in window) void caches.open(PAGES).then((kept) => kept.delete(`/l/${code}`)).catch(() => {});
 }
 
 export function readCopy(code: string): LocalCopy | null {

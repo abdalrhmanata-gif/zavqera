@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, isTrialHost, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { itemCalendar } from "../lib/shared-list-calendar.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
 import { PUBLIC_PAGES } from "../lib/public-cache.mjs";
@@ -106,7 +107,7 @@ test("the Excel file Planner makes comes in with buckets, people, dates and chec
   assert.equal(found.title, "Onboarding Lina");
   assert.equal(found.planner, true);
   assert.deepEqual(found.sections[0], { name: "Before day 1", items: [
-    { text: "Order the laptop & bag", person: "Maya Ali, Tom Berg", due: "2027-01-05", checks: ["Ask IT", "Check the address"] },
+    { text: "Order the laptop & bag", person: "Maya Ali, Tom Berg", due: "2027-01-05", checks: [{ text: "Ask IT" }, { text: "Check the address" }] },
     { text: "Create the account", due: "2026-12-20", done: true },
   ] });
   assert.deepEqual(listsFrom(found, found.title, { done: false })[0].items.map((item) => item.text), ["Before day 1", "Order the laptop & bag", "Order the laptop & bag: Ask IT", "Order the laptop & bag: Check the address", "Day 1", "Walk through the office"]);
@@ -182,4 +183,37 @@ test("the database refuses what the page would not send", () => {
   assert.match(sql, /then 90 else 255 end/);
   assert.match(sql, />= 300/);
   for (const name of ["keep_shared_lists(text[])", "leave_shared_list(text)", "my_shared_lists()"]) assert.ok(sql.includes(`revoke all on function public.${name} from public, anon;`), name);
+});
+
+test("a real export of the older Planner comes in", async () => {
+  // The test data of the plannr package (MIT, Copyright (c) 2020 Justin Singh-Mohudpur), as Planner wrote it.
+  const found = readImport(await readWorkbook(readFileSync(new URL("./fixtures/planner-classic-plannr.xlsx", import.meta.url))));
+  assert.equal(found.title, "Test Plan");
+  assert.equal(found.sections.length, 32);
+  assert.deepEqual(found.sections[3], { name: "Bucket 4", items: [{ text: "Task 4", person: "Other Person 2", due: "2020-10-04" }] });
+});
+
+test("Planner in Teams: names win over numbers, and the finished checklist items are known", () => {
+  const [bucket, person] = ["AbCdEfGhIjKlMnOpQrStUvWxYz01", "0f8fad5b-d9cb-469f-a165-70867728950e"];
+  const head = ["Task ID", "Task Name", "Bucket", "Status", "Priority", "Assigned To", "Due date", "Completed Checklist Items", "Checklist Items"];
+  const row = (group, who) => ["ZzCdEfGhIjKlMnOpQrStUvWxYz01", "Order the laptop", group, "Not started", "Medium", who, "46391", "Ask IT", "Ask IT;Check the address"];
+  const plan = [["Plan ID", "Plan name", "Date of export"], ["QqCdEfGhIjKlMnOpQrStUvWxYz01", "Onboarding", "46391"]];
+  const buckets = [["Bucket ID", "Bucket Name"], [bucket, "Before day 1"]];
+  const full = readImport([plan, buckets, [head, row(bucket, person)], [head, row("Before day 1", "Maya Ali")]]);
+  assert.equal(full.title, "Onboarding");
+  assert.deepEqual(full.sections, [{ name: "", items: [{ text: "Order the laptop", person: "Maya Ali", due: "2027-01-04", checks: [{ text: "Ask IT", done: true }, { text: "Check the address" }] }] }]);
+  // Without the sheet that holds the names, the buckets are still named and nobody is called by a number.
+  const second = [...row("Zz".repeat(14), person)];
+  const lean = readImport([plan, buckets, [head, row(bucket, person), second]]);
+  assert.deepEqual(lean.sections.map((section) => section.name), ["Before day 1", ""]);
+  assert.equal(lean.sections[0].items[0].person, undefined);
+  assert.deepEqual(listsFrom(full, "Onboarding", { done: false })[0].items.map((item) => item.text), ["Order the laptop", "Order the laptop: Check the address"]);
+});
+
+test("an item with a date becomes a calendar entry with a reminder", () => {
+  const file = itemCalendar({ id: "aaaaaaaa2", place: 1, text: "Rent, flat; 2", every: "month", due: "2027-01-31" }, { title: "Home", code: "abcdefghijkm", now: new Date(NOW) });
+  assert.match(file, /DTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201\r\nRRULE:FREQ=MONTHLY;BYMONTHDAY=28,29,30,31;BYSETPOS=-1\r\nSUMMARY:Rent\\, flat\\; 2\r\n/);
+  assert.match(file, /TRIGGER:PT9H/);
+  assert.equal(itemCalendar({ id: "a", place: 1, text: "No date" }, { title: "Home", code: "abcdefghijkm" }), null);
+  assert.equal(itemCalendar(undefined, { title: "Home", code: "abcdefghijkm" }), null);
 });

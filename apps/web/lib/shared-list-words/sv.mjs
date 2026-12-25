@@ -49,6 +49,7 @@ export default {
   week: "Varje vecka",
   month: "Varje månad",
   year: "Varje år",
+  calendar: "Lägg i min kalender, med påminnelse",
   save: "Spara",
   cancel: "Avbryt",
   remove: "Ta bort",

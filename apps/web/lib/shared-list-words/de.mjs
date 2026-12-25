@@ -49,6 +49,7 @@ export default {
   week: "Jede Woche",
   month: "Jeden Monat",
   year: "Jedes Jahr",
+  calendar: "In meinen Kalender, mit Erinnerung",
   save: "Speichern",
   cancel: "Abbrechen",
   remove: "Entfernen",

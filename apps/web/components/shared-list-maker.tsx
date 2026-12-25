@@ -19,6 +19,8 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
   const [title, setTitle] = useState("");
   const [text, setText] = useState("");
   const [file, setFile] = useState<{ name: string; found: Found | null } | null>(null);
+  // A new number gives a new, empty file field: a browser keeps the old name in it otherwise.
+  const [round, setRound] = useState(0);
   const [apart, setApart] = useState(false);
   const [skipDone, setSkipDone] = useState(true);
   const [checks, setChecks] = useState(true);
@@ -32,7 +34,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
   const found = file ? file.found : typed;
   const all = found?.sections.flatMap((section) => section.items) ?? [];
   const done = all.filter((item) => item.done).length;
-  const inside = all.filter((item) => !(skipDone && item.done)).reduce((sum, item) => sum + (item.checks?.length ?? 0), 0);
+  const inside = all.filter((item) => !(skipDone && item.done)).reduce((sum, item) => sum + (item.checks?.filter((check) => !(skipDone && check.done)).length ?? 0), 0);
   const several = (found?.sections.length ?? 0) > 1;
   const name = title.trim() || found?.title || "";
   const lists = found ? listsFrom(found, name, { apart: several && apart, done: !skipDone, checks }) : [];
@@ -89,15 +91,21 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
     setText("");
     setTitle("");
     setFile(null);
+    setRound(round + 1);
     setMine(knownLists());
     document.getElementById("your-lists")?.scrollIntoView({ block: "start" });
   }
 
+  // Planner gives a file, so there it comes first.
+  const choice = <>
+    <label className="sl-file"><span>{file ? <bdi>{file.name}</bdi> : W.file}</span><input key={round} type="file" accept=".xlsx,.csv,.txt,.md,.tsv,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={(event) => void choose(event.target.files?.[0])} /></label>
+    {file && <p className="ask-hint">{W.fileHint} <button type="button" className="ask-text" onClick={() => { setFile(null); setRound(round + 1); }}>{W.cancel}</button></p>}
+  </>;
   return <>
     <form className="ask-form sl-form" onSubmit={(event) => void submit(event)}>
+      {via === "planner" && choice}
       <label><span>{W.items}</span><textarea value={text} onChange={(event) => { setText(event.target.value); setFile(null); }} rows={6} placeholder={W.itemsExample} dir={text ? "auto" : undefined} disabled={Boolean(file)} /></label>
-      <label className="sl-file"><span>{file ? <bdi>{file.name}</bdi> : W.file}</span><input type="file" accept=".xlsx,.csv,.txt,.md,.tsv,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={(event) => void choose(event.target.files?.[0])} /></label>
-      {file && <p className="ask-hint">{W.fileHint} <button type="button" className="ask-text" onClick={() => setFile(null)}>{W.cancel}</button></p>}
+      {via !== "planner" && choice}
       {(file || text.trim()) && <div className="sl-found" role="status">
         <p><strong>{all.length ? fill(W.found, { count: all.length }) : W.nothing}</strong></p>
         {several && <div className="sl-choice" role="radiogroup">

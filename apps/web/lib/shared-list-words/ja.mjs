@@ -49,6 +49,7 @@ export default {
   week: "毎週",
   month: "毎月",
   year: "毎年",
+  calendar: "カレンダーに追加（通知つき）",
   save: "保存",
   cancel: "キャンセル",
   remove: "削除",

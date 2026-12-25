@@ -49,6 +49,7 @@ export default {
   week: "Her hafta",
   month: "Her ay",
   year: "Her yıl",
+  calendar: "Takvimime ekle, hatırlatmayla",
   save: "Kaydet",
   cancel: "Vazgeç",
   remove: "Kaldır",

@@ -1,8 +1,9 @@
 // Keeps shared lists usable without a connection. It serves /l/ and nothing
 // else: the page of a list from the network first, and from the device when
 // the network does not answer; the code of the page, which never changes under
-// its name, from the device first. What people write is never kept here: the
-// page itself keeps its list and what still has to be sent.
+// its name, from the device first. A kept page holds the list as it was when the
+// page was loaded; the page itself keeps the newest copy and what still has to
+// be sent. "Remove from this browser" deletes both (shared-list-client.ts).
 
 const STORE = "zavqera-lists-1";
 const WAIT = 4000;

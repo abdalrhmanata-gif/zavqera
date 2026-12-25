@@ -49,6 +49,7 @@ export default {
   week: "Elke week",
   month: "Elke maand",
   year: "Elk jaar",
+  calendar: "In mijn agenda zetten, met herinnering",
   save: "Opslaan",
   cancel: "Annuleren",
   remove: "Verwijderen",

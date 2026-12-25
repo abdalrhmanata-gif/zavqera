@@ -49,6 +49,7 @@ declare const words: {
   week: string;
   month: string;
   year: string;
+  calendar: string;
   save: string;
   cancel: string;
   remove: string;

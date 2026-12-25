@@ -168,14 +168,14 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   const send = <SharedListSend words={W} link={sharedLink(code)} title={list.title} first={first && !finished.length} qr={qr} />;
   const row = (item: SharedItem) => item.head
     ? <li key={item.id} className="sl-head"><h2><bdi>{item.text}</bdi></h2><button type="button" className="sl-more" aria-label={`${W.change}: ${item.text}`} aria-expanded={open === item.id} onClick={() => setOpen(open === item.id ? null : item.id)}>{"⋯"}</button>
-      {open === item.id && <Edit item={item} items={rows} people={people} words={W} onChange={change} onRemove={() => remove([item])} onClose={() => setOpen(null)} />}</li>
+      {open === item.id && <Edit code={code} item={item} items={rows} people={people} words={W} onChange={change} onRemove={() => remove([item])} onClose={() => setOpen(null)} />}</li>
     : <li key={item.id} className={isDone(item, today) ? "sl-done" : undefined}>
       <button type="button" role="checkbox" aria-checked={isDone(item, today)} className="live-tick" onClick={() => tick(item)}>
         <span className="live-box" aria-hidden="true">{isDone(item, today) ? "✓" : ""}</span>
         <span className="live-text"><span><bdi>{item.text}</bdi></span><Marks item={item} today={today} words={W} lang={lang} /></span>
       </button>
       <button type="button" className="sl-more" aria-label={`${W.change}: ${item.text}`} aria-expanded={open === item.id} onClick={() => setOpen(open === item.id ? null : item.id)}>{"⋯"}</button>
-      {open === item.id && <Edit item={item} items={rows} people={people} words={W} onChange={change} onRemove={() => remove([item])} onClose={() => setOpen(null)} />}
+      {open === item.id && <Edit code={code} item={item} items={rows} people={people} words={W} onChange={change} onRemove={() => remove([item])} onClose={() => setOpen(null)} />}
     </li>;
 
   return <>
@@ -273,8 +273,8 @@ function Rename({ title, words: W, onSave }: { title: string; words: ListWords; 
   </form>;
 }
 
-type EditProps = { item: SharedItem; items: SharedItem[]; people: string[]; words: ListWords; onChange(changes: Change[]): void; onRemove(): void; onClose(): void };
-function Edit({ item, items, people, words: W, onChange, onRemove, onClose }: EditProps) {
+type EditProps = { code: string; item: SharedItem; items: SharedItem[]; people: string[]; words: ListWords; onChange(changes: Change[]): void; onRemove(): void; onClose(): void };
+function Edit({ code, item, items, people, words: W, onChange, onRemove, onClose }: EditProps) {
   const [text, setText] = useState(item.text);
   const [person, setPerson] = useState(item.person ?? "");
   const [due, setDue] = useState(item.due ?? "");
@@ -294,6 +294,7 @@ function Edit({ item, items, people, words: W, onChange, onRemove, onClose }: Ed
       <datalist id={`people-${item.id}`}>{people.map((one) => <option key={one} value={one} />)}</datalist>
       <label><span>{W.due}</span><input type="date" value={due} onChange={(event) => setDue(event.target.value)} min="2020-01-01" max="2099-12-31" /></label>
       <label><span>{W.every}</span><select value={every} onChange={(event) => setEvery(event.target.value as Repeat | "")}><option value="">{W.never}</option>{REPEATS.map((one) => <option key={one} value={one}>{W[one]}</option>)}</select></label>
+      {item.due && <a className="ask-text sl-calendar" href={`/l/${code}/calendar/${item.id}.ics`}>{W.calendar}</a>}
     </>}
     <div className="sl-wide">
       <button type="submit" className="ask-second">{W.save}</button>
