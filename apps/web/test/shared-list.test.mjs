@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, isTrialHost, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, isTrialHost, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange } from "../lib/shared-list.mjs";
 import { itemCalendar } from "../lib/shared-list-calendar.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
@@ -146,6 +146,15 @@ test("the page answers the same six questions in every language, and its title f
     assert.ok(LIST_WORDS_BY_LANG[lang].metaTitle.length <= 60, lang);
   }
   assert.match(LIST_WORDS_BY_LANG.en.metaTitle, /shared grocery list, no sign-up/i);
+});
+
+test("each language has an address for the front page, except English and Arabic at /shared-list", () => {
+  assert.deepEqual([...SHARED_LANGUAGES, "ar", "en"].sort(), Object.keys(LIST_WORDS_BY_LANG).sort());
+  assert.equal(sharedHomePath("pt"), "/pt/shared-list");
+  for (const lang of ["en", "ar", "xx", "constructor"]) assert.equal(sharedHomePath(lang), "/shared-list");
+  for (const lang of SHARED_LANGUAGES) assert.ok(COUNTED_ROUTES.includes(sharedHomePath(lang)), lang);
+  assert.ok(PUBLIC_PAGES.some(({ source }) => source === `/:lang(${SHARED_LANGUAGES.join("|")})/shared-list`));
+  for (const file of ["../app/sitemap.ts", "../lib/share-cards.ts"]) assert.match(read(file), /SHARED_LANGUAGES/);
 });
 
 test("the reader's own choice comes first, then the browser, then the language of the list", () => {

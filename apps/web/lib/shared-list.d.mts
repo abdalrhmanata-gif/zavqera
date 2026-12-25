@@ -8,6 +8,8 @@ export type Change = {
   person?: string | null; due?: string | null; every?: Repeat | null; done?: boolean; who?: string | null;
 };
 export declare const SHARED_PATH: string;
+export declare const SHARED_LANGUAGES: readonly string[];
+export declare function sharedHomePath(lang: string): string;
 export declare const SITE_URL: string;
 export declare function isTrialHost(host: string | null | undefined): boolean;
 export declare const SHARED_LIMITS: Readonly<{ title: number; text: number; name: number; items: number; lists: number; changes: number }>;
