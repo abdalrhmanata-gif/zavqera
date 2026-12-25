@@ -7,10 +7,10 @@
 --
 -- Kept: the list's name, the language it was made in and its items, with a
 -- person, a date and a rhythm if somebody gave them, and with a tick the time
--- and a name if one was typed. No email and no address. A removed item is gone at once. A list goes a year
--- after its last change, unless somebody keeps it in an account. days_used
--- counts the days on which something was changed: it says whether lists are
--- used, and nothing about who used them.
+-- and a name if one was typed. No email and no address. A removed item is gone
+-- at once. A list goes a year after its last change, unless somebody keeps it
+-- in an account. days_used counts the days on which something was changed: it
+-- says whether lists are used, and nothing about who used them.
 
 create table if not exists private.shared_lists (
   code text primary key check (code ~ '^[a-z2-9]{12}$'),
@@ -48,6 +48,10 @@ create table if not exists private.shared_list_keeps (
 );
 create index if not exists shared_list_keeps_code_idx on private.shared_list_keeps (code);
 revoke all on private.shared_lists, private.shared_items, private.shared_list_keeps from public, anon, authenticated;
+-- No policy on purpose: nobody reads or writes these tables but the functions below.
+alter table private.shared_lists enable row level security;
+alter table private.shared_items enable row level security;
+alter table private.shared_list_keeps enable row level security;
 
 create or replace function private.shared_list_alive(p_code text)
 returns boolean

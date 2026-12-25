@@ -171,7 +171,10 @@ test("a list's page stays out of search engines and stores, and its worker stays
 
 test("the database refuses what the page would not send", () => {
   const sql = read("../../../supabase/migrations/20261225200000_shared_lists.sql");
-  for (const table of ["shared_lists", "shared_items", "shared_list_keeps"]) assert.match(sql, new RegExp(`create table if not exists private\\.${table}`));
+  for (const table of ["shared_lists", "shared_items", "shared_list_keeps"]) {
+    assert.match(sql, new RegExp(`create table if not exists private\\.${table}`));
+    assert.ok(sql.includes(`alter table private.${table} enable row level security;`), table);
+  }
   assert.match(sql, /revoke all on private\.shared_lists, private\.shared_items, private\.shared_list_keeps from public, anon, authenticated/);
   assert.match(sql, /then 90 else 255 end/);
   assert.match(sql, />= 300/);
