@@ -11,6 +11,8 @@ const AR: Record<string, string> = {
   "What is the list for?":"لأي شيء هذه القائمة؟",
   "For example: Handing over the flat":"مثال: تسليم الشقة",
   "The steps, one on each line":"الخطوات، كل خطوة في سطر",
+  "ChatGPT plan to team checklist":"من خطة ChatGPT إلى قائمة للفريق", "Paste a plan and get a checklist your team can tick, with one link.":"الصق خطة واحصل على قائمة يؤشّر عليها فريقك، برابط واحد.",
+  "ChatGPT plan to checklist":"من خطة ChatGPT إلى قائمة", "Checklists with photo proof":"قوائم مع إثبات بالصورة",
   "Write them, or paste a list from anywhere":"اكتبها أو الصق قائمة من أي مكان",
   "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"هل كتب ChatGPT أو Claude أو Gemini قائمتك؟ انسخها والصقها هنا، فتصبح قائمة يؤشّر عليها الجميع.",
   "Make the list":"أنشئ القائمة",

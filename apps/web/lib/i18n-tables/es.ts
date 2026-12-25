@@ -11,6 +11,8 @@ const ES: Record<string, string> = {
   "What is the list for?":"¿Para qué es la lista?",
   "For example: Handing over the flat":"Por ejemplo: Entrega del piso",
   "The steps, one on each line":"Los pasos, uno por línea",
+  "ChatGPT plan to team checklist":"De plan de ChatGPT a checklist de equipo", "Paste a plan and get a checklist your team can tick, with one link.":"Pega un plan y obtén una lista que tu equipo puede marcar, con un solo enlace.",
+  "ChatGPT plan to checklist":"De plan de ChatGPT a checklist", "Checklists with photo proof":"Listas con prueba en foto",
   "Write them, or paste a list from anywhere":"Escríbelos o pega una lista de cualquier sitio",
   "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"¿ChatGPT, Claude o Gemini escribió tu lista? Cópiala y pégala aquí. Se convierte en una lista que todos pueden marcar.",
   "Make the list":"Crear la lista",

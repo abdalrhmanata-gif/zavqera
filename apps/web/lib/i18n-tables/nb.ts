@@ -11,6 +11,8 @@ const NB: Record<string, string> = {
   "What is the list for?":"Hva er listen til?",
   "For example: Handing over the flat":"For eksempel: Overlevering av leiligheten",
   "The steps, one on each line":"Stegene, ett på hver linje",
+  "ChatGPT plan to team checklist":"Fra ChatGPT-plan til sjekkliste for teamet", "Paste a plan and get a checklist your team can tick, with one link.":"Lim inn en plan og få en sjekkliste teamet kan krysse av på, med én lenke.",
+  "ChatGPT plan to checklist":"Fra ChatGPT-plan til sjekkliste", "Checklists with photo proof":"Sjekklister med bildebevis",
   "Write them, or paste a list from anywhere":"Skriv dem, eller lim inn en liste",
   "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"Har ChatGPT, Claude eller Gemini skrevet listen din? Kopier den og lim den inn her. Da blir den en liste alle kan krysse av på.",
   "Make the list":"Lag listen",
