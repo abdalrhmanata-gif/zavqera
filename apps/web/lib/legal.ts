@@ -14,7 +14,7 @@ export const LEGAL = {
   supportEmail: "hello@zavqera.com",
 
   /** Updated whenever either document changes materially. */
-  lastUpdated: "24 December 2026",
+  lastUpdated: "25 December 2026",
 
   /** Supervisory authority for a controller established in Norway. */
   authority: {

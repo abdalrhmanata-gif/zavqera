@@ -1,0 +1,11 @@
+import type { LooseItem } from "./shared-list.mjs";
+export type FoundItem = LooseItem & { checks?: { text: string; done?: true }[] };
+export type Found = { title: string; sections: { name: string; items: FoundItem[] }[]; planner: boolean };
+export declare function monthFirst(cells: readonly string[], habit: boolean): boolean;
+export declare function dayInCell(cell: string, monthBefore: boolean): string | undefined;
+export declare function headIn(line: string): string | null;
+export declare function readLines(value: string): Found["sections"];
+export declare function readTable(rows: readonly string[][], monthHabit?: boolean): { sections: Found["sections"]; planner: boolean } | null;
+export declare function readImport(source: string | string[][][], options?: { monthFirst?: boolean }): Found | null;
+export declare function listsFrom(found: Found, title: string, options?: { apart?: boolean; done?: boolean; checks?: boolean }): { title: string; items: LooseItem[] }[];
+export declare function readWorkbook(buffer: ArrayBuffer | Uint8Array): Promise<string[][][]>;

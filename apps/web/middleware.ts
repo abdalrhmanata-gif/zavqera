@@ -11,6 +11,7 @@ import { safeNextPath } from "./lib/auth/redirect.mjs";
  */
 function authPageFor(pathname: string, search: URLSearchParams) {
   if (pathname === "/app/start") return "/auth/sign-up";
+  if (pathname === "/app/lists") return "/auth/sign-up";
   if (pathname === "/app/missions/new" && search.get("name")) return "/auth/sign-up";
   return "/auth/sign-in";
 }

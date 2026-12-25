@@ -10,6 +10,9 @@ import { dataStories } from "./data-stories.mjs";
 import { missionTemplates } from "./mission-templates";
 import { PROMISE_LABELS } from "./promises.mjs";
 import { ELON_LABELS } from "./elon-time.mjs";
+import { LIST_WORDS_BY_LANG } from "./shared-list-words/index.mjs";
+import type { ListLanguage } from "./shared-list-words/index.mjs";
+import { TODO_MOVE_LANGUAGES, TODO_MOVE_WORDS, todoMovePath } from "./todo-move/index.mjs";
 import { ZAPIER_API_DOCS } from "./zapier-api-docs.mjs";
 
 // The picture each public page shows when its link is shared.
@@ -27,6 +30,8 @@ const card = (title: string, points: string[] = [], lang = "en"): ShareCard => (
 // reads a link once, without a visitor's language.
 const FIXED: Record<string, ShareCard> = {
   "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
+  "/shared-list": card("One list. One link. Everyone's in.", ["Add, tick and change together", "Works without a connection too", "No app, no account"]),
+  "/share-planner-plan-outside-organization": card("Share a Planner plan outside your organization", ["Four ways, side by side", "One needs no guest account"]),
   "/live-checklist": card("One list. Everyone ticks.", ["Send one link, no account", "See what is done, and by whom", "Free"]),
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
@@ -69,6 +74,11 @@ function buildCards(): Map<string, ShareCard> {
   for (const lang of PROMPT_LANGUAGES) {
     cards.set(promptPath(undefined, lang), card(promptChrome(lang).hubTitle, [], lang));
     for (const prompt of promptsIn(lang)) cards.set(promptPath(prompt.slug, lang), card(prompt.title, [], lang));
+  }
+  // The card's letters are Western European; Polish, Turkish and Japanese get the English one.
+  for (const lang of TODO_MOVE_LANGUAGES) {
+    const shown = ["pl", "tr", "ja"].includes(lang) ? "en" : lang;
+    cards.set(todoMovePath(lang), card(TODO_MOVE_WORDS[shown].title, [LIST_WORDS_BY_LANG[shown as ListLanguage].small], shown));
   }
   for (const item of TOOL_COMPARISONS) cards.set(toolComparisonPath(item.slug), card(item.title));
   for (const list of bestLists) cards.set(bestListPath(list.slug, list.lang), card(list.title, [], list.lang));
