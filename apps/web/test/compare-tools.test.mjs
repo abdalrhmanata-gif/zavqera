@@ -70,7 +70,7 @@ test("ZAVQERA's own claims are its real prices and say what it does not do", () 
   }
   assert.ok(ZAVQERA_FACTS.checklists.startsWith(`${checklists.length} `));
   const gaps = ZAVQERA_FACTS.gaps.join(" ");
-  for (const word of [/file uploads/i, /approval/i, /recurrence/i, /Zapier/]) assert.match(gaps, word);
+  for (const word of [/file uploads/i, /approval/i, /no other schedules/i, /Slack/]) assert.match(gaps, word);
   // A ZAVQERA cell names a fact or is its own sentence; never empty.
   for (const item of TOOL_COMPARISONS) for (const row of item.rows) assert.ok(zavqeraCell(row.zavqera).length > 10);
   assert.equal(zavqeraCell("proof"), ZAVQERA_FACTS.proof);

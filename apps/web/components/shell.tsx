@@ -218,6 +218,8 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
         </div>
         <FooterGroup heading={<LocalizedText en="Product" />}>
           <Link href="/features" prefetch={false}><LocalizedText en="Features" /></Link>
+          <Link href="/chatgpt-to-team-checklist" prefetch={false} hrefLang="en"><LocalizedText en="ChatGPT plan to checklist" /></Link>
+          <Link href="/checklist-app-with-photo-proof" prefetch={false} hrefLang="en"><LocalizedText en="Checklists with photo proof" /></Link>
           <Link href="/checklists" prefetch={false}><LocalizedText en="Checklists" /></Link>
           <Link href="/templates" prefetch={false}><LocalizedText en="Templates" /></Link>
           <Link href="/ai" prefetch={false}><LocalizedText en="AI assistants" /></Link>

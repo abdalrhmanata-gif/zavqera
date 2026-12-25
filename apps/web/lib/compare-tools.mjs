@@ -9,8 +9,8 @@
 //   source is a page on that company's own website;
 // - the date the sources were read is recorded, and the page shows it;
 // - nothing claims ZAVQERA does something it does not do. What it lacks is
-//   listed on the page: photos are the only uploads, no approvals, no automatic
-//   recurrence, no Zapier or Slack;
+//   listed on the page: photos are the only uploads, no approvals, only
+//   daily, weekly and monthly repeats, no Slack or Teams app;
 // - ZAVQERA's prices come from the same data as /pricing.
 //
 // English only, like the checklists: the people searching are in the US and
@@ -33,8 +33,8 @@ export const ZAVQERA_FACTS = Object.freeze({
   gaps: [
     "Photos are the only file uploads. Proof is a note, a link and a photo; other files are linked.",
     "No approval workflow.",
-    "No automatic recurrence. From the Pro plan you save a finished checklist as your own template and start the next run in one click.",
-    "No Zapier, Slack or Microsoft Teams integration.",
+    "Repeating is simple: a checklist can start again every day, week or month with the same steps and owners. The Free plan runs one, Plus three, Pro and Scale up to 100. There are no other schedules and no conditional steps.",
+    "No Slack or Microsoft Teams app. The Zapier integration is in beta and opens from an invite link on our integrations page.",
   ],
 });
 
@@ -127,7 +127,7 @@ export const TOOL_COMPARISONS = [
     title: "ZAVQERA vs Manifestly: recurring checklists for a small team",
     lead: [
       "Short answer: Manifestly is built for checklists that run on a schedule, with data fields, file uploads and integrations, priced per user. ZAVQERA gives every step an owner, a due date and proof, with a free plan your whole team can use.",
-      "If your checklists must start on their own every week or month, Manifestly does that and ZAVQERA does not. If you start each run yourself and care most about who owns what and what proves it, compare the prices first.",
+      "Both can start a checklist again on their own. ZAVQERA does it every day, week or month, with one repeating checklist on the Free plan. If you need finer schedules or structured data on each step, Manifestly is built for that. If you care most about who owns what and what proves it, compare the prices first.",
     ],
     sources: {
       pricing: { label: "Manifestly: Pricing", url: "https://www.manifest.ly/pricing" },
@@ -145,12 +145,12 @@ export const TOOL_COMPARISONS = [
       { text: "Runs inside Slack and Microsoft Teams, and connects through Zapier, an API and webhooks.", source: "pricing" },
     ],
     choose: {
-      them: "checklists must start on a schedule, you collect structured data or files on each step, or your team works in Slack or Teams all day.",
-      zavqera: "you want owners, due dates and proof on every step without a per-user price, and your team starts each run itself.",
+      them: "you need detailed schedules, you collect structured data or files on each step, or your team works in Slack or Teams all day.",
+      zavqera: "you want owners, due dates and proof on every step without a per-user price, and a daily, weekly or monthly repeat is enough.",
     },
     faqs: [
       { question: "Is ZAVQERA cheaper than Manifestly?", answer: `For a team, usually. Manifestly's Business plan is $10 per user a month. ZAVQERA's checklists, owners, due dates and proof are free for the whole team; paid plans are ${PAID} for one person and add AI drafts and, from Pro, your own templates.` },
-      { question: "Can ZAVQERA run a checklist every month on its own?", answer: "No. There is no automatic recurrence. From the Pro plan you save a finished checklist as your own template and start the next run in one click." },
+      { question: "Can ZAVQERA run a checklist every month on its own?", answer: "Yes. Set it to repeat every day, week or month, and a fresh copy appears with the same steps and owners. The Free plan runs one repeating checklist, Plus three, and Pro and Scale up to 100." },
       { question: "Does ZAVQERA collect files on a step?", answer: "Photos, yes: proof is a short note, a link and a photo. Other files you link to where you already keep them." },
     ],
   },

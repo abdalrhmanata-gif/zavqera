@@ -19,6 +19,7 @@ const TOOLS = [
   { href: "/30-60-90-onboarding-plan", name: "30-60-90 day onboarding plan", text: "A start date in, a dated onboarding plan with owners out." },
   { href: "/cost-of-missed-tasks-calculator", name: "Cost of missed tasks calculator", text: "See what forgotten and late work costs per year, from your own numbers." },
   { href: "/handover-template", name: "Handover template", text: "A guided shift or project handover, with open items carried forward." },
+  { href: "/chatgpt-to-team-checklist", name: "ChatGPT plan to team checklist", text: "Paste a plan and get a checklist your team can tick, with one link." },
   { href: "/tidy-paste", name: "Tidy Paste", text: "Paste an AI answer and copy it into Google Docs or Word without the ** and #." },
   { href: "/assign-trello-checklist-items", name: "Trello checklist owners", text: "Three free ways to give a Trello checklist item an owner and a due date." },
   { href: "/assign-planner-checklist-items", name: "Planner checklist owners", text: "Four ways to give a Microsoft Planner checklist item an owner and a due date." },

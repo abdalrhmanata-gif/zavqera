@@ -31,6 +31,8 @@ const FIXED: Record<string, ShareCard> = {
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
   "/tidy-paste": card("Paste an AI answer. Get a clean document.", ["No more ** and # in Google Docs or Word", "Free, nothing is uploaded"]),
+  "/chatgpt-to-team-checklist": card("Turn a ChatGPT plan into a team checklist", ["Paste the plan", "One link everyone can tick", "Free, no account"]),
+  "/checklist-app-with-photo-proof": card("A checklist app with photo proof, for small teams", ["A photo, note or link on every step", "The whole team is free"]),
   "/assign-trello-checklist-items": card("Assign a Trello checklist item on the free plan", ["Three free ways", "What each one cannot do"]),
   "/assign-planner-checklist-items": card("Assign checklist items in Microsoft Planner", ["Four ways around it", "Moving from To Do: what stays behind"]),
   "/founding-teams": card("Three months of Pro, free, for the first small teams"),
