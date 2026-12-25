@@ -12,12 +12,16 @@ export const REPEATS = ["day", "weekday", "week", "month", "year"];
 /** Where a list was made: our own pages, and another person's list. */
 export const SHARED_VIAS = ["web", "todo", "planner", "list", "again"];
 
+export const SITE_URL = "https://zavqera.com";
+/** A deploy preview, where a list has to be tried before it is published. */
+export const isTrialHost = (host) => /^deploy-preview-\d+--[a-z0-9-]+\.netlify\.app$/.test(String(host ?? ""));
+
 const CODE = /^[a-z2-9]{12}$/;
 export const isSharedCode = (value) => typeof value === "string" && CODE.test(value);
-export const sharedLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}/l/${code}`;
+export const sharedLink = (code, origin = SITE_URL) => `${String(origin).replace(/\/+$/, "")}/l/${code}`;
 
 /** One link for several lists. The codes stand after the #, which a browser never sends to a server. */
-export const setLink = (codes, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}${SHARED_PATH}#add=${codes.join(".")}`;
+export const setLink = (codes, origin = SITE_URL) => `${String(origin).replace(/\/+$/, "")}${SHARED_PATH}#add=${codes.join(".")}`;
 export const codesInHash = (hash) => [...new Set((/[#&]add=([a-z2-9.]+)/.exec(String(hash ?? ""))?.[1] ?? "").split(".").filter(isSharedCode))].slice(0, SHARED_LIMITS.lists);
 /** The code in a link somebody typed or pasted, or null. */
 export const codeInText = (text) => /(?:^|\/l\/|\s)([a-z2-9]{12})(?![a-z0-9])/.exec(String(text ?? "").trim())?.[1] ?? null;

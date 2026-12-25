@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { cache } from "react";
 import { encode } from "uqr";
@@ -7,7 +8,7 @@ import { SharedListLanguage } from "../../../components/shared-list-language";
 import { SharedListView } from "../../../components/shared-list-view";
 import { TEST_SOURCE } from "../../../lib/live-list.mjs";
 import { sharePicture } from "../../../lib/share-cards";
-import { SHARED_PATH, isSharedCode, sharedLink } from "../../../lib/shared-list.mjs";
+import { SHARED_PATH, isSharedCode, isTrialHost, sharedLink } from "../../../lib/shared-list.mjs";
 import { LIST_WORDS_BY_LANG, listDirection } from "../../../lib/shared-list-words/index.mjs";
 import { readListLanguage, readSharedList } from "../../../lib/supabase/shared-list";
 
@@ -42,8 +43,8 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 }
 
 /** The link as a code for a camera, drawn as one path. */
-function qrOf(code: string) {
-  const { data, size } = encode(sharedLink(code), { ecc: "M", border: 3 });
+function qrOf(code: string, host: string | null) {
+  const { data, size } = encode(sharedLink(code, host && isTrialHost(host) ? `https://${host}` : undefined), { ecc: "M", border: 3 });
   const path = data.flatMap((row, y) => row.flatMap((dark, x) => (dark ? [`M${x} ${y}h1v1h-1z`] : []))).join("");
   return { path, size };
 }
@@ -56,7 +57,7 @@ export default async function SharedListPage({ params }: { params: Promise<{ cod
   const words = LIST_WORDS_BY_LANG[lang];
   return <div className="container ask-page list-page" lang={lang} dir={listDirection(lang)}>
     {known && known.source !== TEST_SOURCE && <CountView path={`${SHARED_PATH}/opened`} source={known.source} />}
-    <SharedListView code={code} initial={known} gone={!list} words={words} lang={lang} qr={qrOf(code)} />
+    <SharedListView code={code} initial={known} gone={!list} words={words} lang={lang} qr={qrOf(code, (await headers()).get("host"))} />
     <footer className="sl-foot">
       <Link href="/" prefetch={false} translate="no">{"ZAVQERA"}</Link>
       <SharedListLanguage lang={lang} label={words.language} />

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, isTrialHost, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedLink, tickChange } from "../lib/shared-list.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
 import { PUBLIC_PAGES } from "../lib/public-cache.mjs";
@@ -58,6 +58,9 @@ test("links, codes and names", () => {
   assert.deepEqual(codesInHash("#add=nope.<script>"), []);
   assert.equal(codeInText(`Our list: ${sharedLink(codes[0])} see you`), codes[0]);
   assert.equal(codeInText("https://zavqera.com/shared-list"), null);
+  assert.equal(isTrialHost("deploy-preview-309--unique-kringle-3ce321.netlify.app"), true);
+  assert.equal(isTrialHost("zavqera.com"), false);
+  assert.equal(isTrialHost("deploy-preview-1--x.netlify.app.evil.com"), false);
   assert.match(newItemId(), /^[a-z0-9]{12}$/);
   assert.equal(cleanName("Sara www.x.com"), "");
   assert.equal(cleanName("  Sara\n Ali "), "Sara Ali");
