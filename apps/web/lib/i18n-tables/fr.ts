@@ -12,6 +12,7 @@ const FR: Record<string, string> = {
   "For example: Handing over the flat":"Par exemple : Remise de l'appartement",
   "The steps, one on each line":"Les étapes, une par ligne",
   "Write them, or paste a list from anywhere":"Écrivez-les ou collez une liste",
+  "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"ChatGPT, Claude ou Gemini a écrit votre liste ? Copiez-la et collez-la ici. Elle devient une liste que tout le monde peut cocher.",
   "Make the list":"Créer la liste",
   "Your lists":"Vos listes",
   "Tap a step when it is done. Everyone with this link sees it.":"Touchez une étape quand elle est faite. Tous ceux qui ont ce lien le voient.",

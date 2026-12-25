@@ -36,6 +36,7 @@ export const LIST_WORDS = {
   nameExample: "For example: Handing over the flat",
   steps: "The steps, one on each line",
   stepsExample: "Write them, or paste a list from anywhere",
+  fromChat: "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.",
   make: "Make the list",
   working: ASK_WORDS.working,
   mine: "Your lists",

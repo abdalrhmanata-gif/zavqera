@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LIST_ERRORS, LIST_TITLE_MAX, LIST_WORDS as W } from "../lib/live-list.mjs";
-import { PASTE_MAX_LENGTH } from "../lib/pasted-plan.mjs";
+import { PASTE_MAX_LENGTH, pastedName } from "../lib/pasted-plan.mjs";
 import { makeList, savedLists } from "./live-list-client";
 import type { SavedList } from "./live-list-client";
 import { useTranslate } from "./localized-text";
@@ -29,10 +29,17 @@ export function LiveListForm() {
     if (problem) { setError(LIST_ERRORS[problem] ?? W.errorUnavailable); setBusy(false); }
   }
 
+  // A list pasted into the empty form often brings its own name.
+  function nameFrom(event: React.ClipboardEvent<HTMLTextAreaElement>) {
+    if (title.trim() || steps.trim()) return;
+    setTitle(pastedName(event.clipboardData.getData("text/plain")).slice(0, LIST_TITLE_MAX));
+  }
+
   return <>
     <form className="ask-form" onSubmit={(event) => void submit(event)}>
       <label><span>{t(W.name)}</span><input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={LIST_TITLE_MAX} required placeholder={t(W.nameExample)} autoComplete="off" dir={title ? "auto" : undefined} /></label>
-      <label><span>{t(W.steps)}</span><textarea value={steps} onChange={(event) => setSteps(event.target.value)} maxLength={PASTE_MAX_LENGTH} rows={6} required placeholder={t(W.stepsExample)} dir={steps ? "auto" : undefined} /></label>
+      <label><span>{t(W.steps)}</span><textarea value={steps} onChange={(event) => setSteps(event.target.value)} onPaste={nameFrom} maxLength={PASTE_MAX_LENGTH} rows={6} required placeholder={t(W.stepsExample)} dir={steps ? "auto" : undefined} /></label>
+      <p className="ask-hint">{t(W.fromChat)}</p>
       <button type="submit" className="ask-main" aria-disabled={busy}>{t(busy ? W.working : W.make)}</button>
       <p className="ask-error" role="alert">{error && t(error)}</p>
     </form>

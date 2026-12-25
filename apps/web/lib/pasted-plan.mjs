@@ -212,6 +212,19 @@ export function parseTypedList(value) {
 }
 
 /**
+ * What a pasted list calls itself, or "". ChatGPT's own checklist is copied
+ * with its name alone on the first line and a box before every step.
+ */
+export function pastedName(value) {
+  const named = parsePastedPlan(value)?.title;
+  if (named) return named;
+  const [first, second] = String(value ?? "").slice(0, PASTE_MAX_LENGTH).split(/\r\n?|\n/).map((line) => line.trim()).filter(Boolean);
+  if (!first || !second || kindOf(first) !== "text" || kindOf(second) !== "item" || /[.!?؟,،]$/u.test(first) || !looksLikeTitle({ trimmed: first })) return "";
+  const name = cleanStep(first);
+  return name.split(" ").length <= 10 ? name : "";
+}
+
+/**
  * A decoded plan checked again on the way in: the same limits as the parser,
  * so a link written by hand cannot carry more than a paste could.
  */

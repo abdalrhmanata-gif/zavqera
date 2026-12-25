@@ -12,6 +12,7 @@ const NB: Record<string, string> = {
   "For example: Handing over the flat":"For eksempel: Overlevering av leiligheten",
   "The steps, one on each line":"Stegene, ett på hver linje",
   "Write them, or paste a list from anywhere":"Skriv dem, eller lim inn en liste",
+  "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"Har ChatGPT, Claude eller Gemini skrevet listen din? Kopier den og lim den inn her. Da blir den en liste alle kan krysse av på.",
   "Make the list":"Lag listen",
   "Your lists":"Listene dine",
   "Tap a step when it is done. Everyone with this link sees it.":"Trykk på et steg når det er gjort. Alle med lenken ser det.",

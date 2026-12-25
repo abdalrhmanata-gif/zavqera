@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_TITLE_MAX, LIST_VIAS, LIST_WORDS as W, isListCode, listLink, listSource, parseLiveList } from "../lib/live-list.mjs";
 import { COUNTED_ROUTES, normaliseLinkSource, normaliseRoute } from "../lib/metrics-routes.mjs";
 import { CHECKLIST_LANGUAGES, checklistMission, checklistsIn } from "../lib/checklists.mjs";
-import { PASTE_MAX_STEPS, PASTE_MIN_STEPS, PASTE_STEP_MAX_LENGTH, parseTypedList } from "../lib/pasted-plan.mjs";
+import { PASTE_MAX_STEPS, PASTE_MIN_STEPS, PASTE_STEP_MAX_LENGTH, parseTypedList, pastedName } from "../lib/pasted-plan.mjs";
 import { umamiPageFor } from "../lib/umami.mjs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -71,6 +71,16 @@ test("a box with one step on each line loses none of them", () => {
   assert.deepEqual(parseTypedList("Sure! Here is a plan:\n\n1. One thing\n2. Two things\n\nGood luck with it.").steps, ["One thing", "Two things"], "a paste is still read as a paste");
   assert.equal(parseTypedList("Only one"), null);
   assert.equal(parseTypedList(Array.from({ length: 30 }, (_, index) => `Do thing ${index}`).join("\n")).dropped, 5);
+});
+
+test("a pasted list brings its own name, and nothing else is taken for one", () => {
+  // As ChatGPT's "Copy checklist to share" gave it on 25 Dec 2026.
+  const copied = "🏕️ CAMPING WEEKEND CHECKLIST\n\n☐ Book the campsite\n☐ Check the weather forecast\n☐ Agree on departure time";
+  assert.equal(pastedName(copied), "🏕️ CAMPING WEEKEND CHECKLIST");
+  assert.deepEqual(parseTypedList(copied).steps, ["Book the campsite", "Check the weather forecast", "Agree on departure time"]);
+  assert.equal(pastedName("# Moving day\n- Pack the kitchen\n- Call the van"), "Moving day");
+  for (const text of ["Milk\nBread\nEggs", "- Milk\n- Bread", "Sure, here you go\n- Milk\n- Bread", "I made this for you.\n- Milk\n- Bread", "", "Only one"]) assert.equal(pastedName(text), "", text);
+  assert.match(read("../components/live-list-form.tsx"), /if \(title\.trim\(\) \|\| steps\.trim\(\)\) return;/, "a name somebody wrote stays");
 });
 
 test("every ready-made checklist fits into a live list as it is", () => {

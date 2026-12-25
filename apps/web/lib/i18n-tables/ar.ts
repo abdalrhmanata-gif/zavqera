@@ -12,6 +12,7 @@ const AR: Record<string, string> = {
   "For example: Handing over the flat":"مثال: تسليم الشقة",
   "The steps, one on each line":"الخطوات، كل خطوة في سطر",
   "Write them, or paste a list from anywhere":"اكتبها أو الصق قائمة من أي مكان",
+  "Did ChatGPT, Claude or Gemini write your list? Copy it and paste it here. It becomes a list everyone can tick.":"هل كتب ChatGPT أو Claude أو Gemini قائمتك؟ انسخها والصقها هنا، فتصبح قائمة يؤشّر عليها الجميع.",
   "Make the list":"أنشئ القائمة",
   "Your lists":"قوائمك",
   "Tap a step when it is done. Everyone with this link sees it.":"المس الخطوة عندما تتم. كل من لديه الرابط يرى ذلك.",
