@@ -2777,6 +2777,8 @@ html .ask-page :is(h1, h2, p, div) { unicode-bidi:isolate; }
 .list-page:is([lang="pl"], [lang="tr"], [lang="ja"]), .list-maker-page:is([lang="pl"], [lang="tr"], [lang="ja"]) { font-family:system-ui, -apple-system, "Segoe UI", sans-serif; }
 .list-page:is([lang="pl"], [lang="tr"], [lang="ja"]) :is(h1, h2, h3), .list-maker-page:is([lang="pl"], [lang="tr"], [lang="ja"]) :is(h1, h2, h3) { font-family:inherit; }
 .site-shell:has(.list-page) > :is(.topbar, .footer, .shared-workspace-band) { display:none; }
+/* What people wrote stands in a <bdi>; the line around it takes its side from the page. */
+html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, small, strong, h1, h2, p, div) { unicode-bidi:isolate; }
 .sl-list h1 { margin:0; font-size:clamp(28px, 7.4vw, 40px); line-height:1.14; letter-spacing:-.02em; overflow-wrap:anywhere; }
 .sl-list > .live-count { margin:6px 0 0; color:var(--muted); min-height:1.5em; }
 .sl-offline { margin:10px 0 0; padding:10px 14px; border-radius:12px; background:var(--a-on); color:var(--a-ink); font-size:15px; font-weight:650; }
@@ -2808,7 +2810,7 @@ html .ask-page :is(h1, h2, p, div) { unicode-bidi:isolate; }
 .sl-edit > div { flex-wrap:wrap; }
 .sl-edit select { width:100%; min-height:48px; padding:9px 12px; border:1px solid var(--muted); border-radius:12px; background:var(--white); color:var(--ink); font:inherit; font-size:16px; font-weight:400; }
 .sl-move { display:flex; gap:8px; margin-inline-start:auto; }
-.sl-move button { width:48px; min-height:48px; border:1px solid var(--muted); border-radius:12px; background:none; color:var(--ink); font-size:20px; cursor:pointer; }
+.sl-move button { width:48px; min-height:48px; padding:0; text-align:center; border:1px solid var(--muted); border-radius:12px; background:none; color:var(--ink); font-size:20px; cursor:pointer; }
 .sl-who { margin-top:12px; padding:14px; border:2px solid var(--a-on); border-radius:18px; }
 .sl-people { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .sl-people button { min-height:44px; padding:6px 16px; border:1px solid var(--muted); border-radius:99px; background:none; color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; }

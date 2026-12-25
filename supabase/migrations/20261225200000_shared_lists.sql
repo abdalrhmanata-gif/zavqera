@@ -5,9 +5,9 @@
 -- The browser names each item itself, so a change made without a connection
 -- can be sent later, or twice, and still mean the same thing.
 --
--- Kept: the list's name, the language it was made in and its items, with a person, a date and a rhythm if
--- somebody gave them, and with a tick the time and a name if one was typed. No
--- email and no address. A removed item is gone at once. A list goes a year
+-- Kept: the list's name, the language it was made in and its items, with a
+-- person, a date and a rhythm if somebody gave them, and with a tick the time
+-- and a name if one was typed. No email and no address. A removed item is gone at once. A list goes a year
 -- after its last change, unless somebody keeps it in an account. days_used
 -- counts the days on which something was changed: it says whether lists are
 -- used, and nothing about who used them.
