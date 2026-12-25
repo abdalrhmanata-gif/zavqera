@@ -5,7 +5,7 @@ import { CountView } from "../../../components/page-metrics";
 import { PendingSubmitButton } from "../../../components/pending-submit-button";
 import { SITE_URL } from "../../../lib/guides";
 import { getLanguage, getTranslate } from "../../../lib/i18n-server";
-import { LIST_PATH, LIST_WORDS as W, isListCode } from "../../../lib/live-list.mjs";
+import { LIST_PATH, TEST_SOURCE, LIST_WORDS as W, isListCode } from "../../../lib/live-list.mjs";
 import { encodePlan } from "../../../lib/pasted-plan-codec.mjs";
 import { readLiveList } from "../../../lib/supabase/live-list";
 import { savePlan } from "../../app/start/actions";
@@ -48,7 +48,7 @@ export default async function LiveListPage({ params }: { params: Promise<{ code:
   </div>;
   const plan = encodePlan(list);
   return <div className="container ask-page">
-    <CountView path={`${LIST_PATH}/opened`} source={list.source} />
+    {list.source !== TEST_SOURCE && <CountView path={`${LIST_PATH}/opened`} source={list.source} />}
     <LiveListView code={code} initial={list}>
       {plan && <section className="live-save">
         <h2>{t(W.saveTitle)}</h2>

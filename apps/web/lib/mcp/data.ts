@@ -7,6 +7,7 @@ import { missionTemplates } from "../mission-templates";
 import { publicMissionSnapshot, shareIdOrNull } from "../mission-share.mjs";
 import type { DueDate } from "../plan-dates.mjs";
 import type { McpApi, McpMissionDates, McpPlanLink, McpPublicApi } from "./tools.mjs";
+import { listSource } from "../live-list.mjs";
 import { encodePlan } from "../pasted-plan-codec.mjs";
 import { checkAccessToken, type TokenCheck } from "./identity.mjs";
 import type { Mission } from "../view-models";
@@ -55,7 +56,7 @@ const templates = missionTemplates.map(({ id, title, description, intent, criter
  * the plan itself, as every pasted plan's link on /try does.
  */
 async function planLink(client: SupabaseClient, origin: string, source: string, plan: { title: string; steps: string[] }): Promise<McpPlanLink | null> {
-  const short = await client.rpc("create_plan_link", { p_title: plan.title, p_steps: plan.steps, p_source: source });
+  const short = await client.rpc("create_plan_link", { p_title: plan.title, p_steps: plan.steps, p_source: listSource(plan.title, source) });
   if (!short.error && typeof short.data === "string" && /^[a-z2-9]{12}$/.test(short.data)) {
     return { url: `${origin}/p/${short.data}`, expiresInDays: 30 };
   }

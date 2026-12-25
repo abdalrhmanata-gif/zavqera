@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { askText } from "../../../lib/ask.mjs";
 import { checklistBySlug, checklistMission } from "../../../lib/checklists.mjs";
-import { LIST_NAME_MAX, LIST_NOTE_MAX, LIST_TITLE_MAX, LIST_VIAS, isListCode, listLink, parseLiveList } from "../../../lib/live-list.mjs";
+import { LIST_NAME_MAX, LIST_NOTE_MAX, LIST_TITLE_MAX, LIST_VIAS, isListCode, listLink, listSource, parseLiveList } from "../../../lib/live-list.mjs";
 import { parseTypedList, sanitisePlan } from "../../../lib/pasted-plan.mjs";
 import { decodePlan } from "../../../lib/pasted-plan-codec.mjs";
 import { listClient, readLiveList } from "../../../lib/supabase/live-list";
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     const { data, error } = await client.rpc("create_plan_link", {
       p_title: plan.title,
       p_steps: plan.steps,
-      p_source: typeof body.via === "string" && LIST_VIAS.includes(body.via) ? body.via : "web",
+      p_source: listSource(plan.title, typeof body.via === "string" && LIST_VIAS.includes(body.via) ? body.via : "web"),
     });
     if (error) return failed(error);
     return isListCode(data) ? answer({ code: data, title: plan.title, link: listLink(data) }) : answer({ error: "BUSY" }, 429);

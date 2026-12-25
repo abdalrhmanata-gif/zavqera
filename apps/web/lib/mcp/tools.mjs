@@ -209,6 +209,34 @@ async function createFrom(context, { name, intent, criteria, steps, targetDate }
 
 export const TOOLS = [
   {
+    name: "create_checklist_link",
+    title: "Make a checklist link everyone can tick",
+    description: "Makes a live checklist from a plan, to-do list or process and returns one link to send to a group. Anyone who opens the link can tick steps off, and everyone sees what is done; nobody needs an account. Use it when the person asks for a checklist to use, send or share. The link is the only key: whoever has it can see and tick the list. On the page the person can also save a copy to an account, to give each step an owner, a due date and proof.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        title: { type: "string", minLength: 1, maxLength: 90, description: "A short name for the plan, e.g. \"Open a small coffee shop\"." },
+        steps: { type: "array", minItems: 2, maxItems: PASTE_MAX_STEPS, items: { type: "string", minLength: 2, maxLength: 140 }, description: "The steps in order, one short imperative step each. No names, passwords or other private details." },
+      },
+      required: ["title", "steps"],
+      additionalProperties: false,
+    },
+    annotations: annotations("Make a checklist link everyone can tick", { readOnly: false, openWorld: true }),
+    async run(args, context) {
+      const title = oneLine(requiredText(args, "title", 90));
+      const steps = lineList(args, "steps", { maxItems: PASTE_MAX_STEPS, maxLength: 140, required: true });
+      const plan = sanitisePlan({ title, steps });
+      if (!plan) throw new InvalidInput("steps needs at least two different steps.");
+      const link = await context.api.createPlanLink(plan);
+      if (!link) return refuse("The link could not be made just now. Try again in a moment.");
+      // A short link opens a live list; the fallback only shows the plan.
+      const use = link.expiresInDays
+        ? `Anyone with the link can open it and tick steps off, without an account, and everyone sees what is done. It works for ${link.expiresInDays} days after the last tick.`
+        : "Anyone with the link can open it, without an account.";
+      return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\n${use}`, { url: link.url, title: plan.title, steps: plan.steps });
+    },
+  },
+  {
     name: "list_missions",
     title: "List checklists and plans",
     description: "Lists the checklists and plans the person has saved in ZAVQERA (each is called a Mission), with progress, the next open step, the target date and how many steps are late. Use it for an overview of their work or to find a checklist's mission_id. Read only.",
@@ -289,7 +317,7 @@ export const TOOLS = [
   {
     name: "create_mission",
     title: "Save a plan as a checklist",
-    description: "Saves a plan, to-do list or process as a new checklist (a Mission) in the person's own ZAVQERA workspace, with ordered steps, optional success criteria and an optional target date, so the tasks can be tracked, given due dates and ticked off with proof. Use it when the person wants to keep or follow up a plan. Creates one checklist each call; the same one sent again within 10 minutes is not saved twice.",
+    description: "Saves a plan, to-do list or process as a new checklist (a Mission) in the person's own ZAVQERA workspace, with ordered steps, optional success criteria and an optional target date, so the tasks can be tracked, given due dates and ticked off with proof. Use it when the person asks to save a plan to their account or to follow it up there with owners, dates and proof. Creates one checklist each call; the same one sent again within 10 minutes is not saved twice.",
     inputSchema: {
       type: "object",
       properties: {
@@ -645,34 +673,6 @@ export const TOOLS = [
       const mission = await readMission(context.api, id);
       const stopped = await context.api.stopSharing(id);
       return ok(stopped ? `"${mission.name}" is no longer shared; its public link has stopped working.` : `"${mission.name}" had no public link.`, { mission_id: id, stopped: Boolean(stopped) });
-    },
-  },
-  {
-    name: "create_checklist_link",
-    title: "Turn a plan into a checklist link",
-    description: "Turns a plan, to-do list or process into a checklist page on zavqera.com and returns its link, to open on any device or send to someone else. No ZAVQERA account is needed and nothing is saved to one; on the page the person can save it to give each step an owner, a due date and proof. Anyone who has the link can see the plan.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        title: { type: "string", minLength: 1, maxLength: 90, description: "A short name for the plan, e.g. \"Open a small coffee shop\"." },
-        steps: { type: "array", minItems: 2, maxItems: PASTE_MAX_STEPS, items: { type: "string", minLength: 2, maxLength: 140 }, description: "The steps in order, one short imperative step each. No names, passwords or other private details." },
-      },
-      required: ["title", "steps"],
-      additionalProperties: false,
-    },
-    annotations: annotations("Turn a plan into a checklist link", { readOnly: false, openWorld: true }),
-    async run(args, context) {
-      const title = oneLine(requiredText(args, "title", 90));
-      const steps = lineList(args, "steps", { maxItems: PASTE_MAX_STEPS, maxLength: 140, required: true });
-      const plan = sanitisePlan({ title, steps });
-      if (!plan) throw new InvalidInput("steps needs at least two different steps.");
-      const link = await context.api.createPlanLink(plan);
-      if (!link) return refuse("The link could not be made just now. Try again in a moment.");
-      // A short link opens a live list; the fallback only shows the plan.
-      const use = link.expiresInDays
-        ? `Anyone with the link can open it and tick steps off, without an account, and everyone sees what is done. It works for ${link.expiresInDays} days after the last tick.`
-        : "Anyone with the link can open it, without an account.";
-      return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\n${use}`, { url: link.url, title: plan.title, steps: plan.steps });
     },
   },
 ];
