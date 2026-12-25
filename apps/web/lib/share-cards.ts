@@ -30,7 +30,7 @@ const card = (title: string, points: string[] = [], lang = "en"): ShareCard => (
 // reads a link once, without a visitor's language.
 const FIXED: Record<string, ShareCard> = {
   "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
-  "/shared-list": card("One list. One link. Everyone's in.", ["Add, tick and change together", "Works without a connection too", "No app, no account"]),
+  "/shared-list": card("A shared grocery list. One link, everyone's in.", ["Add, tick and change together", "Works without a connection too", "No app, no account"]),
   "/share-planner-plan-outside-organization": card("Share a Planner plan outside your organization", ["Four ways, side by side", "One needs no guest account"]),
   "/live-checklist": card("One list. Everyone ticks.", ["Send one link, no account", "See what is done, and by whom", "Free"]),
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),

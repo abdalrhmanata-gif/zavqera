@@ -1,8 +1,8 @@
 // The shared list, in English. Every other file here has the same keys.
 export default {
-  metaTitle: "Shared list, no app and no account",
-  metaDescription: "Make a list, send one link, and everyone can add, tick and change items. Works without a connection too. Free, no app and no account.",
-  title: "One list. One link. Everyone's in.",
+  metaTitle: "Free shared grocery list, no sign-up, no app",
+  metaDescription: "Make a shopping list, send one link, and everyone can add and tick. Works without signal too. Also for chores and plans. Free, no app, no account.",
+  title: "A shared grocery list. One link, everyone's in.",
   lead: "Shopping, chores or a plan. Whoever opens the link can add, tick and change items.",
   small: "Free. No app, no account.",
   name: "Name of the list",

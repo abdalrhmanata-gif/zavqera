@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Wspólna lista bez aplikacji i bez konta",
-  metaDescription: "Zrób listę, wyślij jeden link, a każdy może dodawać, odhaczać i zmieniać pozycje. Działa też bez internetu. Za darmo, bez aplikacji i bez konta.",
-  title: "Jedna lista. Jeden link. Wszyscy razem.",
+  metaTitle: "Wspólna lista zakupów bez rejestracji i aplikacji",
+  metaDescription: "Zrób listę zakupów, wyślij jeden link, a każdy może dopisywać i odhaczać. Działa też bez zasięgu, także dla domu i planów. Za darmo, bez konta.",
+  title: "Wspólna lista zakupów. Jeden link i wszyscy razem.",
   lead: "Zakupy, obowiązki domowe albo plan. Kto otworzy link, może dodawać, odhaczać i zmieniać pozycje.",
   small: "Za darmo. Bez aplikacji, bez konta.",
   name: "Nazwa listy",

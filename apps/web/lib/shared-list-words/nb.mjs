@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Delt liste uten app og uten konto",
-  metaDescription: "Lag en liste, send én lenke, og alle kan legge til, hake av og endre. Virker også uten nett. Gratis, uten app og uten konto.",
-  title: "Én liste. Én lenke. Alle er med.",
+  metaTitle: "Delt handleliste uten innlogging og uten app",
+  metaDescription: "Lag en handleliste, send én lenke, og alle kan legge til og hake av. Virker også uten dekning, også for husarbeid og planer. Gratis, uten konto.",
+  title: "Delt handleliste. Én lenke, alle er med.",
   lead: "Handleliste, husarbeid eller en plan. Den som åpner lenken, kan legge til, hake av og endre.",
   small: "Gratis. Ingen app, ingen konto.",
   name: "Navn på listen",

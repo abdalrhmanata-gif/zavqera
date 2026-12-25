@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Delt liste uden app og uden konto",
-  metaDescription: "Lav en liste, send ét link, og alle kan tilføje, krydse af og ændre. Virker også uden net. Gratis, uden app og uden konto.",
-  title: "Én liste. Ét link. Alle er med.",
+  metaTitle: "Delt indkøbsliste uden login og uden app",
+  metaDescription: "Lav en indkøbsliste, send ét link, og alle kan tilføje og krydse af. Virker også uden dækning, også til pligter og planer. Gratis, uden konto.",
+  title: "Delt indkøbsliste. Ét link, alle er med.",
   lead: "Indkøb, huslige pligter eller en plan. Den, der åbner linket, kan tilføje, krydse af og ændre.",
   small: "Gratis. Ingen app, ingen konto.",
   name: "Listens navn",

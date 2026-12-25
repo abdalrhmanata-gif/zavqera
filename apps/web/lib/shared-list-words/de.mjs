@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Gemeinsame Liste ohne App und ohne Konto",
-  metaDescription: "Liste erstellen, einen Link schicken, und alle können Einträge hinzufügen, abhaken und ändern. Geht auch ohne Internet. Kostenlos, ohne App und Konto.",
-  title: "Eine Liste. Ein Link. Alle dabei.",
+  metaTitle: "Gemeinsame Einkaufsliste ohne Anmeldung und App",
+  metaDescription: "Einkaufsliste erstellen, einen Link schicken, und alle können ergänzen und abhaken. Geht auch ohne Netz, auch für Haushalt und Pläne. Kostenlos, ohne Konto.",
+  title: "Gemeinsame Einkaufsliste. Ein Link, alle dabei.",
   lead: "Einkauf, Haushalt oder ein Plan. Wer den Link öffnet, kann Einträge hinzufügen, abhaken und ändern.",
   small: "Kostenlos. Keine App, kein Konto.",
   name: "Name der Liste",

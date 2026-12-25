@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Lista condivisa senza app e senza account",
-  metaDescription: "Crea una lista, manda un link e tutti possono aggiungere, spuntare e cambiare le voci. Funziona anche senza rete. Gratis, senza app e senza account.",
-  title: "Una lista. Un link. Ci siamo tutti.",
+  metaTitle: "Lista della spesa condivisa, senza registrazione",
+  metaDescription: "Fai una lista della spesa, manda un link e tutti possono aggiungere e spuntare. Anche senza rete, anche per faccende e piani. Gratis, senza app e account.",
+  title: "Lista della spesa condivisa. Un link e ci siamo tutti.",
   lead: "La spesa, le faccende o un piano. Chi apre il link può aggiungere, spuntare e cambiare le voci.",
   small: "Gratis. Niente app, niente account.",
   name: "Nome della lista",

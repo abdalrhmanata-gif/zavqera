@@ -7,6 +7,7 @@ import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
 import { PUBLIC_PAGES } from "../lib/public-cache.mjs";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
+import { LIST_QUESTIONS } from "../lib/shared-list-questions.mjs";
 import { LIST_WORDS_BY_LANG, listLanguage } from "../lib/shared-list-words/index.mjs";
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_SOURCES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
 import { dayInCell, listsFrom, readImport, readWorkbook } from "../lib/shared-list-import.mjs";
@@ -134,6 +135,17 @@ test("fourteen languages say the same things, with the same places to fill in", 
     assert.ok(words.metaDescription.length <= 160, lang);
   }
   for (const key of read("../lib/shared-list-words/en.d.mts").matchAll(/^ {2}(\w+): string;/gm)) assert.ok(en[key[1]], key[1]);
+});
+
+test("the page answers the same six questions in every language, and its title fits a search result", () => {
+  assert.deepEqual(Object.keys(LIST_QUESTIONS), Object.keys(LIST_WORDS_BY_LANG));
+  for (const [lang, { title, all }] of Object.entries(LIST_QUESTIONS)) {
+    assert.ok(title, lang);
+    assert.equal(all.length, 6, lang);
+    for (const [question, answer] of all) { assert.match(question, /[?？؟]$/, `${lang} ${question}`); assert.ok(answer.length > 5 && answer.length <= 230, `${lang} ${question} ${answer.length}`); }
+    assert.ok(LIST_WORDS_BY_LANG[lang].metaTitle.length <= 60, lang);
+  }
+  assert.match(LIST_WORDS_BY_LANG.en.metaTitle, /shared grocery list, no sign-up/i);
 });
 
 test("the reader's own choice comes first, then the browser, then the language of the list", () => {

@@ -1,7 +1,7 @@
 export default {
-  metaTitle: "Liste partagée sans appli et sans compte",
-  metaDescription: "Créez une liste, envoyez un lien, et chacun peut ajouter, cocher et modifier. Fonctionne aussi hors connexion. Gratuit, sans appli et sans compte.",
-  title: "Une liste. Un lien. Tout le monde y est.",
+  metaTitle: "Liste de courses partagée, sans compte ni appli",
+  metaDescription: "Faites une liste de courses, envoyez un lien, et chacun peut ajouter et cocher. Aussi hors connexion, pour la maison ou un projet. Gratuit, sans compte.",
+  title: "Liste de courses partagée. Un lien, tout le monde y est.",
   lead: "Les courses, les tâches de la maison ou un projet. Toute personne qui ouvre le lien peut ajouter, cocher et modifier.",
   small: "Gratuit. Sans appli, sans compte.",
   name: "Nom de la liste",
