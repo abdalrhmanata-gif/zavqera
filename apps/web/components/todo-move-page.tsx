@@ -4,6 +4,7 @@ import { SITE_URL } from "../lib/guides";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
 import { sharePicture } from "../lib/share-cards";
 import { LIST_WORDS_BY_LANG, isListLanguage } from "../lib/shared-list-words/index.mjs";
+import { sharedHomePath } from "../lib/shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_SOURCES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
 import { SharedListMaker } from "./shared-list-maker";
 
@@ -45,6 +46,7 @@ export function TodoMovePage({ lang }: { lang: string }) {
       <p>{W.limits}</p>
       <h2>{W.questionsTitle}</h2>
       {W.questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+      <p><Link href={sharedHomePath(lang)} prefetch={false}>{LIST_WORDS_BY_LANG[lang].metaTitle}</Link></p>
       {lang === "en" && <p><Link href={PLANNER_SHARE_PATH} prefetch={false}>{PLANNER_SHARE.title}</Link></p>}
     </article>
     <p className="ask-quiet">{W.trademark}</p>

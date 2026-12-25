@@ -12,6 +12,7 @@ import { PROMISE_LABELS } from "./promises.mjs";
 import { ELON_LABELS } from "./elon-time.mjs";
 import { LIST_WORDS_BY_LANG } from "./shared-list-words/index.mjs";
 import type { ListLanguage } from "./shared-list-words/index.mjs";
+import { SHARED_LANGUAGES, sharedHomePath } from "./shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_WORDS, todoMovePath } from "./todo-move/index.mjs";
 import { ZAPIER_API_DOCS } from "./zapier-api-docs.mjs";
 
@@ -76,8 +77,13 @@ function buildCards(): Map<string, ShareCard> {
     for (const prompt of promptsIn(lang)) cards.set(promptPath(prompt.slug, lang), card(prompt.title, [], lang));
   }
   // The card's letters are Western European; Polish, Turkish and Japanese get the English one.
+  const inLetters = (lang: string) => (["pl", "tr", "ja"].includes(lang) ? "en" : lang);
+  for (const lang of SHARED_LANGUAGES) {
+    const shown = inLetters(lang), W = LIST_WORDS_BY_LANG[shown as ListLanguage];
+    cards.set(sharedHomePath(lang), card(W.title, [W.small], shown));
+  }
   for (const lang of TODO_MOVE_LANGUAGES) {
-    const shown = ["pl", "tr", "ja"].includes(lang) ? "en" : lang;
+    const shown = inLetters(lang);
     cards.set(todoMovePath(lang), card(TODO_MOVE_WORDS[shown].title, [LIST_WORDS_BY_LANG[shown as ListLanguage].small], shown));
   }
   for (const item of TOOL_COMPARISONS) cards.set(toolComparisonPath(item.slug), card(item.title));
