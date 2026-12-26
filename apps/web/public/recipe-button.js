@@ -314,6 +314,8 @@
 		return block;
 	};
 
+	const showsLineEnds = ( node ) => /^(pre|break-spaces)/.test( window.getComputedStyle( node.parentElement ).whiteSpace );
+
 	/** The page as lines of text, each with the last piece of text in it. */
 	function linesOnPage() {
 		const lines = [];
@@ -329,17 +331,28 @@
 				continue;
 			}
 			const around = blockAround( node );
-			if ( ! node.data.trim() || ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, .zavqera-list' ) || ! around.getClientRects().length ) {
+			if ( ! node.data.trim() ) {
+				// Some editors write a line end as a line end and let the page show it.
+				if ( now && node.data.includes( '\n' ) && showsLineEnds( node ) ) {
+					now = null;
+				}
 				continue;
 			}
-			if ( ! now || around !== block ) {
-				now = { text: '', block: around };
-				lines.push( now );
+			if ( ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, .zavqera-list' ) || ! around.getClientRects().length ) {
+				continue;
+			}
+			if ( around !== block ) {
+				now = null;
 				block = around;
 			}
-			// A text with line ends of its own is still one line, unless the page shows them.
-			now.text += node.data;
-			now.last = node;
+			( node.data.includes( '\n' ) && showsLineEnds( node ) ? node.data.split( '\n' ) : [ node.data ] ).forEach( ( piece, place ) => {
+				if ( ! now || place > 0 ) {
+					now = { text: '', block: around };
+					lines.push( now );
+				}
+				now.text += piece;
+				now.last = node;
+			} );
 		}
 		lines.forEach( ( one ) => {
 			one.text = clean( one.text );
@@ -541,13 +554,30 @@
 		} );
 	}
 
-	if ( 'loading' === document.readyState ) {
-		document.addEventListener( 'DOMContentLoaded', start );
-	} else {
+	/* When to look */
+
+	let seen = false;
+	let address = '';
+	function look() {
+		address = window.location.href;
 		start();
+		seen = Boolean( document.querySelector( '.zavqera-list' ) );
 	}
-	// Some sites write the post after the page has loaded.
-	if ( 'complete' !== document.readyState ) {
-		window.addEventListener( 'load', () => window.setTimeout( start, 800 ) );
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', look );
+	} else {
+		look();
 	}
+	// Site builders write the post, or write it again, after the page has loaded.
+	[ 800, 2500, 6000 ].forEach( ( wait ) => window.setTimeout( look, wait ) );
+	// And they change pages without loading. Then, or when the button was wiped, look once more.
+	let timer = 0;
+	new MutationObserver( () => {
+		window.clearTimeout( timer );
+		timer = window.setTimeout( () => {
+			if ( address !== window.location.href || ( seen && ! document.querySelector( '.zavqera-list' ) ) ) {
+				look();
+			}
+		}, 500 );
+	} ).observe( document.documentElement, { childList: true, subtree: true } );
 }() );
