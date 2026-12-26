@@ -38,10 +38,10 @@
 		return letters.length > most ? letters.slice( 0, most - 1 ).join( '' ).trim() + '…' : clean;
 	}
 
+	const clean = ( text ) => line( text, 255 ).replace( /^[\s▢☐□◻◽⬜☑✓✔•·▪*–-]+/u, '' ).replace( /\s+([,.;:)])/g, '$1' );
+
 	/** What a reader sees of a row, without its tick box. */
-	function rowText( row ) {
-		return line( row.innerText || row.textContent, 255 ).replace( /^[\s▢☐□◻◽⬜☑✓✔•·▪*–-]+/u, '' ).replace( /\s+([,.;:)])/g, '$1' );
-	}
+	const rowText = ( row ) => clean( row.innerText || row.textContent );
 
 	function words( text ) {
 		return String( text ).normalize( 'NFKC' ).toLowerCase().match( /[\p{L}\p{N}]+/gu ) || [];
@@ -80,7 +80,9 @@
 		} );
 	}
 
-	const ROWS = 'li, [itemprop="recipeIngredient"], [itemprop="ingredients"]';
+	// Most recipes are lists. Some themes use a table or plain boxes.
+	const LIST_ROWS = 'li, [itemprop="recipeIngredient"], [itemprop="ingredients"]';
+	const OTHER_ROWS = 'tr, p, div';
 	const NUMBER = /^[\p{N}]+$/u;
 
 	/** "lime" and "limes", "glass" and "glasses" are the same thing. */
@@ -111,12 +113,12 @@
 	 * A post often names them twice, once in the story and once in the recipe
 	 * card. The better fit wins, and the later one when both fit as well.
 	 */
-	function findOnPage( recipe, taken ) {
+	function findOnPage( recipe, taken, rowsAre = LIST_ROWS ) {
 		const items = recipe.items.map( words );
 		const fits = new Map();
 		const covered = new Map();
-		document.querySelectorAll( ROWS ).forEach( ( row ) => {
-			if ( row.querySelector( 'li' ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
+		document.querySelectorAll( rowsAre ).forEach( ( row ) => {
+			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
 				return;
 			}
 			const rowWords = words( row.textContent );
@@ -154,17 +156,35 @@
 			return null;
 		}
 		// A list belongs to the recipe when at least half of its rows do. Steps do not.
-		const lists = Array.from( new Set( Array.from( best.querySelectorAll( ROWS ) ).map( ( row ) => row.parentElement ) ) ).filter( ( list ) => {
-			const rows = Array.from( list.children ).filter( ( row ) => row.matches( ROWS ) );
+		const lists = Array.from( new Set( Array.from( best.querySelectorAll( rowsAre ) ).map( ( row ) => row.parentElement ) ) ).filter( ( list ) => {
+			const rows = Array.from( list.children ).filter( ( row ) => row.matches( rowsAre ) );
 			return rows.filter( ( row ) => fits.has( row ) ).length >= rows.length / 2;
 		} );
-		return lists.length ? { part: best, lists } : null;
+		return lists.length ? { part: best, lists, rowsAre } : null;
 	}
 
-	/* Posts without a recipe plugin: a heading "Ingredients" with a list under it */
+	/* Posts without a recipe plugin: "Ingredients", and what stands under it */
 
 	const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 	const level = ( heading ) => Number( heading.tagName.slice( 1 ) );
+
+	/** Everything under a heading, up to the next one that is as big. */
+	function partsUnder( heading ) {
+		let start = heading;
+		// Some plugins wrap the heading in a box or two of its own.
+		for ( let turn = 0; turn < 3 && start && ! start.nextElementSibling; turn += 1 ) {
+			start = start.parentElement;
+		}
+		const parts = [];
+		for ( let next = start && start.nextElementSibling; next; next = next.nextElementSibling ) {
+			const other = next.matches( HEADINGS ) ? next : next.querySelector( HEADINGS );
+			if ( other && level( other ) <= level( heading ) ) {
+				break;
+			}
+			parts.push( next );
+		}
+		return parts;
+	}
 
 	function recipesUnderHeadings() {
 		const found = [];
@@ -172,47 +192,53 @@
 			if ( ! isIngredientWord( heading.textContent ) ) {
 				return;
 			}
-			const lists = [];
-			for ( let next = heading.nextElementSibling; next; next = next.nextElementSibling ) {
-				if ( next.matches( HEADINGS ) && level( next ) <= level( heading ) ) {
-					break;
-				}
-				if ( next.matches( 'ul, ol' ) ) {
-					lists.push( next );
-				} else if ( ! next.matches( HEADINGS ) && lists.length ) {
-					const inside = next.querySelectorAll( 'ul, ol' );
-					if ( ! inside.length ) {
-						break;
-					}
-					lists.push( ...inside );
-				} else if ( ! next.matches( HEADINGS ) ) {
-					lists.push( ...next.querySelectorAll( 'ul, ol' ) );
-				}
+			const parts = partsUnder( heading );
+			const lists = parts.flatMap( ( part ) => part.matches( 'ul, ol' ) ? [ part ] : Array.from( part.querySelectorAll( 'ul, ol' ) ) );
+			if ( lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 ) > 1 ) {
+				found.push( { title: '', items: [], place: { part: parts[ 0 ].parentElement, lists, rowsAre: LIST_ROWS } } );
+				return;
 			}
-			const rows = lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 );
-			if ( rows > 1 ) {
-				found.push( { title: '', items: [], place: { part: heading.parentElement, lists } } );
+			// Lines with a <br> between them.
+			const paragraphs = parts.filter( ( part ) => part.querySelector( 'br' ) || ( 'P' === part.tagName && part.textContent.length < 100 ) );
+			if ( linesOf( paragraphs ).length > 1 ) {
+				found.push( { title: '', items: [], place: { paragraphs } } );
 			}
 		} );
 		return found;
 	}
 
+	const linesOf = ( paragraphs ) => paragraphs.flatMap( ( part ) => ( part.innerText || '' ).split( '\n' ) ).map( clean ).filter( ( text ) => text && text.length < 160 );
+
 	/* The link */
+
+	/** A row that is nothing but bold is the name of a group. */
+	const isBold = ( row ) => {
+		const bold = row.querySelector( 'strong, b' );
+		return Boolean( bold ) && rowText( bold ) === rowText( row ) && ! /\p{N}/u.test( rowText( row ) );
+	};
+	const isGroupName = ( row ) => isBold( row ) && 2 * Array.from( row.parentElement.children ).filter( isBold ).length < row.parentElement.children.length;
 
 	/** The rows as they stand on the page now, with the names of their groups. */
 	function rowsOnPage( place ) {
+		if ( place.paragraphs ) {
+			return linesOf( place.paragraphs );
+		}
 		const rows = [];
 		let group = '';
-		place.part.querySelectorAll( HEADINGS + ', ' + ROWS ).forEach( ( node ) => {
+		place.part.querySelectorAll( HEADINGS + ', ' + place.rowsAre ).forEach( ( node ) => {
 			if ( node.matches( HEADINGS ) ) {
 				group = isIngredientWord( node.textContent ) ? '' : rowText( node ).replace( /[:：]\s*$/, '' );
 				return;
 			}
-			if ( node.querySelector( 'li' ) || ! place.lists.some( ( list ) => list.contains( node ) ) ) {
+			if ( node.querySelector( place.rowsAre ) || ! place.lists.some( ( list ) => list.contains( node ) ) ) {
 				return;
 			}
 			const text = rowText( node );
 			if ( ! text ) {
+				return;
+			}
+			if ( isGroupName( node ) ) {
+				group = text.replace( /[:：]\s*$/, '' );
 				return;
 			}
 			if ( group && Array.from( group ).length <= 55 ) {
@@ -263,15 +289,24 @@
 
 	function start() {
 		const taken = [];
+		const underHeadings = recipesUnderHeadings();
 		let recipes = recipesInData().map( ( recipe ) => {
-			recipe.place = findOnPage( recipe, taken );
+			// All ingredients in one long line: the page itself tells them better.
+			const packed = recipe.items.length < 3 && recipe.items.some( ( item ) => item.length > 80 );
+			if ( packed ) {
+				const has = new Set( words( recipe.items.join( ' ' ) ) );
+				const same = underHeadings.map( ( other ) => ( { other, how: rowsOnPage( other.place ).flatMap( words ).filter( ( word ) => has.has( word ) ).length } ) ).sort( ( one, two ) => two.how - one.how )[ 0 ];
+				recipe.place = same && same.how > 2 ? same.other.place : null;
+				return recipe;
+			}
+			recipe.place = findOnPage( recipe, taken ) || findOnPage( recipe, taken, OTHER_ROWS );
 			if ( recipe.place ) {
 				taken.push( recipe.place.part );
 			}
 			return recipe;
 		} );
 		if ( ! recipes.length ) {
-			recipes = recipesUnderHeadings();
+			recipes = underHeadings;
 		}
 		if ( ! recipes.length ) {
 			return;
@@ -294,7 +329,8 @@
 		recipes.forEach( ( recipe ) => {
 			const button = makeButton( recipe );
 			if ( recipe.place ) {
-				recipe.place.lists[ recipe.place.lists.length - 1 ].after( button );
+				const last = ( recipe.place.lists || recipe.place.paragraphs ).slice( -1 )[ 0 ];
+				( last.closest( 'table' ) || last ).after( button );
 			} else {
 				end.before( button );
 			}
