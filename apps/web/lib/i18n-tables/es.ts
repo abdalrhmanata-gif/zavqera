@@ -2,6 +2,12 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const ES: Record<string, string> = {
   "Turn a plan into a checklist link that anyone can tick, without an account.":"Convertir un plan en un enlace a una lista que cualquiera puede marcar, sin cuenta.",
+  "“Make a shared grocery list for tacos, with a heading for each aisle, and give me the link.”":"«Haz una lista de la compra compartida para tacos, con un título por pasillo, y dame el enlace».",
+  "“What is still open on our shared list?”":"«¿Qué falta en nuestra lista compartida?»",
+  "Make a shared list that everyone can add to, read it, add items and tick them, without an account.":"Hacer una lista compartida a la que todos pueden añadir, leerla, añadir cosas y marcarlas, sin cuenta.",
+  "Shared lists, with no sign-in at all":"Listas compartidas, sin iniciar sesión",
+  "An address of its own with four tools: make a list, read it, add to it and tick it. It works in any assistant or agent that takes a remote MCP server.":"Una dirección propia con cuatro herramientas: hacer una lista, leerla, añadir y marcar. Funciona en cualquier asistente o agente que admita un servidor MCP remoto.",
+  "Whoever has a list's link can see and change it, so leave out private details.":"Quien tenga el enlace de una lista puede verla y cambiarla, así que no incluyas datos privados.",
   "Add a note":"Añadir una nota",
   "A list holds up to 25 steps. Take some out, or make two lists.":"Una lista admite hasta 25 pasos. Quita algunos o haz dos listas.",
   "Write the steps and send one link. Whoever opens it ticks a step with one tap, and everyone sees it.":"Escribe los pasos y envía un enlace. Quien lo abra marca un paso con un toque, y todos lo ven.",

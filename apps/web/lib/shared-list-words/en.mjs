@@ -1,6 +1,7 @@
 // The shared list, in English. Every other file here has the same keys.
 export default {
-  // Bing, 26 Sept to 23 Dec 2026: "shopping list" 518,500 searches, "grocery list" 9,200. The heading keeps "grocery".
+  // Both words, because people search for both. Bing's own count for "shopping list" (26 Sept to 23 Dec 2026) is
+  // swollen by its Rewards tasks, so it says little; "grocery list" had 9,200. The heading keeps "grocery".
   metaTitle: "Free shared shopping and grocery list, no sign-up",
   metaDescription: "Make a shopping list, send one link, and everyone can add and tick. Works without signal too. Also for chores and plans. Free, no app, no account.",
   title: "A shared grocery list. One link, everyone's in.",

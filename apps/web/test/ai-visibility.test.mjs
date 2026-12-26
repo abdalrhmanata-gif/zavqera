@@ -109,6 +109,16 @@ test("the MCP Registry listing is valid and points at the live server", () => {
   assert.ok(!/plan|price|\$|free trial/i.test(listing.description.replace("Save plans", "Save")), "no selling in the listing");
 });
 
+test("the shared lists have a registry listing of their own", () => {
+  const listing = JSON.parse(readRoot("server.shared-list.json"));
+  const main = JSON.parse(readRoot("server.json"));
+  assert.deepEqual([listing.$schema, listing.icons], [main.$schema, main.icons]);
+  assert.equal(listing.name, "io.github.abdalrhmanata-gif/shared-list");
+  assert.ok(listing.description.length <= 100 && listing.title.length <= 100);
+  assert.deepEqual(listing.remotes, [{ type: "streamable-http", url: "https://zavqera.com/shared-list/mcp" }]);
+  assert.match(readRoot(".github/workflows/zavqera-mcp-registry.yml"), /for file in server\.json server\.shared-list\.json/);
+});
+
 test("publishing to the registry signs in with GitHub OIDC and stores no secret", () => {
   const workflow = readRoot(".github/workflows/zavqera-mcp-registry.yml");
   assert.ok(!workflow.includes("secrets."), "no secrets");

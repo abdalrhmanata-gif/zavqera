@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 const SERVER_URL = "https://zavqera.com/mcp";
+/** The shared-list tools alone, for whoever wants no account at all (app/shared-list/mcp). */
+const LIST_SERVER_URL = "https://zavqera.com/shared-list/mcp";
 /** Our public skills (SKILL.md), installable in every agent that reads them. */
 const SKILLS_URL = "https://github.com/abdalrhmanata-gif/business-checklists";
 const SKILL_COMMAND = "npx skills add abdalrhmanata-gif/business-checklists";
@@ -28,6 +30,8 @@ const EXAMPLES = [
   "“Start a ZAVQERA Mission from the event template for my sister's wedding.”",
   "“Share my launch Mission so I can send it to my partner.”",
   "“Turn this plan into a ZAVQERA checklist link I can send to my team.”",
+  "“Make a shared grocery list for tacos, with a heading for each aisle, and give me the link.”",
+  "“What is still open on our shared list?”",
 ];
 
 const ABILITIES = [
@@ -38,6 +42,7 @@ const ABILITIES = [
   "Set a target date and due dates for steps.",
   "Create a public link to a Mission's result when you ask, and stop it again.",
   "Turn a plan into a checklist link that anyone can tick, without an account.",
+  "Make a shared list that everyone can add to, read it, add items and tick them, without an account.",
   "Change a checklist's name or goal, and remove steps nobody has started.",
   "Reopen a step, put steps in another order, and archive or restore a checklist.",
 ];
@@ -147,6 +152,13 @@ export default async function AiAssistantsPage() {
         </li>)}
       </ul>
       <p className="action-hint"><LocalizedText en="Adding a custom connector may need a paid plan of that assistant. Using ZAVQERA from an assistant is included in every ZAVQERA plan, including Free, and does not use your AI drafts." /></p>
+    </section>
+
+    <section className="card" id="shared-lists" aria-labelledby="ai-lists">
+      <h2 id="ai-lists"><LocalizedText en="Shared lists, with no sign-in at all" /></h2>
+      <p><LocalizedText en="An address of its own with four tools: make a list, read it, add to it and tick it. It works in any assistant or agent that takes a remote MCP server." /></p>
+      <CopyLinkButton value={LIST_SERVER_URL} label={t("Copy the address")} copiedLabel={t("Address copied")} />
+      <p className="action-hint"><LocalizedText en="Whoever has a list's link can see and change it, so leave out private details." /></p>
     </section>
 
     <section className="card" aria-labelledby="ai-abilities">

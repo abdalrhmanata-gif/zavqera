@@ -9,7 +9,7 @@ import { clientForToken, createMcpApi, createPublicMcpApi, startWorkspace, userF
 
 // ZAVQERA's MCP server for ChatGPT, Claude and Gemini: Streamable HTTP,
 // stateless, one JSON answer per POST. Connecting, listing the tools and the
-// two public tools need no token. A call to any other tool must carry the
+// public tools (PUBLIC_TOOLS) need no token. A call to any other tool must carry the
 // person's OAuth access token; without one the answer is a 401 that tells the
 // assistant where to sign the person in, and the assistant then repeats the
 // call. A token that is sent is always checked, whatever is asked.

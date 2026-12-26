@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abdalrhmanata-gif/shared-list",
+  "title": "Shared lists by ZAVQERA",
+  "description": "Shared grocery, packing and chore lists: one link anyone can add to and tick. No account.",
+  "version": "1.0.0",
+  "websiteUrl": "https://zavqera.com/shared-list",
+  "icons": [
+    {
+      "src": "https://zavqera.com/brand/zavqera-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://zavqera.com/shared-list/mcp"
+    }
+  ]
+}

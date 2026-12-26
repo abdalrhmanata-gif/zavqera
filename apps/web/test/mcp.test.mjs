@@ -117,12 +117,15 @@ test("every tool meets the directories' rules: name, title, description, annotat
     assert.doesNotMatch(JSON.stringify(tool.inputSchema), /"type":\[/, `${tool.name} uses a union type`);
   }
   const hints = Object.fromEntries(toolDescriptors().map((tool) => [tool.name, tool.annotations]));
-  for (const name of ["list_missions", "get_mission", "get_next_steps", "list_templates"]) assert.equal(hints[name].readOnlyHint, true, name);
-  for (const name of ["complete_step", "update_step_status", "set_dates", "edit_mission", "remove_step", "reopen_step", "stop_sharing_mission"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
-  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission", "create_checklist_link", "reorder_steps", "archive_mission"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
+  for (const name of ["list_missions", "get_mission", "get_next_steps", "list_templates", "get_shared_list"]) assert.equal(hints[name].readOnlyHint, true, name);
+  for (const name of ["complete_step", "update_step_status", "set_dates", "edit_mission", "remove_step", "reopen_step", "stop_sharing_mission", "tick_shared_list"]) assert.equal(hints[name].destructiveHint, true, `${name} changes or ends saved data`);
+  for (const name of ["create_mission", "create_mission_from_template", "add_steps", "share_mission", "create_checklist_link", "create_shared_list", "add_to_shared_list", "reorder_steps", "archive_mission"]) assert.equal(hints[name].destructiveHint, false, `${name} only adds`);
   assert.equal(hints.share_mission.openWorldHint, true, "sharing publishes a public link");
-  assert.equal(hints.create_checklist_link.openWorldHint, true, "so does a checklist link");
-  assert.equal(Object.values(hints).filter((h) => h.openWorldHint).length, 2, "nothing else leaves the private workspace");
+  assert.deepEqual(
+    Object.keys(hints).filter((name) => hints[name].openWorldHint).sort(),
+    ["add_to_shared_list", "create_checklist_link", "create_shared_list", "get_shared_list", "share_mission", "tick_shared_list"],
+    "a link anyone can open is outside the private workspace; nothing else is",
+  );
 });
 
 test("list_missions and get_mission give the assistant the ids and facts it needs", async () => {
@@ -282,7 +285,7 @@ test("OAuth discovery points at the project's Supabase Auth and a 401 says where
 
 test("only connecting, listing and the public tools work without a token; every other tool asks for sign-in", () => {
   const call = (name) => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: {} } });
-  assert.deepEqual([...PUBLIC_TOOLS].sort(), ["create_checklist_link", "list_templates"], "adding a public tool is a decision, not an accident");
+  assert.deepEqual([...PUBLIC_TOOLS].sort(), ["add_to_shared_list", "create_checklist_link", "create_shared_list", "get_shared_list", "list_templates", "tick_shared_list"], "adding a public tool is a decision, not an accident");
   for (const tool of TOOLS) assert.equal(needsAccount(call(tool.name)), !PUBLIC_TOOLS.includes(tool.name), tool.name);
   for (const method of ["initialize", "ping", "tools/list", "resources/list", "prompts/list", "notifications/initialized"]) assert.equal(needsAccount({ jsonrpc: "2.0", id: 1, method }), false, method);
   assert.equal(needsAccount([call("list_templates"), call("list_missions")]), true, "one private call in a batch is enough");

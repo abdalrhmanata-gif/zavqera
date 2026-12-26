@@ -1,11 +1,13 @@
 name: ZAVQERA MCP Registry
 
-# Lists ZAVQERA's remote MCP server (https://zavqera.com/mcp) in the official
-# MCP Registry (registry.modelcontextprotocol.io), which MCP clients and
-# marketplaces read. server.json at the repository root is the listing.
+# Lists ZAVQERA's two remote MCP servers in the official MCP Registry
+# (registry.modelcontextprotocol.io), which MCP clients and marketplaces read:
+#   server.json              https://zavqera.com/mcp
+#   server.shared-list.json  https://zavqera.com/shared-list/mcp (no sign-in)
 #
-# Runs when server.json changes on main, or by hand. The registry refuses a
-# version it already has, so bump "version" in server.json with each change.
+# Runs when one of them changes on main, or by hand. The registry refuses a
+# version it already has, so bump "version" with each change; a file whose
+# version is listed already is skipped.
 # Signs in with GitHub OIDC: no secret is stored anywhere, and the token can
 # only publish under io.github.abdalrhmanata-gif/*.
 on:
@@ -15,6 +17,7 @@ on:
       - main
     paths:
       - "server.json"
+      - "server.shared-list.json"
       - ".github/workflows/zavqera-mcp-registry.yml"
 
 permissions:
@@ -27,7 +30,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       contents: read
       id-token: write
@@ -45,6 +48,18 @@ jobs:
             exit 1
           fi
 
+      # A push starts this before the website itself is published.
+      - name: Wait until the shared-list server is live
+        run: |
+          for turn in $(seq 1 40); do
+            tools=$(curl -s -X POST https://zavqera.com/shared-list/mcp -H 'Content-Type: application/json' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq -r '.result.tools | length' 2>/dev/null || true)
+            if [ "$tools" = "4" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "::error::https://zavqera.com/shared-list/mcp did not list its four tools. Not publishing."
+          exit 1
+
       - name: Install mcp-publisher (pinned)
         run: |
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.5/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
@@ -53,10 +68,20 @@ jobs:
       - name: Sign in with GitHub OIDC
         run: ./mcp-publisher login github-oidc
 
-      - name: Publish server.json
-        run: ./mcp-publisher publish
+      - name: Publish what is new
+        run: |
+          for file in server.json server.shared-list.json; do
+            name=$(jq -r '.name | @uri' "$file")
+            version=$(jq -r .version "$file")
+            status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/$name/versions/$version")
+            if [ "$status" = "200" ]; then
+              echo "$file: version $version is listed already."
+            else
+              ./mcp-publisher publish "$file"
+            fi
+          done
 
-      - name: Show the listing
+      - name: Show the listings
         run: |
           sleep 5
-          curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdalrhmanata-gif/zavqera" | head -c 2000
+          curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdalrhmanata-gif/&version=latest" | jq -r '.servers[].server | "\(.name) \(.version) \(.remotes[0].url)"'

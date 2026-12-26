@@ -369,7 +369,9 @@ export default function PrivacyPage() {
         tool requests the assistant sends. We keep a record of which assistants you have approved and when, until you
         remove them. You can remove an assistant at any time under Connected AI apps, and its access ends at once.
         An assistant can also make a link to a plan without an account. The link then opens a shared checklist, described
-        next, or carries the plan itself, and is saved to no account.
+        next, or carries the plan itself, and is saved to no account. When you ask it to, an assistant can make a shared
+        list as well, and read, add to and tick one whose link you give it. What it reads is the whole list: the items,
+        the people and dates on them, and the names of those who ticked.
       </p>
       <p id="shared-checklists">
         <strong>Shared checklists.</strong> A list made on our Shared checklist page, from a plan you pasted, or by an
@@ -380,8 +382,8 @@ export default function PrivacyPage() {
         list deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p id="shared-lists">
-        <strong>Shared lists.</strong> A list made on our Shared list page is kept under its link: its name, the language
-        and page it was made on, and its items, each with the person, the date and the repeat somebody gave it. When someone
+        <strong>Shared lists.</strong> A list made on our Shared list page, or by an assistant, is kept under its link: its name,
+        the language it was made in, the page or assistant that made it, and its items, each with the person, the date and the repeat somebody gave it. When someone
         ticks an item we store when, and the name they typed, if they typed one. We also count on how many days a list was
         changed. Everyone who has the link can see and change all of it. A file you choose is read in your browser, and only
         its items are sent. We store no email or network address with a list. An item is deleted at once when someone removes

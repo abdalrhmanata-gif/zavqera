@@ -35,7 +35,15 @@ The first opens a shared list that is already filled in; the reader presses one 
 { "mcpServers": { "zavqera": { "type": "http", "url": "https://zavqera.com/mcp" } } }
 ```
 
-Making a checklist link and reading the templates need no account. Saving and changing your own checklists asks you to sign in (OAuth). It is also in the directories of ChatGPT and Claude: [how to connect](https://zavqera.com/ai).
+Making a checklist link, shared lists and reading the templates need no account. Saving and changing your own checklists asks you to sign in (OAuth). It is also in the directories of ChatGPT and Claude: [how to connect](https://zavqera.com/ai).
+
+**Only the shared lists, with no sign-in at all.** Four tools: make a list, read it, add to it, tick it. In the MCP Registry as `io.github.abdalrhmanata-gif/shared-list`:
+
+```json
+{ "mcpServers": { "shared-list": { "type": "http", "url": "https://zavqera.com/shared-list/mcp" } } }
+```
+
+Then ask: "Make a shared grocery list for tacos, sorted by aisle, and give me the link." Everyone who opens the link adds and ticks on the same list. Whoever has the link can see and change it, so leave private details out.
 
 ## This repository
 
