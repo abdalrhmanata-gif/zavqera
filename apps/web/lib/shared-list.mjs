@@ -6,10 +6,9 @@
 // or twice, and mean the same thing. applyChanges below shows a change at once
 // and does what private.shared_list_apply does in the database.
 
-export const SHARED_PATH = "/shared-list";
-/** The languages whose front page has its own address. English is at /shared-list; Arabic is spoken there too, without an address of its own. */
-export const SHARED_LANGUAGES = Object.freeze(["es", "pt", "fr", "de", "it", "nl", "pl", "tr", "nb", "sv", "da", "ja"]);
-export const sharedHomePath = (lang) => (SHARED_LANGUAGES.includes(lang) ? `/${lang}${SHARED_PATH}` : SHARED_PATH);
+import { SHARED_PATH } from "./link-tools.mjs";
+
+export { SHARED_LANGUAGES, SHARED_PATH, sharedHomePath } from "./link-tools.mjs";
 export const SHARED_LIMITS = Object.freeze({ title: 90, text: 255, name: 40, items: 300, lists: 40, changes: 300 });
 export const REPEATS = ["day", "weekday", "week", "month", "year"];
 /** Where a list was made: our own pages, and another person's list. */

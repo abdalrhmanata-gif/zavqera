@@ -67,8 +67,12 @@ test("workspace search filters the visible missions and preserves status filters
 test("language control supports English, Norwegian, Arabic, and right-to-left direction", () => {
   const language = read("components/language-switcher.tsx");
   assert.match(language, /"en", "nb", "ar"/);
-  assert.match(language, /document\.documentElement\.dir = language === "ar" \? "rtl" : "ltr"/);
-  assert.match(language, /localStorage\.setItem/);
+  // What a choice does to the page and the device is shared with the links to a page's other languages.
+  const choice = read("components/site-language.ts");
+  assert.match(language, /applySiteLanguage/);
+  assert.match(language, /rememberSiteLanguage/);
+  assert.match(choice, /document\.documentElement\.dir = language === "ar" \? "rtl" : "ltr"/);
+  assert.match(choice, /localStorage\.setItem/);
 });
 
 test("notification badge follows the signed-in header everywhere and pauses in hidden tabs", () => {

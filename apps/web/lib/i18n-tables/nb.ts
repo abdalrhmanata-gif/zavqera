@@ -4,9 +4,6 @@ const NB: Record<string, string> = {
   "Turn a plan into a checklist link that anyone can tick, without an account.":"Gjøre en plan om til en sjekklistelenke alle kan hake av i, uten konto.",
   "Add a note":"Legg til et notat",
   "A list holds up to 25 steps. Take some out, or make two lists.":"En liste har plass til 25 steg. Ta bort noen, eller lag to lister.",
-  "Shared checklist, no account, live for everyone":"Delt sjekkliste, uten konto, live for alle",
-  "Write or paste your steps and send one link. Anyone who opens it can tick a step, and everyone sees what is done and by whom. Free, no account.":"Skriv eller lim inn stegene og send én lenke. Alle som åpner den, kan hake av, og alle ser hva som er gjort og av hvem. Gratis, uten konto.",
-  "One list. Everyone ticks.":"Én liste. Alle haker av.",
   "Write the steps and send one link. Whoever opens it ticks a step with one tap, and everyone sees it.":"Skriv stegene og send én lenke. Den som åpner den, haker av med ett trykk, og alle ser det.",
   "What is the list for?":"Hva er listen til?",
   "For example: Handing over the flat":"For eksempel: Overlevering av leiligheten",
@@ -44,9 +41,6 @@ const NB: Record<string, string> = {
   "A name can't hold a web address.":"Et navn kan ikke inneholde en nettadresse.",
   "Too many lists are being made right now. Try again in a little while.":"Det lages for mange lister akkurat nå. Prøv igjen om litt.",
   "Write the steps, send one link. Everyone ticks, everyone sees it, no account.":"Skriv stegene, send én lenke. Alle haker av, alle ser det, uten konto.",
-  "Ask someone, get an answer with proof":"Spør noen og få svar med bevis",
-  "Write what you need, send one link, and see when it is on its way and when it is done. Free, no account for you or for them.":"Skriv hva du trenger, send én lenke, og se når det er i gang og når det er gjort. Gratis, uten konto for deg eller dem.",
-  "Stop chasing. Ask once.":"Slutt å mase. Spør én gang.",
   "Write what you need and send one link. They answer with one tap: on it, done, or can't.":"Skriv hva du trenger og send én lenke. De svarer med ett trykk: jeg tar det, gjort eller kan ikke.",
   "Free. No account for you or for them.":"Gratis. Ingen konto for deg eller dem.",
   "Your name":"Navnet ditt",
@@ -76,7 +70,7 @@ const NB: Record<string, string> = {
   "Can't do it":"Kan ikke",
   "Who owes you an answer?":"Hvem venter du på svar fra?",
   "Ask them the same way. It takes ten seconds and no account.":"Spør på samme måte. Det tar ti sekunder, uten konto.",
-  "Ask someone":"Spør noen",
+  "Send someone a task":"Send noen en oppgave", "Ask someone":"Spør noen",
   "Your link is ready. Send it.":"Lenken er klar. Send den.",
   "{name} needs one thing from you. You can answer with one tap, no account needed:":"{name} trenger én ting fra deg. Svar med ett trykk, uten konto:",
   "Send the link":"Send lenken",
@@ -1387,7 +1381,7 @@ const NB: Record<string, string> = {
   "Do you see your Google calendars in Apple Calendar already? Then ZAVQERA may be among them. Add it here only if it is missing, or each date shows twice.": "Ser du allerede Google-kalenderne dine i Apple Kalender? Da kan ZAVQERA være blant dem. Legg den til her bare hvis den mangler, ellers vises hver dato to ganger.",
   "Is there an older ZAVQERA calendar on the iPhone that shows nothing? Its link was replaced. Delete it, then add this one.": "Ligger det en eldre ZAVQERA-kalender på iPhonen som ikke viser noe? Lenken dens er byttet ut. Slett den, og legg til denne.",
   "API documentation": "API-dokumentasjon",
-  "Shared lists":"Delte lister", "Shared list":"Delt liste", "Shared grocery list":"Delt handleliste", "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account.":"Handleliste, husarbeid eller en plan. Send én lenke, så kan alle legge til og hake av, uten konto.", "Moving from Microsoft To Do":"Flytte fra Microsoft To Do", "Paste a shared To Do list and get everyone back on it with one link.":"Lim inn en delt To Do-liste og få alle med igjen med én lenke.", "Planner for outsiders":"Planner for eksterne", "Give a customer or contractor their Planner tasks with one link, no guest account.":"Gi en kunde eller leverandør Planner-oppgavene sine med én lenke, uten gjestekonto.",
+  "Shared lists":"Delte lister", "Shared grocery list":"Delt handleliste", "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account.":"Handleliste, husarbeid eller en plan. Send én lenke, så kan alle legge til og hake av, uten konto.", "Moving from Microsoft To Do":"Flytte fra Microsoft To Do", "Paste a shared To Do list and get everyone back on it with one link.":"Lim inn en delt To Do-liste og få alle med igjen med én lenke.", "Planner for outsiders":"Planner for eksterne", "Give a customer or contractor their Planner tasks with one link, no guest account.":"Gi en kunde eller leverandør Planner-oppgavene sine med én lenke, uten gjestekonto.",
 };
 
 export default NB;

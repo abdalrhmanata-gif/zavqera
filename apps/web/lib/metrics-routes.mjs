@@ -2,6 +2,7 @@ import { BEST_ROUTES } from "./best-lists.mjs";
 import { PROMPT_ROUTES } from "./prompts.mjs";
 import { DATA_ROUTES } from "./data-reports.mjs";
 import { PLANNER_SHARE_PATH } from "./planner-share.mjs";
+import { LINK_TOOL_LANGUAGES, LINK_TOOL_PATHS, linkToolPath } from "./link-tools.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "./shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, todoMovePath } from "./todo-move/index.mjs";
 import { STORY_ROUTES } from "./data-stories.mjs";
@@ -139,6 +140,7 @@ export const COUNTED_ROUTES = [
   "/shared-list/made",
   "/shared-list/used",
   ...SHARED_LANGUAGES.map(sharedHomePath),
+  ...LINK_TOOL_PATHS.flatMap((path) => LINK_TOOL_LANGUAGES.map((lang) => linkToolPath(path, lang))),
   PLANNER_SHARE_PATH,
   ...TODO_MOVE_LANGUAGES.map(todoMovePath),
   // The hand game: opened, one round finished, date shared.

@@ -2851,7 +2851,20 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .sl-kept small { color:var(--muted); font-size:14px; }
 .ask-head.move-head h1 { font-size:clamp(30px, 7.6vw, 44px); line-height:1.1; }
 .move-text { font-size:17px; line-height:1.6; }
-article.move-text { margin-top:40px; font-size:17px; line-height:1.6; }
+article.move-text, section.move-text { margin-top:40px; }
+section.move-text h2 { margin-top:0; }
+/* The way from one one-link tool to the others, and the page in its other languages. */
+.more-tools { display:block; margin-top:40px; padding-top:26px; border-top:1px solid var(--line); }
+.more-tools h2 { margin:0 0 14px; color:var(--ink); font-size:22px; letter-spacing:-.01em; }
+.more-tools ul { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap:12px; margin:0; padding:0; list-style:none; }
+.more-tools a { display:grid; align-content:start; gap:4px; height:100%; padding:16px 18px; border:1px solid var(--line); border-radius:18px; background:var(--white); color:var(--ink); text-decoration:none; }
+.more-tools a:hover { border-color:var(--muted); }
+.more-tools b { font-size:17px; line-height:1.3; }
+.more-tools span { color:var(--muted); font-size:15px; line-height:1.45; }
+.page-languages { display:block; margin-top:18px; font-size:15px; }
+.page-languages ul { display:flex; flex-wrap:wrap; gap:0 18px; margin:0; padding:0; list-style:none; }
+.page-languages :is(a, span) { display:inline-flex; align-items:center; min-height:44px; }
+.page-languages span { color:var(--ink); font-weight:700; }
 .move-text h2 { margin:32px 0 8px; font-size:24px; }
 .move-text h3 { margin:18px 0 4px; font-size:18px; }
 .move-text p { margin:0 0 10px; }

@@ -10,6 +10,11 @@ import { dataStories } from "./data-stories.mjs";
 import { missionTemplates } from "./mission-templates";
 import { PROMISE_LABELS } from "./promises.mjs";
 import { ELON_LABELS } from "./elon-time.mjs";
+import { ASK_PATH } from "./ask.mjs";
+import type { AppLanguage } from "./i18n-core";
+import { LINK_TOOL_LANGUAGES, linkToolPath } from "./link-tools.mjs";
+import { LINK_TOOL_WORDS } from "./link-tool-words.mjs";
+import { LIST_PATH } from "./live-list.mjs";
 import { LIST_WORDS_BY_LANG } from "./shared-list-words/index.mjs";
 import type { ListLanguage } from "./shared-list-words/index.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "./shared-list.mjs";
@@ -33,7 +38,7 @@ const FIXED: Record<string, ShareCard> = {
   "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
   "/shared-list": card("A shared grocery list. One link, everyone's in.", ["Add, tick and change together", "Works without a connection too", "No app, no account"]),
   "/share-planner-plan-outside-organization": card("Share a Planner plan outside your organization", ["Four ways, side by side", "One needs no guest account"]),
-  "/live-checklist": card("One list. Everyone ticks.", ["Send one link, no account", "See what is done, and by whom", "Free"]),
+  "/live-checklist": card(LINK_TOOL_WORDS.en.list.title, LINK_TOOL_WORDS.en.list.points),
   "/tools": card("Free tools that get work done, not just listed", ["SOP generator", "Duty rota and RACI matrix", "Handover template"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
   "/tidy-paste": card("Paste an AI answer. Get a clean document.", ["No more ** and # in Google Docs or Word", "Free, nothing is uploaded"]),
@@ -81,6 +86,11 @@ function buildCards(): Map<string, ShareCard> {
   for (const lang of SHARED_LANGUAGES) {
     const shown = inLetters(lang), W = LIST_WORDS_BY_LANG[shown as ListLanguage];
     cards.set(sharedHomePath(lang), card(W.title, [W.small], shown));
+  }
+  for (const lang of LINK_TOOL_LANGUAGES) {
+    const { list, ask } = LINK_TOOL_WORDS[lang as AppLanguage];
+    cards.set(linkToolPath(LIST_PATH, lang), card(list.title, list.points, lang));
+    cards.set(linkToolPath(ASK_PATH, lang), card(ask.title, ask.points, lang));
   }
   for (const lang of TODO_MOVE_LANGUAGES) {
     const shown = inLetters(lang);

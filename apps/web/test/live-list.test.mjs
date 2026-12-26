@@ -52,7 +52,6 @@ test("what the database returned is checked before it is shown", () => {
     title: "A", steps: ["One", "Two"], source: "chatgpt", ticks: [{ step: 2, who: "Sara", note: null, at: "2026-12-24T20:00:00Z" }],
   });
   for (const code of ["INVALID", "TOO_LONG", "LINK", "BUSY", "UNAVAILABLE", "NOT_FOUND"]) assert.ok(LIST_ERRORS[code]);
-  assert.ok(W.metaTitle.length <= 50 && W.metaDescription.length <= 160);
 });
 
 test("our own tries are kept apart from other people's lists", () => {

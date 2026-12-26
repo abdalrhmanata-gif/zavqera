@@ -8,7 +8,7 @@ import { sharePicture } from "../../lib/share-cards";
 const TOOLS = [
   { href: "/shared-list", name: "Shared grocery list", text: "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account." },
   { href: "/live-checklist", name: "Shared checklist", text: "Write the steps, send one link. Everyone ticks, everyone sees it, no account." },
-  { href: "/ask", name: "Ask someone", text: "Write what you need, send one link and get the answer with proof." },
+  { href: "/ask", name: "Send someone a task", text: "Write what you need, send one link and get the answer with proof." },
   { href: "/resolutions", name: "Resolution Receipts 2027", text: "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out." },
   { href: "/sop-generator", name: "SOP generator", text: "Paste how a job is done and get a clear step-by-step procedure." },
   { href: "/meeting-notes-to-action-items", name: "Meeting notes to action items", text: "Paste meeting notes and get each action with its owner and due date." },

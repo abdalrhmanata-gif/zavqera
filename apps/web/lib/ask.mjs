@@ -32,9 +32,6 @@ export const askText = (value, max) => (typeof value === "string" ? value.replac
 export const askLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}${ASK_PATH}/${code}`;
 
 export const ASK_WORDS = {
-  metaTitle: "Ask someone, get an answer with proof",
-  metaDescription: "Write what you need, send one link, and see when it is on its way and when it is done. Free, no account for you or for them.",
-  title: "Stop chasing. Ask once.",
   lead: "Write what you need and send one link. They answer with one tap: on it, done, or can't.",
   small: "Free. No account for you or for them.",
   asker: "Your name",

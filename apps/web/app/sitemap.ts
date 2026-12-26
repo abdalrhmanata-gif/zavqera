@@ -9,8 +9,10 @@ import { PROMPTS_UPDATED, PROMPT_ROUTES } from "../lib/prompts.mjs";
 import { BEST_CHECKED, BEST_ROUTES } from "../lib/best-lists.mjs";
 import { SMILEFJES_DOWNLOADED, dataReportPath, dataReports } from "../lib/data-reports.mjs";
 import { TOOK_LONGER_LANGUAGES, tookLongerPath } from "../lib/took-longer.mjs";
+import { linkToolAlternates } from "../components/link-tool-page";
 import { sharedHomeAlternates } from "../components/shared-list-home-page";
 import { todoMoveAlternates } from "../components/todo-move-page";
+import { LINK_TOOL_LANGUAGES, LINK_TOOL_PATHS, linkToolPath } from "../lib/link-tools.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "../lib/shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, todoMovePath } from "../lib/todo-move/index.mjs";
 import { STORIES_CHECKED, STORY_ROUTES } from "../lib/data-stories.mjs";
@@ -55,5 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const gamePages = TOOK_LONGER_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${tookLongerPath(lang)}`, alternates: { languages: gameLanguages } }));
   const movePages = TODO_MOVE_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${todoMovePath(lang)}`, alternates: { languages: todoMoveAlternates() } }));
   const listPages = SHARED_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${sharedHomePath(lang)}`, alternates: { languages: sharedHomeAlternates() } }));
-  return [...fixed, ...listPages, ...movePages, ...gamePages, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
+  const linkPages = LINK_TOOL_PATHS.flatMap((path) => LINK_TOOL_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${linkToolPath(path, lang)}`, alternates: { languages: linkToolAlternates(path) } })));
+  return [...fixed, ...listPages, ...linkPages, ...movePages, ...gamePages, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
 }

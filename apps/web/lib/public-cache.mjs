@@ -24,6 +24,7 @@
 //
 // A new deploy empties the store, so a page cannot outlive its own code.
 
+import { LINK_TOOL_LANGUAGES } from "./link-tools.mjs";
 import { SHARED_LANGUAGES } from "./shared-list.mjs";
 import { TODO_MOVE_LANGUAGES } from "./todo-move/index.mjs";
 
@@ -70,6 +71,7 @@ const CONTENT_PATHS = [
   `/:lang(${OTHER_LANGUAGES})/:page(employee-task-tracker|took-longer)`,
   `/:lang(${TODO_MOVE_LANGUAGES.slice(1).join("|")})/microsoft-to-do-shared-list`,
   `/:lang(${SHARED_LANGUAGES.join("|")})/shared-list`,
+  `/:lang(${LINK_TOOL_LANGUAGES.join("|")})/:page(live-checklist|ask)`,
 ];
 
 /** path pattern → how long, and the query parameters the page reads on the server. */
