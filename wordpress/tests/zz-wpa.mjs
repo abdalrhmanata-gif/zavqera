@@ -1,0 +1,20 @@
+import { chromium } from "playwright-core"; import { readFileSync } from "node:fs";
+const ids = JSON.parse(readFileSync("/home/claude/wp/ids.json")); const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await c.newPage(); const errs = [];
+p.on("pageerror", (e) => errs.push("page: " + e.message)); p.on("console", (m) => { if (m.type() === "error" || (m.type() === "warning" && /zavqera|deprecat/i.test(m.text()))) errs.push(m.type() + ": " + m.text().slice(0, 200)); });
+await p.goto("http://localhost:8088/wp-login.php"); await p.fill("#user_login", "tester"); await p.fill("#user_pass", readFileSync("/home/claude/wp/test-login.txt", "utf8").trim()); await p.click("#wp-submit"); await p.waitForURL(/wp-admin/);
+// off and on again: the one notice
+await p.goto("http://localhost:8088/wp-admin/plugins.php"); await p.click('tr[data-slug="zavqera-shared-shopping-list-for-recipes"] .deactivate a, #deactivate-zavqera-shared-shopping-list-for-recipes'); await p.waitForLoadState();
+await p.click("#activate-zavqera-shared-shopping-list-for-recipes"); await p.waitForLoadState(); console.log("notice:", (await p.locator(".notice-info").allInnerTexts()).join(" | ")); await p.screenshot({ path: "/tmp/a1.png" });
+await p.goto("http://localhost:8088/wp-admin/plugins.php"); console.log("second time:", await p.locator('.notice-info:has-text("shopping list")').count());
+await p.goto("http://localhost:8088/wp-admin/options-general.php?page=zavqera-shopping-list"); await p.fill("#zavqera-list-text", "<b>Shop</b> this & that"); await p.locator("#zavqera-list-color").evaluate((e) => { e.value = "#ffd166"; }); await p.click("#submit"); await p.waitForLoadState();
+console.log("saved:", await p.locator(".notice-success, #setting-error-settings_updated").innerText(), "|", await p.inputValue("#zavqera-list-text"), "|", await p.locator(".zavqera-list-button").innerText()); await p.screenshot({ path: "/tmp/a2.png" });
+await p.fill("#zavqera-list-text", ""); await p.locator("#zavqera-list-color").evaluate((e) => { e.value = "#0a7a72"; }); await p.click("#submit"); await p.waitForLoadState(); await p.screenshot({ path: "/tmp/a3.png" });
+await p.goto(`http://localhost:8088/wp-admin/post-new.php`); await p.waitForTimeout(3000); await p.keyboard.press("Escape");
+await p.evaluate(() => { wp.data.dispatch("core/preferences").set("core/edit-post", "welcomeGuide", false); const bl = wp.blocks.createBlock("zavqera/shared-shopping-list"); wp.data.dispatch("core/block-editor").insertBlocks(bl); wp.data.dispatch("core/editor").editPost({ title: "Block test" }); wp.data.dispatch("core/block-editor").selectBlock(bl.clientId); wp.data.dispatch("core/interface").enableComplementaryArea("core", "edit-post/block"); });
+await p.waitForTimeout(1500); await p.getByLabel("Ingredients, one on each line").fill("Sauce:\n2 tomatoes\n1 onion"); await p.getByLabel("Name of the list").fill("Pizza"); await p.waitForTimeout(500); await p.screenshot({ path: "/tmp/a4.png" });
+await p.evaluate(async () => { wp.data.dispatch("core/editor").editPost({ status: "publish" }); await wp.data.dispatch("core/editor").savePost(); }); const id = await p.evaluate(() => wp.data.select("core/editor").getCurrentPostId());
+await p.goto("http://localhost:8088/?p=" + id); console.log("block on page:", await p.locator(".zavqera-list-button").getAttribute("href"));
+await p.goto(`http://localhost:8088/wp-admin/post.php?post=${id}&action=edit`); await p.waitForTimeout(2500); console.log("valid again:", await p.evaluate(() => wp.data.select("core/block-editor").getBlocks().map((x) => x.name + ":" + x.isValid).join()));
+await p.goto("http://localhost:8088/wp-admin/options-privacy.php?tab=policyguide"); console.log("privacy text:", (await p.locator("body").innerText()).includes("Our recipes have a button"));
+console.log("errors:", [...new Set(errs)].filter((e) => !/gravatar|ERR_|Failed to load resource/.test(e)).join("\n") || "none"); await b.close();

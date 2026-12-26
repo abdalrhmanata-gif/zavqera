@@ -1,0 +1,14 @@
+<?php
+$_SERVER['HTTP_HOST']='localhost:8088'; require '/home/claude/wp/site/wp-load.php'; wp_set_current_user(1); kses_remove_filters();
+function ld($name,$items){ return '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@type'=>'Recipe','name'=>$name,'recipeIngredient'=>$items]).'</script>'; }
+$c=[];
+$c['zoom']='<div class="wp-block-wpzoom-recipe-card-block-recipe-card"><h3 class="ingredients-title">Ingredients</h3><ul class="ingredients-list"><li class="ingredient-item-group"><strong class="ingredient-item-group-title">For the dough</strong></li><li class="ingredient-item"><span class="tick-circle"></span><p class="ingredient-item-name">300 g flour</p></li><li><span></span><p>1 egg</p></li><li class="ingredient-item-group"><strong>Filling</strong></li><li><p>200 g cheese</p></li><li><p>1 onion</p></li></ul></div>'.ld('Pie',['300 g flour','1 egg','200 g cheese','1 onion']);
+$c['table']='<h2>Zutaten</h2><table><tbody><tr><td>500 g</td><td>Kartoffeln</td></tr><tr><td>1 Bund</td><td>Suppengrün</td></tr><tr><td>1 l</td><td>Brühe</td></tr></tbody></table>'.ld('Suppe',['500 g Kartoffeln','1 Bund Suppengrün','1 l Brühe']);
+$c['packed']='<div><div class="top"><h3>Zutaten</h3></div><div class="body"><p>4-5 mittelgroße Kartoffeln<br>4 Eier (L)<br>1/2 Zwiebel, fein gewürfelt<br>Salz, Pfeffer</p><p>120-240ml Olivenöl zum Frittieren</p></div></div><div><h3>Arbeitsschritte</h3><p>Schälen.<br>Braten.</p></div>'.ld('Tortilla',['4-5 mittelgroße Kartoffeln4 Eier (L)1/2 Zwiebel, fein gewürfeltSalz, Pfeffer120-240ml Olivenöl zum Frittieren und noch etwas']);
+$c['bold']='<h2>Ingredients</h2><ul><li><strong>Salt</strong></li><li><strong>Bread</strong></li><li><strong>Butter</strong></li></ul>';
+$c['notes']='<h2>Ingredient notes</h2><ul><li><strong>Eggs</strong>: room temperature eggs whip better</li><li><strong>Sugar</strong>: any white sugar</li><li><strong>Cream</strong>: full fat</li></ul><div class="card"><h3>Ingredients</h3><ul><li>3 eggs</li><li>100 g sugar</li><li>2 dl cream</li></ul><h3>Steps</h3><ol><li>Whip the eggs</li><li>Add sugar</li><li>Fold in the cream</li></ol></div>'.ld('Mousse',['3 eggs','100 g sugar','2 dl cream']);
+$c['same']='<div class="card"><h3>Ingredients</h3><h4>Cake</h4><ul><li>1 cup sugar</li><li>2 cups flour</li><li>1 tsp vanilla</li></ul><h4>Cream</h4><ul><li>1/2 cup sugar</li><li>1 cup butter</li><li>1 tsp vanilla</li></ul></div>'.ld('Cake',['1 cup sugar','2 cups flour','1 tsp vanilla','1/2 cup sugar','1 cup butter','1 tsp vanilla']);
+$c['ar']='<h2>المقادير:</h2><ul><li>٢ كوب طحين</li><li>ملح</li></ul>';
+$ids=json_decode(file_get_contents('/home/claude/wp/ids.json'),true);
+foreach($c as $k=>$t) if(empty($ids[$k])) $ids[$k]=wp_insert_post(['post_title'=>ucfirst($k),'post_content'=>wp_slash($t),'post_status'=>'publish']); else wp_update_post(['ID'=>$ids[$k],'post_content'=>wp_slash($t)]);
+file_put_contents('/home/claude/wp/ids.json',json_encode($ids));
