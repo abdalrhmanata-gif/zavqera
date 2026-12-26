@@ -4,9 +4,10 @@
 // require: reading tools are separate from writing tools, writes that change
 // or end something already saved are marked destructive, and nothing reaches
 // outside the person's own workspace except share_mission and
-// create_checklist_link, which publish a link and say so.
+// create_checklist_link, which publish a link and say so, and the four tools
+// for shared lists (list-tools.mjs), which belong to whoever has the link.
 //
-// Two tools work before sign-in (PUBLIC_TOOLS): they touch no account. The
+// The tools in PUBLIC_TOOLS work before sign-in: they touch no account. The
 // route lets them through and asks for sign-in at the first other call.
 //
 // Wording: a Mission is described with the words people use for it in a
@@ -32,6 +33,8 @@ import {
   nextSteps,
   nextStepsText,
 } from "./format.mjs";
+import { LIST_TOOLS } from "./list-tools.mjs";
+import { InvalidInput, annotations, ok, oneLine, refuse, requiredText } from "./tool-kit.mjs";
 
 /** The scope every tool needs: the person's identity, nothing more. */
 export const TOOL_SCOPES = Object.freeze(["openid"]);
@@ -40,7 +43,7 @@ const SECURITY = Object.freeze([{ type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 const OPEN_SECURITY = Object.freeze([{ type: "noauth" }, { type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 
 /** The tools that need no account: nothing they do reads or changes one. */
-export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link"]);
+export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link", ...LIST_TOOLS.map((tool) => tool.name)]);
 
 export const BOUNDS = Object.freeze({
   name: 100,
@@ -58,27 +61,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_OR_NONE = "^(\\d{4}-\\d{2}-\\d{2}|none)$";
 const RECENT_DUPLICATE_MINUTES = 10;
 
-class InvalidInput extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "InvalidInput";
-  }
-}
-
 // ---------------------------------------------------------------- inputs --
-
-function oneLine(value) {
-  return value.replace(/\s+/g, " ").trim();
-}
-
-function requiredText(args, key, max, min = 1) {
-  const value = args[key];
-  if (typeof value !== "string") throw new InvalidInput(`${key} is required and must be text.`);
-  const text = value.trim();
-  if (text.length < min) throw new InvalidInput(min > 1 ? `${key} must be at least ${min} characters: describe it in a full sentence.` : `${key} cannot be empty.`);
-  if (text.length > max) throw new InvalidInput(`${key} must be at most ${max} characters (it has ${text.length}).`);
-  return text;
-}
 
 function optionalText(args, key, max) {
   if (args[key] === undefined || args[key] === null || args[key] === "") return null;
@@ -133,14 +116,6 @@ function safeIntent(intent) {
 
 // --------------------------------------------------------------- results --
 
-function ok(text, structuredContent) {
-  return { content: [{ type: "text", text }], structuredContent };
-}
-
-function refuse(message) {
-  return { content: [{ type: "text", text: message }], isError: true };
-}
-
 const NOT_FOUND = "No Mission with that mission_id in this person's workspace. Call list_missions to find the right one.";
 
 function explain(error) {
@@ -167,10 +142,6 @@ const stepsSchema = (description) => ({
 
 const missionIdSchema = { type: "string", description: "The Mission's id (mission_id): the UUID shown with each Mission in ZAVQERA's results." };
 const stepIdSchema = { type: "string", description: "The step's id (step_id): the UUID shown with each step in ZAVQERA's results." };
-
-function annotations(title, { readOnly, destructive = false, openWorld = false, idempotent = false }) {
-  return { title, readOnlyHint: readOnly, destructiveHint: destructive, openWorldHint: openWorld, idempotentHint: idempotent };
-}
 
 async function datesFor(api, missions) {
   const ids = missions.map((mission) => mission.id);
@@ -211,7 +182,7 @@ export const TOOLS = [
   {
     name: "create_checklist_link",
     title: "Make a checklist link everyone can tick",
-    description: "Makes a live checklist from a plan, to-do list or process and returns one link to send to a group. Anyone who opens the link can tick steps off, and everyone sees what is done; nobody needs an account. Use it when the person asks for a checklist to use, send or share. The link is the only key: whoever has it can see and tick the list. On the page the person can also save a copy to an account, to give each step an owner, a due date and proof.",
+    description: "Makes a live checklist from a plan, to-do list or process and returns one link to send to a group. Anyone who opens the link can tick steps off, and everyone sees what is done; nobody needs an account. The steps are fixed once the link is made. Use it when the person asks for a checklist to use, send or share. The link is the only key: whoever has it can see and tick the list. On the page the person can also save a copy to an account, to give each step an owner, a due date and proof.",
     inputSchema: {
       type: "object",
       properties: {
@@ -236,6 +207,7 @@ export const TOOLS = [
       return ok(`Checklist "${plan.title}" with ${plan.steps.length} steps: ${link.url}\n${use}`, { url: link.url, title: plan.title, steps: plan.steps });
     },
   },
+  ...LIST_TOOLS.map((tool) => ({ ...tool })),
   {
     name: "list_missions",
     title: "List checklists and plans",

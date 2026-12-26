@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!template) return { title: "Zavqera" };
   return {
     title: `${template.title} · Zavqera`,
-    description: template.shareDescription ?? template.description,
+    // The template's own sentence alone is too short for a search result.
+    description: `${template.description} Free template: ${template.actions.length} steps, each with an owner, a date and proof.`,
     openGraph: {
       title: template.shareTitle ?? template.title,
       description: template.shareDescription ?? template.description,

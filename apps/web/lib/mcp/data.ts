@@ -7,6 +7,7 @@ import { missionTemplates } from "../mission-templates";
 import { publicMissionSnapshot, shareIdOrNull } from "../mission-share.mjs";
 import type { DueDate } from "../plan-dates.mjs";
 import type { McpApi, McpMissionDates, McpPlanLink, McpPublicApi } from "./tools.mjs";
+import { sharedLists } from "./shared-lists";
 import { listSource } from "../live-list.mjs";
 import { encodePlan } from "../pasted-plan-codec.mjs";
 import { checkAccessToken, type TokenCheck } from "./identity.mjs";
@@ -64,11 +65,11 @@ async function planLink(client: SupabaseClient, origin: string, source: string, 
   return code ? { url: `${origin}/try?from=assistant&utm_source=${source}&plan=${code}`, expiresInDays: null } : null;
 }
 
-/** For a request without a token: the templates and plan links, and no way to reach an account. */
+/** For a request without a token: the templates, plan links and shared lists, and no way to reach an account. */
 export function createPublicMcpApi(origin: string, source: string): McpPublicApi {
   if (!supabaseUrl || !supabasePublishableKey) throw new Error("Supabase is not configured.");
   const client = createClient(supabaseUrl, supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-  return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan) };
+  return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan), lists: sharedLists(source) };
 }
 
 /**
@@ -95,6 +96,7 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
     templates,
 
     createPlanLink: (plan) => planLink(client, origin, source, plan),
+    lists: sharedLists(source),
 
     async listMissions(options) {
       return (await missions()).listMissions(options);

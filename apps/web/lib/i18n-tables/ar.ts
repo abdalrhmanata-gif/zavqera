@@ -2,6 +2,12 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const AR: Record<string, string> = {
   "Turn a plan into a checklist link that anyone can tick, without an account.":"تحويل خطة إلى رابط قائمة يستطيع أي شخص وضع العلامات فيها، بلا حساب.",
+  "“Make a shared grocery list for tacos, with a heading for each aisle, and give me the link.”":"«أنشئ قائمة بقالة مشتركة لوجبة تاكو، بعنوان لكل قسم في المتجر، وأعطني الرابط.»",
+  "“What is still open on our shared list?”":"«ما الذي بقي في قائمتنا المشتركة؟»",
+  "Make a shared list that everyone can add to, read it, add items and tick them, without an account.":"إنشاء قائمة مشتركة يستطيع الجميع الإضافة إليها، وقراءتها، وإضافة عناصر ووضع العلامات عليها، بلا حساب.",
+  "Shared lists, with no sign-in at all":"قوائم مشتركة بلا أي تسجيل دخول",
+  "An address of its own with four tools: make a list, read it, add to it and tick it. It works in any assistant or agent that takes a remote MCP server.":"عنوان مستقل بأربع أدوات: إنشاء قائمة، وقراءتها، والإضافة إليها، ووضع العلامات عليها. يعمل في أي مساعد أو وكيل يقبل خادم MCP بعيدًا.",
+  "Whoever has a list's link can see and change it, so leave out private details.":"كل من لديه رابط القائمة يستطيع رؤيتها وتغييرها، فلا تضع فيها تفاصيل خاصة.",
   "Add a note":"أضف ملاحظة",
   "A list holds up to 25 steps. Take some out, or make two lists.":"تتسع القائمة لـ 25 خطوة. احذف بعضها أو أنشئ قائمتين.",
   "Write the steps and send one link. Whoever opens it ticks a step with one tap, and everyone sees it.":"اكتب الخطوات وأرسل رابطًا واحدًا. من يفتحه يعلّم الخطوة بلمسة، والجميع يرى ذلك.",

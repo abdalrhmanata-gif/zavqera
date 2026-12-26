@@ -2,6 +2,12 @@
 // Imported by lib/i18n.ts on the server and, on demand, by lib/i18n-client.ts.
 const NB: Record<string, string> = {
   "Turn a plan into a checklist link that anyone can tick, without an account.":"Gjøre en plan om til en sjekklistelenke alle kan hake av i, uten konto.",
+  "“Make a shared grocery list for tacos, with a heading for each aisle, and give me the link.”":"«Lag en felles handleliste til taco, med en overskrift for hver avdeling i butikken, og gi meg lenken.»",
+  "“What is still open on our shared list?”":"«Hva gjenstår på den felles listen vår?»",
+  "Make a shared list that everyone can add to, read it, add items and tick them, without an account.":"Lage en felles liste alle kan legge til på, lese den, legge til ting og hake dem av, uten konto.",
+  "Shared lists, with no sign-in at all":"Felles lister, helt uten innlogging",
+  "An address of its own with four tools: make a list, read it, add to it and tick it. It works in any assistant or agent that takes a remote MCP server.":"En egen adresse med fire verktøy: lage en liste, lese den, legge til og hake av. Den virker i alle assistenter og agenter som tar imot en ekstern MCP-server.",
+  "Whoever has a list's link can see and change it, so leave out private details.":"Alle som har lenken til en liste, kan se og endre den, så utelat private opplysninger.",
   "Add a note":"Legg til et notat",
   "A list holds up to 25 steps. Take some out, or make two lists.":"En liste har plass til 25 steg. Ta bort noen, eller lag to lister.",
   "Write the steps and send one link. Whoever opens it ticks a step with one tap, and everyone sees it.":"Skriv stegene og send én lenke. Den som åpner den, haker av med ett trykk, og alle ser det.",
