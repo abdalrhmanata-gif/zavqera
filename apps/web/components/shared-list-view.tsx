@@ -196,7 +196,7 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
       {offline && <p className="sl-offline" role="status">{W.offline}</p>}
       {plain.length > 0 && !left && <div className="sl-finish">
         {finished.some((item) => !item.every) && <><button type="button" className="ask-main" onClick={openAll}>{W.useAgain}</button><p>{W.useAgainHint}</p></>}
-        <a className="ask-second" href={SHARED_PATH} onClick={() => countMoment(`${SHARED_PATH}/own`)}>{W.own}</a>
+        <a className="ask-second" href={`${SHARED_PATH}?from=list`} onClick={() => countMoment(`${SHARED_PATH}/own`)}>{W.own}</a>
       </div>}
       {first && !finished.length && send}
       <Add words={W} onAdd={add} />
