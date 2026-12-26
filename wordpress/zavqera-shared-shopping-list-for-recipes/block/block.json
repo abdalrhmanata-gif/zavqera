@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "zavqera/shared-shopping-list",
+	"version": "1.0.0",
+	"title": "Shared Shopping List Button",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "A button that opens a shopping list with the ingredients filled in.",
+	"keywords": [ "recipe", "grocery list", "ingredients" ],
+	"textdomain": "zavqera-shared-shopping-list-for-recipes",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"items": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "multiple": true, "reusable": true },
+	"example": { "attributes": { "title": "Tacos", "items": "500 g beef\n8 tortillas\n2 limes" } },
+	"editorScript": "file:./editor.js",
+	"style": "zavqera-list-button"
+}
