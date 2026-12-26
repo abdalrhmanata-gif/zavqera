@@ -10,6 +10,7 @@ const GROUPS = [
     { href: "/shared-list", name: "Shared grocery list", text: "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account." },
     { href: "/live-checklist", name: "Shared checklist", text: "Write the steps, send one link. Everyone ticks, everyone sees it, no account." },
     { href: "/ask", name: "Send someone a task", text: "Write what you need, send one link and get the answer with proof." },
+    { href: "/recipe-button", name: "Button for recipe sites", text: "Readers get your ingredients as a shopping list they can share." },
   ] },
   { name: "For teams and repeated work", tools: [
     { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },

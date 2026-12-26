@@ -346,6 +346,21 @@ export default function PrivacyPage() {
       </p>
     </section>
 
+    <section id="recipe-button">
+      <h2>6e. The shopping list button on recipe sites</h2>
+      <p>
+        Recipe sites can put our button under their recipes. A site that uses our one-line version loads one plain file from
+        zavqera.com, so our hosting provider handles the technical data of that request, such as the IP address, as
+        described for the website in this notice. The file sets no cookie, stores nothing on your device and counts no
+        visits.
+      </p>
+      <p>
+        When you press the button, zavqera.com opens in a new tab. The ingredients stand in a part of the address that your
+        browser keeps to itself. They reach us only when you press &quot;Make the list&quot; there, and are then kept as described
+        for shared lists in this notice.
+      </p>
+    </section>
+
     <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>
