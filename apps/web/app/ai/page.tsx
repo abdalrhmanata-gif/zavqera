@@ -54,9 +54,11 @@ const GLAMA_CONNECTOR_URL = "https://glama.ai/mcp/connectors/io.github.abdalrhma
 const STORK_URL = "https://www.stork.ai/mcp/zavqera";
 const MCP_REGISTRY_URL = "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.abdalrhmanata-gif/zavqera";
 
+// ChatGPT and Claude have ZAVQERA in their own directory: a reader took the
+// custom connector as the only way in.
 const ASSISTANTS = [
-  { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "In ChatGPT on the web, add a custom MCP server from Plugins (or Apps) and paste the address." },
-  { name: "Claude", href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", how: "In Claude, open Settings, then Connectors, add a custom connector and paste the address." },
+  { name: "ChatGPT", href: "https://help.openai.com/en/articles/12584461", how: "Use the button “Add ZAVQERA to ChatGPT” at the top of this page. You don't need the address." },
+  { name: "Claude", href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp", how: "Use the button “Add ZAVQERA to Claude” at the top of this page. You don't need the address." },
   { name: "Gemini", href: "https://support.google.com/gemini/answer/13695044", how: "In Gemini, open Settings, then Connected Apps, add a custom app and paste the address." },
   { name: "Le Chat", href: "https://help.mistral.ai/en/articles/393572-configuring-a-custom-connector", how: "In Le Chat, open Connectors, add a custom MCP connector and paste the address. A workspace admin may need to add it." },
 ];
