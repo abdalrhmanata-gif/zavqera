@@ -3,7 +3,7 @@
  * Plugin Name:       Zavqera Shared Shopping List for Recipes
  * Plugin URI:        https://zavqera.com/shared-list
  * Description:       A button under your recipe's ingredients. It opens a shopping list with everything filled in, and your reader sends it to the family with one link. No account for you or for them.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            ZAVQERA
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZAVQERA_LIST_VERSION', '1.0.0' );
+define( 'ZAVQERA_LIST_VERSION', '1.0.1' );
 define( 'ZAVQERA_LIST_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/words.php';

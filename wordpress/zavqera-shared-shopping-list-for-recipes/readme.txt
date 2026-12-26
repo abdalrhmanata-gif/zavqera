@@ -4,7 +4,7 @@ Tags: recipe, shopping list, grocery list, ingredients, food blog
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ This plugin puts one button under the ingredients. It opens a shopping list on z
 
 * Recipes made with a recipe plugin that describes them to Google (schema.org Recipe). We tried it on pages made with WP Recipe Maker, Tasty Recipes, WP Delicious and Recipe Card Blocks.
 * Posts without a recipe plugin that have a heading "Ingredients" with a list under it. The heading can also be in German, French, Spanish, Portuguese, Italian, Dutch, Norwegian, Swedish, Danish, Polish, Turkish, Japanese or Arabic.
+* Posts that are only typed, with a line "Ingredients" and one ingredient with its amount on each line under it.
 * Anything else: write the ingredients yourself in the block or the shortcode.
 
 **Light on your site**
@@ -113,6 +114,13 @@ The button is a link to the shared list on zavqera.com, a service of ZAVQERA, th
 4. The block, for a place and ingredients of your own choice.
 
 == Changelog ==
+
+= 1.0.1 =
+* Reads posts that are only typed, without a list: a line "Ingredients" or "For 4 people" with one ingredient on each line under it.
+* Understands more headings, such as "Zutaten für 4 Personen", "Liste des ingrédients" and "Ingredientes que vamos a necesitar".
+* Stops where the steps begin, also when they have no heading, and leaves the pots and pans out.
+* Keeps the space between an amount and its ingredient in posts moved from Blogger.
+* Never reads a recipe that somebody wrote in a comment.
 
 = 1.0.0 =
 * First version.

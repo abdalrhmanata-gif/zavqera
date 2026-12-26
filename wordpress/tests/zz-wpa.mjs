@@ -2,7 +2,7 @@ import { chromium } from "playwright-core"; import { readFileSync } from "node:f
 const ids = JSON.parse(readFileSync("/home/claude/wp/ids.json")); const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); const p = await c.newPage(); const errs = [];
 p.on("pageerror", (e) => errs.push("page: " + e.message)); p.on("console", (m) => { if (m.type() === "error" || (m.type() === "warning" && /zavqera|deprecat/i.test(m.text()))) errs.push(m.type() + ": " + m.text().slice(0, 200)); });
-await p.goto("http://localhost:8088/wp-login.php"); await p.fill("#user_login", "tester"); await p.fill("#user_pass", readFileSync("/home/claude/wp/test-login.txt", "utf8").trim()); await p.click("#wp-submit"); await p.waitForURL(/wp-admin/);
+await p.goto("http://localhost:8088/wp-login.php"); await p.waitForTimeout(1000); await p.fill("#user_login", "tester"); await p.fill("#user_pass", readFileSync("/home/claude/wp/test-login.txt", "utf8").trim()); await p.click("#wp-submit"); await p.waitForURL(/wp-admin/);
 // off and on again: the one notice
 await p.goto("http://localhost:8088/wp-admin/plugins.php"); await p.click('tr[data-slug="zavqera-shared-shopping-list-for-recipes"] .deactivate a, #deactivate-zavqera-shared-shopping-list-for-recipes'); await p.waitForLoadState();
 await p.click("#activate-zavqera-shared-shopping-list-for-recipes"); await p.waitForLoadState(); console.log("notice:", (await p.locator(".notice-info").allInnerTexts()).join(" | ")); await p.screenshot({ path: "/tmp/a1.png" });

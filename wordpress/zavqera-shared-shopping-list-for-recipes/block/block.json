@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "zavqera/shared-shopping-list",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"title": "Shared Shopping List Button",
 	"category": "widgets",
 	"icon": "list-view",
