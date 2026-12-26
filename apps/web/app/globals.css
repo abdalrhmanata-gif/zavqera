@@ -2826,6 +2826,8 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .sl-list > .live-count { margin:6px 0 0; color:var(--muted); min-height:1.5em; }
 .sl-offline { margin:10px 0 0; padding:10px 14px; border-radius:12px; background:var(--a-on); color:var(--a-ink); font-size:15px; font-weight:650; }
 .sl-list .ask-send { margin:18px 0 0; }
+.sl-finish { margin:16px 0 8px; }
+.sl-finish p { margin:8px 0 14px; color:var(--muted); font-size:15px; }
 .sl-list .ask-ways .ask-main { width:auto; flex:1 1 100%; }
 .sl-add { position:sticky; top:0; z-index:5; display:flex; gap:8px; margin:14px -8px 0; padding:8px; background:var(--paper); }
 .sl-add input { flex:1; min-width:0; min-height:54px; padding:10px 16px; border:2px solid var(--muted); border-radius:16px; background:var(--white); color:var(--ink); font:inherit; font-size:18px; }

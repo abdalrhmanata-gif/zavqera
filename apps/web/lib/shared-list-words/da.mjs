@@ -79,6 +79,8 @@ export default {
   print: "Udskriv",
   rename: "Omdøb listen",
   own: "Lav din egen liste",
+  useAgain: "Brug listen igen",
+  useAgainHint: "Alle punkter åbnes igen, for alle på listen.",
   careful: "Skriv aldrig adgangskoder eller kortnumre i en liste. ZAVQERA kontrollerer ikke, hvad folk skriver.",
   whoSees: "Alle med dette link kan se og ændre listen. Den slettes et år efter den seneste ændring, medmindre nogen beholder den i en konto.",
   report: "Anmeld denne liste",

@@ -82,6 +82,8 @@ export default {
   print: "Print",
   rename: "Rename the list",
   own: "Make your own list",
+  useAgain: "Use this list again",
+  useAgainHint: "Everything opens again, for everyone on this list.",
   careful: "Never write passwords or card numbers in a list. ZAVQERA does not check what people write.",
   whoSees: "Everyone with this link can see and change the list. It is deleted a year after the last change, unless someone keeps it in an account.",
   report: "Report this list",

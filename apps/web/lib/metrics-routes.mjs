@@ -146,6 +146,9 @@ export const COUNTED_ROUTES = [
   "/shared-list/chatgpt",
   "/shared-list/made",
   "/shared-list/used",
+  // Everything is ticked: the list opened again, or a list of one's own.
+  "/shared-list/again",
+  "/shared-list/own",
   ...SHARED_LANGUAGES.map(sharedHomePath),
   ...LINK_TOOL_PATHS.flatMap((path) => LINK_TOOL_LANGUAGES.map((lang) => linkToolPath(path, lang))),
   ...RECIPE_BUTTON_LANGUAGES.map(recipeButtonPath),

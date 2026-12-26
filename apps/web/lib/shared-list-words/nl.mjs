@@ -79,6 +79,8 @@ export default {
   print: "Afdrukken",
   rename: "Lijst hernoemen",
   own: "Maak je eigen lijst",
+  useAgain: "Gebruik deze lijst opnieuw",
+  useAgainHint: "Alles staat weer open, voor iedereen op deze lijst.",
   careful: "Zet nooit wachtwoorden of kaartnummers in een lijst. ZAVQERA controleert niet wat mensen schrijven.",
   whoSees: "Iedereen met deze link kan de lijst zien en wijzigen. Hij wordt een jaar na de laatste wijziging verwijderd, tenzij iemand hem in een account bewaart.",
   report: "Deze lijst melden",

@@ -79,6 +79,8 @@ export default {
   print: "Skriv ut",
   rename: "Byt namn på listan",
   own: "Gör en egen lista",
+  useAgain: "Använd listan igen",
+  useAgainHint: "Allt öppnas igen, för alla på listan.",
   careful: "Skriv aldrig lösenord eller kortnummer i en lista. ZAVQERA kontrollerar inte vad folk skriver.",
   whoSees: "Alla med länken kan se och ändra listan. Den raderas ett år efter den senaste ändringen, om ingen behåller den i ett konto.",
   report: "Rapportera listan",

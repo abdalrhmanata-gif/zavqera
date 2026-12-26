@@ -79,6 +79,8 @@ export default {
   print: "Drucken",
   rename: "Liste umbenennen",
   own: "Eigene Liste erstellen",
+  useAgain: "Diese Liste noch einmal nutzen",
+  useAgainHint: "Alle Einträge sind wieder offen, für alle auf dieser Liste.",
   careful: "Schreib niemals Passwörter oder Kartennummern in eine Liste. ZAVQERA prüft nicht, was Leute schreiben.",
   whoSees: "Alle mit diesem Link können die Liste sehen und ändern. Sie wird ein Jahr nach der letzten Änderung gelöscht, außer jemand behält sie in einem Konto.",
   report: "Diese Liste melden",

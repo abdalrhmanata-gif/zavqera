@@ -79,6 +79,8 @@ export default {
   print: "Yazdır",
   rename: "Listenin adını değiştir",
   own: "Kendi listeni yap",
+  useAgain: "Bu listeyi yeniden kullan",
+  useAgainHint: "Listedeki herkes için her şey yeniden açılır.",
   careful: "Listeye asla parola ya da kart numarası yazma. ZAVQERA insanların ne yazdığını denetlemez.",
   whoSees: "Bu bağlantıya sahip herkes listeyi görebilir ve değiştirebilir. Biri hesabında saklamazsa, son değişiklikten bir yıl sonra silinir.",
   report: "Bu listeyi bildir",

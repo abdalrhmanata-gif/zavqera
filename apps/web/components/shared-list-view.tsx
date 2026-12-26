@@ -152,6 +152,13 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
     // Asked once. Whoever says no wants to shop, not to answer it at every tick.
     if (done && !name && !nameless) setAsking(item.id);
   }
+  /** Next week's shopping is mostly this week's. What repeats keeps its next date; a date that has passed goes. */
+  function openAll() {
+    const day = today || dayOf();
+    change(finished.filter((item) => !item.every).map((item) => ({ ...tickChange(item, false, name, day), ...(item.due && item.due < day ? { due: null } : {}) })));
+    countMoment(`${SHARED_PATH}/again`);
+    window.scrollTo({ top: 0 });
+  }
   function remove(gone: SharedItem[]) {
     if (!gone.length) return;
     change(gone.map(({ id }) => ({ do: "drop" as const, id })));
@@ -187,6 +194,10 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
         : <h1><bdi>{list.title}</bdi></h1>}
       <p className="live-count" role="status">{plain.length > 0 && (left ? fill(W.left, { count: left }) : <><span aria-hidden="true">✓ </span>{W.allDone}</>)}</p>
       {offline && <p className="sl-offline" role="status">{W.offline}</p>}
+      {plain.length > 0 && !left && <div className="sl-finish">
+        {finished.some((item) => !item.every) && <><button type="button" className="ask-main" onClick={openAll}>{W.useAgain}</button><p>{W.useAgainHint}</p></>}
+        <a className="ask-second" href={SHARED_PATH} onClick={() => countMoment(`${SHARED_PATH}/own`)}>{W.own}</a>
+      </div>}
       {first && !finished.length && send}
       <Add words={W} onAdd={add} />
       {asking && <Who words={W} onName={named} />}

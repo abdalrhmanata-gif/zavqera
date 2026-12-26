@@ -79,6 +79,8 @@ declare const words: {
   print: string;
   rename: string;
   own: string;
+  useAgain: string;
+  useAgainHint: string;
   careful: string;
   whoSees: string;
   report: string;
