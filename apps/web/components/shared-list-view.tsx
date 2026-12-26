@@ -29,6 +29,7 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   const [first, setFirst] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [asking, setAsking] = useState<string | null>(null);
+  const [nameless, setNameless] = useState(false);
   const [only, setOnly] = useState<string | null>(null);
   const [undo, setUndo] = useState<{ changes: Change[]; count: number } | null>(null);
   const [renaming, setRenaming] = useState(false);
@@ -148,7 +149,8 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   function tick(item: SharedItem) {
     const done = !isDone(item, today || dayOf());
     change([tickChange(item, done, name, today || dayOf())]);
-    if (done && !name) setAsking(item.id);
+    // Asked once. Whoever says no wants to shop, not to answer it at every tick.
+    if (done && !name && !nameless) setAsking(item.id);
   }
   function remove(gone: SharedItem[]) {
     if (!gone.length) return;
@@ -159,7 +161,7 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   function named(who: string) {
     const ticked = items.find((item) => item.id === asking);
     setAsking(null);
-    if (!who) return;
+    if (!who) { setNameless(true); return; }
     setName(who);
     saveName(who);
     if (ticked?.done) change([{ do: "set", id: ticked.id, done: true, who }]);
