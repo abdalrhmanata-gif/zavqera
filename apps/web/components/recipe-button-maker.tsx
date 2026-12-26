@@ -1,15 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { BUTTON_WORDS, DEFAULT_COLOR, RECIPE_BUTTON as W, buttonText, recipeButtonHtml, recipeLink, siteLine, textColor } from "../lib/recipe-button.mjs";
+import { BUTTON_WORDS, DEFAULT_COLOR, buttonText, recipeButtonHtml, recipeLink, siteLine, textColor } from "../lib/recipe-button.mjs";
+import type { RecipeMakerWords } from "../lib/recipe-button-words.mjs";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
 import { countMoment } from "./page-metrics";
 
 // Two ways to the same button: one line for a whole site, or one button for
 // one recipe. Everything is written here in the browser; the counter only
-// learns that something was copied, never of what.
-export function RecipeButtonMaker() {
-  const [lang, setLang] = useState("en");
+// learns that something was copied, never of what. The page hands over its
+// words, so that the browser loads one language and not all.
+export function RecipeButtonMaker({ words: W, pageLang }: { words: RecipeMakerWords; pageLang: string }) {
+  const [lang, setLang] = useState(pageLang);
   const [color, setColor] = useState(DEFAULT_COLOR);
   const [text, setText] = useState("");
   const [title, setTitle] = useState("");
@@ -36,7 +38,7 @@ export function RecipeButtonMaker() {
     <section className="best-section">
       <h2>{W.siteTitle}</h2>
       <p>{W.siteText}</p>
-      <Code label={W.siteLabel} code={siteLine(look)} button={W.copyLine} moment="/recipe-button/site" main />
+      <Code label={W.siteLabel} code={siteLine(look)} button={W.copyLine} words={W} moment="/recipe-button/site" main />
     </section>
 
     <section className="best-section">
@@ -46,13 +48,13 @@ export function RecipeButtonMaker() {
         <label><span>{W.recipeName}</span><input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={90} placeholder={W.exampleTitle} dir="auto" /></label>
         <label><span>{W.ingredients}</span><textarea value={items} onChange={(event) => setItems(event.target.value)} rows={7} placeholder={W.exampleItems} dir="auto" /><small>{W.ingredientsHint}</small></label>
       </div>
-      <Code label={W.htmlLabel} code={recipeButtonHtml(recipe)} button={W.copyHtml} moment="/recipe-button/one" />
-      <Code label={W.linkLabel} code={recipeLink(recipe)} button={W.copyLink} moment="/recipe-button/one" />
+      <Code label={W.htmlLabel} code={recipeButtonHtml(recipe)} button={W.copyHtml} words={W} moment="/recipe-button/one" />
+      <Code label={W.linkLabel} code={recipeLink(recipe)} button={W.copyLink} words={W} moment="/recipe-button/one" />
     </section>
   </>;
 }
 
-function Code({ label, code, button, moment, main = false }: { label: string; code: string; button: string; moment: string; main?: boolean }) {
+function Code({ label, code, button, words: W, moment, main = false }: { label: string; code: string; button: string; words: RecipeMakerWords; moment: string; main?: boolean }) {
   const [message, setMessage] = useState("");
   async function copy() {
     try {
