@@ -120,9 +120,9 @@ export const RECIPE_BUTTON = Object.freeze({
 
   questionsTitle: "Questions",
   questions: [
-    ["Which recipes does the one line understand?", "Recipes that are described for Google (schema.org Recipe), as most recipe plugins do, and posts with a heading \"Ingredients\" and a list under it. The heading can be in 14 languages."],
+    ["Which recipes does the one line understand?", "Recipes that are described for Google (schema.org Recipe), as most recipe plugins do, and posts where the word \"Ingredients\" stands above a list or above plain lines. The word can be in 14 languages."],
     ["The button is missing, or in the wrong place. What now?", "Put <div class=\"zavqera-list-place\"></div> where you want it, and it goes there. If it still finds no ingredients, make a button for that recipe above. And send us the address of the page at hello@zavqera.com, so that we can teach it."],
-    ["Does it slow down my site?", "It is one file of about 7 KB, loaded after your page. It loads nothing else."],
+    ["Does it slow down my site?", "It is one file of about 9 KB, loaded after your page. It loads nothing else."],
     ["What do you learn about my readers?", "The file sets no cookie, stores nothing and reports nothing. The reader's browser fetches it from zavqera.com, so our hosting provider sees that request, as with any file on the web. The ingredients reach us only if the reader makes the list."],
     ["Can I keep the file on my own site?", "Yes. Save zavqera.com/recipe-button.js, put it on your site and change the address in the line. Then you also update it yourself."],
     ["Does the link affect my search ranking?", "It has rel=\"nofollow\", so it passes nothing on."],

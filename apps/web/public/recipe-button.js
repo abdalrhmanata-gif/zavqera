@@ -293,13 +293,106 @@
 
 	const linesOf = ( paragraphs ) => paragraphs.flatMap( ( part ) => textOf( part ).split( '\n' ) ).map( clean ).filter( ( text ) => text && text.length < 160 );
 
+	/* Posts that are only typed: a line "Ingredients:", and lines under it */
+
+	const INLINE = new Set( [ 'A', 'ABBR', 'B', 'BDI', 'CODE', 'EM', 'FONT', 'I', 'LABEL', 'MARK', 'SMALL', 'SPAN', 'STRONG', 'SUB', 'SUP', 'TIME', 'U' ] );
+	// What stands above the steps.
+	const METHOD_WORDS = [
+		'method', 'directions', 'direction', 'instructions', 'preparation', 'procedure', 'steps', 'step 1', 'step by step', 'steps by steps', 'how to', 'to make', 'notes', 'nutrition',
+		'zubereitung', 'anleitung', 'so geht', 'préparation', 'étapes', 'preparación', 'elaboración', 'instrucciones', 'pasos', 'modo de prepar', 'modo de fazer', 'preparo',
+		'preparazione', 'procedimento', 'bereiding', 'werkwijze', 'fremgangsmåte', 'slik gjør du', 'sådan gør du', 'gör så här', 'tillagning', 'przygotowanie', 'wykonanie',
+		'yapılışı', 'hazırlanışı', '作り方', 'طريقة', 'الطريقة', 'التحضير',
+	];
+	const A_STEP = /^(preheat|heat|in an? |using|mix|combine|whisk|place|add|cook|melt|beat|stir|cut|set|line|grease|first|bring|pour|take|start|put)\s?.*\s\S+\s\S+/i;
+	const AMOUNT = /[\p{Nd}½⅓⅔¼¾⅛⅜⅝⅞]/u;
+
+	const blockAround = ( node ) => {
+		let block = node.parentElement;
+		while ( block && INLINE.has( block.tagName ) ) {
+			block = block.parentElement;
+		}
+		return block;
+	};
+
+	/** The page as lines of text, each with the last piece of text in it. */
+	function linesOnPage() {
+		const lines = [];
+		const walker = document.createTreeWalker( document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT );
+		let block = null;
+		let now = null;
+		while ( walker.nextNode() ) {
+			const node = walker.currentNode;
+			if ( Node.ELEMENT_NODE === node.nodeType ) {
+				if ( 'BR' === node.tagName ) {
+					now = null;
+				}
+				continue;
+			}
+			const around = blockAround( node );
+			if ( ! node.data.trim() || ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, .zavqera-list' ) || ! around.getClientRects().length ) {
+				continue;
+			}
+			if ( ! now || around !== block ) {
+				now = { text: '', block: around };
+				lines.push( now );
+				block = around;
+			}
+			// A text with line ends of its own is still one line, unless the page shows them.
+			now.text += node.data;
+			now.last = node;
+		}
+		lines.forEach( ( one ) => {
+			one.text = clean( one.text );
+		} );
+		return lines.filter( ( one ) => one.text );
+	}
+
+	function recipesInLines( done ) {
+		const lines = linesOnPage();
+		const found = [];
+		for ( let index = 0; index < lines.length; index += 1 ) {
+			const start = lines[ index ];
+			// "Ingredients : 110 g flour", with the first one on the same line.
+			const first = /^([^:：]{4,20}?)\s*[:：]\s*(\S.*)$/.exec( start.text );
+			const sameLine = first && '' === ingredientPart( first[ 1 ] ) && AMOUNT.test( first[ 2 ].slice( 0, 3 ) ) ? first[ 2 ] : '';
+			const post = postAround( start.last.parentElement );
+			if ( ( null === ingredientPart( start.text ) && ! sameLine ) || done.includes( post ) ) {
+				continue;
+			}
+			const items = sameLine ? [ sameLine ] : [];
+			let last = start.last;
+			let next = index + 1;
+			for ( ; next < lines.length && items.length < 80; next += 1 ) {
+				const one = lines[ next ];
+				const small = one.text.toLowerCase();
+				const part = ingredientPart( one.text );
+				if ( part ) {
+					items.push( part + ':' );
+					continue;
+				}
+				if ( null !== part || one.text.length > 120 || postAround( one.last.parentElement ) !== post || one.block.closest( HEADINGS ) || METHOD_WORDS.some( ( word ) => small.startsWith( word ) ) ||
+					/^1\s*[.)]\s*\p{L}/u.test( one.text ) || ( ! AMOUNT.test( one.text.slice( 0, 2 ) ) && ( A_STEP.test( one.text ) || /\s\S+\s\S+\s\S+\s\S+[.!]$/.test( one.text ) ) ) ) {
+					break;
+				}
+				items.push( one.text );
+				last = one.last;
+			}
+			// A shopping list has amounts. A text about ingredients does not.
+			if ( items.length > 2 && items.filter( ( item ) => AMOUNT.test( item ) ).length >= items.length / 3 ) {
+				found.push( { title: '', items: items.filter( ( item, place ) => ! /:$/.test( item ) || place < items.length - 1 ), place: null, last } );
+				index = next - 1;
+			}
+		}
+		return found;
+	}
+
 	/* The name of the recipe */
 
 	const postAround = ( node ) => node.closest( 'article, .post, .hentry, .blog-post, [itemtype*="BlogPosting"], [itemtype*="Recipe"]' );
 
 	/** The title of the post the ingredients stand in. A front page can hold several. */
-	function titleOf( place ) {
-		const inside = place && ( place.lists || place.paragraphs )[ 0 ];
+	function titleOf( recipe ) {
+		const inside = recipe.place ? ( recipe.place.lists || recipe.place.paragraphs )[ 0 ] : recipe.last && recipe.last.parentElement;
 		const post = inside && postAround( inside );
 		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) );
 		const before = headings.filter( ( heading ) => rowText( heading ) && ! isIngredientWord( heading.textContent ) &&
@@ -353,7 +446,7 @@
 	function linkTo( recipe ) {
 		const onPage = recipe.place ? rowsOnPage( recipe.place ) : [];
 		const items = onPage.length ? onPage : recipe.items;
-		return settings.page + '#title=' + encodeURIComponent( line( recipe.title || titleOf( recipe.place ), 90 ) ) +
+		return settings.page + '#title=' + encodeURIComponent( line( recipe.title || titleOf( recipe ), 90 ) ) +
 			'&items=' + items.slice( 0, MOST_ITEMS ).map( encodeURIComponent ).join( '%7C' );
 	}
 
@@ -419,6 +512,11 @@
 		} );
 		if ( ! recipes.length ) {
 			recipes = underHeadings;
+			// Other posts on the page may be typed without a heading.
+			const done = recipes.map( ( recipe ) => postAround( recipe.heading ) );
+			if ( ! done.includes( null ) ) {
+				recipes = recipes.concat( recipesInLines( done ) );
+			}
 		}
 		if ( ! recipes.length ) {
 			return;
@@ -430,6 +528,13 @@
 			places.forEach( ( place, index ) => place.replaceWith( makeButton( recipes[ index ] || recipes[ 0 ] ) ) );
 			return;
 		}
+		recipes.filter( ( recipe ) => recipe.last ).forEach( ( recipe ) => {
+			let last = recipe.last;
+			while ( INLINE.has( last.parentElement.tagName ) ) {
+				last = last.parentElement;
+			}
+			last.after( makeButton( recipe ) );
+		} );
 		recipes.filter( ( recipe ) => recipe.place ).forEach( ( recipe ) => {
 			const last = ( recipe.place.lists || recipe.place.paragraphs ).slice( -1 )[ 0 ];
 			( last.closest( 'table' ) || last ).after( makeButton( recipe ) );
