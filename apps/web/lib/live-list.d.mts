@@ -9,7 +9,7 @@ export declare const TEST_SOURCE: string;
 export declare function listSource(title: string, source: string): string;
 export declare function isListCode(value: unknown): value is string;
 export declare function listLink(code: string, origin?: string): string;
-type Word = "metaTitle" | "metaDescription" | "title" | "lead" | "small" | "name" | "nameExample" | "steps" | "stepsExample" | "fromChat" | "make" | "working" | "mine" | "hint" | "progress" | "allDone" | "detail" | "addNote" | "who" | "note" | "save" | "back" | "untick" | "untickYes" | "keep" | "ready" | "message" | "send" | "copy" | "copied" | "copyFailed" | "loopTitle" | "loopText" | "loopNew" | "loopCopy" | "saveTitle" | "saveText" | "saveButton" | "tryButton" | "tryText" | "careful" | "report" | "whoSees" | "goneTitle" | "goneText" | "errorSteps" | "errorLong" | "errorLink" | "errorBusy" | "errorUnavailable";
+type Word = "lead" | "small" | "name" | "nameExample" | "steps" | "stepsExample" | "fromChat" | "make" | "working" | "mine" | "hint" | "progress" | "allDone" | "detail" | "addNote" | "who" | "note" | "save" | "back" | "untick" | "untickYes" | "keep" | "ready" | "message" | "send" | "copy" | "copied" | "copyFailed" | "loopTitle" | "loopText" | "loopNew" | "loopCopy" | "saveTitle" | "saveText" | "saveButton" | "tryButton" | "tryText" | "careful" | "report" | "whoSees" | "goneTitle" | "goneText" | "errorSteps" | "errorLong" | "errorLink" | "errorBusy" | "errorUnavailable";
 export declare const LIST_WORDS: Readonly<Record<Word, string>>;
 export declare const LIST_ERRORS: Readonly<Record<string, string>>;
 export declare function parseLiveList(data: unknown): LiveList | null;

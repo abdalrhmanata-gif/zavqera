@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, type ReactNode, use, useCallback, useContext, useEffect, useState } from "react";
+import { Suspense, createContext, type ReactNode, use, useCallback, useContext, useEffect, useState } from "react";
 import {
   LANGUAGE_COOKIE,
   LANGUAGE_STORAGE_KEY,
@@ -93,6 +93,20 @@ function LanguageState({ initial, children }: { initial: AppLanguage; children: 
     };
   }, []);
   return <CurrentLanguage.Provider value={language}>{children}</CurrentLanguage.Provider>;
+}
+
+/**
+ * A part of a page that speaks one language whatever the reader's own is: the
+ * form on /de/ask is German for everybody, like the text around it. The text
+ * the server sent stays on the page while the table arrives.
+ */
+export function PageLanguage({ lang, children }: { lang: AppLanguage; children: ReactNode }) {
+  return <Suspense fallback={null}><FixedLanguage lang={lang}>{children}</FixedLanguage></Suspense>;
+}
+
+function FixedLanguage({ lang, children }: { lang: AppLanguage; children: ReactNode }) {
+  if (!dictionaryFor(lang)) use(loadDictionary(lang));
+  return <CurrentLanguage.Provider value={lang}>{children}</CurrentLanguage.Provider>;
 }
 
 /** Current language, kept in step with the switcher's change event. */

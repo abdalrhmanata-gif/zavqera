@@ -27,9 +27,6 @@ export const isListCode = (value) => typeof value === "string" && CODE.test(valu
 export const listLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}/p/${code}`;
 
 export const LIST_WORDS = {
-  metaTitle: "Shared checklist, no account, live for everyone",
-  metaDescription: "Write or paste your steps and send one link. Anyone who opens it can tick a step, and everyone sees what is done and by whom. Free, no account.",
-  title: "One list. Everyone ticks.",
   lead: "Write the steps and send one link. Whoever opens it ticks a step with one tap, and everyone sees it.",
   small: ASK_WORDS.small,
   name: "What is the list for?",

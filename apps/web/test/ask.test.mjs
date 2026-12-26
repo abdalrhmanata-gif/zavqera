@@ -51,7 +51,6 @@ test("words, days and what the database returns", () => {
   assert.ok(isAskDay("2027-02-28") && !isAskDay("2027-02-30") && !isAskDay(""));
   assert.equal(parseAsk({ asker: "A", what: "B", state: "lost" }), null);
   assert.deepEqual(parseAsk({ asker: "A", what: "B", state: "done", note: "", due: "x" }), { asker: "A", what: "B", proof: null, due: null, state: "done", note: null, answeredAt: null });
-  assert.ok(W.metaTitle.length <= 60 && W.metaDescription.length <= 160, `${W.metaDescription.length}`);
   for (const code of ["INVALID", "LINK", "BUSY", "UNAVAILABLE", "ALREADY", "NOT_FOUND"]) assert.ok(ASK_ERRORS[code]);
 });
 

@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { LANGUAGE_COOKIE as COOKIE_KEY, LANGUAGE_STORAGE_KEY as STORAGE_KEY, type AppLanguage } from "../lib/i18n-core";
 import { resolveLanguage } from "../lib/language-preference.mjs";
+import { linkToolAddress } from "../lib/link-tools.mjs";
+import { applySiteLanguage, rememberSiteLanguage, writeLanguageCookie } from "./site-language";
 
-export type AppLanguage = "en" | "nb" | "ar" | "es" | "fr" | "de";
-
-const STORAGE_KEY = "zavqera-language";
-const COOKIE_KEY = "zavqera-language";
 const SUPPORTED_LANGUAGES: AppLanguage[] = ["en", "nb", "ar", "es", "fr", "de"];
 const LABELS: Record<AppLanguage, { language: string; english: string; norwegian: string; arabic: string; spanish: string; french: string; german: string }> = {
   en: { language: "Language", english: "English", norwegian: "Norsk", arabic: "العربية", spanish: "Español", french: "Français", german: "Deutsch" },
@@ -37,21 +36,12 @@ function readCookie(): string | undefined {
   return document.cookie.split("; ").find((part) => part.startsWith(COOKIE_KEY + "="))?.split("=")[1];
 }
 
-function writeCookie(value: AppLanguage) {
-  document.cookie = `${COOKIE_KEY}=${value}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
-}
-
 function readPreference(): AppLanguage {
   return resolveLanguage({
     saved: readSaved(),
     cookie: readCookie(),
     browser: navigator.languages ?? [navigator.language],
   });
-}
-
-function applyLanguage(language: AppLanguage) {
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 }
 
 export function LanguageSwitcher() {
@@ -61,7 +51,7 @@ export function LanguageSwitcher() {
   useEffect(() => {
     const preferred = readPreference();
     setLanguage(preferred);
-    applyLanguage(preferred);
+    applySiteLanguage(preferred);
     // The server can only see the cookie. If the reader's saved choice is not
     // in it — the cookie expired, or was cleared while storage was kept — the
     // server has just rendered its half of the page in another language. Put
@@ -70,7 +60,7 @@ export function LanguageSwitcher() {
     // the browser is not stored on the reader's device without their asking.
     const saved = readSaved();
     if (saved && readCookie() !== saved) {
-      writeCookie(saved);
+      writeLanguageCookie(saved);
       router.refresh();
     }
   }, [router]);
@@ -78,13 +68,11 @@ export function LanguageSwitcher() {
   function changeLanguage(value: string) {
     if (!validLanguage(value)) return;
     setLanguage(value);
-    applyLanguage(value);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, value);
-    } catch {
-      // Cookie still preserves the selection.
-    }
-    writeCookie(value);
+    applySiteLanguage(value);
+    rememberSiteLanguage(value);
+    // A page with an address for each language: go to the chosen one.
+    const address = linkToolAddress(window.location.pathname, value);
+    if (address && address !== window.location.pathname) { window.location.assign(address); return; }
     window.dispatchEvent(new CustomEvent("zavqera-language-change", { detail: value }));
     // The event reaches the client components. The sentences the server
     // rendered — and the draft inside a template link — are still in the old
