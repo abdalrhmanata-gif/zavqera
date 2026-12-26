@@ -104,11 +104,16 @@
 	const FOR_WHAT = /^(for|für|pour|para|per|voor|til|till|för|dla|için)(\s|$)/;
 	const LEAD_IN = /^(?:(?:list|liste|lista)\s+(?:of|over|över|des|de|degli|di|dos)\s+|liste d['’]\s*|(?:the|die|les|los|gli|os)\s+)+/;
 	const NEEDED = /^(list$|liste$|.*(\bneed|necesi?t|necesar|necessar|nécess|besoin|faudra|faut|benötig|brauch|\bserv(e|ono)$))/;
+	// "Pour 4 personnes :" with the ingredients under it, and no word for them.
+	const SERVES = /^(?:pour|para|für|per|for|serves)\s+\p{N}+(?:\s*(?:à|a|o|ou|-|–|bis|to|or)\s*\p{N}+)?(?:\s+(?:personnes?|parts?|convives|personas|raciones|porciones|personen|portionen|persone|porzioni|people|persons|servings))?$/u;
 	const startsWithWord = ( small ) => INGREDIENT_WORDS.find( ( one ) => small === one || ( small.startsWith( one ) && /^[\s(,:–-]/.test( small.slice( one.length ) ) ) );
 	function ingredientPart( text ) {
 		const heading = line( text, 70 ).replace( /[:：]\s*$/, '' ).trim();
 		// "Potato soup with bacon - the ingredients"
 		const whole = heading.toLowerCase();
+		if ( SERVES.test( whole ) ) {
+			return '';
+		}
 		const end = /^.+\s[-–—|]\s+(\S.*)$/.exec( whole );
 		const small = ( end && startsWithWord( end[ 1 ].replace( LEAD_IN, '' ) ) ? end[ 1 ] : whole ).replace( LEAD_IN, '' );
 		const word = startsWithWord( small );
@@ -122,8 +127,11 @@
 		return FOR_WHAT.test( rest ) ? heading : null;
 	}
 	const isIngredientWord = ( text ) => null !== ingredientPart( text );
-	/** "Ingredients you need" often stands above a talk about them, and "Ingredients" above the list. */
-	const isTalk = ( text ) => NEEDED.test( line( text, 70 ).toLowerCase().replace( /[:：]\s*$/, '' ) ) && '' === ingredientPart( text );
+	/** "Ingredients you need" often stands above a talk about them, and "Ingredients" above the list. "For 4 people" can stand above both. */
+	const isTalk = ( text ) => {
+		const small = line( text, 70 ).toLowerCase().replace( /[:：]\s*$/, '' ).trim();
+		return ( NEEDED.test( small ) || SERVES.test( small ) ) && '' === ingredientPart( text );
+	};
 
 	/* Recipes as the page tells them to search engines */
 

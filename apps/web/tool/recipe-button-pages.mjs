@@ -31,6 +31,9 @@ const typed = [
   ["swaps are no list", `<article><h1>Cake</h1><h2>Ingredients you can swap</h2><ul><li>Butter</li><li>Sugar</li></ul></article>`, []],
   ["steps without a heading", `<article><h1>Suppe</h1><h2>Zutaten</h2><ul><li>1 kg Kartoffeln</li><li>1 Zwiebel</li></ul><p><strong>Zubereitung</strong></p><ol><li>Kartoffeln schälen.</li><li>Kochen.</li></ol></article>`, ["Suppe: 1 kg Kartoffeln; 1 Zwiebel"]],
   ["no title but the page's own", `<div hidden><h2>Popular searches</h2></div><p>Potato soup</p><h3>Zutaten</h3><ul><li>1 kg Kartoffeln</li><li>1 Zwiebel</li></ul>`, ["Doc: 1 kg Kartoffeln; 1 Zwiebel"]],
+  ["fr for 4 people", `<article><h1>Poulet au citron</h1><p>Préparation : 5 mn</p><p>Pour 4 personnes :</p><p>8 pilons de poulet<br>6 CS de jus de citron<br>Sel et poivre</p><p>Verser le jus de citron et l’huile d’olive dans un plat allant au four.</p></article>`, ["Poulet au citron: 8 pilons de poulet; 6 CS de jus de citron; Sel et poivre"]],
+  ["for 4 people above the word", `<article><h1>Quiche</h1><h2>Pour 4 à 6 personnes</h2><h3>Ingrédients</h3><ul><li>3 œufs</li><li>200 g de lardons</li></ul><p>Pour 4 personnes</p><p>Ingrédients :</p></article>`, ["Quiche: 3 œufs; 200 g de lardons"]],
+  ["for 4 people is no recipe", `<article><h1>Table</h1><p>Pour 4 personnes</p><p>Une belle nappe</p><p>Des fleurs</p><p>Des bougies</p></article>`, []],
   ["lines under a heading", `<article><h1>Soupe</h1><h2>Ingrédients</h2><p>2 carottes</p><p>1 oignon</p><p><strong>Préparation</strong></p><p>Coupez les légumes.</p><h2>Notes</h2></article>`, ["Soupe: 2 carottes; 1 oignon"]],
 ];
 for (const [name, body, want] of typed) { await open(body); is(name, await read(), want); }
