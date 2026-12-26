@@ -1,54 +1,59 @@
-# ZAVQERA Follow-through MVP v1.9
+# ZAVQERA
 
-ZAVQERA is the mission control plane for autonomous AI: it turns human intent into bounded, verifiable authority for long-running AI missions.
+**Checklists and shared lists that work with one link.** Free to try, no account needed: [zavqera.com](https://zavqera.com)
 
-## v1.0 — Mission Runtime Contract
+## Free tools, no sign-up
 
-This release turns the MVP from a provider-aware execution demo into a durable mission runtime contract.
+| Tool | What it does |
+|---|---|
+| [Shared grocery list](https://zavqera.com/shared-list) | One link. Everyone adds, ticks and changes items in the browser. Works offline after the first visit, in 14 languages, and is kept for a year after the last change. |
+| [Shared checklist](https://zavqera.com/live-checklist) | Write or paste the steps, send one link. Everyone ticks, and everyone sees what is done, when and by whom. |
+| [Send someone a task](https://zavqera.com/ask) | One person, one request, three buttons to answer: on it, done, can't. You see the answer on your own page. |
+| [Move a shared Microsoft To Do list](https://zavqera.com/microsoft-to-do-shared-list) | Microsoft To Do ends on 30 June 2027. Paste a shared list or choose a file, and keep the people on it without new accounts. |
+| [Paste a plan](https://zavqera.com/try) | A plan from ChatGPT, Claude or Gemini becomes a list of steps. |
 
-### Added
-- Durable Mission Runtime state machine
-- WAITING / NEEDS_USER as first-class continuation states
-- Optimistic mission-version fencing
-- Mission checkpoints binding authority, delegation, action revision, lease, budgets and state digest
-- Append-only runtime-event contract
-- Fail-closed completion: VERIFYING is required before COMPLETED
-- Explicit separation of runtime state from authority
-- Provider/model changes remain implementation choices
+More: [all free tools](https://zavqera.com/tools) and [ready-made checklists](https://zavqera.com/checklists).
 
-### Architecture
-Intent → Principal → Mission → Delegation → Policy → Authority Passport → Intelligence Router → Execution Gateway → JIT Authorization → Adapter → External System → Evidence → Verification → Outcome
+## For small teams
 
-### Security position
-AI can reason and replan. ZAVQERA remains authoritative over mission identity, delegated authority, budgets, policy, verification and outcome. No model output, tool output, webhook or runtime event is itself permission.
+With a free account, every step can have an owner, a due date and proof that it was done: a note, a link or a photo. Checklists can start again every day, week or month. What it does not do: approvals, conditional steps, file uploads other than photos, or a Slack or Teams app. Paid plans are on the [pricing page](https://zavqera.com/pricing).
 
-### Scope
-Local/demo Flutter contract only. No production credentials. No Supabase Main migration. Production certification remains incomplete until PostgreSQL 17 live concurrency, ownership, grants, provider ambiguity, webhook, OAuth, SSRF and secret-boundary tests pass.
+## With AI assistants
 
+**A link any assistant can write.** No API key and no integration:
 
-## v1.1 Mission Kernel
+```text
+https://zavqera.com/shared-list#title=Tacos&items=beef|lime|tortillas
+https://zavqera.com/make?title=TITLE&steps=STEP|STEP|STEP
+```
 
-The Mission Kernel unifies durable mission state, authority bindings, event ledger semantics, checkpoints, recovery constraints, handoff, and provider routing. See `docs/V1_1_NEXO_MISSION_KERNEL.md`.
+The first opens a shared list that is already filled in; the reader presses one button and gets a link to send. The second opens a plan as a checklist.
 
-## v1.2 Recovery Contract
-Mission recovery is defined by `lib/domain/mission_recovery.dart` and `docs/V1_2_MISSION_RECOVERY_CRASH_SEMANTICS.md`. UNKNOWN external outcomes require reconciliation before retry; recovery preserves mission authority and budgets and fails closed on invalid durable bindings.
+**MCP server.** Remote, streamable HTTP, listed in the official MCP Registry as `io.github.abdalrhmanata-gif/zavqera`:
 
+```json
+{ "mcpServers": { "zavqera": { "type": "http", "url": "https://zavqera.com/mcp" } } }
+```
 
-## v1.4 — External Execution Protocol
-Defines the provider-neutral Invocation Envelope and external outcome semantics connecting the Mission Kernel to workers/adapters. UNKNOWN outcomes require reconciliation before retry or commit.
+Making a checklist link and reading the templates need no account. Saving and changing your own checklists asks you to sign in (OAuth). It is also in the directories of ChatGPT and Claude: [how to connect](https://zavqera.com/ai).
 
+## This repository
 
-## v1.4 — Verification & Outcome Protocol
-Execution claims are now separated from verified business outcomes. Verification binds to the exact execution run, input hash, success criteria and evidence; UNKNOWN outcomes cannot be committed as verified success. See `docs/V1_4_VERIFICATION_OUTCOME_PROTOCOL.md`.
+| Path | What it is |
+|---|---|
+| `apps/web` | The website, the app and the MCP server: Next.js, Supabase Postgres with row-level security |
+| `apps/extension` | The browser extension for Chrome and Edge |
+| `apps/ask-addon`, `apps/docs-addon` | The Gmail and Google Docs add-ons |
+| `supabase/migrations` | The database, one migration at a time |
+| `docs` | Contracts and notes, the early ones in `docs/VERSION_NOTES_ARCHIVE.md` |
 
+```bash
+cd apps/web
+npm ci
+npm test
+npx next build
+```
 
-## v1.6 — Mission Policy Engine
+The code is published so that what the app says about your data can be checked against the code that does it. It is **not** open source: see [LICENSE](LICENSE). Security reports: [SECURITY.md](SECURITY.md).
 
-Deterministic governance layer for policy, risk, approval, and fail-closed JIT eligibility. Policy never expands authority and production authorization remains server-side.
-
-## Engineering verification boundary
-
-This project now includes the v1.7 provenance chain, v1.8 trust graph, and v1.9 security constitution as additive application contracts.
-These contracts do not certify production security and do not replace server-side authorization, PostgreSQL constraints/RLS, live concurrency tests, provider reconciliation, or production evidence gates.
-
-Use `./tool/verify_project.sh` in a Flutter-enabled environment to run dependency resolution, formatting, static analysis, and the complete Dart/Flutter test suite. In a non-Flutter environment the script fails closed with exit code 20 after completing the static contract gate.
+Contact: hello@zavqera.com

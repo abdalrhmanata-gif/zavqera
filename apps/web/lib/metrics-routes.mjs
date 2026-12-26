@@ -137,6 +137,7 @@ export const COUNTED_ROUTES = [
   // the first change of a visit. A list's own address is never counted.
   "/shared-list",
   "/shared-list/opened",
+  "/shared-list/filled",
   "/shared-list/made",
   "/shared-list/used",
   ...SHARED_LANGUAGES.map(sharedHomePath),

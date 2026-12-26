@@ -9,10 +9,15 @@
 //   own website, read on the date shown;
 // - each app gets what it is best at, ZAVQERA included its gaps;
 // - ZAVQERA's prices come from the same data as /pricing.
+//
+// The second list (26 Dec 2026) is English only. Asked for a shared list
+// without sign-up, the assistants had to visit each small tool's own page,
+// because nobody had put them side by side.
 
 import { PLAN_PRICES_USD } from "./site-schema.mjs";
 
-export const BEST_CHECKED = "2026-12-01";
+const PLANS_CHECKED = "2026-12-01";
+const LISTS_CHECKED = "2026-12-26";
 const { Plus, Pro, Scale } = PLAN_PRICES_USD;
 
 const SOURCES = {
@@ -28,6 +33,7 @@ const SOURCES = {
 const EN = {
   slug: "apps-to-turn-chatgpt-plans-into-team-checklists",
   lang: "en",
+  checked: PLANS_CHECKED,
   title: "7 best apps to turn a ChatGPT plan into a team checklist (2026)",
   metaTitle: "Best apps to turn a ChatGPT plan into a team checklist (2026) · Zavqera",
   description: "ZAVQERA, Process Street, Whale, Connecteam, ClickUp, Asana and Trello compared for one job: turning an AI plan into steps with an owner, a due date and proof. Prices checked 1 Dec 2026.",
@@ -117,6 +123,7 @@ const EN = {
 const AR = {
   slug: EN.slug,
   lang: "ar",
+  checked: PLANS_CHECKED,
   title: "أفضل 7 تطبيقات لتحويل خطة ChatGPT إلى قائمة مهام للفريق (2026)",
   metaTitle: "أفضل تطبيقات تحويل خطة ChatGPT إلى قائمة مهام للفريق (2026) · Zavqera",
   description: "مقارنة ZAVQERA وProcess Street وWhale وConnecteam وClickUp وAsana وTrello لمهمة واحدة: تحويل خطة الذكاء الاصطناعي إلى خطوات لكل منها مسؤول وموعد وإثبات.",
@@ -203,7 +210,114 @@ const AR = {
   ctaHref: "/try",
 };
 
-export const bestLists = [EN, AR];
+const NO_SIGN_UP = {
+  slug: "shared-lists-no-sign-up",
+  lang: "en",
+  checked: LISTS_CHECKED,
+  title: "9 shared grocery lists that need no sign-up, compared (2026)",
+  metaTitle: "9 shared grocery lists with no sign-up, compared · Zavqera",
+  description: "Send one link and everyone adds and ticks, without an account or an app. Nine such lists side by side: which sort by aisle, work offline or keep a list for more than 30 days. Read 26 Dec 2026.",
+  intro: "Most list apps ask everyone in the family to make an account. These nine don't: you make a list in the browser, send the link, and whoever opens it is in. They differ in what happens in a shop without signal, how a list is sorted, and when an unused list is deleted.",
+  disclosure: "We make ZAVQERA, so we are not neutral. Everything said about the other eight comes from their own websites, linked below, and each gets what it does best. If you want aisles or a barcode scanner, ours is not the one to choose.",
+  criteriaTitle: "What we looked at",
+  criteria: [
+    "Nobody needs an account: neither the person who makes the list nor the people who open the link.",
+    "What it does better than the others: aisles, voice, names on items, ready-made lists.",
+    "Whether it says it works without a connection.",
+    "How long an unused list is kept. Without an account, a deleted list can't be brought back.",
+  ],
+  tableTitle: "At a glance",
+  columns: ["List", "Best for", "Price", "An unused list is kept"],
+  entries: [
+    {
+      name: "ZAVQERA", url: "https://zavqera.com/shared-list", sources: ["https://zavqera.com/shared-list"],
+      bestFor: "Bringing a list with you, from another app, a file or ChatGPT, and keeping it",
+      price: "Free. No paid version of the list",
+      proof: "A year after the last change; longer in a free account",
+      body: "Paste any list, or choose an Excel, CSV or text file, and each line becomes an item. An item can have a person, a date and a repeat. It works offline once it has been opened on the phone, and comes in 14 languages. An assistant can hand you a link with the list already filled in. Gaps: it does not sort by aisle, has no barcode scanner, takes no attachments and sends no reminders of its own.",
+    },
+    {
+      name: "SmietRin", url: "https://smietrin.app", sources: ["https://smietrin.app"],
+      bestFor: "The shop itself: aisles in the order you walk, and a barcode scanner",
+      price: "Free, no ads; paid for by donations",
+      proof: "30 days",
+      body: "Made only for groceries, by one person. Items group by aisle, each store can have its own order, and it understands \"2l milk\". It works offline and comes in 12 languages. A list nobody touches for 30 days is deleted with everything in it, so it suits a list you use every week.",
+    },
+    {
+      name: "Sholi", url: "https://sholi.app", sources: ["https://sholi.app"],
+      bestFor: "Families who want several lists and messages in one place",
+      price: "Free, no ads",
+      proof: "Not stated on its front page",
+      body: "For iPhone, Android and computer, without registration or passwords. It lists real-time sharing, offline use, sorting of items, quantities and messages for the group among its features, in more than thirty languages.",
+    },
+    {
+      name: "Talklist", url: "https://talklist.app", sources: ["https://talklist.app/shared-grocery-list/"],
+      bestFor: "Saying the list out loud",
+      price: "Free today, no ads",
+      proof: "About 180 days after the last change",
+      body: "Say \"milk, two avocados and a loaf of bread\" and it becomes separate items, sorted by store section. An AI service splits the text, and the page says so. Changes from others usually appear within about half a minute, ticking works without a connection, and a list holds up to 200 items.",
+    },
+    {
+      name: "The Easy List", url: "https://theeasylist.com", sources: ["https://theeasylist.com", "https://theeasylist.com/privacy"],
+      bestFor: "All sorts of lists, and sign-up sheets for an event",
+      price: "Free",
+      proof: "Lists without an account may be removed after a period of inactivity; the length is not given",
+      body: "Shopping, tasks, travel and event lists with ready-made templates and categories. No account is needed; an optional one keeps your lists on several devices. It says lists can be viewed and edited offline.",
+    },
+    {
+      name: "TogetherList", url: "https://togetherlist.eu", sources: ["https://togetherlist.eu"],
+      bestFor: "Who does what: items given to people by name",
+      price: "Free",
+      proof: "Not stated on its front page",
+      body: "You add the names of the people, and give items to them, which suits a party or a trip. Changes refresh about every three seconds. It can also be connected to AI agents that support the Model Context Protocol, which can then read and change the same list.",
+    },
+    {
+      name: "The ShareList", url: "https://thesharelist.com", sources: ["https://thesharelist.com/en/"],
+      bestFor: "The fewest steps: a title, one item, and the link is there",
+      price: "Free",
+      proof: "Lists do not expire at present",
+      body: "One page in English and Spanish that makes a list and gives you the link at once. Anyone with the link can view, add, tick or delete. There is no way to get a deleted list back.",
+    },
+    {
+      name: "OtsukaiMemo", url: "https://otsukaimemo.com", sources: ["https://otsukaimemo.com/en/"],
+      bestFor: "Starting from a ready-made list",
+      price: "Free",
+      proof: "30 days from the last visit; a finished list 7 days",
+      body: "From Japan, also in English. It has ready-made lists for weekly groceries, a party, camping or a first apartment, and calculators that turn a guest count into a shopping list. The time starts again each time you open the list.",
+    },
+    {
+      name: "Shared Lists", url: "https://shared-lists.com", sources: ["https://shared-lists.com/en/about"],
+      bestFor: "Owners who want a say in what the others may do",
+      price: "Free to make and share; Pro €1.99 once per list",
+      proof: "Not stated on its about page",
+      body: "Shopping, to-do and wish lists in six languages, kept in step across your devices with a passkey. Notifications, editing the text of an item and choosing what participants may do belong to Pro, which is paid once, not monthly.",
+    },
+  ],
+  verdictTitle: "Which one to choose",
+  verdict: [
+    "You shop in the same supermarket every week and want the list in the order of the aisles: SmietRin.",
+    "You move a list from Microsoft To Do, Excel or a chat, use it in several languages, or want it to be there next season: ZAVQERA.",
+    "You would rather speak than type: Talklist. You plan a party and want names on the dishes: TogetherList.",
+    "You want nothing but a link, now: The ShareList.",
+  ],
+  faqTitle: "Questions",
+  faq: [
+    { q: "Is a shared list without an account safe?", a: "The link is the key: whoever has it can usually read and change the list. That is fine for groceries. Don't put passwords, card numbers or anything private in such a list, and send the link only to people you trust." },
+    { q: "Which shared lists work offline?", a: "SmietRin, Sholi, The Easy List and ZAVQERA say they do. Talklist ticks and removes items offline, and adds new ones when the connection is back. Open the list once on your phone before you go to the shop." },
+    { q: "What replaces a shared Microsoft To Do list?", a: "Microsoft To Do ends on 30 June 2027, and Microsoft says the members of a shared list don't move with it. Any of these nine works without new accounts. ZAVQERA can also read a pasted list or the Excel file that Planner exports." },
+    { q: "What happens if I lose the link?", a: "Somebody else on the list can send it to you again. If nobody has it, a list without an account is lost. Bookmark it, add it to the home screen, or send it to yourself in a message." },
+    { q: "Is an app with an account better?", a: "Sometimes. If you want recipes, prices or reminders, and everyone is willing to sign up, the big grocery apps do more. These nine are for the case where somebody won't." },
+  ],
+  sourcesTitle: "Sources",
+  checkedLabel: "Read on each list's own site on",
+  checkedOn: "26 December 2026",
+  ctaTitle: "Try it with your own list",
+  ctaText: "Paste a list and send the link. No account for you or for them.",
+  ctaButton: "Make a shared list",
+  ctaHref: "/shared-list",
+};
+
+export const bestLists = [EN, NO_SIGN_UP, AR];
 export const BEST_LANGUAGES = ["en", "ar"];
 
 export function bestListPath(slug, lang = "en") {
@@ -215,3 +329,5 @@ export function bestListBySlug(slug, lang = "en") {
 }
 
 export const BEST_ROUTES = bestLists.map((list) => bestListPath(list.slug, list.lang));
+/** When each page was last read against its sources. */
+export const BEST_DATES = Object.fromEntries(bestLists.map((list) => [bestListPath(list.slug, list.lang), list.checked]));

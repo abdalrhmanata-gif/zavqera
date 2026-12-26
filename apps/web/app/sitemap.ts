@@ -6,7 +6,7 @@ import { CHECKLIST_LANGUAGES, checklistAlternates, checklistPath, checklistsIn }
 import { TASK_TRACKER_LANGUAGES, taskTrackerPath } from "../lib/task-tracker.mjs";
 import { TOOL_COMPARISONS, toolComparisonPath } from "../lib/compare-tools.mjs";
 import { PROMPTS_UPDATED, PROMPT_ROUTES } from "../lib/prompts.mjs";
-import { BEST_CHECKED, BEST_ROUTES } from "../lib/best-lists.mjs";
+import { BEST_DATES, BEST_ROUTES } from "../lib/best-lists.mjs";
 import { SMILEFJES_DOWNLOADED, dataReportPath, dataReports } from "../lib/data-reports.mjs";
 import { TOOK_LONGER_LANGUAGES, tookLongerPath } from "../lib/took-longer.mjs";
 import { linkToolAlternates } from "../components/link-tool-page";
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const trackerPages = TASK_TRACKER_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${taskTrackerPath(lang)}` }));
   const promptPages = [
     ...PROMPT_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: PROMPTS_UPDATED })),
-    ...BEST_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: BEST_CHECKED })),
+    ...BEST_ROUTES.map((path) => ({ url: `${SITE_URL}${path}`, lastModified: BEST_DATES[path] })),
   ];
   const dataLanguages = Object.fromEntries(dataReports.map((report) => [report.lang, `${SITE_URL}${dataReportPath(report)}`]));
   const dataPages = dataReports.map((report) => ({ url: `${SITE_URL}${dataReportPath(report)}`, lastModified: SMILEFJES_DOWNLOADED, alternates: { languages: dataLanguages } }));
