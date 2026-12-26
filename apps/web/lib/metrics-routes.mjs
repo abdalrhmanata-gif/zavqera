@@ -138,6 +138,7 @@ export const COUNTED_ROUTES = [
   "/shared-list",
   "/shared-list/opened",
   "/shared-list/filled",
+  "/shared-list/chatgpt",
   "/shared-list/made",
   "/shared-list/used",
   ...SHARED_LANGUAGES.map(sharedHomePath),

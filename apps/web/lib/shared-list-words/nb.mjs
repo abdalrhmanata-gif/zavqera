@@ -20,6 +20,8 @@ export default {
   make: "Lag listen",
   makeMany: "Lag {count} lister",
   working: "Et øyeblikk…",
+  chatgpt: "Lag den i ChatGPT",
+  chatgptText: "Vil du heller si det enn å skrive det? Med den gratis utvidelsen vår skriver ChatGPT listen, sortert etter avdeling i butikken, og gir deg lenken. Du trenger en ChatGPT-konto.",
   mine: "Listene dine",
   mineHint: "Lagret i denne nettleseren.",
   sendAll: "Send flere med én lenke",

@@ -20,6 +20,8 @@ export default {
   make: "リストを作る",
   makeMany: "{count}個のリストを作る",
   working: "少しお待ちください…",
+  chatgpt: "ChatGPTで作る",
+  chatgptText: "入力するより話すほうが楽ですか？無料のプラグインを使うと、ChatGPTが売り場ごとに並べたリストを作り、リンクを渡します。ChatGPTのアカウントが必要です。",
   mine: "あなたのリスト",
   mineHint: "このブラウザに保存されています。",
   sendAll: "いくつかまとめて1つのリンクで送る",

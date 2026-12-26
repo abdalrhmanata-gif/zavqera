@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CHATGPT_PLUGIN_URL, CLAUDE_CONNECTOR_URL } from "../../lib/assistant-links.mjs";
 import type { Metadata } from "next";
 import { LocalizedText } from "../../components/localized-text";
 import { CopyLinkButton } from "../../components/copy-link-button";
@@ -48,9 +49,6 @@ const ABILITIES = [
 ];
 
 // ZAVQERA's published app in ChatGPT's directory (approved by OpenAI on 30 Nov 2026).
-// ZAVQERA's published connector in Claude's directory (approved 13 Dec 2026).
-const CLAUDE_CONNECTOR_URL = "https://claude.ai/directory/connectors/zavqera";
-const CHATGPT_APP_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6b06be9879a48191875b5f3a7dd41f1b";
 const POE_BOT_URL = "https://poe.com/ZAVQERA-Checklist";
 /** Our remote MCP connector on Glama. awesome-remote-mcp-servers only lists
  * servers whose own website links back to this page, so keep the link. */
@@ -80,7 +78,7 @@ export default async function AiAssistantsPage() {
       <p><LocalizedText en="Add ZAVQERA to Claude or ChatGPT in one click and ask for a checklist link. No account needed: you sign in only to save and track checklists." /></p>
       <p className="ai-directory-buttons">
         <a className="button" href={CLAUDE_CONNECTOR_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to Claude" /></a>{" "}
-        <a className="button" href={CHATGPT_APP_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
+        <a className="button" href={CHATGPT_PLUGIN_URL} target="_blank" rel="noopener noreferrer"><LocalizedText en="Add ZAVQERA to ChatGPT" /></a>
       </p>
     </section>
 

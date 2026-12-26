@@ -20,6 +20,8 @@ export default {
   make: "Maak de lijst",
   makeMany: "Maak {count} lijsten",
   working: "Een ogenblik…",
+  chatgpt: "Maak hem in ChatGPT",
+  chatgptText: "Liever zeggen dan typen? Met onze gratis plug-in schrijft ChatGPT de lijst, per afdeling in de winkel, en krijg je de link. Je hebt een ChatGPT-account nodig.",
   mine: "Jouw lijsten",
   mineHint: "Bewaard in deze browser.",
   sendAll: "Stuur er meerdere met één link",

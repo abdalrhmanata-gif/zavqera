@@ -20,6 +20,8 @@ export default {
   make: "Utwórz listę",
   makeMany: "Utwórz listy ({count})",
   working: "Chwileczkę…",
+  chatgpt: "Zrób ją w ChatGPT",
+  chatgptText: "Wolisz powiedzieć, niż pisać? Z naszą darmową wtyczką ChatGPT zapisze listę według działów sklepu i poda link. Potrzebne jest konto ChatGPT.",
   mine: "Twoje listy",
   mineHint: "Zapisane w tej przeglądarce.",
   sendAll: "Wyślij kilka jednym linkiem",

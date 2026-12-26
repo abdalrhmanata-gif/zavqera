@@ -20,6 +20,8 @@ declare const words: {
   make: string;
   makeMany: string;
   working: string;
+  chatgpt: string;
+  chatgptText: string;
   mine: string;
   mineHint: string;
   sendAll: string;

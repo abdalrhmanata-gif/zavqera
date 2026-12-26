@@ -11,6 +11,7 @@ import { LIST_WORDS_BY_LANG, listDirection, type ListLanguage } from "../lib/sha
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
 import { LinkToolQuestions, LinkToolSchema, MoreLinkTools } from "./link-tool-parts";
 import { PageLanguages } from "./page-languages";
+import { SharedListChatGpt } from "./shared-list-chatgpt";
 import { SharedListMaker } from "./shared-list-maker";
 
 // Make a list, send one link, everybody is in. /shared-list answers in the
@@ -48,6 +49,7 @@ export function SharedListHomePage({ lang, path = sharedHomePath(lang) }: { lang
       <p className="ask-hint">{W.small}</p>
     </header>
     <SharedListMaker words={W} lang={lang} via="web" />
+    <SharedListChatGpt words={W} />
     <LinkToolQuestions title={questions.title} questions={questions.all} />
     {isSupportedLanguage(lang) && <MoreLinkTools lang={lang} here={SHARED_PATH} />}
     <div className="ask-quiet">

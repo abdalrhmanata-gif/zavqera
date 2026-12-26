@@ -2845,6 +2845,9 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .sl-all summary { min-height:44px; padding:10px 0; font-weight:700; cursor:pointer; }
 .ask-mine .sl-keep { margin-top:22px; padding:18px; border:2px solid var(--line); border-radius:18px; }
 .sl-keep p { margin:0 0 14px; font-size:16px; line-height:1.5; }
+.sl-chatgpt { margin-top:34px; padding:18px; border:2px solid var(--line); border-radius:18px; }
+.sl-chatgpt p { margin:0 0 14px; font-size:16px; line-height:1.5; }
+.sl-chatgpt a { text-decoration:none; }
 .sl-kept { list-style:none; margin:20px 0; padding:0; display:grid; gap:10px; }
 .sl-kept li { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:6px 16px; border:2px solid var(--line); border-radius:18px; background:var(--white); }
 .sl-kept a { display:grid; gap:2px; flex:1; min-width:0; padding:10px 0; color:var(--ink); text-decoration:none; overflow-wrap:anywhere; }
