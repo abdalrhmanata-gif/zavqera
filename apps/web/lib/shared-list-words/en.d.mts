@@ -61,6 +61,15 @@ declare const words: {
   tomorrow: string;
   late: string;
   again: string;
+  turn: string;
+  next: string;
+  last: string;
+  turnsHint: string;
+  turns: string;
+  turnsText: string;
+  turnsNames: string;
+  turnsExample: string;
+  turnsButton: string;
   who: string;
   offline: string;
   ready: string;

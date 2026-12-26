@@ -1,6 +1,6 @@
 // Ready lists: written once here, taken as a shared list of one's own with one
 // press. English only. The names are the words people search for (Bing's
-// keyword tool, 26 Sept to 23 Dec 2026). Three have a page of their own: the
+// keyword tool, 26 Sept to 23 Dec 2026). Four have a page of their own: the
 // ones that come back every week, which is what the shared list does and a
 // printed chart does not. The other four stand on /ready-lists.
 
@@ -18,6 +18,7 @@ export const READY_WORDS = Object.freeze({
   questions: "Questions",
   more: "More ready lists",
   none: "None of these?",
+  names: "Names, with commas between them (you can also do this later)",
   own: "Make your own list: write or paste it, and send one link.",
   work: "For a team at work: checklists with an owner and proof on every step",
   turnover: "Short-stay turnover checklist with photos",
@@ -44,7 +45,7 @@ export const READY_LISTS = Object.freeze([
       questions: [
         ["What happens when I tick a weekly task?", "It moves down to the done ones and comes back on its next date, a week after the date it had. A daily task comes back tomorrow, and a monthly one next month."],
         ["Does it remind us?", "No. It shows what is due today and what is late, but it sends no messages. A task with a date can go into your phone's calendar, which can remind you."],
-        ["Does it take turns between people by itself?", "No. You change the name on a task yourself."],
+        ["Does it take turns between people?", "Yes, if you write names. Put them in the field above, or open “Take turns” under your list. When a task is ticked, the next name is on. With one name on a task, it stays with that person."],
         ["How often should each room be cleaned?", "No single answer fits every home. This schedule is a starting point: a home with children, pets or shared bathrooms needs more, a small flat for one needs less."],
         ["Can we print it?", "Yes. “Print” is under the list. A printed page doesn't come back by itself, though."],
       ],
@@ -57,6 +58,34 @@ export const READY_LISTS = Object.freeze([
     ],
   },
   {
+    slug: "house-share-cleaning-rota",
+    title: "House share cleaning rota",
+    text: "Five weekly jobs that go round the house, each with whose turn it is.",
+    page: {
+      metaTitle: "House share cleaning rota that knows whose turn it is",
+      metaDescription: "A free cleaning rota for housemates on one link. Write your names once. When a job is ticked, the next person is on. No app, no account for anyone.",
+      title: "A cleaning rota that knows whose turn it is",
+      lead: "Write the names of the house once. When Sam ticks the bathroom, Alex is next. Everyone opens the same link, and everyone can see who did it last.",
+      parts: [
+        { title: "How it works", points: ["Write your names above and press “Get my own copy”. Every job goes round the house, and each one starts with a different person.", "Send the link to the group chat. Nobody needs an app or an account.", "Tick your job when it is done. It shows who did it, and it comes back next week with the next name on it.", "Somebody moves in or out? Open “Take turns” under the list and write the names again."] },
+        { title: "A rota that lasts longer than October", points: ["Agree on what “done” means. The jobs here say what belongs to them. Change the words until everybody agrees.", "Give the bins the date of your collection day. A weekly job keeps its weekday.", "Bedrooms stay off the rota, and so does washing up. Everyone washes up after themselves, every day.", "A week with exams? Swap: press “⋯” beside the job and change the order of the names."] },
+        { title: "If somebody doesn't do their turn", points: ["The job stays with them and is shown as late. Nobody is skipped, and it doesn't move on until somebody ticks it.", "It is a list and not a judge. Talk first, and look at the list together."] },
+      ],
+      questions: [
+        ["How many people can share it?", "Two or more. With names of ordinary length there is room for about fifteen."],
+        ["Does it remind us?", "No. It shows what is due and what is late, but it sends no messages. A job with a date can go into your phone's calendar, which can remind you every week, whoever's turn it is."],
+        ["Can someone do a job when it isn't their turn?", "Yes, anyone can tick it. The name they typed is shown, and the turn moves on as usual."],
+        ["Who can see it?", "Everyone who has the link, and they can also change it. First names or nicknames are enough."],
+        ["Can we print it?", "Yes, “Print” is under the list. On paper it shows this week's turns only."],
+        ["What does it cost?", "Nothing. ZAVQERA earns from paid plans for teams."],
+      ],
+    },
+    sections: [
+      { name: "Every week", every: "week", items: ["Kitchen: worktops, hob, sink and floor", "Bathroom: toilet, shower, sink, mirror and floor", "Bins and recycling: out, back in, new bags", "Living room and hallway: tidy, dust and vacuum", "Fridge and supplies: old food out, shelves wiped, what is missing bought"] },
+      { name: "Every month", every: "month", items: ["Oven and microwave", "Washing machine: filter and door seal", "Windowsills, skirting boards and light switches"] },
+    ],
+  },
+  {
     slug: "family-chore-chart",
     title: "Family chore chart",
     text: "A name on each chore, and it starts over tomorrow or next week.",
@@ -64,9 +93,9 @@ export const READY_LISTS = Object.freeze([
       metaTitle: "Family chore chart online: shared, free, no account",
       metaDescription: "A ready chore chart for the whole family on one link. Put a name on each chore, tick it on any phone, and it comes back tomorrow or next week. Free, no app.",
       title: "A family chore chart that starts over by itself",
-      lead: "One link for the whole family. Put a name on each chore. What was ticked today is open again tomorrow or next week, so nobody has to draw a new chart.",
+      lead: "One link for the whole family. Chores can stay with one person or take turns. What was ticked today is open again tomorrow or next week, so nobody has to draw a new chart.",
       parts: [
-        { title: "How it works", points: ["Press “Get my own copy”. You get a chart of your own, and this page stays as it is.", "Press “⋯” beside a chore and write who does it under “For whom”.", "Send the link to the family, or open it on the tablet in the kitchen.", "Press a name at the top to see only that person's chores."] },
+        { title: "How it works", points: ["Press “Get my own copy”. You get a chart of your own, and this page stays as it is.", "Write the names above first, and the chores take turns. Or press “⋯” beside a chore and write one name under “For whom”, and it stays with that person.", "Send the link to the family, or open it on the tablet in the kitchen.", "Press a name at the top to see only that person's chores."] },
         { title: "Chores that get done", points: ["Let the children choose two of theirs. A chore you picked is easier to do.", "Write what you can see when it is finished: “clothes in the drawer”, not “tidy up”.", "Keep it to two or three a day for each child, and fewer for the youngest.", "Do the first week together, then let the chart do the asking."] },
         { title: "Which chores fit which child?", points: ["Children differ more than ages do, so take this as a rough guide and go by your own child.", "Small children: put toys in a box, carry their plate, feed a pet with you.", "School children: set the table, make the bed, water plants, pack the bag.", "Teenagers: cook one dinner, do their own laundry, vacuum, clean the bathroom sink."] },
       ],

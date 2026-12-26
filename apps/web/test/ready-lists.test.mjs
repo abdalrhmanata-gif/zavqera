@@ -10,8 +10,8 @@ import { LIST_WORDS_BY_LANG } from "../lib/shared-list-words/index.mjs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 test("every ready list fits the shared list, and says nothing twice", () => {
-  assert.equal(READY_LISTS.length, 7);
-  assert.equal(new Set(READY_LISTS.map((list) => list.slug)).size, 7);
+  assert.equal(READY_LISTS.length, 8);
+  assert.equal(new Set(READY_LISTS.map((list) => list.slug)).size, 8);
   for (const list of READY_LISTS) {
     const items = readyItems(list);
     assert.ok(items.length <= SHARED_LIMITS.items && list.title.length <= SHARED_LIMITS.title, list.slug);
@@ -42,7 +42,7 @@ test("a repeating task that is ticked is open again on its next date", () => {
 });
 
 test("the pages are counted and in the sitemap, and their titles fit a search result", () => {
-  assert.equal(READY_PAGES.length, 3);
+  assert.equal(READY_PAGES.length, 4);
   for (const path of [READY_PATH, ...READY_PAGES.map(readyListPath)]) assert.ok(COUNTED_ROUTES.includes(path), path);
   assert.match(read("../app/sitemap.ts"), /"\/ready-lists"[^\n]*[\s\S]*READY_PAGES\.map/);
   for (const { page, slug } of READY_PAGES) {
@@ -57,5 +57,5 @@ test("the pages are counted and in the sitemap, and their titles fit a search re
 test("the buttons the pages name are the ones on the list", () => {
   const W = LIST_WORDS_BY_LANG.en;
   const said = JSON.stringify(READY_PAGES.map((list) => list.page));
-  for (const words of [W.copyTake, W.person, W.useAgain, W.print]) assert.ok(said.includes(`“${words}”`), words);
+  for (const words of [W.copyTake, W.person, W.useAgain, W.print, W.turns]) assert.ok(said.includes(`“${words}”`), words);
 });

@@ -9,7 +9,7 @@
 import { SHARED_PATH } from "./link-tools.mjs";
 
 export { SHARED_LANGUAGES, SHARED_PATH, sharedHomePath } from "./link-tools.mjs";
-export const SHARED_LIMITS = Object.freeze({ title: 90, text: 255, name: 40, items: 300, lists: 40, changes: 300 });
+export const SHARED_LIMITS = Object.freeze({ title: 90, text: 255, name: 40, names: 120, items: 300, lists: 40, changes: 300 });
 export const REPEATS = ["day", "weekday", "week", "month", "year"];
 /** Where a list was made: our own pages, and another person's list. */
 export const SHARED_VIAS = ["web", "todo", "planner", "list", "again", "link", "ready"];
@@ -100,9 +100,27 @@ export function nextDue(due, every, today) {
 
 /** Done for now. A repeating item is open again when its next date has come. */
 export const isDone = (item, today) => Boolean(item.done) && !(item.every && item.due && item.due <= today);
-/** The change that ticks an item, or takes the tick back. */
+/** The names on an item, in the order they were written. */
+export const namesIn = (value) => [...new Set(String(value ?? "").split(/[,،、，;؛]/).map(cleanName).filter(Boolean))];
+/** Names as they are kept: with commas, and none cut in half. */
+export function cleanNames(value) {
+  const names = Array.isArray(value) ? [...value] : namesIn(value);
+  while (names.length && names.join(", ").length > SHARED_LIMITS.names) names.pop();
+  return names.join(", ");
+}
+/** Several names on something that comes back take turns: the first one is on. */
+export const turnsOf = (item) => { const names = item.every ? namesIn(item.person) : []; return names.length > 1 ? names : null; };
+/** Whose it is now. */
+export const personOf = (item) => turnsOf(item)?.[0] ?? item.person;
+/** The changes that share out everything that comes back: all names on each, and each starts with another one. */
+export function shareOut(items, names) {
+  return items.filter((item) => item.every && !item.head).map((item, index) => ({ do: "set", id: item.id, person: cleanNames([...names.slice(index % names.length), ...names.slice(0, index % names.length)]) || null }));
+}
+/** The change that ticks an item, or takes the tick back. A turn is passed on, or handed back. */
 export function tickChange(item, done, who, today) {
   const change = { do: "set", id: item.id, done, who: done ? who || null : null };
+  const turns = turnsOf(item);
+  if (turns) change.person = cleanNames(done ? [...turns.slice(1), turns[0]] : [turns.at(-1), ...turns.slice(0, -1)]);
   if (item.every && done) change.due = nextDue(item.due, item.every, today);
   if (item.every && !done && item.due > today) change.due = today;
   return change;

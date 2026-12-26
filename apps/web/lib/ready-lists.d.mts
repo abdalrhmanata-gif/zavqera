@@ -12,7 +12,7 @@ export type ReadyList = {
 };
 export declare const READY_PATH: string;
 export declare const READY_UPDATED: string;
-export declare const READY_WORDS: Readonly<Record<"metaTitle" | "metaDescription" | "title" | "lead" | "all" | "list" | "questions" | "more" | "none" | "own" | "work" | "turnover" | "whoSees" | "fromList", string>>;
+export declare const READY_WORDS: Readonly<Record<"metaTitle" | "metaDescription" | "title" | "lead" | "all" | "list" | "questions" | "more" | "none" | "names" | "own" | "work" | "turnover" | "whoSees" | "fromList", string>>;
 export declare const READY_LISTS: readonly ReadyList[];
 export declare const READY_PAGES: readonly (ReadyList & { page: ReadyPage })[];
 export declare function readyListPath(list: ReadyList): string;

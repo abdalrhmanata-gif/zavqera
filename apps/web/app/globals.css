@@ -2895,10 +2895,14 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .ready-cards p { margin:4px 0 14px; color:var(--muted); font-size:16px; line-height:1.45; }
 .ready-cards .ask-error { margin:0; }
 .ready-cards summary { min-height:44px; padding:10px 0 0; font-weight:700; cursor:pointer; }
+.ready-names { display:grid; gap:6px; margin:0 0 12px; font-size:15px; font-weight:700; }
+.ready-names input { width:100%; min-height:52px; padding:10px 14px; border:2px solid var(--muted); border-radius:14px; background:var(--white); color:var(--ink); font:inherit; font-size:17px; font-weight:400; }
 .ready-part h3 { margin:16px 0 4px; font-size:18px; }
 .ready-part ul { margin:0; padding-inline-start:22px; }
 .ready-part li { margin:5px 0; font-size:17px; line-height:1.45; }
 .ready-part small { color:var(--muted); }
+.sl-turns { padding:0 0 10px; }
+.sl-edit .ask-hint { margin:0; }
 .sl-copy p { margin:0 0 14px; font-size:16px; line-height:1.5; }
 .live-steps.sl-look li:not(.sl-head) { display:block; padding:13px 16px; font-size:18px; overflow-wrap:anywhere; }
 .ask-mine .sl-keep { margin-top:22px; padding:18px; border:2px solid var(--line); border-radius:18px; }

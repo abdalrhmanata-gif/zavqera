@@ -70,7 +70,9 @@ export function ReadyHubPage() {
 export function ReadyListPage({ list }: { list: ReadyList & { page: ReadyPage } }) {
   const { page } = list;
   const address = `${SITE_URL}${readyListPath(list)}`;
-  const button = <ReadyListButton title={list.title} items={readyItems(list)} words={BUTTON} />;
+  const items = readyItems(list);
+  const button = <ReadyListButton title={list.title} items={items} words={BUTTON} />;
+  const first = items.some((item) => item.every) ? <ReadyListButton title={list.title} items={items} words={BUTTON} names={{ label: T.names, example: W.turnsExample }} /> : button;
   return <div className="container ask-page list-maker-page" lang="en" dir="ltr">
     <Schema data={[
       { "@type": "ItemList", name: list.title, url: address, numberOfItems: readyCount(list), itemListElement: readyItems(list).filter((item) => !item.head).map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.text })) },
@@ -81,7 +83,7 @@ export function ReadyListPage({ list }: { list: ReadyList & { page: ReadyPage } 
       <h1>{page.title}</h1>
       <p>{page.lead}</p>
     </header>
-    <div className="sl-finish">{button}<p>{W.copyTakeText} {W.small}</p></div>
+    <div className="sl-finish">{first}<p>{W.copyTakeText} {W.small}</p></div>
     <section className="move-text">
       <h2>{fill(T.list, { count: readyCount(list) })}</h2>
       <Items list={list} />

@@ -11,7 +11,7 @@
 // Pure, like tools.mjs: lists are reached through `context.api.lists`.
 
 import {
-  REPEATS, SHARED_LIMITS, addChanges, applyChanges, cleanName, cleanText, codeInText, isDay, isDone, lastPlace, sharedLink, tickChange,
+  REPEATS, SHARED_LIMITS, addChanges, applyChanges, cleanName, cleanText, codeInText, isDay, isDone, lastPlace, personOf, sharedLink, tickChange,
 } from "../shared-list.mjs";
 import { LIST_WORDS_BY_LANG } from "../shared-list-words/index.mjs";
 import { InvalidInput, annotations, ok, refuse, requiredText } from "./tool-kit.mjs";
@@ -128,7 +128,7 @@ export function sharedListView(list, code, today, origin) {
     const done = isDone(row, today);
     const item = { text: row.text, done };
     if (section) item.section = section;
-    if (row.person) item.for_person = row.person;
+    if (row.person) item.for_person = personOf(row);
     if (row.due) item.due = row.due;
     if (row.every) item.repeat = row.every;
     if (done && row.who) item.done_by = row.who;
