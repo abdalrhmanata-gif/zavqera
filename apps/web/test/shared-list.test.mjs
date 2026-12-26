@@ -150,7 +150,7 @@ test("the page answers the same seven questions in every language, and its title
     for (const [question, answer] of all) { assert.match(question, /[?？؟]$/, `${lang} ${question}`); assert.ok(answer.length > 5 && answer.length <= 230, `${lang} ${question} ${answer.length}`); }
     assert.ok(LIST_WORDS_BY_LANG[lang].metaTitle.length <= 60, lang);
   }
-  assert.match(LIST_WORDS_BY_LANG.en.metaTitle, /shared grocery list, no sign-up/i);
+  assert.match(LIST_WORDS_BY_LANG.en.metaTitle, /shared shopping and grocery list, no sign-up/i);
 });
 
 test("a list written into a link is read back, and cleaned", () => {
