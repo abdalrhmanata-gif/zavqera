@@ -12,7 +12,7 @@ import { SITE, sitemapUrls } from "./indexnow.mjs";
 const AGENT = "zavqera-warm/1.0 (+https://zavqera.com)";
 const LANGUAGES = ["en", "nb", "ar", "es", "fr", "de"];
 /** Where links from other sites land: ready in all six languages. */
-const FRONT = ["", "/pricing", "/try", "/ai", "/features", "/tools", "/checklists", "/guides", "/templates", "/deadlines", "/promises", "/promises/2027", "/resolutions", "/took-longer", "/who-quits-first", "/extension"];
+const FRONT = ["", "/pricing", "/try", "/ai", "/features", "/tools", "/checklists", "/guides", "/templates", "/deadlines", "/promises", "/promises/2027", "/resolutions", "/took-longer", "/who-quits-first", "/extension", "/shared-list", "/live-checklist", "/ask", "/microsoft-to-do-shared-list"];
 
 /** Every page as English readers get it, pages in another language also in that one. */
 export function visits(urls) {
@@ -23,6 +23,9 @@ export function visits(urls) {
     return own ? [[url, "en"], [url, own]] : [[url, "en"]];
   });
 }
+
+/** The title in <head>: Bing and the crawlers of the AI assistants do not look for it in <body>. */
+export const titleInHead = (html) => { const title = html.indexOf("<title>"); return title > 0 && title < html.indexOf("</head>"); };
 
 const get = (url, headers = {}) => fetch(url, { headers: { "User-Agent": AGENT, ...headers }, signal: AbortSignal.timeout(20_000) });
 
@@ -51,13 +54,15 @@ async function main() {
   const queue = sitemapUrls(await (await get(`${SITE}/sitemap.xml`)).text()).map((url) => visits([url]));
   const total = queue.flat().length;
   let failed = 0;
+  const late = [];
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let copies = queue.shift(); copies; copies = queue.shift()) {
       for (const [url, language] of copies) {
         try {
           const response = await get(url, { "Accept-Language": language });
-          await response.arrayBuffer();
+          const html = await response.text();
           if (!response.ok) throw new Error(`answered ${response.status}`);
+          if (!titleInHead(html)) late.push(url);
         } catch (error) {
           failed += 1;
           console.warn(`${url} (${language}): ${error.message}`);
@@ -66,6 +71,10 @@ async function main() {
     }
   }));
   console.log(`${total - failed} of ${total} copies ready.`);
+  if (late.length) {
+    console.error(`${late.length} without a title in <head>, for example ${late.slice(0, 5).join(" ")}. See htmlLimitedBots in apps/web/next.config.mjs.`);
+    process.exitCode = 1;
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

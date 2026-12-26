@@ -42,6 +42,13 @@ const gameHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestors '
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The title, the description and the canonical address belong in <head>, for
+  // everybody. By default Next.js sends them later, inside <body>, and moves
+  // them with JavaScript, except to the crawlers it knows by name. Our pages
+  // are kept at the edge, so one copy is sent to all: on 26 December 2026 Bing
+  // reported "Title tag missing" for the home page. The crawlers of the AI
+  // assistants run no JavaScript and are not on Next.js's list at all.
+  htmlLimitedBots: /.*/,
   // Next.js loads every page of the site when a server starts. On a server
   // that stays up that is a saving; on a function that wakes for one request
   // the visitor waits for all 140 entries. Measured on 24 December 2026, start
