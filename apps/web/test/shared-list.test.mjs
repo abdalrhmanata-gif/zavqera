@@ -143,9 +143,10 @@ test("the page answers the same seven questions in every language, and its title
     assert.ok(title, lang);
     assert.equal(all.length, 7, lang);
     // The link an assistant is shown is the one the page reads, at that language's own address.
-    const [, path, hash] = /zavqera\.com(\/[a-z/-]+)(#items=[^\s.。」]+)/.exec(all[4][1]) ?? [];
+    const [, path, hash] = /zavqera\.com(\/[a-z/-]+)(#title=[^\s.。」]+)/.exec(all[4][1]) ?? [];
     assert.equal(path, sharedHomePath(lang), lang);
     assert.equal(listInLink(hash).items.length, 3, lang);
+    assert.ok(listInLink(hash).title && LIST_WORDS_BY_LANG[lang].nameExample, lang);
     for (const [question, answer] of all) { assert.match(question, /[?？؟]$/, `${lang} ${question}`); assert.ok(answer.length > 5 && answer.length <= 230, `${lang} ${question} ${answer.length}`); }
     assert.ok(LIST_WORDS_BY_LANG[lang].metaTitle.length <= 60, lang);
   }

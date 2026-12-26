@@ -26,7 +26,7 @@ export function LinkToolSchema({ url, name, description, lang, languages, questi
 
 /** An answer, with the example of a filled-in list as a link that can be tried. */
 function Answer({ text }: { text: string }) {
-  const [before, example, after] = text.split(/(zavqera\.com\/\S*#items=[^\s.。」]+)/);
+  const [before, example, after] = text.split(/(zavqera\.com\/\S*#title=[^\s.。」]+)/);
   if (!example) return <p>{text}</p>;
   return <p>{before}<a href={example.slice("zavqera.com".length)} rel="nofollow"><bdi dir="ltr">{example}</bdi></a>{after}</p>;
 }

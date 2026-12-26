@@ -50,7 +50,8 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
       window.history.replaceState(null, "", window.location.pathname);
       setFile(null);
       setText(given.items.join("\n"));
-      setTitle(given.title);
+      // Assistants leave the name out, and a list needs one.
+      setTitle(given.title || W.nameExample);
       setFilled(true);
       countMoment(`${SHARED_PATH}/filled`);
       return true;
