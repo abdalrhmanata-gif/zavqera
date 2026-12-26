@@ -82,6 +82,10 @@ export const COUNTED_ROUTES = [
   // The free cleaner, and a clean version copied from it.
   "/tidy-paste",
   "/tidy-paste/copied",
+  // The button for recipe sites: the line for a whole site, or one button.
+  "/recipe-button",
+  "/recipe-button/site",
+  "/recipe-button/one",
   // The answer for Trello's free plan, with the Power-Up.
   "/chatgpt-to-team-checklist",
   "/checklist-app-with-photo-proof",
@@ -202,7 +206,7 @@ export function normaliseReferrer(referrer, selfHost) {
 export const LINK_SOURCES = [
   "ask-addon", "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
   "facebook", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
-  "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "reddit", "resolutions-plugin", "shared-checklist", "skill",
+  "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "recipe-button", "reddit", "resolutions-plugin", "shared-checklist", "skill",
   "sheet", "slap-the-quit", "tidy-paste", "tiktok", "took-longer", "wordpress", "x", "youtube", "zapier",
 ];
 

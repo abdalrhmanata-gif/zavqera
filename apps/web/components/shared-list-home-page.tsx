@@ -3,6 +3,7 @@ import Link from "next/link";
 import { bestListBySlug, bestListPath } from "../lib/best-lists.mjs";
 import { SITE_URL } from "../lib/guides";
 import { sharePicture } from "../lib/share-cards";
+import { RECIPE_BUTTON, RECIPE_BUTTON_PATH } from "../lib/recipe-button.mjs";
 import { LIST_QUESTIONS } from "../lib/shared-list-questions.mjs";
 import { isSupportedLanguage } from "../lib/i18n-core";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
@@ -56,6 +57,7 @@ export function SharedListHomePage({ lang, path = sharedHomePath(lang) }: { lang
       <p>{W.whoSees}</p>
       <p><Link href={todoMovePath(move)} prefetch={false} hrefLang={move} lang={move}>{TODO_MOVE_WORDS[move].title}</Link></p>
       {lang === "en" && <p><Link href={bestListPath(NO_SIGN_UP_LISTS)} prefetch={false}>{bestListBySlug(NO_SIGN_UP_LISTS)?.title}</Link></p>}
+      {lang === "en" && <p><Link href={RECIPE_BUTTON_PATH} prefetch={false}>{RECIPE_BUTTON.fromList}</Link></p>}
       <PageLanguages label={W.language} current={lang} keep="list" items={Object.entries(LIST_LANGUAGE_NAMES).map(([item, name]) => ({ lang: item, name, href: sharedHomePath(item) }))} />
     </div>
   </div>;

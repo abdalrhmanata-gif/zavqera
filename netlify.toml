@@ -38,3 +38,13 @@
     Content-Security-Policy = "frame-ancestors https://trello.com https://*.trello.com"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The button for recipe sites is loaded by other sites. An hour in the
+# browser, so that a repair reaches everybody the same day.
+[[headers]]
+  for = "/recipe-button.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Access-Control-Allow-Origin = "*"
+    Cross-Origin-Resource-Policy = "cross-origin"
+    X-Content-Type-Options = "nosniff"
