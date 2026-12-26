@@ -99,6 +99,7 @@ export const COUNTED_ROUTES = [
   ...Object.entries(CHECKLIST_SLUGS_BY_LANG).flatMap(([lang, slugs]) => [`/${lang}/checklists`, ...slugs.map((slug) => `/${lang}/checklists/${slug}`)]),
   "/ar/employee-task-tracker",
   "/compare/zavqera-vs-chatgpt-claude-gemini",
+  "/data",
   ...DATA_ROUTES,
   ...STORY_ROUTES,
   "/promises",

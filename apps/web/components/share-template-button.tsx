@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { LocalizedText } from "./localized-text";
 
-export function ShareTemplateButton({ title, label = "Share this Mission" }: { title: string; label?: string }) {
+export function ShareTemplateButton({ title, label = "Share this template" }: { title: string; label?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {

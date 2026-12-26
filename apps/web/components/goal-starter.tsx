@@ -60,7 +60,7 @@ export function GoalStarter({ mode, inputId = "goal", initialTab = "goal" }: { m
   if (mode === "preview" && tab === "paste") {
     return <div className="goal-starter goal-starter-paste">
       <StarterTabs tab={tab} onChange={setTab} id={tabsId} />
-      <form action={previewPastedPlan} id={`${tabsId}-paste`} role="tabpanel" aria-labelledby={`${tabsId}-tab-paste`}>
+      <div id={`${tabsId}-paste`} role="tabpanel" aria-labelledby={`${tabsId}-tab-paste`}><form action={previewPastedPlan}>
         <input type="hidden" name="lang" value={language} />
         <label className="goal-starter-label" htmlFor={`${inputId}-pasted`}><LocalizedText en="Paste a plan from ChatGPT, Claude, a document or an email" /></label>
         <textarea
@@ -86,7 +86,7 @@ export function GoalStarter({ mode, inputId = "goal", initialTab = "goal" }: { m
           </button>
           <PendingSubmitButton label="Turn it into steps" pendingLabel="Reading…" />
         </div>
-      </form>
+      </form></div>
       <p className="goal-starter-note"><LocalizedText en="No AI, no account. Each line becomes a step you can give an owner, a due date and proof. Nothing is stored until you save it." /></p>
     </div>;
   }

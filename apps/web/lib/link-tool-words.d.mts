@@ -11,6 +11,7 @@ export interface LinkToolWords {
   questions: string;
   more: string;
   language: string;
+  home: [heading: string, text: string];
   shared: [name: string, text: string];
   list: LinkToolText;
   ask: LinkToolText;

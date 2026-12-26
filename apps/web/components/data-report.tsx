@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DATA_HUB, DATA_HUB_PATH } from "../lib/data-hub.mjs";
 import { SITE_URL } from "../lib/guides";
 import { DATA_CSV_PATH, SMILEFJES, SMILEFJES_DOWNLOADED, SMILEFJES_SOURCES, dataReportBy, dataReportPath, dataReports } from "../lib/data-reports.mjs";
 import { sharePicture } from "../lib/share-cards";
@@ -163,6 +164,7 @@ export function DataReportArticle({ lang, slug }: { lang: string; slug: string }
     <section className="best-section best-sources">
       <h2>{report.sourcesTitle}</h2>
       <ul>{Object.entries(SMILEFJES_SOURCES).map(([key, href]) => <li key={key}><a href={href} rel="noopener">{report.sourceLabels[key]}</a></li>)}</ul>
+      {report.lang === "en" && <p><Link href={DATA_HUB_PATH} prefetch={false}>{DATA_HUB.all}</Link></p>}
     </section>
   </article>;
 }

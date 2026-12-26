@@ -38,16 +38,33 @@ export function LinkToolQuestions({ title, questions }: { title: string; questio
   </section>;
 }
 
-/** The other two tools, in the same language. */
-export function MoreLinkTools({ lang, here }: { lang: AppLanguage; here: string }) {
+function linkTools(lang: AppLanguage) {
   const W = LINK_TOOL_WORDS[lang];
-  const tools = [
+  return [
     { path: SHARED_PATH, href: sharedHomePath(lang), words: W.shared },
     { path: LIST_PATH, href: linkToolPath(LIST_PATH, lang), words: W.list.name },
     { path: ASK_PATH, href: linkToolPath(ASK_PATH, lang), words: W.ask.name },
-  ].filter((tool) => tool.path !== here);
+  ];
+}
+
+function LinkToolCards({ tools }: { tools: ReturnType<typeof linkTools> }) {
+  return <ul>{tools.map(({ path, href, words: [name, text] }) => <li key={path}><Link href={href} prefetch={false}><b>{name}</b><span>{text}</span></Link></li>)}</ul>;
+}
+
+/** The other two tools, in the same language. */
+export function MoreLinkTools({ lang, here }: { lang: AppLanguage; here: string }) {
+  const W = LINK_TOOL_WORDS[lang];
   return <nav className="more-tools" aria-label={W.more}>
     <h2>{W.more}</h2>
-    <ul>{tools.map(({ path, href, words: [name, text] }) => <li key={path}><Link href={href} prefetch={false}><b>{name}</b><span>{text}</span></Link></li>)}</ul>
+    <LinkToolCards tools={linkTools(lang).filter((tool) => tool.path !== here)} />
   </nav>;
+}
+
+/** All three on the home page: what somebody can use at once, and send on. */
+export function HomeLinkTools({ lang }: { lang: AppLanguage }) {
+  const [heading, text] = LINK_TOOL_WORDS[lang].home;
+  return <section className="home-section" aria-labelledby="home-links">
+    <div className="home-section-head"><h2 id="home-links">{heading}</h2><p>{text}</p></div>
+    <div className="more-tools home-links"><LinkToolCards tools={linkTools(lang)} /></div>
+  </section>;
 }
