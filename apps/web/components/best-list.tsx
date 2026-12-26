@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "../lib/guides";
-import { BEST_CHECKED, BEST_LANGUAGES, bestListBySlug, bestListPath } from "../lib/best-lists.mjs";
+import { BEST_LANGUAGES, bestListBySlug, bestListPath } from "../lib/best-lists.mjs";
 import { sharePicture } from "../lib/share-cards";
 
 // A "best apps for …" page, written whole in its own language like the
@@ -34,8 +34,8 @@ export function BestListArticle({ slug, lang }: { slug: string; lang: string }) 
       headline: list.title,
       description: list.description,
       inLanguage: lang,
-      dateModified: BEST_CHECKED,
-      datePublished: BEST_CHECKED,
+      dateModified: list.checked,
+      datePublished: list.checked,
       author: { "@type": "Organization", name: "ZAVQERA", url: SITE_URL },
       publisher: { "@type": "Organization", name: "ZAVQERA", url: SITE_URL },
       mainEntityOfPage: url,
@@ -61,7 +61,7 @@ export function BestListArticle({ slug, lang }: { slug: string; lang: string }) 
       <h1 className="guide-title">{list.title}</h1>
       <p className="guide-lead">{list.intro}</p>
       <p className="best-disclosure">{list.disclosure}</p>
-      <p className="guide-meta">{list.checkedLabel} <time dateTime={BEST_CHECKED}>{list.checkedOn}</time></p>
+      <p className="guide-meta">{list.checkedLabel} <time dateTime={list.checked}>{list.checkedOn}</time></p>
     </header>
 
     <section className="best-section">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { bestListBySlug, bestListPath } from "../lib/best-lists.mjs";
 import { SITE_URL } from "../lib/guides";
 import { sharePicture } from "../lib/share-cards";
 import { LIST_QUESTIONS } from "../lib/shared-list-questions.mjs";
@@ -15,6 +16,8 @@ import { SharedListMaker } from "./shared-list-maker";
 // Make a list, send one link, everybody is in. /shared-list answers in the
 // reader's language; /<language>/shared-list always speaks that one, because
 // a search engine reads an address once and has no language of its own.
+
+const NO_SIGN_UP_LISTS = "shared-lists-no-sign-up";
 
 export const sharedHomeAlternates = () => ({
   ...Object.fromEntries(["en", ...SHARED_LANGUAGES].map((lang) => [lang, `${SITE_URL}${sharedHomePath(lang)}`])),
@@ -50,6 +53,7 @@ export function SharedListHomePage({ lang, path = sharedHomePath(lang) }: { lang
     <div className="ask-quiet">
       <p>{W.whoSees}</p>
       <p><Link href={todoMovePath(move)} prefetch={false} hrefLang={move} lang={move}>{TODO_MOVE_WORDS[move].title}</Link></p>
+      {lang === "en" && <p><Link href={bestListPath(NO_SIGN_UP_LISTS)} prefetch={false}>{bestListBySlug(NO_SIGN_UP_LISTS)?.title}</Link></p>}
       <PageLanguages label={W.language} current={lang} keep="list" items={Object.entries(LIST_LANGUAGE_NAMES).map(([item, name]) => ({ lang: item, name, href: sharedHomePath(item) }))} />
     </div>
   </div>;

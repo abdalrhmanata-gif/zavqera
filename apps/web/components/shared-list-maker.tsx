@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { fill } from "../lib/i18n-core";
-import { SHARED_LIMITS, codesInHash, setLink } from "../lib/shared-list.mjs";
+import { SHARED_LIMITS, SHARED_PATH, codesInHash, listInLink, setLink } from "../lib/shared-list.mjs";
 import type { SharedList } from "../lib/shared-list.mjs";
 import { listsFrom, readImport, readWorkbook } from "../lib/shared-list-import.mjs";
 import type { Found } from "../lib/shared-list-import.mjs";
 import type { ListLanguage, ListWords } from "../lib/shared-list-words/index.mjs";
 import { callShared, forgetSharedList, knownLists, makeShared, rememberLists, sharedError, writeCopy } from "./shared-list-client";
 import type { KnownList } from "./shared-list-client";
+import { countMoment } from "./page-metrics";
 import { SharedListSend } from "./shared-list-send";
 
 type MakerProps = { words: ListWords; lang: ListLanguage; via: "web" | "todo" | "planner" };
@@ -28,6 +29,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
   const [error, setError] = useState("");
   const [mine, setMine] = useState<KnownList[]>([]);
   const [added, setAdded] = useState(0);
+  const [filled, setFilled] = useState(false);
 
   // "3/4/2027" is March to an American and April to nearly everyone else.
   const typed = useMemo(() => (text.trim() ? readImport(text, { monthFirst: typeof navigator !== "undefined" && navigator.language === "en-US" }) : null), [text]);
@@ -41,9 +43,26 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
 
   useEffect(() => {
     setMine(knownLists());
+    // An assistant, or anybody, wrote a list into the link. It waits here for the button.
+    const fillIn = () => {
+      const given = listInLink(window.location.hash, window.location.search);
+      if (!given) return false;
+      window.history.replaceState(null, "", window.location.pathname);
+      setFile(null);
+      setText(given.items.join("\n"));
+      setTitle(given.title);
+      setFilled(true);
+      countMoment(`${SHARED_PATH}/filled`);
+      return true;
+    };
+    // The example on the page itself is such a link, and the page is already open.
+    const again = () => { if (fillIn()) window.scrollTo({ top: 0 }); };
+    window.addEventListener("hashchange", again);
+    const stop = () => window.removeEventListener("hashchange", again);
+    if (fillIn()) return stop;
     // Somebody sent several lists with one link. Their codes are after the #.
     const codes = codesInHash(window.location.hash);
-    if (!codes.length) return;
+    if (!codes.length) return stop;
     window.history.replaceState(null, "", window.location.pathname);
     void Promise.all(codes.map(async (code) => {
       const { list } = await callShared<{ list: SharedList }>({ action: "look", code });
@@ -55,6 +74,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
       setAdded(lists.length);
       setMine(knownLists());
     });
+    return stop;
   }, []);
 
   async function choose(chosen: File | undefined) {
@@ -78,7 +98,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
     if (wanted.some((list) => !list.title)) { setError(W.errorTitle); return; }
     setBusy(true);
     setError("");
-    const from = new URLSearchParams(window.location.search).get("from") === "list" ? "list" : via;
+    const from = new URLSearchParams(window.location.search).get("from") === "list" ? "list" : filled ? "link" : via;
     let code = "";
     // One after the other, and the last first, so that they stand here in their own order.
     for (const list of [...wanted].reverse()) {

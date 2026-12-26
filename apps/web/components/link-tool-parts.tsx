@@ -24,10 +24,17 @@ export function LinkToolSchema({ url, name, description, lang, languages, questi
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(structured) }} />;
 }
 
+/** An answer, with the example of a filled-in list as a link that can be tried. */
+function Answer({ text }: { text: string }) {
+  const [before, example, after] = text.split(/(zavqera\.com\/\S*#items=[^\s.。」]+)/);
+  if (!example) return <p>{text}</p>;
+  return <p>{before}<a href={example.slice("zavqera.com".length)} rel="nofollow"><bdi dir="ltr">{example}</bdi></a>{after}</p>;
+}
+
 export function LinkToolQuestions({ title, questions }: { title: string; questions: Questions }) {
   return <section className="move-text">
     <h2>{title}</h2>
-    {questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><p>{answer}</p></div>)}
+    {questions.map(([question, answer]) => <div key={question}><h3>{question}</h3><Answer text={answer} /></div>)}
   </section>;
 }
 

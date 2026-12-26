@@ -2853,6 +2853,7 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .move-text { font-size:17px; line-height:1.6; }
 article.move-text, section.move-text { margin-top:40px; }
 section.move-text h2 { margin-top:0; }
+section.move-text p { overflow-wrap:anywhere; }
 /* The way from one one-link tool to the others, and the page in its other languages. */
 .more-tools { display:block; margin-top:40px; padding-top:26px; border-top:1px solid var(--line); }
 .more-tools h2 { margin:0 0 14px; color:var(--ink); font-size:22px; letter-spacing:-.01em; }

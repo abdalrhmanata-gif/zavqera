@@ -15,6 +15,8 @@ export declare function isTrialHost(host: string | null | undefined): boolean;
 export declare const SHARED_LIMITS: Readonly<{ title: number; text: number; name: number; items: number; lists: number; changes: number }>;
 export declare const REPEATS: readonly Repeat[];
 export declare const SHARED_VIAS: readonly string[];
+export declare function listInLink(hash: string, search?: string): { title: string; items: string[] } | null;
+export declare function filledLink(path: string, title: string, items: readonly string[]): string;
 export declare function isSharedCode(value: unknown): value is string;
 export declare function sharedLink(code: string, origin?: string): string;
 export declare function setLink(codes: readonly string[], origin?: string): string;

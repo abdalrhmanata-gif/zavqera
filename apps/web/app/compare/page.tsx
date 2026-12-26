@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPARE_PATH, compare } from "../../lib/compare";
 import { COMPARE_TOOLS_CHROME as C, TOOL_COMPARISONS, toolComparisonPath } from "../../lib/compare-tools.mjs";
+import { bestListPath, bestLists } from "../../lib/best-lists.mjs";
 import { SITE_URL } from "../../lib/guides";
 import { sharePicture } from "../../lib/share-cards";
 
@@ -22,6 +23,7 @@ export default function CompareIndexPage() {
   const pages = [
     ...TOOL_COMPARISONS.map((item) => ({ href: toolComparisonPath(item.slug), title: item.title, description: item.metaDescription })),
     { href: COMPARE_PATH, title: compare.title, description: compare.metaDescription },
+    ...bestLists.filter((list) => list.lang === "en").map((list) => ({ href: bestListPath(list.slug), title: list.title, description: list.description })),
   ];
   return (
     <div className="compare-page" lang="en" dir="ltr">

@@ -10,6 +10,7 @@
 
 import { PLAN_LIMITS } from "./billing-plans.mjs";
 import { MAKE_EXAMPLE } from "./make-link.mjs";
+import { SHARED_PATH, filledLink } from "./shared-list.mjs";
 import { FEATURES, FOUNDER, PLAN_PRICES_USD, PROFILES, SITE_DESCRIPTION, SITE_URL } from "./site-schema.mjs";
 
 /** The public repository (renamed from Nexo on 26 Nov 2026). */
@@ -70,6 +71,16 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     "",
     "Write 2 to 25 steps separated by |, each up to 140 characters, and a title up to 90. Use + for a space and percent-encode &, #, +, % and brackets inside a step. Any language works. The page shows the steps as a checklist; the person can save it to an account to give each step an owner, a due date and proof. The plan travels in the address itself, so leave out passwords and private details.",
     "",
+    "## Write a shared list into a link",
+    "",
+    "When people want to add to a list and tick it together (groceries, a party, packing, chores), use the shared list instead. The link opens it already filled in; the person presses one button and gets a link for everyone. No account for anybody:",
+    "",
+    `\`${SITE_URL}${SHARED_PATH}#title=TITLE&items=ITEM|ITEM|ITEM\``,
+    "",
+    `Example: ${filledLink(SHARED_PATH, "Tacos for four", ["1 lb ground beef", "tortillas", "2 limes", "sour cream"])}`,
+    "",
+    "Up to 300 items separated by |, with quantities if there are any. Percent-encode spaces, &, #, + and % inside an item. What stands after the # is read in the browser only and never sent to the server.",
+    "",
   ].join("\n");
 
   const product = [
@@ -78,6 +89,7 @@ export function buildLlmsTxt({ checklists = [], templates = [], comparisons = []
     { title: "Pricing", url: "/pricing", description: "Free, Plus, Pro and Scale, with what each plan adds." },
     { title: "Try it without an account", url: "/try", description: "A step-by-step plan for a goal, or paste a plan from ChatGPT, Claude or Gemini and get it as steps. Free and without signing up." },
     { title: "Best apps to turn a ChatGPT plan into a team checklist", url: "/best/apps-to-turn-chatgpt-plans-into-team-checklists", description: "ZAVQERA, Process Street, Whale, Connecteam, ClickUp, Asana and Trello compared on owners, due dates, proof and price, with sources (checked 1 Dec 2026)." },
+    { title: "9 shared grocery lists that need no sign-up, compared", url: "/best/shared-lists-no-sign-up", description: "ZAVQERA, SmietRin, Sholi, Talklist, The Easy List, TogetherList, The ShareList, OtsukaiMemo and Shared Lists: what each is best at, offline use, price and how long an unused list is kept, each from its own site (read 26 Dec 2026)." },
     { title: "Norway restaurant hygiene inspections, 2016–2026 (data)", url: "/data/norway-restaurant-hygiene-inspections", description: "All 45,217 Mattilsynet smiley inspections analysed: results by city (Oslo 22.5% straight or sad mouth since 2022), what goes wrong, and how often a bad result repeats. Norwegian version: /nb/data/smilefjes-statistikk. Free to quote with a link." },
     { title: "The Proof Gap Report 2026 (data)", url: "/data/proof-gap-report-2026", description: "32.7% of FDA inspection citations 2021–2025 were about missing procedures or records (66.1% for medical devices); 558 US companies reported ineffective internal control over financial reporting in 2025 10-Ks, 54.5% of them mentioning segregation of duties. Rule and sources on the page." },
     { title: "AI plans accountability test (data)", url: "/data/ai-plans-accountability-test", description: "ChatGPT, Claude and Gemini wrote 9 business plans: 0 of 9 gave each step a way to prove it was done; with one extra sentence, 9 of 9 did. Prompts and scoring code on the page." },

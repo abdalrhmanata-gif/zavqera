@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, isDone, isTrialHost, lastPlace, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, filledLink, isDone, isTrialHost, lastPlace, listInLink, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange } from "../lib/shared-list.mjs";
 import { itemCalendar } from "../lib/shared-list-calendar.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
@@ -137,15 +137,32 @@ test("fourteen languages say the same things, with the same places to fill in", 
   for (const key of read("../lib/shared-list-words/en.d.mts").matchAll(/^ {2}(\w+): string;/gm)) assert.ok(en[key[1]], key[1]);
 });
 
-test("the page answers the same six questions in every language, and its title fits a search result", () => {
+test("the page answers the same seven questions in every language, and its title fits a search result", () => {
   assert.deepEqual(Object.keys(LIST_QUESTIONS), Object.keys(LIST_WORDS_BY_LANG));
   for (const [lang, { title, all }] of Object.entries(LIST_QUESTIONS)) {
     assert.ok(title, lang);
-    assert.equal(all.length, 6, lang);
+    assert.equal(all.length, 7, lang);
+    // The link an assistant is shown is the one the page reads, at that language's own address.
+    const [, path, hash] = /zavqera\.com(\/[a-z/-]+)(#items=[^\s.。」]+)/.exec(all[4][1]) ?? [];
+    assert.equal(path, sharedHomePath(lang), lang);
+    assert.equal(listInLink(hash).items.length, 3, lang);
     for (const [question, answer] of all) { assert.match(question, /[?？؟]$/, `${lang} ${question}`); assert.ok(answer.length > 5 && answer.length <= 230, `${lang} ${question} ${answer.length}`); }
     assert.ok(LIST_WORDS_BY_LANG[lang].metaTitle.length <= 60, lang);
   }
   assert.match(LIST_WORDS_BY_LANG.en.metaTitle, /shared grocery list, no sign-up/i);
+});
+
+test("a list written into a link is read back, and cleaned", () => {
+  assert.deepEqual(listInLink("#title=Tacos&items=beef|lime|tortillas"), { title: "Tacos", items: ["beef", "lime", "tortillas"] });
+  // Spaces the way different assistants write them, the plain query, and what a chat does to "|".
+  assert.deepEqual(listInLink("#items=olive%20oil|sour+cream%7Cr%C3%B8mme")?.items, ["olive oil", "sour cream", "rømme"]);
+  assert.deepEqual(listInLink("", "?utm_source=chatgpt.com&items=milk|eggs")?.items, ["milk", "eggs"]);
+  assert.equal(listInLink("#items="), null);
+  for (const nothing of ["", null, undefined, "#add=abcdefghjk23", "#items=%20|%20"]) assert.equal(listInLink(nothing, ""), null, String(nothing));
+  assert.equal(listInLink(`#items=${Array(400).fill("a").join("|")}`).items.length, 300);
+  assert.equal(listInLink(`#title=${"t".repeat(200)}&items=a\u202eb`).title.length, 90);
+  const items = ["50% & more", "a#b", "crème brûlée", "x+y"];
+  assert.deepEqual(listInLink(new URL(filledLink("/fr/shared-list", "Dîner & co", items)).hash), { title: "Dîner & co", items });
 });
 
 test("each language has an address for the front page, except English and Arabic at /shared-list", () => {
