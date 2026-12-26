@@ -6,7 +6,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bi
 await p.route("https://zavqera.com/recipe-button.js", (r) => r.fulfill({ contentType: "text/javascript", body: readFileSync("public/recipe-button.js", "utf8") }));
 const S = (d = "") => `<script src="https://zavqera.com/recipe-button.js" ${d} defer></script>`;
 const read = async () => { const out = []; for (const a of await p.locator(".zavqera-list-button").all()) { const g = listInLink(new URL(await a.getAttribute("href")).hash); out.push(`${g.title}: ${g.items.join("; ")}`); } return out; };
-const open = async (body, wait = 250) => { await p.unroute("http://blog.test/**"); await p.route("http://blog.test/**", (r) => r.fulfill({ contentType: "text/html", body: `<html lang="en"><meta charset="utf-8"><title>Doc</title><body>${body}${S()}</body></html>` })); await p.goto("http://blog.test/x"); await p.waitForTimeout(wait); };
+const open = async (body, wait = 250) => { await p.unroute("http://blog.test/**"); await p.route("http://blog.test/**", (r) => r.fulfill({ contentType: "text/html", body: `<html lang="en"><meta charset="utf-8"><title>Doc | My blog</title><body>${body}${S()}</body></html>` })); await p.goto("http://blog.test/x"); await p.waitForTimeout(wait); };
 const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { bad++; console.log("BAD", name, JSON.stringify(got)); } };
 const typed = [
   ["br", `<h1>My blog</h1><div class="post hentry"><h3 class="post-title">Liquorice Cupcakes</h3><div>I love them.<br><b>Ingredients</b><br>2 eggs<br>75g caster sugar<br><span>110g</span> butter<br>Icing sugar for decoration<br><br><b>Method</b><br>Preheat the oven.</div></div>`, ["Liquorice Cupcakes: 2 eggs; 75g caster sugar; 110g butter; Icing sugar for decoration"]],
@@ -29,6 +29,8 @@ const typed = [
   ["de menu and two recipes", `<nav><h2>Marken</h2></nav><h1>Suppen</h1><h2>1) Suppe deftig mit Speck - die Zutaten</h2><ul><li>1000 g Kartoffeln</li><li>50 g Speck</li></ul><h2>2) Suppe vegetarisch</h2><h3>Zutaten für 4 Portionen</h3><ul><li>2 Karotten</li><li>1 Becher Sahne</li></ul>`, ["1) Suppe deftig mit Speck: 1000 g Kartoffeln; 50 g Speck", "2) Suppe vegetarisch: 2 Karotten; 1 Becher Sahne"]],
   ["talk above the list", `<article><h1>Cake</h1><h2>Ingredients you'll need</h2><ul><li>Butter: any kind works, I like salted</li><li>Sugar: brown</li></ul><h2>Ingredients</h2><ul><li>100 g butter</li><li>50 g sugar</li></ul></article>`, ["Cake: 100 g butter; 50 g sugar"]],
   ["swaps are no list", `<article><h1>Cake</h1><h2>Ingredients you can swap</h2><ul><li>Butter</li><li>Sugar</li></ul></article>`, []],
+  ["steps without a heading", `<article><h1>Suppe</h1><h2>Zutaten</h2><ul><li>1 kg Kartoffeln</li><li>1 Zwiebel</li></ul><p><strong>Zubereitung</strong></p><ol><li>Kartoffeln schälen.</li><li>Kochen.</li></ol></article>`, ["Suppe: 1 kg Kartoffeln; 1 Zwiebel"]],
+  ["no title but the page's own", `<div hidden><h2>Popular searches</h2></div><p>Potato soup</p><h3>Zutaten</h3><ul><li>1 kg Kartoffeln</li><li>1 Zwiebel</li></ul>`, ["Doc: 1 kg Kartoffeln; 1 Zwiebel"]],
   ["lines under a heading", `<article><h1>Soupe</h1><h2>Ingrédients</h2><p>2 carottes</p><p>1 oignon</p><p><strong>Préparation</strong></p><p>Coupez les légumes.</p><h2>Notes</h2></article>`, ["Soupe: 2 carottes; 1 oignon"]],
 ];
 for (const [name, body, want] of typed) { await open(body); is(name, await read(), want); }

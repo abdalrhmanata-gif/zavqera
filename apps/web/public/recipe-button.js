@@ -257,8 +257,14 @@
 		return parts;
 	}
 
-	/** The ingredients among these parts: lists, or lines with a <br> between them. */
+	/** The ingredients among these parts, which end where the steps begin, also when that is no heading. */
 	function placeIn( parts ) {
+		const steps = parts.findIndex( ( part ) => startsSteps( clean( textOf( part ) ) ) );
+		return ( steps > 0 && ingredientsIn( parts.slice( 0, steps ) ) ) || ingredientsIn( parts );
+	}
+
+	/** Lists, or lines with a <br> between them. */
+	function ingredientsIn( parts ) {
 		const lists = parts.flatMap( ( part ) => part.matches( 'ul, ol' ) ? [ part ] : Array.from( part.querySelectorAll( 'ul, ol' ) ) );
 		if ( lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 ) > 1 ) {
 			return { part: parts[ 0 ].parentElement, lists, rowsAre: LIST_ROWS };
@@ -431,11 +437,11 @@
 	function titleOf( recipe ) {
 		const inside = recipe.place ? ( recipe.place.lists || recipe.place.paragraphs )[ 0 ] : recipe.last && recipe.last.parentElement;
 		const post = inside && postAround( inside );
-		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) );
+		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) ).filter( ( heading ) => heading.getClientRects().length );
 		const before = headings.filter( ( heading ) => rowText( heading ) && ! isIngredientWord( heading.textContent ) && ! heading.closest( 'nav, footer, aside, [role="navigation"]' ) &&
 			( ! inside || heading.compareDocumentPosition( inside ) & Node.DOCUMENT_POSITION_FOLLOWING ) );
-		const best = before.find( ( heading ) => 'H1' === heading.tagName || heading.matches( '.post-title, .entry-title' ) ) || before[ 0 ];
-		return best ? rowText( best ) : document.title;
+		const best = before.find( ( heading ) => 'H1' === heading.tagName || heading.matches( '.post-title, .entry-title' ) ) || ( post && before[ 0 ] );
+		return best ? rowText( best ) : document.title.split( /\s[|–—»]\s/ )[ 0 ];
 	}
 
 	/* The link */
