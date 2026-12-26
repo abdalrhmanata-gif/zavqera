@@ -78,6 +78,7 @@ add_action( 'init', 'zavqera_list_register' );
 function zavqera_list_tell_script() {
 	$settings = zavqera_list_settings();
 	$known    = array(
+		'auto'  => zavqera_list_is_auto(),
 		'page'  => zavqera_list_page(),
 		'title' => is_singular() ? zavqera_list_line( get_the_title( get_queried_object_id() ), 90 ) : '',
 		'text'  => '' !== $settings['text'] ? $settings['text'] : zavqera_list_word( 'button' ),
@@ -95,7 +96,8 @@ add_action( 'wp_enqueue_scripts', 'zavqera_list_tell_script', 5 );
  */
 function zavqera_list_is_auto() {
 	$settings = zavqera_list_settings();
-	$show     = $settings['auto'] && is_singular() && ! is_feed() && ! is_front_page();
+	// A shop names ingredients too, and nobody needs a shopping list for a soap.
+	$show = $settings['auto'] && is_singular() && ! is_singular( array( 'product', 'attachment' ) ) && ! is_feed() && ! is_front_page();
 	/**
 	 * Turns the automatic button on or off for one page.
 	 *

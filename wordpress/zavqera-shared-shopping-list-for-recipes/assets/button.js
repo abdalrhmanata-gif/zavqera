@@ -335,16 +335,16 @@
 		}
 
 		// No places chosen: under each list of ingredients.
-		const end = document.querySelector( '.zavqera-list-place[data-place="end"]' );
-		if ( ! end ) {
+		if ( ! settings.auto ) {
 			return;
 		}
+		const end = document.querySelector( '.zavqera-list-place[data-place="end"]' );
 		recipes.forEach( ( recipe ) => {
 			const button = makeButton( recipe );
 			if ( recipe.place ) {
 				const last = ( recipe.place.lists || recipe.place.paragraphs ).slice( -1 )[ 0 ];
 				( last.closest( 'table' ) || last ).after( button );
-			} else {
+			} else if ( end ) {
 				end.before( button );
 			}
 		} );
