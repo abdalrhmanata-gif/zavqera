@@ -20,6 +20,8 @@ export default {
   make: "Criar a lista",
   makeMany: "Criar {count} listas",
   working: "Um momento…",
+  chatgpt: "Fazer no ChatGPT",
+  chatgptText: "Prefere falar a digitar? Com o nosso plugin grátis, o ChatGPT escreve a lista, separada por seção do mercado, e dá o link. Você precisa de uma conta do ChatGPT.",
   mine: "Suas listas",
   mineHint: "Guardadas neste navegador.",
   sendAll: "Enviar várias com um só link",

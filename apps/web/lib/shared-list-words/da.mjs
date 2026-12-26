@@ -20,6 +20,8 @@ export default {
   make: "Lav listen",
   makeMany: "Lav {count} lister",
   working: "Et øjeblik…",
+  chatgpt: "Lav den i ChatGPT",
+  chatgptText: "Vil du hellere sige det end skrive det? Med vores gratis plugin skriver ChatGPT listen, sorteret efter afdeling i butikken, og giver dig linket. Du skal have en ChatGPT-konto.",
   mine: "Dine lister",
   mineHint: "Gemt i denne browser.",
   sendAll: "Send flere med ét link",

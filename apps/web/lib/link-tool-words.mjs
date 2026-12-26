@@ -10,6 +10,7 @@
 export const LINK_TOOL_WORDS = Object.freeze({
   en: {
     questions: "Questions", more: "Also free, also with one link", language: "This page in other languages",
+    home: ["Need a quick list? Send one link.", "No app and no account, for you or for them."],
     shared: ["Shared grocery list", "Everyone adds and ticks. For shopping, chores or a plan."],
     list: {
       name: ["Shared checklist", "Fixed steps. Everyone sees what is done, and by whom."],
@@ -44,6 +45,7 @@ export const LINK_TOOL_WORDS = Object.freeze({
   },
   es: {
     questions: "Preguntas", more: "También gratis y con un enlace", language: "Esta página en otros idiomas",
+    home: ["¿Necesitas una lista ya? Envía un enlace.", "Sin app y sin cuenta, ni para ti ni para los demás."],
     shared: ["Lista de la compra compartida", "Todos añaden y marcan. Para la compra, la casa o un plan."],
     list: {
       name: ["Checklist compartida", "Pasos fijos. Todos ven qué está hecho y quién lo hizo."],
@@ -78,6 +80,7 @@ export const LINK_TOOL_WORDS = Object.freeze({
   },
   fr: {
     questions: "Questions", more: "Aussi gratuit, aussi avec un lien", language: "Cette page dans d'autres langues",
+    home: ["Besoin d'une liste tout de suite ? Envoyez un lien.", "Sans appli et sans compte, ni pour vous ni pour les autres."],
     shared: ["Liste de courses partagée", "Chacun ajoute et coche. Pour les courses, la maison ou un projet."],
     list: {
       name: ["Checklist partagée", "Des étapes fixes. Tout le monde voit ce qui est fait, et par qui."],
@@ -112,6 +115,7 @@ export const LINK_TOOL_WORDS = Object.freeze({
   },
   de: {
     questions: "Fragen", more: "Auch kostenlos, auch mit einem Link", language: "Diese Seite in anderen Sprachen",
+    home: ["Schnell eine Liste? Schick einen Link.", "Ohne App und ohne Konto, für dich und für die anderen."],
     shared: ["Gemeinsame Einkaufsliste", "Alle ergänzen und haken ab. Für Einkauf, Haushalt oder einen Plan."],
     list: {
       name: ["Gemeinsame Checkliste", "Feste Schritte. Alle sehen, was erledigt ist und von wem."],
@@ -146,6 +150,7 @@ export const LINK_TOOL_WORDS = Object.freeze({
   },
   nb: {
     questions: "Spørsmål", more: "Også gratis, også med én lenke", language: "Denne siden på andre språk",
+    home: ["Trenger du en liste med en gang? Send én lenke.", "Ingen app og ingen konto, verken for deg eller for dem."],
     shared: ["Delt handleliste", "Alle legger til og haker av. For handling, husarbeid eller en plan."],
     list: {
       name: ["Delt sjekkliste", "Faste steg. Alle ser hva som er gjort, og av hvem."],
@@ -180,6 +185,7 @@ export const LINK_TOOL_WORDS = Object.freeze({
   },
   ar: {
     questions: "أسئلة", more: "مجانًا أيضًا، وبرابط واحد", language: "هذه الصفحة بلغات أخرى",
+    home: ["تحتاج إلى قائمة الآن؟ أرسل رابطًا واحدًا.", "بلا تطبيق وبلا حساب، لا لك ولا لهم."],
     shared: ["قائمة تسوق مشتركة", "الكل يضيف ويعلّم. للتسوق أو لأعمال البيت أو لخطة."],
     list: {
       name: ["قائمة مهام مشتركة", "خطوات ثابتة. الجميع يرى ما تمّ ومن أنجزه."],

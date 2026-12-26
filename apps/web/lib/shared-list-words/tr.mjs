@@ -20,6 +20,8 @@ export default {
   make: "Listeyi oluştur",
   makeMany: "{count} liste oluştur",
   working: "Bir saniye…",
+  chatgpt: "ChatGPT'de yap",
+  chatgptText: "Yazmak yerine söylemek mi istersin? Ücretsiz eklentimizle ChatGPT listeyi market reyonlarına göre yazar ve bağlantıyı verir. Bir ChatGPT hesabı gerekir.",
   mine: "Listelerin",
   mineHint: "Bu tarayıcıda saklanıyor.",
   sendAll: "Birkaçını tek bağlantıyla gönder",

@@ -228,6 +228,9 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/pricing" prefetch={false}><LocalizedText en="Pricing" /></Link>
         </FooterGroup>
         <FooterGroup heading={<LocalizedText en="Free tools" />}>
+          <Link href="/shared-list" prefetch={false}><LocalizedText en="Shared grocery list" /></Link>
+          <Link href="/live-checklist" prefetch={false}><LocalizedText en="Shared checklist" /></Link>
+          <Link href="/ask" prefetch={false}><LocalizedText en="Send someone a task" /></Link>
           <Link href="/sop-generator" prefetch={false}><LocalizedText en="SOP generator" /></Link>
           <Link href="/duty-rota-generator" prefetch={false}><LocalizedText en="Duty rota generator" /></Link>
           <Link href="/raci-matrix-generator" prefetch={false}><LocalizedText en="RACI matrix generator" /></Link>
@@ -235,9 +238,7 @@ export function Shell({ children, signedIn = false, siteOperator = false, billin
           <Link href="/tools" prefetch={false}><LocalizedText en="All free tools" /></Link>
         </FooterGroup>
         <FooterGroup heading={<LocalizedText en="Research and play" />}>
-          <Link href="/shared-list" prefetch={false}><LocalizedText en="Shared grocery list" /></Link>
-          <Link href="/live-checklist" prefetch={false}><LocalizedText en="Shared checklist" /></Link>
-          <Link href="/ask" prefetch={false}><LocalizedText en="Send someone a task" /></Link>
+          <Link href="/data" prefetch={false} hrefLang="en"><LocalizedText en="Data reports" /></Link>
           <Link href="/deadlines" prefetch={false}><LocalizedText en="Deadline Study" /></Link>
           <Link href="/promises" prefetch={false}><LocalizedText en="Promise Tracker" /></Link>
           <Link href="/resolutions" prefetch={false}><LocalizedText en="Resolutions 2027" /></Link>

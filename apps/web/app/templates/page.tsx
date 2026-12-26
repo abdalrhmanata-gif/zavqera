@@ -27,16 +27,16 @@ export default async function TemplatesPage() {
   const language = await getLanguage();
   return <div className="container templates-page">
     <section className="hero template-hero-panel">
-      <p className="eyebrow"><LocalizedText en="Mission templates" /></p>
+      <p className="eyebrow"><LocalizedText en="Checklist templates" /></p>
       <h1><LocalizedText en="Start with a useful first plan." /></h1>
-      <p><LocalizedText en="Choose a starting point. It is saved as a mission you can change: edit any step, add your own, or delete it." /></p>
+      <p><LocalizedText en="Choose a starting point. It is saved as a checklist you can change: edit any step, add your own, or delete it." /></p>
       <p className="action-hint"><Link href="/checklists"><LocalizedText en="Checklists for the work you repeat" /> <span aria-hidden="true">→</span></Link></p>
-      <p className="action-hint own-templates-teaser"><Link href="/app/templates"><LocalizedText en="Your own templates" /></Link>{" · "}<LocalizedText en="Save any Mission as a template and reuse it in one press, on Pro and Scale." /></p>
+      <p className="action-hint own-templates-teaser"><Link href="/app/templates"><LocalizedText en="Your own templates" /></Link>{" · "}<LocalizedText en="Save any checklist as a template and reuse it in one press, on Pro and Scale." /></p>
     </section>
-    <section className="grid" aria-label={t("Mission templates")}>
+    <section className="grid" aria-label={t("Checklist templates")}>
       {missionTemplates.map((template) => <article className={`card template-card${template.featured ? " template-card-featured" : ""}`} key={template.id}>
         <div className={`template-icon template-icon-${template.id}`}><TemplateIcon id={template.id} /></div>
-        <p className="eyebrow">{template.featured ? <LocalizedText en="Mission template" /> : <LocalizedText en="Mission template" />}</p>
+        <p className="eyebrow"><LocalizedText en="Checklist template" /></p>
         <h2><LocalizedText en={template.title} /></h2>
         <p><LocalizedText en={template.description} /></p>
         <ul className="template-criteria">{template.criteria.map((criterion) => <li key={criterion}><LocalizedText en={criterion} /></li>)}</ul>
@@ -52,6 +52,6 @@ export default async function TemplatesPage() {
         </div>
       </article>)}
     </section>
-    <p className="action-hint template-note"><LocalizedText en="Using a template saves it as a mission in your workspace. Nothing happens outside it, and every step can be changed." /></p>
+    <p className="action-hint template-note"><LocalizedText en="Using a template saves it as a checklist in your workspace. Nothing happens outside it, and every step can be changed." /></p>
   </div>;
 }

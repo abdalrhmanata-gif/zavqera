@@ -4,7 +4,10 @@ import test from "node:test";
 import { LIST_INSTRUCTIONS, LIST_SERVER_INFO, LIST_TOOLS, callListTool, listToolDescriptors } from "../lib/mcp/list-tools.mjs";
 import { handleMcpPayload } from "../lib/mcp/protocol.mjs";
 import { callTool, needsAccount, toolDescriptors } from "../lib/mcp/tools.mjs";
+import { CHATGPT_LISTS_URL } from "../lib/assistant-links.mjs";
+import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { applyChanges, parseSharedList, sentChanges } from "../lib/shared-list.mjs";
+import { LIST_WORDS_BY_LANG } from "../lib/shared-list-words/index.mjs";
 
 const ORIGIN = "https://zavqera.com";
 const TODAY = "2026-12-26";
@@ -172,4 +175,13 @@ test("the server on its own asks nobody to sign in; ZAVQERA's own server offers 
   assert.equal(LIST_TOOLS.length, 4);
   const route = readFileSync(new URL("../app/shared-list/mcp/route.ts", import.meta.url), "utf8");
   assert.doesNotMatch(route, /cookies\(|authorization|bearerToken/i, "it reads no token and no cookie");
+});
+
+test("the page for shared lists shows the way to our plugin in ChatGPT, in every language", () => {
+  assert.match(CHATGPT_LISTS_URL, /^https:\/\/chatgpt\.com\/plugins\/plugin_asdk_app_\w+$/);
+  assert.ok(COUNTED_ROUTES.includes("/shared-list/chatgpt"));
+  for (const [lang, words] of Object.entries(LIST_WORDS_BY_LANG)) {
+    assert.ok(words.chatgpt.includes("ChatGPT") && words.chatgpt.length <= 32, lang);
+    assert.equal(words.chatgptText.match(/ChatGPT/g).length, 2, `${lang} says that it takes an account there`);
+  }
 });

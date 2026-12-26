@@ -5,6 +5,7 @@ import { getLanguage, getTranslate } from "../lib/i18n-server";
 import { checklistChrome, checklistLanguage, checklistPath, checklistsIn } from "../lib/checklists.mjs";
 import { readSignedIn } from "../components/shell";
 import { GoalStarter } from "../components/goal-starter";
+import { HomeLinkTools } from "../components/link-tool-parts";
 import { homeStructuredData, jsonLdScript } from "../lib/site-schema.mjs";
 
 // The home page had no canonical link while every other public page has one;
@@ -80,6 +81,9 @@ export default async function HomePage() {
       <a href="https://startupvalley.news/de/zavqera-ki-checklisten/" target="_blank" rel="noopener noreferrer"><img src="/press/startupvalley.png" alt="StartupValley" width={140} height={58} loading="lazy" /></a>
       <a className="home-press-name" href="https://menastartupdigest.com/norways-zavqera-launches-free-arabic-task-tracker-for-small-businesses/" target="_blank" rel="noopener noreferrer"><LocalizedText en="MENA Startup Digest" /></a>
     </section>
+
+    {/* The tools that spread by being used: each one is a link sent to others. */}
+    <HomeLinkTools lang={language} />
 
     {/* The words of these cards are the checklists' own, in their language. */}
     <section className="home-section" aria-labelledby="home-ready">

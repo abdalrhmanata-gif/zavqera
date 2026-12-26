@@ -23,6 +23,8 @@ export default {
   make: "Make the list",
   makeMany: "Make {count} lists",
   working: "One moment…",
+  chatgpt: "Make it in ChatGPT",
+  chatgptText: "Rather say it than type it? With our free plugin, ChatGPT writes the list, sorted by aisle, and gives you the link. You need a ChatGPT account.",
   mine: "Your lists",
   mineHint: "Kept in this browser.",
   sendAll: "Send several with one link",

@@ -20,6 +20,8 @@ export default {
   make: "Skapa listan",
   makeMany: "Skapa {count} listor",
   working: "Ett ögonblick…",
+  chatgpt: "Gör den i ChatGPT",
+  chatgptText: "Vill du hellre säga det än skriva det? Med vårt gratis tillägg skriver ChatGPT listan, sorterad efter avdelning i butiken, och ger dig länken. Du behöver ett ChatGPT-konto.",
   mine: "Dina listor",
   mineHint: "Sparade i den här webbläsaren.",
   sendAll: "Skicka flera med en länk",

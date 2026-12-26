@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DATA_HUB, DATA_HUB_PATH } from "../lib/data-hub.mjs";
 import { SITE_URL } from "../lib/guides";
 import { STORIES_CHECKED, STORY_LABELS as L, dataStoryBySlug } from "../lib/data-stories.mjs";
 import { sharePicture } from "../lib/share-cards";
@@ -102,6 +103,7 @@ export function DataStoryArticle({ slug }: { slug: string }) {
     <section className="best-section best-sources">
       <h2>{L.sources}</h2>
       <ul>{story.sources.map(([label, href]) => <li key={href}><a href={href} rel="noopener">{label}</a></li>)}</ul>
+      <p><Link href={DATA_HUB_PATH} prefetch={false}>{DATA_HUB.all}</Link></p>
     </section>
   </article>;
 }
