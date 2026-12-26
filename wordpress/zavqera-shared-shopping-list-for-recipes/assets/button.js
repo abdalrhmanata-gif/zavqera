@@ -80,13 +80,30 @@
 		} );
 	}
 
-	/** How well a row on the page fits an ingredient, 0 to 1. */
+	const ROWS = 'li, [itemprop="recipeIngredient"], [itemprop="ingredients"]';
+	const NUMBER = /^[\p{N}]+$/u;
+
+	/** "lime" and "limes", "glass" and "glasses" are the same thing. */
+	const alike = ( one, other ) => one === other || ( Math.min( one.length, other.length ) > 2 && ( one.startsWith( other ) || other.startsWith( one ) ) );
+
+	/**
+	 * How well a row on the page fits an ingredient, 0 to about 1. Amounts count
+	 * for little, because the reader may have chosen other servings.
+	 */
 	function fit( rowWords, itemWords ) {
-		if ( ! rowWords.length || ! itemWords.length || rowWords.length > 3 * itemWords.length + 4 ) {
+		let row = rowWords.filter( ( word ) => ! NUMBER.test( word ) );
+		let item = itemWords.filter( ( word ) => ! NUMBER.test( word ) );
+		if ( ! row.length || ! item.length ) {
+			row = rowWords;
+			item = itemWords;
+		}
+		if ( ! row.length || ! item.length || row.length > 3 * item.length + 8 ) {
 			return 0;
 		}
-		const row = new Set( rowWords );
-		return itemWords.filter( ( word ) => row.has( word ) ).length / itemWords.length;
+		const named = item.filter( ( word ) => row.some( ( other ) => alike( word, other ) ) ).length / item.length;
+		const meant = row.filter( ( word ) => item.some( ( other ) => alike( word, other ) ) ).length / row.length;
+		const same = rowWords.filter( ( word ) => NUMBER.test( word ) ).join() === itemWords.filter( ( word ) => NUMBER.test( word ) ).join();
+		return named < 0.5 ? 0 : named * ( 0.5 + 0.5 * meant ) + ( same ? 0.05 : 0 );
 	}
 
 	/**
@@ -96,44 +113,52 @@
 	 */
 	function findOnPage( recipe, taken ) {
 		const items = recipe.items.map( words );
+		const fits = new Map();
 		const covered = new Map();
-		document.querySelectorAll( 'li, [itemprop="recipeIngredient"], [itemprop="ingredients"]' ).forEach( ( row ) => {
-			if ( row.querySelector( 'li' ) || row.closest( 'nav, header, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
+		document.querySelectorAll( ROWS ).forEach( ( row ) => {
+			if ( row.querySelector( 'li' ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
 				return;
 			}
 			const rowWords = words( row.textContent );
-			if ( rowWords.length > 60 ) {
+			let how = 0;
+			let which = -1;
+			if ( rowWords.length <= 60 ) {
+				items.forEach( ( item, index ) => {
+					const now = fit( rowWords, item );
+					if ( now > how ) {
+						how = now;
+						which = index;
+					}
+				} );
+			}
+			if ( which < 0 ) {
 				return;
 			}
-			items.forEach( ( item, index ) => {
-				const how = fit( rowWords, item );
-				if ( how < 0.6 ) {
-					return;
-				}
-				for ( let part = row.parentElement; part && part !== document.documentElement; part = part.parentElement ) {
-					const known = covered.get( part ) || new Map();
-					known.set( index, Math.max( how, known.get( index ) || 0 ) );
-					covered.set( part, known );
-				}
-			} );
+			fits.set( row, how );
+			for ( let part = row.parentElement; part && part !== document.documentElement; part = part.parentElement ) {
+				const known = covered.get( part ) || new Map();
+				known.set( which, Math.max( how, known.get( which ) || 0 ) );
+				covered.set( part, known );
+			}
 		} );
-		const enough = Array.from( covered.keys() ).filter( ( part ) => covered.get( part ).size >= Math.max( 1, Math.ceil( 0.8 * items.length ) ) );
+		const enough = Array.from( covered.keys() ).filter( ( part ) => covered.get( part ).size >= Math.max( 1, Math.floor( 0.8 * items.length ) ) );
 		const smallest = enough.filter( ( part ) => ! enough.some( ( other ) => other !== part && part.contains( other ) ) );
-		const score = ( part ) => Array.from( covered.get( part ).values() ).reduce( ( sum, how ) => sum + how, 0 );
+		const score = ( part ) => Array.from( covered.get( part ).values() ).reduce( ( sum, how ) => sum + how, 0 ) / items.length;
 		let best = null;
 		smallest.forEach( ( part ) => {
-			const later = best && ( best.compareDocumentPosition( part ) & Node.DOCUMENT_POSITION_FOLLOWING );
-			if ( ! best || score( part ) > score( best ) + 0.01 || ( later && score( part ) > score( best ) - 0.01 ) ) {
+			if ( ! best || score( part ) > score( best ) - 0.01 ) {
 				best = part;
 			}
 		} );
 		if ( ! best ) {
 			return null;
 		}
-		const lists = Array.from( new Set( Array.from( best.querySelectorAll( 'li, [itemprop="recipeIngredient"], [itemprop="ingredients"]' ) )
-			.filter( ( row ) => ! row.querySelector( 'li' ) && items.some( ( item ) => fit( words( row.textContent ), item ) >= 0.6 ) )
-			.map( ( row ) => row.parentElement ) ) );
-		return { part: best, lists };
+		// A list belongs to the recipe when at least half of its rows do. Steps do not.
+		const lists = Array.from( new Set( Array.from( best.querySelectorAll( ROWS ) ).map( ( row ) => row.parentElement ) ) ).filter( ( list ) => {
+			const rows = Array.from( list.children ).filter( ( row ) => row.matches( ROWS ) );
+			return rows.filter( ( row ) => fits.has( row ) ).length >= rows.length / 2;
+		} );
+		return lists.length ? { part: best, lists } : null;
 	}
 
 	/* Posts without a recipe plugin: a heading "Ingredients" with a list under it */
@@ -178,7 +203,7 @@
 	function rowsOnPage( place ) {
 		const rows = [];
 		let group = '';
-		place.part.querySelectorAll( HEADINGS + ', li, [itemprop="recipeIngredient"], [itemprop="ingredients"]' ).forEach( ( node ) => {
+		place.part.querySelectorAll( HEADINGS + ', ' + ROWS ).forEach( ( node ) => {
 			if ( node.matches( HEADINGS ) ) {
 				group = isIngredientWord( node.textContent ) ? '' : rowText( node ).replace( /[:：]\s*$/, '' );
 				return;
