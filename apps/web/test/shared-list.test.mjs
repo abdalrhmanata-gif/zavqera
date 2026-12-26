@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, filledLink, isDone, isTrialHost, lastPlace, listInLink, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, filledLink, isDone, isTrialHost, lastPlace, listInLink, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange, copyLink } from "../lib/shared-list.mjs";
 import { itemCalendar } from "../lib/shared-list-calendar.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
@@ -210,6 +210,19 @@ test("a list's page stays out of search engines and stores, and its worker stays
   const worker = read("../public/l/sw.js");
   assert.match(worker, /request\.method !== "GET"\) return/);
   assert.doesNotMatch(worker, /api\/lists/);
+});
+
+test("a copy for a post stays out of search engines, names nobody and gives no way to its list", () => {
+  assert.equal(copyLink("abcdefghijkm"), "https://zavqera.com/c/abcdefghijkm");
+  assert.match(read("../app/c/[code]/page.tsx"), /robots = \{ index: false, follow: false \}/);
+  assert.doesNotMatch(read("../app/sitemap.ts"), /\/c\//);
+  const sql = read("../../../supabase/migrations/20261226200000_list_copies.sql");
+  assert.ok(sql.includes("revoke all on private.list_copies from public, anon, authenticated;"));
+  assert.ok(sql.includes("alter table private.list_copies enable row level security;"));
+  const kept = sql.slice(sql.indexOf("select jsonb_agg("), sql.indexOf("into v_items"));
+  assert.doesNotMatch(kept, /person|due|done|who/, "names, dates and ticks stay behind");
+  const read_ = sql.slice(sql.indexOf("function public.read_list_copy"), sql.indexOf("function public.take_list_copy"));
+  assert.doesNotMatch(read_, /list_code/);
 });
 
 test("the database refuses what the page would not send", () => {

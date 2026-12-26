@@ -81,6 +81,15 @@ declare const words: {
   own: string;
   useAgain: string;
   useAgainHint: string;
+  copyTitle: string;
+  copyText: string;
+  copyMake: string;
+  copyMessage: string;
+  copyWho: string;
+  copyCount: string;
+  copyTake: string;
+  copyTakeText: string;
+  copySend: string;
   careful: string;
   whoSees: string;
   report: string;

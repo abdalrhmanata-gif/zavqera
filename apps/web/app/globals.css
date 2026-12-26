@@ -2888,6 +2888,8 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .sl-mine button { flex:none; min-width:44px; font-size:22px; text-decoration:none; }
 .sl-all { margin-top:8px; }
 .sl-all summary { min-height:44px; padding:10px 0; font-weight:700; cursor:pointer; }
+.sl-copy p { margin:0 0 14px; font-size:16px; line-height:1.5; }
+.live-steps.sl-look li:not(.sl-head) { display:block; padding:13px 16px; font-size:18px; overflow-wrap:anywhere; }
 .ask-mine .sl-keep { margin-top:22px; padding:18px; border:2px solid var(--line); border-radius:18px; }
 .sl-keep p { margin:0 0 14px; font-size:16px; line-height:1.5; }
 .sl-chatgpt { margin-top:34px; padding:18px; border:2px solid var(--line); border-radius:18px; }
@@ -2923,7 +2925,7 @@ section.move-text p { overflow-wrap:anywhere; }
 .move-text a { color:var(--guide-link); text-decoration:underline; }
 .best-section.list-maker-page { width:auto; margin-inline:0; padding-block:0; }
 @media print {
-  .list-page :is(.sl-more, .sl-tools, .sl-people, .sl-offline, .sl-finished, .ask-send, .sl-home, .sl-undo, .ask-turn, .ask-quiet, .sl-foot) { display:none !important; }
+  .list-page :is(.sl-more, .sl-tools, .sl-people, .sl-offline, .sl-finished, .ask-send, .sl-copy, .sl-finish, .sl-home, .sl-undo, .ask-turn, .ask-quiet, .sl-foot) { display:none !important; }
   .live-steps.sl-items li { border-width:0 0 1px; border-radius:0; break-inside:avoid; }
   .sl-items .live-tick { display:flex !important; min-height:0; padding:8px 0; }
 }

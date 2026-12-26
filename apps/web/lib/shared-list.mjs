@@ -21,6 +21,8 @@ export const isTrialHost = (host) => /^deploy-preview-\d+--[a-z0-9-]+\.netlify\.
 const CODE = /^[a-z2-9]{12}$/;
 export const isSharedCode = (value) => typeof value === "string" && CODE.test(value);
 export const sharedLink = (code, origin = SITE_URL) => `${String(origin).replace(/\/+$/, "")}/l/${code}`;
+/** A copy of a list that nobody can change. Its code opens no list. */
+export const copyLink = (code) => `${SITE_URL}/c/${code}`;
 
 /** One link for several lists. The codes stand after the #, which a browser never sends to a server. */
 export const setLink = (codes, origin = SITE_URL) => `${String(origin).replace(/\/+$/, "")}${SHARED_PATH}#add=${codes.join(".")}`;

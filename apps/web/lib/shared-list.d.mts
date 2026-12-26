@@ -19,6 +19,7 @@ export declare function listInLink(hash: string, search?: string): { title: stri
 export declare function filledLink(path: string, title: string, items: readonly string[]): string;
 export declare function isSharedCode(value: unknown): value is string;
 export declare function sharedLink(code: string, origin?: string): string;
+export declare function copyLink(code: string): string;
 export declare function setLink(codes: readonly string[], origin?: string): string;
 export declare function codesInHash(hash: string): string[];
 export declare function codeInText(text: string): string | null;

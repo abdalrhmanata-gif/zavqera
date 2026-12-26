@@ -12,6 +12,7 @@ import { saveName, savedName } from "./live-list-client";
 import { countMoment } from "./page-metrics";
 import { callShared, forgetSharedList, knownLists, makeShared, readCopy, rememberLists, sharedError, writeCopy } from "./shared-list-client";
 import { KeepLists } from "./shared-list-maker";
+import { SendCopy } from "./shared-list-copy";
 import { SharedListHome } from "./shared-list-home";
 import { SharedListSend } from "./shared-list-send";
 
@@ -211,6 +212,7 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
         <button type="button" className="ask-text" onClick={() => remove(finished.filter((item) => !item.every))}>{W.clear}</button>
       </details>}
       {!(first && !finished.length) && send}
+      {plain.length > 0 && <SendCopy words={W} code={code} list={list} ready={!waiting.length} />}
       <div className="sl-tools">
         <button type="button" className="ask-text" onClick={() => { setRenaming(true); window.scrollTo({ top: 0 }); }}>{W.rename}</button>
         <button type="button" className="ask-text" onClick={() => window.print()}>{W.print}</button>
