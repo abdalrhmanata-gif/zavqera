@@ -445,7 +445,9 @@
 	function titleOf( recipe ) {
 		const inside = recipe.place ? ( recipe.place.lists || recipe.place.paragraphs )[ 0 ] : recipe.last && recipe.last.parentElement;
 		const post = inside && postAround( inside );
-		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) ).filter( ( heading ) => heading.getClientRects().length );
+		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) ).filter( ( heading ) =>
+			// Some themes put the category and the date in the same box as the title.
+			heading.getClientRects().length && ! heading.querySelector( 'h1, h2, h3, .post-title, .entry-title' ) );
 		const before = headings.filter( ( heading ) => rowText( heading ) && ! isIngredientWord( heading.textContent ) && ! heading.closest( 'nav, footer, aside, [role="navigation"]' ) &&
 			( ! inside || heading.compareDocumentPosition( inside ) & Node.DOCUMENT_POSITION_FOLLOWING ) );
 		const best = before.find( ( heading ) => 'H1' === heading.tagName || heading.matches( '.post-title, .entry-title' ) ) || ( post && before[ 0 ] );

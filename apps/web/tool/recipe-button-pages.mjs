@@ -34,6 +34,7 @@ const typed = [
   ["fr for 4 people", `<article><h1>Poulet au citron</h1><p>Préparation : 5 mn</p><p>Pour 4 personnes :</p><p>8 pilons de poulet<br>6 CS de jus de citron<br>Sel et poivre</p><p>Verser le jus de citron et l’huile d’olive dans un plat allant au four.</p></article>`, ["Poulet au citron: 8 pilons de poulet; 6 CS de jus de citron; Sel et poivre"]],
   ["for 4 people above the word", `<article><h1>Quiche</h1><h2>Pour 4 à 6 personnes</h2><h3>Ingrédients</h3><ul><li>3 œufs</li><li>200 g de lardons</li></ul><p>Pour 4 personnes</p><p>Ingrédients :</p></article>`, ["Quiche: 3 œufs; 200 g de lardons"]],
   ["for 4 people is no recipe", `<article><h1>Table</h1><p>Pour 4 personnes</p><p>Une belle nappe</p><p>Des fleurs</p><p>Des bougies</p></article>`, []],
+  ["title in a box", `<article><div class="post-title"><a>PLAT</a><h1>Poulet au citron</h1><time>6 juillet 2026</time></div><p>Pour 4 personnes&nbsp;:</p><ul><li>8 pilons de poulet</li><li>6 CS de jus de citron</li><li>Sel et poivre</li></ul><p>Verser le jus de citron dans un plat allant au four.</p></article>`, ["Poulet au citron: 8 pilons de poulet; 6 CS de jus de citron; Sel et poivre"]],
   ["lines under a heading", `<article><h1>Soupe</h1><h2>Ingrédients</h2><p>2 carottes</p><p>1 oignon</p><p><strong>Préparation</strong></p><p>Coupez les légumes.</p><h2>Notes</h2></article>`, ["Soupe: 2 carottes; 1 oignon"]],
 ];
 for (const [name, body, want] of typed) { await open(body); is(name, await read(), want); }
