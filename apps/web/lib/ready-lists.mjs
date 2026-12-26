@@ -68,7 +68,7 @@ export const READY_LISTS = Object.freeze([
       lead: "Write the names of the house once. When Sam ticks the bathroom, Alex is next. Everyone opens the same link, and everyone can see who did it last.",
       parts: [
         { title: "How it works", points: ["Write your names above and press “Get my own copy”. Every job goes round the house, and each one starts with a different person.", "Send the link to the group chat. Nobody needs an app or an account.", "Tick your job when it is done. It shows who did it, and it comes back next week with the next name on it.", "Somebody moves in or out? Open “Take turns” under the list and write the names again."] },
-        { title: "A rota that lasts longer than October", points: ["Agree on what “done” means. The jobs here say what belongs to them. Change the words until everybody agrees.", "Give the bins the date of your collection day. A weekly job keeps its weekday.", "Bedrooms stay off the rota, and so does washing up. Everyone washes up after themselves, every day.", "A week with exams? Swap: press “⋯” beside the job and change the order of the names."] },
+        { title: "A rota that lasts longer than October", points: ["Agree on what “done” means. The jobs here say what belongs to them. Change the words until everybody agrees.", "Give the bins the date of your collection day. A weekly job keeps its weekday.", "Five jobs are enough to start with. Add the oven or the washing machine filter later, press “⋯” and let them repeat every month.", "Bedrooms stay off the rota, and so does washing up. Everyone washes up after themselves, every day.", "A week with exams? Swap: press “⋯” beside the job and change the order of the names."] },
         { title: "If somebody doesn't do their turn", points: ["The job stays with them and is shown as late. Nobody is skipped, and it doesn't move on until somebody ticks it.", "It is a list and not a judge. Talk first, and look at the list together."] },
       ],
       questions: [
@@ -82,7 +82,6 @@ export const READY_LISTS = Object.freeze([
     },
     sections: [
       { name: "Every week", every: "week", items: ["Kitchen: worktops, hob, sink and floor", "Bathroom: toilet, shower, sink, mirror and floor", "Bins and recycling: out, back in, new bags", "Living room and hallway: tidy, dust and vacuum", "Fridge and supplies: old food out, shelves wiped, what is missing bought"] },
-      { name: "Every month", every: "month", items: ["Oven and microwave", "Washing machine: filter and door seal", "Windowsills, skirting boards and light switches"] },
     ],
   },
   {
