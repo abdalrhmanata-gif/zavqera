@@ -256,3 +256,9 @@ test("an item with a date becomes a calendar entry with a reminder", () => {
   assert.equal(itemCalendar({ id: "a", place: 1, text: "No date" }, { title: "Home", code: "abcdefghijkm" }), null);
   assert.equal(itemCalendar(undefined, { title: "Home", code: "abcdefghijkm" }), null);
 });
+
+test("a shopper who says no to the name is not asked again at the next tick", () => {
+  const view = read("../components/shared-list-view.tsx");
+  assert.match(view, /if \(done && !name && !nameless\) setAsking/);
+  assert.match(view, /if \(!who\) \{ setNameless\(true\); return; \}/);
+});

@@ -71,4 +71,5 @@ test("visits from the New Year's Resolutions plugin in ChatGPT are counted by na
   // Every link in that plugin's skill carries this name; a rename here would
   // send its visitors back to "direct".
   assert.equal(normaliseLinkSource("resolutions-plugin"), "utm.resolutions-plugin");
+  assert.equal(normaliseLinkSource("wordpress"), "utm.wordpress");
 });
