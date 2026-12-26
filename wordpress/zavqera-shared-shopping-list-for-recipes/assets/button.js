@@ -40,8 +40,18 @@
 
 	const clean = ( text ) => line( text, 255 ).replace( /^[\s▢☐□◻◽⬜☑✓✔•·▪*–-]+/u, '' ).replace( /\s+([,.;:)])/g, '$1' );
 
-	/** What a reader sees of a row, without its tick box. */
-	const rowText = ( row ) => clean( row.innerText || row.textContent );
+	/** What a reader sees. A part that is folded away has no such text, so then it is what the reader would see. */
+	function textOf( node ) {
+		if ( node.innerText && node.innerText.trim() ) {
+			return node.innerText;
+		}
+		const copy = node.cloneNode( true );
+		copy.querySelectorAll( 'noscript, script, style, svg, template' ).forEach( ( part ) => part.remove() );
+		return copy.textContent;
+	}
+
+	/** One row, without its tick box. */
+	const rowText = ( row ) => clean( textOf( row ) );
 
 	function words( text ) {
 		return String( text ).normalize( 'NFKC' ).toLowerCase().match( /[\p{L}\p{N}]+/gu ) || [];
@@ -121,7 +131,7 @@
 			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
 				return;
 			}
-			const rowWords = words( row.textContent );
+			const rowWords = words( textOf( row ) );
 			let how = 0;
 			let which = -1;
 			if ( rowWords.length <= 60 ) {
@@ -168,22 +178,28 @@
 	const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 	const level = ( heading ) => Number( heading.tagName.slice( 1 ) );
 
-	/** Everything under a heading, up to the next one that is as big. */
-	function partsUnder( heading ) {
-		let start = heading;
-		// Some plugins wrap the heading in a box or two of its own.
-		for ( let turn = 0; turn < 3 && start && ! start.nextElementSibling; turn += 1 ) {
-			start = start.parentElement;
-		}
+	/** Everything after a part of the page, up to the next heading that is as big. */
+	function partsAfter( start, size ) {
 		const parts = [];
-		for ( let next = start && start.nextElementSibling; next; next = next.nextElementSibling ) {
+		for ( let next = start.nextElementSibling; next; next = next.nextElementSibling ) {
 			const other = next.matches( HEADINGS ) ? next : next.querySelector( HEADINGS );
-			if ( other && level( other ) <= level( heading ) ) {
+			if ( other && level( other ) <= size ) {
 				break;
 			}
 			parts.push( next );
 		}
 		return parts;
+	}
+
+	/** The ingredients among these parts: lists, or lines with a <br> between them. */
+	function placeIn( parts ) {
+		const lists = parts.flatMap( ( part ) => part.matches( 'ul, ol' ) ? [ part ] : Array.from( part.querySelectorAll( 'ul, ol' ) ) );
+		if ( lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 ) > 1 ) {
+			return { part: parts[ 0 ].parentElement, lists, rowsAre: LIST_ROWS };
+		}
+		const paragraphs = parts.flatMap( ( part ) => part.matches( 'p' ) ? [ part ] : Array.from( part.querySelectorAll( 'p' ) ) )
+			.filter( ( part ) => part.querySelector( 'br' ) || textOf( part ).length < 100 );
+		return linesOf( paragraphs ).length > 1 ? { paragraphs } : null;
 	}
 
 	function recipesUnderHeadings() {
@@ -192,22 +208,19 @@
 			if ( ! isIngredientWord( heading.textContent ) ) {
 				return;
 			}
-			const parts = partsUnder( heading );
-			const lists = parts.flatMap( ( part ) => part.matches( 'ul, ol' ) ? [ part ] : Array.from( part.querySelectorAll( 'ul, ol' ) ) );
-			if ( lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 ) > 1 ) {
-				found.push( { title: '', items: [], place: { part: parts[ 0 ].parentElement, lists, rowsAre: LIST_ROWS } } );
-				return;
+			// Some plugins wrap the heading in a box or two of its own.
+			let place = null;
+			for ( let start = heading, turn = 0; ! place && turn < 4 && start && start !== document.body; start = start.parentElement, turn += 1 ) {
+				place = placeIn( partsAfter( start, level( heading ) ) );
 			}
-			// Lines with a <br> between them.
-			const paragraphs = parts.filter( ( part ) => part.querySelector( 'br' ) || ( 'P' === part.tagName && part.textContent.length < 100 ) );
-			if ( linesOf( paragraphs ).length > 1 ) {
-				found.push( { title: '', items: [], place: { paragraphs } } );
+			if ( place ) {
+				found.push( { title: '', items: [], place } );
 			}
 		} );
 		return found;
 	}
 
-	const linesOf = ( paragraphs ) => paragraphs.flatMap( ( part ) => ( part.innerText || '' ).split( '\n' ) ).map( clean ).filter( ( text ) => text && text.length < 160 );
+	const linesOf = ( paragraphs ) => paragraphs.flatMap( ( part ) => textOf( part ).split( '\n' ) ).map( clean ).filter( ( text ) => text && text.length < 160 );
 
 	/* The link */
 
