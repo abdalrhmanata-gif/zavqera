@@ -5,6 +5,7 @@ import { PLANNER_SHARE_PATH } from "./planner-share.mjs";
 import { LINK_TOOL_LANGUAGES, LINK_TOOL_PATHS, RECIPE_BUTTON_LANGUAGES, linkToolPath, recipeButtonPath } from "./link-tools.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "./shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, todoMovePath } from "./todo-move/index.mjs";
+import { READY_PAGES, READY_PATH, readyListPath } from "./ready-lists.mjs";
 import { STORY_ROUTES } from "./data-stories.mjs";
 // The set of pages worth counting, and nothing else.
 //
@@ -86,6 +87,9 @@ export const COUNTED_ROUTES = [
   "/recipe-button",
   "/recipe-button/site",
   "/recipe-button/one",
+  // Lists to take: the page with all of them, and those with a page of their own.
+  READY_PATH,
+  ...READY_PAGES.map(readyListPath),
   // The answer for Trello's free plan, with the Power-Up.
   "/chatgpt-to-team-checklist",
   "/checklist-app-with-photo-proof",

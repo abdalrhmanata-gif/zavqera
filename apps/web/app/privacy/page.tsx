@@ -398,7 +398,7 @@ export default function PrivacyPage() {
         list deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p id="shared-lists">
-        <strong>Shared lists.</strong> A list made on our Shared list page, or by an assistant, is kept under its link: its name,
+        <strong>Shared lists.</strong> A list made on our Shared list page, from one of our ready lists, or by an assistant, is kept under its link: its name,
         the language it was made in, the page or assistant that made it, and its items, each with the person, the date and the repeat somebody gave it. When someone
         ticks an item we store when, and the name they typed, if they typed one. We also count on how many days a list was
         changed. Everyone who has the link can see and change all of it. A file you choose is read in your browser, and only

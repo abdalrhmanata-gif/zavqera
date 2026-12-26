@@ -9,6 +9,7 @@ import { LIST_QUESTIONS } from "../lib/shared-list-questions.mjs";
 import { isSupportedLanguage } from "../lib/i18n-core";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
 import { SHARED_LANGUAGES, SHARED_PATH, sharedHomePath } from "../lib/shared-list.mjs";
+import { READY_PATH, READY_WORDS } from "../lib/ready-lists.mjs";
 import { LIST_WORDS_BY_LANG, listDirection, type ListLanguage } from "../lib/shared-list-words/index.mjs";
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
 import { LinkToolQuestions, LinkToolSchema, MoreLinkTools } from "./link-tool-parts";
@@ -57,6 +58,7 @@ export function SharedListHomePage({ lang, path = sharedHomePath(lang) }: { lang
     <div className="ask-quiet">
       <p>{W.whoSees}</p>
       <p><Link href={todoMovePath(move)} prefetch={false} hrefLang={move} lang={move}>{TODO_MOVE_WORDS[move].title}</Link></p>
+      {lang === "en" && <p><Link href={READY_PATH} prefetch={false}>{READY_WORDS.fromList}</Link></p>}
       {lang === "en" && <p><Link href={bestListPath(NO_SIGN_UP_LISTS)} prefetch={false}>{bestListBySlug(NO_SIGN_UP_LISTS)?.title}</Link></p>}
       {lang in RECIPE_BUTTON_WORDS && <p><Link href={recipeButtonPath(lang)} prefetch={false}>{RECIPE_BUTTON_WORDS[lang as RecipeButtonLanguage].fromList}</Link></p>}
       <PageLanguages label={W.language} current={lang} keep="list" items={Object.entries(LIST_LANGUAGE_NAMES).map(([item, name]) => ({ lang: item, name, href: sharedHomePath(item) }))} />

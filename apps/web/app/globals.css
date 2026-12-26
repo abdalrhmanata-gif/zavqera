@@ -2888,6 +2888,17 @@ html :is(.list-page, .list-maker-page) :is(span, li, a, button, label, summary, 
 .sl-mine button { flex:none; min-width:44px; font-size:22px; text-decoration:none; }
 .sl-all { margin-top:8px; }
 .sl-all summary { min-height:44px; padding:10px 0; font-weight:700; cursor:pointer; }
+.ready-cards { list-style:none; margin:28px 0 0; padding:0; display:grid; gap:14px; }
+.ready-cards > li { padding:18px 20px; border:2px solid var(--line); border-radius:20px; background:var(--white); scroll-margin-top:90px; }
+.ready-cards h2 { margin:0; font-size:22px; letter-spacing:-.01em; }
+.ready-cards h2 a { color:var(--guide-link); text-decoration:underline; text-underline-offset:3px; }
+.ready-cards p { margin:4px 0 14px; color:var(--muted); font-size:16px; line-height:1.45; }
+.ready-cards .ask-error { margin:0; }
+.ready-cards summary { min-height:44px; padding:10px 0 0; font-weight:700; cursor:pointer; }
+.ready-part h3 { margin:16px 0 4px; font-size:18px; }
+.ready-part ul { margin:0; padding-inline-start:22px; }
+.ready-part li { margin:5px 0; font-size:17px; line-height:1.45; }
+.ready-part small { color:var(--muted); }
 .sl-copy p { margin:0 0 14px; font-size:16px; line-height:1.5; }
 .live-steps.sl-look li:not(.sl-head) { display:block; padding:13px 16px; font-size:18px; overflow-wrap:anywhere; }
 .ask-mine .sl-keep { margin-top:22px; padding:18px; border:2px solid var(--line); border-radius:18px; }

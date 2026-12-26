@@ -14,6 +14,7 @@ import { recipeButtonAlternates } from "../components/recipe-button-page";
 import { sharedHomeAlternates } from "../components/shared-list-home-page";
 import { todoMoveAlternates } from "../components/todo-move-page";
 import { LINK_TOOL_LANGUAGES, LINK_TOOL_PATHS, RECIPE_BUTTON_LANGUAGES, linkToolPath, recipeButtonPath } from "../lib/link-tools.mjs";
+import { READY_PAGES, READY_UPDATED, readyListPath } from "../lib/ready-lists.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "../lib/shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, todoMovePath } from "../lib/todo-move/index.mjs";
 import { STORIES_CHECKED, STORY_ROUTES } from "../lib/data-stories.mjs";
@@ -22,7 +23,7 @@ import { STORIES_CHECKED, STORY_ROUTES } from "../lib/data-stories.mjs";
 // machinery; shared Mission links are unlisted on purpose and stay out.
 // Each guide is listed once per language, with its hreflang alternates.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fixed = ["", "/features", "/try", "/extension", "/chatgpt-to-team-checklist", "/checklist-app-with-photo-proof", "/tidy-paste", "/assign-trello-checklist-items", "/assign-planner-checklist-items", "/founding-teams", "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator", "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template", "/tools", "/promises", "/promises/elon-time", "/promises/2027", "/data", "/deadlines", "/deadlines/leaderboard", "/resolutions", "/who-quits-first", "/ask", "/live-checklist", "/shared-list", "/recipe-button", "/share-planner-plan-outside-organization", "/slap-the-quit", "/pricing", "/templates", "/ai", "/integrations/zapier", "/integrations/zapier/api", "/privacy", "/terms"].map((path) => ({ url: `${SITE_URL}${path}` }));
+  const fixed = ["", "/features", "/try", "/extension", "/chatgpt-to-team-checklist", "/checklist-app-with-photo-proof", "/tidy-paste", "/assign-trello-checklist-items", "/assign-planner-checklist-items", "/founding-teams", "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator", "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template", "/tools", "/promises", "/promises/elon-time", "/promises/2027", "/data", "/deadlines", "/deadlines/leaderboard", "/resolutions", "/who-quits-first", "/ask", "/live-checklist", "/shared-list", "/recipe-button", "/ready-lists", "/share-planner-plan-outside-organization", "/slap-the-quit", "/pricing", "/templates", "/ai", "/integrations/zapier", "/integrations/zapier/api", "/privacy", "/terms"].map((path) => ({ url: `${SITE_URL}${path}` }));
   const indexes = GUIDE_LANGUAGES.map((lang) => ({
     url: `${SITE_URL}${guidePath(lang)}`,
     alternates: { languages: guideAlternates() },
@@ -60,5 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const listPages = SHARED_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${sharedHomePath(lang)}`, alternates: { languages: sharedHomeAlternates() } }));
   const linkPages = LINK_TOOL_PATHS.flatMap((path) => LINK_TOOL_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${linkToolPath(path, lang)}`, alternates: { languages: linkToolAlternates(path) } })));
   const recipePages = RECIPE_BUTTON_LANGUAGES.map((lang) => ({ url: `${SITE_URL}${recipeButtonPath(lang)}`, alternates: { languages: recipeButtonAlternates() } }));
-  return [...fixed, ...listPages, ...linkPages, ...recipePages, ...movePages, ...gamePages, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
+  const readyPages = READY_PAGES.map((list) => ({ url: `${SITE_URL}${readyListPath(list)}`, lastModified: READY_UPDATED }));
+  return [...fixed, ...readyPages, ...listPages, ...linkPages, ...recipePages, ...movePages, ...gamePages, ...dataPages, ...storyPages, ...promptPages, ...comparePages, ...indexes, ...guidePages, ...templatePages, ...checklistPages, ...trackerPages];
 }
