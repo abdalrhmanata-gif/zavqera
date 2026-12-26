@@ -234,7 +234,7 @@ const NO_SIGN_UP = {
       bestFor: "Bringing a list with you, from another app, a file or ChatGPT, and keeping it",
       price: "Free. No paid version of the list",
       proof: "A year after the last change; longer in a free account",
-      body: "Paste any list, or choose an Excel, CSV or text file, and each line becomes an item. An item can have a person, a date and a repeat. It works offline once it has been opened on the phone, and comes in 14 languages. An assistant can hand you a link with the list already filled in. Gaps: it does not sort by aisle, has no barcode scanner, takes no attachments and sends no reminders of its own.",
+      body: "Paste any list, or choose an Excel, CSV or text file, and each line becomes an item. An item can have a person, a date and a repeat. It works offline once it has been opened on the phone, and comes in 14 languages. Our free ChatGPT plugin makes the list in the chat, under a heading for each aisle, and can add to it and tick it later; any other assistant can hand you a link with the list already filled in. Gaps: the page does not sort by aisle itself, has no barcode scanner, takes no attachments and sends no reminders of its own.",
     },
     {
       name: "SmietRin", url: "https://smietrin.app", sources: ["https://smietrin.app"],
