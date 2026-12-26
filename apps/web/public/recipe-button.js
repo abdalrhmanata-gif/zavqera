@@ -202,7 +202,7 @@
 		const fits = new Map();
 		const covered = new Map();
 		document.querySelectorAll( rowsAre ).forEach( ( row ) => {
-			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
+			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, #comments, .comments-area, .wp-block-comments, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
 				return;
 			}
 			const rowWords = words( textOf( row ) );
@@ -252,10 +252,17 @@
 	const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 	const level = ( heading ) => Number( heading.tagName.slice( 1 ) );
 
+	/** The box a post stands in. What comes after it is not the recipe. */
+	const POST_BOX = 'body, main, article, .post, .hentry, .entry-content, .post-body, .post-content, .wp-block-post-content';
+	const NOT_THE_POST = 'nav, footer, aside, #comments, .comments-area, .wp-block-comments';
+
 	/** Everything after a part of the page, up to the next heading that is as big. */
 	function partsAfter( start, size ) {
 		const parts = [];
 		for ( let next = start.nextElementSibling; next; next = next.nextElementSibling ) {
+			if ( next.matches( NOT_THE_POST ) ) {
+				break;
+			}
 			const other = next.matches( HEADINGS ) ? next : next.querySelector( HEADINGS );
 			if ( other && level( other ) <= size ) {
 				break;
@@ -290,10 +297,16 @@
 			if ( ! isIngredientWord( heading.textContent ) ) {
 				return;
 			}
-			// Some plugins wrap the heading in a box or two of its own.
+			if ( heading.closest( NOT_THE_POST ) ) {
+				return;
+			}
+			// Some plugins wrap the heading in a box or two of its own, at most with a choice of servings beside it.
 			let place = null;
-			for ( let start = heading, turn = 0; ! place && turn < 4 && start && start !== document.body; start = start.parentElement, turn += 1 ) {
-				place = placeIn( partsAfter( start, level( heading ) ) );
+			let beside = 0;
+			for ( let start = heading, turn = 0; ! place && beside < 60 && turn < 4 && start && ! start.matches( POST_BOX ); start = start.parentElement, turn += 1 ) {
+				const parts = partsAfter( start, level( heading ) );
+				place = placeIn( parts );
+				beside += parts.reduce( ( sum, part ) => sum + clean( textOf( part ) ).length, 0 );
 			}
 			if ( place ) {
 				const last = found[ found.length - 1 ];
@@ -373,7 +386,7 @@
 				}
 				continue;
 			}
-			if ( ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, .zavqera-list' ) || ! around.getClientRects().length ) {
+			if ( ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, #comments, .comments-area, .wp-block-comments, .zavqera-list' ) || ! around.getClientRects().length ) {
 				continue;
 			}
 			if ( around !== block ) {
@@ -404,6 +417,7 @@
 			const first = /^([^:：]{4,20}?)\s*[:：]\s*(\S.*)$/.exec( start.text );
 			const sameLine = first && '' === ingredientPart( first[ 1 ] ) && AMOUNT.test( first[ 2 ].slice( 0, 3 ) ) ? first[ 2 ] : '';
 			const post = postAround( start.last.parentElement );
+			const box = start.last.parentElement.closest( POST_BOX );
 			if ( ( null === ingredientPart( start.text ) && ! sameLine ) || done.includes( post ) ) {
 				continue;
 			}
@@ -421,7 +435,7 @@
 					items.push( part + ':' );
 					continue;
 				}
-				if ( null !== part || one.text.length > 120 || postAround( one.last.parentElement ) !== post || ( heading && ! allHeadings ) || startsSteps( one.text ) ||
+				if ( null !== part || one.text.length > 120 || postAround( one.last.parentElement ) !== post || ! box.contains( one.last ) || ( heading && ! allHeadings ) || startsSteps( one.text ) ||
 					/^1\s*[.)]\s*\p{L}/u.test( one.text ) || ( ! AMOUNT.test( one.text.slice( 0, 2 ) ) && ( A_STEP.test( one.text ) || /\s\S+\s\S+\s\S+\s\S+[.!]$/.test( one.text ) ) ) ) {
 					break;
 				}

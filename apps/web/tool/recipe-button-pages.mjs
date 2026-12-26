@@ -35,6 +35,9 @@ const typed = [
   ["for 4 people above the word", `<article><h1>Quiche</h1><h2>Pour 4 à 6 personnes</h2><h3>Ingrédients</h3><ul><li>3 œufs</li><li>200 g de lardons</li></ul><p>Pour 4 personnes</p><p>Ingrédients :</p></article>`, ["Quiche: 3 œufs; 200 g de lardons"]],
   ["for 4 people is no recipe", `<article><h1>Table</h1><p>Pour 4 personnes</p><p>Une belle nappe</p><p>Des fleurs</p><p>Des bougies</p></article>`, []],
   ["title in a box", `<article><div class="post-title"><a>PLAT</a><h1>Poulet au citron</h1><time>6 juillet 2026</time></div><p>Pour 4 personnes&nbsp;:</p><ul><li>8 pilons de poulet</li><li>6 CS de jus de citron</li><li>Sel et poivre</li></ul><p>Verser le jus de citron dans un plat allant au four.</p></article>`, ["Poulet au citron: 8 pilons de poulet; 6 CS de jus de citron; Sel et poivre"]],
+  ["the footer is no list", `<div class="entry-content"><h1>Apfelkuchen</h1><h4>Zutaten</h4><div>150 g Butter</div><div>125 g Zucker</div><div>5 Eier</div></div><div class="more"><ul><li>LinkedIn</li><li>Mastodon</li></ul></div><footer><ul><li>RSS</li><li>About</li></ul></footer>`, ["Apfelkuchen: 150 g Butter; 125 g Zucker; 5 Eier"]],
+  ["heading in a box with servings", `<article><h1>Pie</h1><div><div><h3>Ingredients</h3></div><span>1x 2x 3x</span></div><ul><li>2 eggs</li><li>1 cup milk</li></ul></article>`, ["Pie: 2 eggs; 1 cup milk"]],
+  ["a comment is no recipe", `<article><h1>Talk</h1><p>No recipe.</p></article><div id="comments"><h3>Ingredients</h3><ul><li>2 eggs</li><li>1 cup milk</li></ul><p>Ingredients:</p><p>2 eggs</p><p>1 cup milk</p><p>3 apples</p></div>`, []],
   ["lines under a heading", `<article><h1>Soupe</h1><h2>Ingrédients</h2><p>2 carottes</p><p>1 oignon</p><p><strong>Préparation</strong></p><p>Coupez les légumes.</p><h2>Notes</h2></article>`, ["Soupe: 2 carottes; 1 oignon"]],
 ];
 for (const [name, body, want] of typed) { await open(body); is(name, await read(), want); }
