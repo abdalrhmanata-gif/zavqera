@@ -350,8 +350,9 @@ export default function PrivacyPage() {
       <h2>6e. The shopping list button on recipe sites</h2>
       <p>
         Recipe sites can put our button under their recipes. A site that uses our one-line version loads one plain file from
-        zavqera.com, so our hosting provider handles the technical data of that request, such as the IP address, as
-        described for the website in this notice. The file sets no cookie, stores nothing on your device and counts no
+        button.zavqera.com. Cloudflare, Inc. delivers that file for us, so it handles the technical data of that request,
+        such as the IP address. A site that added the line before January 2027 loads the same file from zavqera.com, and
+        then it is our hosting provider, as described for the website in this notice. The file sets no cookie, stores nothing on your device and counts no
         visits.
       </p>
       <p>

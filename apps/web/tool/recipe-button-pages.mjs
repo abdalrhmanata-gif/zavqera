@@ -3,8 +3,8 @@
 // It needs Chrome at /usr/bin/google-chrome or in CHROME, and no network.
 import { chromium } from "playwright-core"; import { readFileSync } from "node:fs"; import { listInLink } from "../lib/shared-list.mjs";
 const b = await chromium.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"] }); const c = await b.newContext({ viewport: { width: 390, height: 900 } }); const p = await c.newPage(); let bad = 0; p.on("pageerror", (e) => { bad++; console.log("PAGEERROR", e.message); });
-await p.route("https://zavqera.com/recipe-button.js", (r) => r.fulfill({ contentType: "text/javascript", body: readFileSync("public/recipe-button.js", "utf8") }));
-const S = (d = "") => `<script src="https://zavqera.com/recipe-button.js" ${d} defer></script>`;
+await p.route("https://button.zavqera.com/recipe-button.js", (r) => r.fulfill({ contentType: "text/javascript", body: readFileSync("public/recipe-button.js", "utf8") }));
+const S = (d = "") => `<script src="https://button.zavqera.com/recipe-button.js" ${d} defer></script>`;
 const read = async () => { const out = []; for (const a of await p.locator(".zavqera-list-button").all()) { const g = listInLink(new URL(await a.getAttribute("href")).hash); out.push(`${g.title}: ${g.items.join("; ")}`); } return out; };
 const open = async (body, wait = 250) => { await p.unroute("http://blog.test/**"); await p.route("http://blog.test/**", (r) => r.fulfill({ contentType: "text/html", body: `<html lang="en"><meta charset="utf-8"><title>Doc | My blog</title><body>${body}${S()}</body></html>` })); await p.goto("http://blog.test/x"); await p.waitForTimeout(wait); };
 const is = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) { bad++; console.log("BAD", name, JSON.stringify(got)); } };

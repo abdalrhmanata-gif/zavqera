@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { RECIPE_BUTTON_LANGUAGES, linkToolAddress, recipeButtonPath } from "../lib/link-tools.mjs";
 import { COUNTED_ROUTES, normaliseLinkSource } from "../lib/metrics-routes.mjs";
 import { PUBLIC_PAGES } from "../lib/public-cache.mjs";
 import { RECIPE_BUTTON_WORDS } from "../lib/recipe-button-words.mjs";
-import { BUTTON_WORDS, RECIPE_BUTTON_SOURCE, recipeButtonHtml, recipeLink, siteLine, textColor } from "../lib/recipe-button.mjs";
+import { BUTTON_FILE, BUTTON_WORDS, RECIPE_BUTTON_SOURCE, recipeButtonHtml, recipeLink, siteLine, textColor } from "../lib/recipe-button.mjs";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
 import { listInLink } from "../lib/shared-list.mjs";
 
@@ -17,6 +18,12 @@ test("the file other sites load speaks the same languages with the same words", 
   assert.deepEqual(Object.keys(BUTTON_WORDS).sort(), Object.keys(LIST_LANGUAGE_NAMES).sort());
   for (const [lang, [button, tab]] of Object.entries(BUTTON_WORDS)) assert.ok(script.includes(`${lang}: [ '${button}', '${tab}' ],`), lang);
   assert.ok(script.includes(`utm_source=${RECIPE_BUTTON_SOURCE}`));
+  assert.ok(script.includes(`src="${BUTTON_FILE}"`));
+});
+
+test("the file on Cloudflare was made from this source", () => {
+  // Fails after a change? Run cloudflare/button/build.sh and upload the result, as its README says.
+  assert.equal(createHash("sha256").update(script).digest("hex"), read("../../cloudflare/button/source.sha256").trim());
 });
 
 test("the file asks nobody for anything and leaves nothing behind", () => {
@@ -44,8 +51,8 @@ test("what somebody types cannot break out of the code they copy", () => {
 });
 
 test("the line for a whole site holds only what was changed", () => {
-  assert.equal(siteLine({ lang: "en", color: "#0A7A72", text: " " }), "<script src=\"https://zavqera.com/recipe-button.js\" data-lang=\"en\" defer></script>");
-  assert.equal(siteLine({ lang: "fr", color: "#ffd166", text: "Ma liste" }), "<script src=\"https://zavqera.com/recipe-button.js\" data-lang=\"fr\" data-color=\"#ffd166\" data-text=\"Ma liste\" defer></script>");
+  assert.equal(siteLine({ lang: "en", color: "#0A7A72", text: " " }), "<script src=\"https://button.zavqera.com/recipe-button.js\" data-lang=\"en\" defer></script>");
+  assert.equal(siteLine({ lang: "fr", color: "#ffd166", text: "Ma liste" }), "<script src=\"https://button.zavqera.com/recipe-button.js\" data-lang=\"fr\" data-color=\"#ffd166\" data-text=\"Ma liste\" defer></script>");
   assert.equal(textColor("#ffd166"), "#000000");
   assert.equal(textColor("#0a7a72"), "#ffffff");
 });
@@ -81,7 +88,7 @@ test("every language says the same things, fits a search result, and stays on th
     for (const [question] of W.questions) assert.match(question, /[?.]$/, `${lang} ${question}`);
     // What has to be typed exactly is the same in every language.
     const all = strings(W).join("\n");
-    for (const exact of ['<div class="zavqera-list-place"></div>', "hello@zavqera.com", "zavqera.com/recipe-button.js", 'rel="nofollow"', "14", "9 K", "2026"]) assert.ok(all.includes(exact), `${lang} ${exact}`);
+    for (const exact of ['<div class="zavqera-list-place"></div>', "hello@zavqera.com", "button.zavqera.com/recipe-button.js", "Cloudflare", 'rel="nofollow"', "14", "6 K", "2026"]) assert.ok(all.includes(exact), `${lang} ${exact}`);
     if (lang !== "en") for (const text of strings({ ...W, where: [] })) assert.ok(!strings({ ...en, where: [] }).includes(text) || ["Color", "Questions"].includes(text), `${lang}: ${text}`);
     // The example has a heading in it, and opens as a list in the page's language.
     const link = recipeLink({ title: W.maker.exampleTitle, items: W.maker.exampleItems, lang });

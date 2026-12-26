@@ -1,5 +1,6 @@
 export const RECIPE_BUTTON_SOURCE: string;
 export const DEFAULT_COLOR: string;
+export const BUTTON_FILE: string;
 export const BUTTON_WORDS: Readonly<Record<string, [string, string]>>;
 export function listPage(lang: string): string;
 export function safeColor(color: unknown): string;

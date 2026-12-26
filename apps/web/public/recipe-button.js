@@ -1,7 +1,7 @@
 /*!
  * The shopping list button for recipe pages. https://zavqera.com/recipe-button
  *
- *   <script src="https://zavqera.com/recipe-button.js" defer></script>
+ *   <script src="https://button.zavqera.com/recipe-button.js" defer></script>
  *
  * Put it once on the whole site. It finds the ingredients on a recipe page and
  * puts a button under them. The button opens a shopping list with everything

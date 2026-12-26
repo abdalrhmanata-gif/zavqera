@@ -7,6 +7,12 @@ import { SITE_URL, cleanText, SHARED_LIMITS } from "./shared-list.mjs";
 
 export const RECIPE_BUTTON_SOURCE = "recipe-button";
 export const DEFAULT_COLOR = "#0a7a72";
+/**
+ * public/recipe-button.js, served from Cloudflare: every page view of every
+ * blog that uses it asks for it, and on our own host each request costs
+ * credits. The same file at zavqera.com/recipe-button.js keeps working.
+ */
+export const BUTTON_FILE = "https://button.zavqera.com/recipe-button.js";
 
 /** The words on the button, and what a screen reader adds. */
 export const BUTTON_WORDS = Object.freeze({
@@ -67,6 +73,6 @@ export function recipeButtonHtml({ title, items, lang, color, text }) {
 /** The one line for a whole site. Only what differs from the defaults is written. */
 export function siteLine({ lang, color, text }) {
   const own = cleanText(text, 80);
-  const parts = [`src="${SITE_URL}/recipe-button.js"`, lang ? `data-lang="${lang}"` : "", safeColor(color) !== DEFAULT_COLOR ? `data-color="${safeColor(color)}"` : "", own ? `data-text="${escape(own)}"` : "", "defer"];
+  const parts = [`src="${BUTTON_FILE}"`, lang ? `data-lang="${lang}"` : "", safeColor(color) !== DEFAULT_COLOR ? `data-color="${safeColor(color)}"` : "", own ? `data-text="${escape(own)}"` : "", "defer"];
   return `<script ${parts.filter(Boolean).join(" ")}></script>`;
 }
