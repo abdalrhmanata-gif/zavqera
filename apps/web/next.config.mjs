@@ -61,6 +61,7 @@ const nextConfig = {
   // server function that makes it needs them on its own disk.
   outputFileTracingIncludes: {
     "/app/missions/[id]/pdf": ["./public/fonts/*.ttf"],
+    "/quit/card/[date]": ["./lib/card-fonts/gloock-latin-400-normal.woff"],
   },
   // Browsers ask for /favicon.ico whatever the page declares. It was a 404
   // that woke a server function each time; the real icon is app/icon.svg.

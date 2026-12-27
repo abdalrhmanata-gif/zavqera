@@ -166,6 +166,13 @@ export const COUNTED_ROUTES = [
   "/slap-the-quit",
   "/slap-the-quit/finished",
   "/slap-the-quit/shared",
+  // The Daily Quit: opened, a friend's date opened (whichever it is), ChatGPT
+  // opened with the request, the request copied, a date sent.
+  "/quit",
+  "/quit/date",
+  "/quit/chatgpt",
+  "/quit/copied",
+  "/quit/shared",
   "/integrations/zapier",
   "/integrations/zapier/api",
   "/privacy",
@@ -191,6 +198,7 @@ export function normaliseRoute(pathname) {
   const trimmed = path.length > 1 ? path.replace(/\/+$/, "") : path;
   if (COUNTED_ROUTES.includes(trimmed)) return trimmed;
   if (/^\/app\/missions\/[^/]+$/.test(trimmed)) return MISSION_DETAIL;
+  if (/^\/quit\/\d\d-\d\d$/.test(trimmed)) return "/quit/date";
   return "other";
 }
 

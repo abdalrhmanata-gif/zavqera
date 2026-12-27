@@ -1,0 +1,21 @@
+export declare const QUIT_PATH: string;
+export declare const PAPER_ADDRESS: string;
+export declare const QUIT_PROMPT: string;
+export declare const QUIT_CHAT_URL: string;
+export declare function dayCode(day: number): string;
+export declare function dayFromCode(code: string | null | undefined): number | null;
+export declare function quitDatePath(day: number): string;
+export declare function quitShareText(day: number): string;
+export declare const HEADLINE_DAYS: number[];
+export declare const QUIT_EXAMPLES: Array<{ file: string; width: number; height: number; alt: string; lang?: string }>;
+export declare const QUIT_LABELS: {
+  name: string; metaTitle: string; metaDescription: string; earLeft: string; earRight: string; edition: string;
+  headline: (date: string) => string; friendHeadline: (date: string) => string; friendLine: string; cardHeadline: [string, string]; cardFriend: string; title: string; lead: string; friendTitle: string;
+  print: string; printNote: string; opened: string; examplesTitle: string; examplesNote: string;
+  dateTitle: string; dateLead: string; month: string; day: string; share: string; shared: string; shareFailed: string;
+  requestTitle: string; copy: string; copied: string; copyFailed: string; tips: string[];
+  wrongTitle: string; wrongText: string; wrongLink: string; privacy: string; notOpenAi: string; homeText: string; homeLink: string; cardLine: string;
+};
+export declare const MONTH_NAMES: string[];
+export declare function monthLength(month: number): number;
+export declare function dayOf(month: number, day: number): number;

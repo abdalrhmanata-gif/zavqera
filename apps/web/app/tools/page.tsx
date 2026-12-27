@@ -35,6 +35,7 @@ const GROUPS = [
     { href: "/assign-trello-checklist-items", name: "Trello checklist owners", text: "Three free ways to give a Trello checklist item an owner and a due date." },
   ] },
   { name: "New Year and games", tools: [
+    { href: "/quit", name: "The Daily Quit", text: "Ask ChatGPT for the newspaper front page from the day you quit your New Year's resolution." },
     { href: "/resolutions", name: "Resolution Receipts 2027", text: "Your New Year's resolution in, 12 monthly check-ins with proof and a receipt to share out." },
     { href: "/who-quits-first", name: "Who quits first?", text: "One thing to do every day, a room of people trying too. Miss three days and you are out." },
     { href: "/slap-the-quit", name: "Slap the Quit", text: "Eight New Year's resolutions, one sneaky hand. Slap it away and see which date you reach." },

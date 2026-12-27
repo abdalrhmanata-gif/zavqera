@@ -35,3 +35,13 @@ export const readexArabic = localFont({
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC" }],
 });
+
+/** The masthead and headlines of The Daily Quit, and nothing else: only that page fetches it. */
+export const gloock = localFont({
+  src: "./gloock-latin-400-normal.woff2",
+  weight: "400",
+  display: "swap",
+  variable: "--font-gloock",
+  preload: false,
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
