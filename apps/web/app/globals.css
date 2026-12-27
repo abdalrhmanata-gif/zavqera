@@ -2110,6 +2110,10 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .goal-starter-paste .rota-inputs textarea { min-height:140px; }
 .work-report-fields select { width:100%; min-height:42px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; font:inherit; background:var(--white); }
 .rota-scroll { overflow-x:auto; }
+.rota-live { margin:16px 0 4px; }
+.rota-live .goal-starter-note { margin:8px 0 0; }
+@media (max-width:640px) { .rota-live .button { width:100%; } }
+@media print { .rota-live { display:none; } }
 .rota-sheet .meeting-table th[scope="row"] { font-weight:600; text-transform:none; letter-spacing:0; font-size:14px; color:var(--ink); }
 @media print { .rota-scroll { overflow:visible; } }
 

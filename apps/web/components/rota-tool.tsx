@@ -2,8 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { previewPastedPlan } from "../app/app/start/actions";
-import { ROTA_EXAMPLE, ROTA_LIMITS, buildRota, rotaAsPlan, rotaLines } from "../lib/rota.mjs";
+import { ROTA_EXAMPLE, ROTA_LIMITS, buildRota, rotaAsList, rotaAsPlan, rotaLines } from "../lib/rota.mjs";
 import { spreadsheetText, utf16leWithBom } from "../lib/opportunity-spreadsheet.mjs";
+import { dayOf } from "../lib/shared-list.mjs";
+import { makeShared } from "./shared-list-client";
 import { LocalizedText, useLanguage, useTranslate } from "./localized-text";
 
 function nextMonday() {
@@ -24,10 +26,30 @@ export function RotaTool() {
   const [periods, setPeriods] = useState(7);
   const [start, setStart] = useState("");
 
+  const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
+
   useEffect(() => { setStart(nextMonday()); }, []);
+  // Coming back with the browser's button shows the page as it was left.
+  useEffect(() => {
+    const back = (event: PageTransitionEvent) => { if (event.persisted) setMaking(false); };
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
 
   const rota = useMemo(() => buildRota({ tasks: rotaLines(tasks, ROTA_LIMITS.tasks), people: rotaLines(people, ROTA_LIMITS.people), start, every, periods }), [tasks, people, start, every, periods]);
   const ready = rota.rows.length > 0 && Object.keys(rota.load).length > 0;
+
+  const list = ready ? rotaAsList(rota, rotaLines(people, ROTA_LIMITS.people), every, dayOf()) : null;
+
+  async function share() {
+    if (making || !list) return;
+    setMaking(true);
+    setFailed(false);
+    const made = await makeShared(t("Duty rota"), list, "rota", language);
+    if ("error" in made) { setFailed(true); setMaking(false); return; }
+    window.location.assign(`/l/${made.code}`);
+  }
 
   function label(iso: string) {
     if (!iso) return "";
@@ -88,8 +110,13 @@ export function RotaTool() {
         <p className="goal-starter-note"><LocalizedText en="Share per person:" /> {Object.entries(rota.load).map(([person, count]) => `${person} ${count}`).join(" · ")}</p>
         <footer><LocalizedText en="Made with ZAVQERA, free checklists and reports with proof:" /> {"zavqera.com"}</footer>
       </div>
+      {list && <div className="rota-live">
+        <button className="button" type="button" aria-disabled={making} onClick={() => void share()}><LocalizedText en="Send it as a live list" /></button>
+        <p className="goal-starter-note"><LocalizedText en="A live list is one link for everyone, with no account. Whoever ticks a task passes the turn to the next person." /></p>
+        <p className="ask-error" role="alert">{failed && <LocalizedText en="The list could not be made. Please try again in a moment." />}</p>
+      </div>}
       <div className="goal-starter-paste-row work-report-actions">
-        <button className="button" type="button" onClick={() => window.print()}><LocalizedText en="Print or save as PDF" /></button>
+        <button className={list ? "button button-quiet" : "button"} type="button" onClick={() => window.print()}><LocalizedText en="Print or save as PDF" /></button>
         <button className="button button-quiet" type="button" onClick={download}><LocalizedText en="Download for Excel" /></button>
         <form action={previewPastedPlan}>
           <input type="hidden" name="lang" value={language} />

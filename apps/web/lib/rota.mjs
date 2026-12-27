@@ -6,6 +6,7 @@
 import { planHeading } from "./plan-heading.mjs";
 import { cleanStep } from "./pasted-plan.mjs";
 import { addDays } from "./plan-dates.mjs";
+import { cleanNames, namesIn } from "./shared-list.mjs";
 
 export const ROTA_LIMITS = Object.freeze({ tasks: 20, people: 20, periods: 12, name: 60 });
 
@@ -53,6 +54,18 @@ export function buildRota({ tasks, people, start, every = "day", periods = 7 }) 
 /** The rota as steps for ZAVQERA: one step per task, with this period's person. */
 export function rotaAsPlan(rota, title = "") {
   return [planHeading(title), ...rota.rows.map((row) => `- ${row.task}${row.cells[0] ? ` (${row.cells[0]})` : ""}`)].filter(Boolean).join("\n");
+}
+
+/**
+ * The rota as a shared list that takes turns: each task comes back every day or
+ * week, and the names on it stand in the order of the table. Null when the
+ * names together are too long for one task, so nobody is dropped in silence.
+ */
+export function rotaAsList(rota, people, every, today) {
+  const names = namesIn(people.join(","));
+  if (names.length !== people.length || namesIn(cleanNames(names)).length !== names.length) return null;
+  const due = rota.dates[0] || today;
+  return rota.rows.map(({ task }, index) => ({ text: task, every, due, person: cleanNames(names.map((_, turn) => names[(index + turn) % names.length])) || undefined }));
 }
 
 export const ROTA_EXAMPLE = {

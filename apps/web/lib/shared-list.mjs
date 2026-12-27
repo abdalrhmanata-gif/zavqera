@@ -12,7 +12,7 @@ export { SHARED_LANGUAGES, SHARED_PATH, sharedHomePath } from "./link-tools.mjs"
 export const SHARED_LIMITS = Object.freeze({ title: 90, text: 255, name: 40, names: 120, items: 300, lists: 40, changes: 300 });
 export const REPEATS = ["day", "weekday", "week", "month", "year"];
 /** Where a list was made: our own pages, and another person's list. */
-export const SHARED_VIAS = ["web", "todo", "planner", "list", "again", "link", "ready"];
+export const SHARED_VIAS = ["web", "todo", "planner", "list", "again", "link", "ready", "rota"];
 
 export const SITE_URL = "https://zavqera.com";
 /** A deploy preview, where a list has to be tried before it is published. */
