@@ -59,3 +59,13 @@ test("the buttons the pages name are the ones on the list", () => {
   const said = JSON.stringify(READY_PAGES.map((list) => list.page));
   for (const words of [W.copyTake, W.person, W.useAgain, W.print, W.turns]) assert.ok(said.includes(`“${words}”`), words);
 });
+
+test("the short address in the film opens the cleaning schedule, and its visits are counted", async () => {
+  const config = readFileSync(new URL("../next.config.mjs", import.meta.url), "utf8");
+  const target = /source: "\/clean", destination: "([^"]+)"/.exec(config)?.[1];
+  assert.ok(target, "zavqera.com/clean is printed in a published film and must keep working");
+  const url = new URL(target, "https://zavqera.com");
+  assert.ok(readyPageBySlug(url.pathname.split("/").pop()));
+  const { normaliseLinkSource } = await import("../lib/metrics-routes.mjs");
+  assert.equal(normaliseLinkSource(url.searchParams.get("utm_source")), "utm.film-clean");
+});

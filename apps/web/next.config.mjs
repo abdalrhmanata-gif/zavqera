@@ -66,7 +66,11 @@ const nextConfig = {
   // Browsers ask for /favicon.ico whatever the page declares. It was a 404
   // that woke a server function each time; the real icon is app/icon.svg.
   async redirects() {
-    return [{ source: "/favicon.ico", destination: "/icon.svg", permanent: true }];
+    return [
+      { source: "/favicon.ico", destination: "/icon.svg", permanent: true },
+      // The address in the film of 27 December 2026: short enough to type from a phone.
+      { source: "/clean", destination: "/ready-lists/house-cleaning-schedule?utm_source=film-clean", permanent: false },
+    ];
   },
   async headers() {
     return [
