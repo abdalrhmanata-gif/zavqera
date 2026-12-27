@@ -60,12 +60,15 @@ test("the buttons the pages name are the ones on the list", () => {
   for (const words of [W.copyTake, W.person, W.useAgain, W.print, W.turns]) assert.ok(said.includes(`“${words}”`), words);
 });
 
-test("the short address in the film opens the cleaning schedule, and its visits are counted", async () => {
-  const config = readFileSync(new URL("../next.config.mjs", import.meta.url), "utf8");
-  const target = /source: "\/clean", destination: "([^"]+)"/.exec(config)?.[1];
-  assert.ok(target, "zavqera.com/clean is printed in a published film and must keep working");
-  const url = new URL(target, "https://zavqera.com");
-  assert.ok(readyPageBySlug(url.pathname.split("/").pop()));
+test("the short addresses in the films open their lists, and their visits are counted", async () => {
+  const config = read("../next.config.mjs");
   const { normaliseLinkSource } = await import("../lib/metrics-routes.mjs");
-  assert.equal(normaliseLinkSource(url.searchParams.get("utm_source")), "utm.film-clean");
+  for (const [short, slug] of [["clean", "house-cleaning-schedule"], ["pack", "travel-packing-list"]]) {
+    const target = new RegExp(`source: "/${short}", destination: "([^"]+)"`).exec(config)?.[1];
+    assert.ok(target, `zavqera.com/${short} is printed in a film and must keep working`);
+    const url = new URL(target, "https://zavqera.com");
+    const list = READY_LISTS.find((item) => item.slug === slug);
+    assert.equal(`${url.pathname}${url.hash}`, readyListPath(list));
+    assert.equal(normaliseLinkSource(url.searchParams.get("utm_source")), `utm.film-${short}`);
+  }
 });
