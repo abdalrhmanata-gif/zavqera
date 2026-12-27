@@ -80,9 +80,18 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
     setError("");
     at.touched = Date.now();
     put({ waiting: [...at.waiting, ...changes] });
-    if (!at.counted) { at.counted = true; countMoment(`${SHARED_PATH}/used`); }
+    if (!at.counted) {
+      at.counted = true;
+      countMoment(`${SHARED_PATH}/used`);
+      // Once for each list and browser: somebody who was sent the link has done something on it.
+      const mine = knownLists().find((item) => item.code === code);
+      if (mine?.guest) {
+        rememberLists([{ ...mine, guest: undefined }]);
+        countMoment(`${SHARED_PATH}/joined`);
+      }
+    }
     void sync();
-  }, [put, sync]);
+  }, [code, put, sync]);
 
   useEffect(() => {
     const at = now.current;
@@ -125,7 +134,11 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   const list = useMemo(() => base && applyChanges(base, waiting), [base, waiting]);
   const title = list?.title;
   // Whoever opens a list finds it again under "Your lists" in this browser.
-  useEffect(() => { if (title && !gone) rememberLists([{ code, title }]); }, [code, gone, title]);
+  useEffect(() => {
+    if (!title || gone) return;
+    const known = knownLists().some((item) => item.code === code);
+    rememberLists([{ code, title, ...(known ? {} : { guest: true }) }]);
+  }, [code, gone, title]);
   useEffect(() => {
     if (!undo) return;
     const timer = window.setTimeout(() => setUndo(null), 9000);

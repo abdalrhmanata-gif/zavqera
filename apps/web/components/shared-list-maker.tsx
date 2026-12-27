@@ -71,7 +71,8 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
       return list ? [{ code, title: list.title }] : [];
     })).then((seen) => {
       const lists = seen.flat();
-      if (lists.length) rememberLists(lists);
+      const known = knownLists();
+      if (lists.length) rememberLists(lists.map((list) => (known.some((item) => item.code === list.code) ? list : { ...list, guest: true })));
       setAdded(lists.length);
       setMine(knownLists());
     });
