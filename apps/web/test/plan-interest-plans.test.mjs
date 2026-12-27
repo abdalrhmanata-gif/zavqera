@@ -52,6 +52,18 @@ function plansTheAppOffers() {
   return [...names];
 }
 
+/** The newest migration that defines record_plan_interest(): the one in force. */
+function newestDefinition() {
+  const dir = join(repoRoot, "supabase/migrations");
+  const bodies = readdirSync(dir)
+    .filter((file) => file.endsWith(".sql"))
+    .sort()
+    .map((file) => readFileSync(join(dir, file), "utf8"))
+    .filter((body) => /create or replace function public\.record_plan_interest/.test(body));
+  assert.ok(bodies.length, "no migration defines record_plan_interest");
+  return bodies.at(-1);
+}
+
 /** Plans the newest migration of record_plan_interest() accepts. */
 function plansTheDatabaseAccepts() {
   const dir = join(repoRoot, "supabase/migrations");
@@ -98,4 +110,15 @@ test("the audit reads both sides, so it cannot pass by finding nothing", () => {
     `the call-site parser lost the known plans: ${page.join(", ")}`);
   assert.ok(database.includes("Plus") && database.includes("Pro"),
     `the migration parser lost the known plans: ${database.join(", ")}`);
+});
+
+test("the newest record_plan_interest still stops after 500 rows in a day", () => {
+  // Anyone can call it without an account. Adding the Scale plan replaced the
+  // function and lost this ceiling once, while the migration that introduced
+  // it still looked right, so the newest definition is the one to read.
+  const body = newestDefinition();
+  assert.match(body, /where created_at >= current_date/);
+  assert.match(body, /if v_today >= 500 then/);
+  assert.ok(body.indexOf("v_today >= 500") < body.indexOf("insert into public.plan_interest"),
+    "the ceiling must be checked before the row is written");
 });
