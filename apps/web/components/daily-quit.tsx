@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { gloock } from "../app/fonts";
-import { QUIT_EXAMPLES, QUIT_LABELS as L, QUIT_PROMPT } from "../lib/daily-quit.mjs";
+import { QUIT_EXAMPLES, QUIT_LABELS as L, QUIT_LIST_URL, QUIT_PROMPT } from "../lib/daily-quit.mjs";
 import { dateText } from "../lib/slap-the-quit.mjs";
 import { CopyRequest, PrintButton, SendDate, TurningDate } from "./daily-quit-tools";
 
@@ -27,7 +27,7 @@ export function DailyQuit({ friend = null }: { friend?: number | null }) {
           <p className="quit-text">{L.lead}</p>
           <PrintButton />
         </div>
-        <figure className="quit-front">{paper(first, true)}</figure>
+        <figure className="quit-front">{paper(first, true)}<figcaption>{L.founder}</figcaption></figure>
       </section>
       <section className="quit-more" aria-labelledby="quit-examples">
         <h2 id="quit-examples">{L.examplesTitle}</h2>
@@ -44,6 +44,9 @@ export function DailyQuit({ friend = null }: { friend?: number | null }) {
           <h2 id="quit-wrong">{L.wrongTitle}</h2>
           <p>{L.wrongText}</p>
           <p><Link className="quit-link" href="/who-quits-first" prefetch={false}>{L.wrongLink}</Link></p>
+          <p>{L.listText}</p>
+          {/* A full page load: the list page reads the address once, when it opens. */}
+          <p><a className="quit-link" href={QUIT_LIST_URL}>{L.listLink}</a></p>
         </section>
       </div>
       <section className="quit-request" aria-labelledby="quit-request">

@@ -52,11 +52,18 @@ export function quitShareText(day) {
   return `ChatGPT thinks I'll give up my New Year's resolution on ${dateText(day)}. 🗞️ Which day did it give you?\nhttps://zavqera.com${quitDatePath(day)}`;
 }
 
+/** A shared list, filled in and not made until its button is pressed (lib/shared-list.mjs reads what stands after the #). */
+export const QUIT_LIST_URL = `/shared-list#title=${encodeURIComponent("Proving the paper wrong")}&items=${encodeURIComponent("Week 1 done|Week 2 done|Week 3 done|Week 4 done")}`;
+
 /** The dates the headline turns through while somebody reads it. */
 export const HEADLINE_DAYS = [2, 13, 330, 7, 61, 1, 227, 18];
 
-/** Front pages ChatGPT really drew on 27 December 2026, for people we made up. */
+/**
+ * Front pages ChatGPT really drew on 27 December 2026: first the founder's
+ * own, from his own chats and put into English, then three for people we made up.
+ */
 export const QUIT_EXAMPLES = [
+  { file: "founder.webp", width: 900, height: 985, alt: "Front page: 18 January 2027, he gives up on spending less time on ZAVQERA! After 18 days the project won again. At the bottom: zavqera.com/quit" },
   { file: "inbox.webp", width: 876, height: 920, alt: "Front page: 31 January 2027, I give up on my “answer messages the same day” resolution. A dog sleeps next to a laptop. At the bottom: zavqera.com/quit" },
   { file: "alarm.webp", width: 632, height: 894, alt: "Front page: 14 January 2027, resolution officially on hold. After a heroic 13 days, the dream of waking up at 5 has met its match. At the bottom: zavqera.com/quit" },
   { file: "movil.webp", width: 633, height: 954, alt: "Front page in Spanish: 27 November 2027, the resolution to look at the phone less comes to its end, again. At the bottom: zavqera.com/quit", lang: "es" },
@@ -80,6 +87,7 @@ export const QUIT_LABELS = {
   print: "Print my front page",
   printNote: "Opens ChatGPT with the request typed in. You press send. A free account is enough.",
   opened: "The request is copied too. If the box is empty, or you are asked to sign in, open your ChatGPT app and paste it.",
+  founder: "The founder's own front page. He has nothing to say in his defence.",
   examplesTitle: "Fresh off the press",
   examplesNote: "Drawn by ChatGPT for three people we made up. Yours comes out in your own language.",
   dateTitle: "Which day did you get?",
@@ -101,6 +109,8 @@ export const QUIT_LABELS = {
   wrongTitle: "Prove the paper wrong",
   wrongText: "Pick one thing to do every day and join a room of people trying too. Miss three days and you are out.",
   wrongLink: "Play “Who quits first?”",
+  listText: "Or keep it between friends: a shared list they can open and tick with you, no account.",
+  listLink: "Make my four-week list",
   privacy: "We never see your chat or your picture. We only count that a button was pressed.",
   notOpenAi: "ChatGPT belongs to OpenAI, which has nothing to do with this page. The Daily Quit is printed by ZAVQERA, the home of shared lists and checklists that need no account.",
   homeText: "Which day will you quit?",
