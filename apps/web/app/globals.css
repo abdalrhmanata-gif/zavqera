@@ -2737,11 +2737,13 @@ html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; tex
 .quit-page :is(.quit-button, .quit-second, .quit-link, select):focus-visible { outline:3px solid var(--q-ink); outline-offset:3px; }
 .quit-print p { margin:10px 0 0; font-size:15px; line-height:1.45; color:var(--q-soft); min-height:2.9em; }
 .quit-front { margin:0; }
+.quit-front figcaption { margin-top:12px; font-size:15px; line-height:1.4; color:var(--q-soft); }
 .quit-page img { display:block; width:100%; height:auto; box-shadow:0 1px 2px rgba(23,21,18,.35), 0 14px 30px -12px rgba(23,21,18,.45); }
 .quit-more, .quit-columns, .quit-request { border-top:1px solid var(--q-ink); padding:24px 0 34px; }
 .quit-page h2 { font-size:32px; line-height:1.1; }
 .quit-page section > p { margin:8px 0 0; font-size:17px; line-height:1.5; max-width:60ch; }
 .quit-papers { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; margin-top:18px; }
+.quit-papers img:first-child { grid-column:1 / -1; }
 .quit-columns { display:grid; gap:34px; }
 .quit-date { display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin-top:16px; max-width:420px; }
 .quit-date label span { display:block; margin-bottom:4px; font-size:14px; font-weight:700; }
@@ -2764,7 +2766,8 @@ html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; tex
   .quit-button { display:inline-flex; padding-inline:34px; }
   .quit-more { display:grid; grid-template-columns:1fr 1.9fr; gap:4px 40px; align-content:start; }
   .quit-more > * { grid-column:1; }
-  .quit-more .quit-papers { grid-column:2; grid-row:1 / span 3; margin-top:0; gap:24px; }
+  .quit-more .quit-papers { grid-column:2; grid-row:1 / span 3; margin-top:0; gap:20px; grid-template-columns:1.3fr 1fr 1fr; }
+  .quit-papers img:first-child { grid-column:auto; }
   .quit-more > p { align-self:start; }
   .quit-columns { grid-template-columns:1fr 1fr; gap:48px; }
 }
