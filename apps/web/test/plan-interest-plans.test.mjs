@@ -122,3 +122,13 @@ test("the newest record_plan_interest still stops after 500 rows in a day", () =
   assert.ok(body.indexOf("v_today >= 500") < body.indexOf("insert into public.plan_interest"),
     "the ceiling must be checked before the row is written");
 });
+
+test("the route in between passes on exactly the plans the app offers", () => {
+  // The page and the database agreed on Scale while this list did not, so the
+  // form answered "noted" and the address never reached the database.
+  const route = readFileSync(join(webRoot, "app/api/plan-interest/route.ts"), "utf8");
+  const match = /const PLANS = \[([^\]]*)\]/.exec(route);
+  assert.ok(match, "the route no longer lists its plans");
+  const passed = [...match[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(passed.sort(), plansTheAppOffers().sort());
+});

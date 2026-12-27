@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from "../../../lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-const PLANS = ["Plus", "Pro"];
+const PLANS = ["Plus", "Pro", "Scale"];
 
 // Recording that someone wants a plan that does not exist yet.
 //
