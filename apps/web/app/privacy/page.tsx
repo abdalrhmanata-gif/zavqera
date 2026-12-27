@@ -350,8 +350,9 @@ export default function PrivacyPage() {
       <h2>6e. The shopping list button on recipe sites</h2>
       <p>
         Recipe sites can put our button under their recipes. A site that uses our one-line version loads one plain file from
-        zavqera.com, so our hosting provider handles the technical data of that request, such as the IP address, as
-        described for the website in this notice. The file sets no cookie, stores nothing on your device and counts no
+        button.zavqera.com. Cloudflare, Inc. delivers that file for us, so it handles the technical data of that request,
+        such as the IP address. A site that added the line before January 2027 loads the same file from zavqera.com, and
+        then it is our hosting provider, as described for the website in this notice. The file sets no cookie, stores nothing on your device and counts no
         visits.
       </p>
       <p>
@@ -397,14 +398,18 @@ export default function PrivacyPage() {
         list deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p id="shared-lists">
-        <strong>Shared lists.</strong> A list made on our Shared list page, or by an assistant, is kept under its link: its name,
+        <strong>Shared lists.</strong> A list made on our Shared list page, from one of our ready lists, or by an assistant, is kept under its link: its name,
         the language it was made in, the page or assistant that made it, and its items, each with the person, the date and the repeat somebody gave it. When someone
         ticks an item we store when, and the name they typed, if they typed one. We also count on how many days a list was
         changed. Everyone who has the link can see and change all of it. A file you choose is read in your browser, and only
         its items are sent. We store no email or network address with a list. An item is deleted at once when someone removes
         it, and a list is deleted a year after its last change. If you keep a list in your account, we store that you keep
         it, and the list is not deleted while anyone does; &ldquo;Don&apos;t keep it&rdquo; or deleting your account ends that.
-        To have a list deleted sooner, write to {LEGAL.privacyEmail} with its link.
+        With &ldquo;Send a copy&rdquo;, anyone who has a list&apos;s link can make a second link to a copy of it as it is then:
+        its name, its language, its items and their repeats, without people, dates or ticks. Everyone who has that link can
+        see the copy and take a list of their own from it; nobody can change it. We count how often it is taken, not by whom,
+        and delete it when nobody has taken it for a year.
+        To have a list or a copy deleted sooner, write to {LEGAL.privacyEmail} with its link.
       </p>
       <p>
         <strong>No automated decision-making.</strong> Nothing here produces a decision with legal or similarly

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fill } from "../lib/i18n-core";
 import {
-  REPEATS, SHARED_LIMITS, SHARED_PATH, addChanges, addDays, applyChanges, cleanName, cleanText, dayOf, isDone, lastPlace, lookAfter, placeBeside, returnChange, sharedLink, tickChange,
+  REPEATS, SHARED_LIMITS, SHARED_PATH, addChanges, addDays, applyChanges, cleanName, cleanNames, cleanText, dayOf, isDone, lastPlace, lookAfter, namesIn, personOf, placeBeside, returnChange, shareOut, sharedLink, tickChange, turnsOf,
 } from "../lib/shared-list.mjs";
 import type { Change, LooseItem, Repeat, SharedItem, SharedList } from "../lib/shared-list.mjs";
 import { headIn, readLines } from "../lib/shared-list-import.mjs";
@@ -12,6 +12,7 @@ import { saveName, savedName } from "./live-list-client";
 import { countMoment } from "./page-metrics";
 import { callShared, forgetSharedList, knownLists, makeShared, readCopy, rememberLists, sharedError, writeCopy } from "./shared-list-client";
 import { KeepLists } from "./shared-list-maker";
+import { SendCopy } from "./shared-list-copy";
 import { SharedListHome } from "./shared-list-home";
 import { SharedListSend } from "./shared-list-send";
 
@@ -137,9 +138,10 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
   const plain = items.filter((item) => !item.head);
   const finished = plain.filter((item) => isDone(item, today));
   const left = plain.length - finished.length;
-  const people = Array.from(new Set(plain.map((item) => item.person).filter((person): person is string => Boolean(person)))).sort();
+  const people = Array.from(new Set(plain.flatMap((item) => turnsOf(item) ?? (item.person ? [item.person] : [])))).sort();
+  const repeating = plain.filter((item) => item.every);
   const shown = only && people.includes(only) ? only : null;
-  const rows = withoutEmptyHeads(items.filter((item) => item.head || (!isDone(item, today) && (!shown || item.person === shown))), plain.length === 0);
+  const rows = withoutEmptyHeads(items.filter((item) => item.head || (!isDone(item, today) && (!shown || personOf(item) === shown))), plain.length === 0);
 
   function add(found: LooseItem[]) {
     const { base: before, waiting: sent } = now.current;
@@ -151,6 +153,13 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
     change([tickChange(item, done, name, today || dayOf())]);
     // Asked once. Whoever says no wants to shop, not to answer it at every tick.
     if (done && !name && !nameless) setAsking(item.id);
+  }
+  /** Next week's shopping is mostly this week's. What repeats keeps its next date; a date that has passed goes. */
+  function openAll() {
+    const day = today || dayOf();
+    change(finished.filter((item) => !item.every).map((item) => ({ ...tickChange(item, false, name, day), ...(item.due && item.due < day ? { due: null } : {}) })));
+    countMoment(`${SHARED_PATH}/again`);
+    window.scrollTo({ top: 0 });
   }
   function remove(gone: SharedItem[]) {
     if (!gone.length) return;
@@ -187,9 +196,13 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
         : <h1><bdi>{list.title}</bdi></h1>}
       <p className="live-count" role="status">{plain.length > 0 && (left ? fill(W.left, { count: left }) : <><span aria-hidden="true">✓ </span>{W.allDone}</>)}</p>
       {offline && <p className="sl-offline" role="status">{W.offline}</p>}
+      {plain.length > 0 && !left && <div className="sl-finish">
+        {finished.some((item) => !item.every) && <><button type="button" className="ask-main" onClick={openAll}>{W.useAgain}</button><p>{W.useAgainHint}</p></>}
+        <a className="ask-second" href={`${SHARED_PATH}?from=list`} onClick={() => countMoment(`${SHARED_PATH}/own`)}>{W.own}</a>
+      </div>}
       {first && !finished.length && send}
       <Add words={W} onAdd={add} />
-      {asking && <Who words={W} onName={named} />}
+      {asking && <Who words={W} people={people} onName={named} />}
       <p className="ask-error" role="alert">{error}</p>
       {people.length > 1 && <div className="sl-people">{[null, ...people].map((person) => <button key={person ?? ""} type="button" aria-pressed={shown === person} onClick={() => setOnly(person)}><bdi>{person ?? W.everyone}</bdi></button>)}</div>}
       {plain.length === 0 && !rows.length && <p className="ask-hint">{W.empty}</p>}
@@ -200,6 +213,8 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
         <button type="button" className="ask-text" onClick={() => remove(finished.filter((item) => !item.every))}>{W.clear}</button>
       </details>}
       {!(first && !finished.length) && send}
+      {repeating.length > 0 && <Turns words={W} names={people} onShare={(names) => change(shareOut(repeating, names))} />}
+      {plain.length > 0 && <SendCopy words={W} code={code} list={list} ready={!waiting.length} />}
       <div className="sl-tools">
         <button type="button" className="ask-text" onClick={() => { setRenaming(true); window.scrollTo({ top: 0 }); }}>{W.rename}</button>
         <button type="button" className="ask-text" onClick={() => window.print()}>{W.print}</button>
@@ -225,17 +240,21 @@ function withoutEmptyHeads(rows: SharedItem[], all: boolean) {
 
 /** Under an item: for whom, when, how often, and who ticked it. Dates are the reader's own, so only in the browser. */
 function Marks({ item, today, words: W, lang }: { item: SharedItem; today: string; words: ListWords; lang: string }) {
-  if (!today) return item.person ? <small><bdi>{item.person}</bdi></small> : null;
+  const turns = turnsOf(item);
+  if (!today) return item.person ? <small><bdi>{turns ? fill(W.turn, { name: turns[0] }) : item.person}</bdi></small> : null;
   const done = isDone(item, today);
   const date = (day: string) => new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "short", ...(day.slice(0, 4) === today.slice(0, 4) ? {} : { year: "numeric" }), timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
   const marks: { key: string; text: string; late?: boolean }[] = [];
   if (done && item.who) marks.push({ key: "who", text: `✓ ${item.who}` });
-  if (!done && item.person) marks.push({ key: "person", text: item.person });
+  if (!done && item.person) marks.push({ key: "person", text: turns ? fill(W.turn, { name: turns[0] }) : item.person });
   if (item.due && (!done || item.every)) {
     const late = item.due < today && !done;
     marks.push({ key: "due", late, text: done ? fill(W.again, { date: date(item.due) }) : late ? fill(W.late, { date: date(item.due) }) : item.due === today ? W.today : item.due === addDays(today, 1) ? W.tomorrow : date(item.due) });
   }
+  if (done && turns) marks.push({ key: "next", text: fill(W.next, { name: turns[0] }) });
   if (!done && item.every) marks.push({ key: "every", text: `↻ ${W[item.every]}` });
+  // It has come back: who did it the last time, and when.
+  if (!done && item.every && item.done) marks.push({ key: "last", text: `${fill(W.last, { date: date(dayOf(new Date(item.done))) })}${item.who ? ` · ${item.who}` : ""}` });
   return marks.length ? <small>{marks.map(({ key, text, late }) => <bdi key={key} className={late ? "sl-late" : undefined}>{text}</bdi>)}</small> : null;
 }
 
@@ -259,12 +278,35 @@ function Add({ words: W, onAdd }: { words: ListWords; onAdd(items: LooseItem[]):
   </form>;
 }
 
-function Who({ words: W, onName }: { words: ListWords; onName(name: string): void }) {
+function Who({ words: W, people, onName }: { words: ListWords; people: string[]; onName(name: string): void }) {
   const [who, setWho] = useState("");
   return <form className="live-detail sl-who" onSubmit={(event) => { event.preventDefault(); onName(cleanName(who)); }}>
     <label><span>{W.who}</span><input value={who} onChange={(event) => setWho(event.target.value)} maxLength={SHARED_LIMITS.name} autoComplete="given-name" dir={who ? "auto" : undefined} /></label>
+    {people.length > 0 && <div className="sl-people">{people.map((person) => <button key={person} type="button" onClick={() => onName(person)}><bdi>{person}</bdi></button>)}</div>}
     <div><button type="submit" className="ask-second">{W.save}</button><button type="button" className="ask-text" onClick={() => onName("")}>{W.cancel}</button></div>
   </form>;
+}
+
+/** The names once, for everything that comes back. */
+function Turns({ words: W, names: known, onShare }: { words: ListWords; names: string[]; onShare(names: string[]): void }) {
+  const [text, setText] = useState<string | null>(null);
+  const box = useRef<HTMLDetailsElement>(null);
+  const names = namesIn(text ?? known.join(", "));
+  return <details className="sl-all sl-copy" ref={box}>
+    <summary>{W.turns}</summary>
+    <p>{W.turnsText}</p>
+    <form className="live-detail sl-turns" onSubmit={(event) => {
+      event.preventDefault();
+      if (names.length < 2) return;
+      onShare(names);
+      setText(null);
+      if (box.current) box.current.open = false;
+      window.scrollTo({ top: 0 });
+    }}>
+      <label><span>{W.turnsNames}</span><input value={text ?? known.join(", ")} onChange={(event) => setText(event.target.value)} maxLength={SHARED_LIMITS.names} placeholder={W.turnsExample} autoComplete="off" dir={text ? "auto" : undefined} /></label>
+      <div><button type="submit" className="ask-second" aria-disabled={names.length < 2}>{W.turnsButton}</button></div>
+    </form>
+  </details>;
 }
 
 function Rename({ title, words: W, onSave }: { title: string; words: ListWords; onSave(title: string): void }) {
@@ -283,7 +325,7 @@ function Edit({ code, item, items, people, words: W, onChange, onRemove, onClose
   const [every, setEvery] = useState<Repeat | "">(item.every ?? "");
   function save(event: React.FormEvent) {
     event.preventDefault();
-    const next = { text: cleanText(text, SHARED_LIMITS.text) || item.text, person: cleanName(person) || null, due: due || (every ? dayOf() : null), every: every || null };
+    const next = { text: cleanText(text, SHARED_LIMITS.text) || item.text, person: cleanNames(person) || null, due: due || (every ? dayOf() : null), every: every || null };
     const changed = Object.fromEntries(Object.entries(next).filter(([key, value]) => value !== (item[key as keyof typeof next] ?? null)));
     if (Object.keys(changed).length) onChange([{ do: "set", id: item.id, ...changed }]);
     onClose();
@@ -292,10 +334,11 @@ function Edit({ code, item, items, people, words: W, onChange, onRemove, onClose
   return <form className="live-detail sl-edit" onSubmit={save}>
     <label className="sl-wide"><span>{W.text}</span><input value={text} onChange={(event) => setText(event.target.value)} maxLength={SHARED_LIMITS.text} dir="auto" /></label>
     {!item.head && <>
-      <label><span>{W.person}</span><input value={person} onChange={(event) => setPerson(event.target.value)} maxLength={SHARED_LIMITS.name} list={`people-${item.id}`} autoComplete="off" dir={person ? "auto" : undefined} /></label>
+      <label><span>{W.person}</span><input value={person} onChange={(event) => setPerson(event.target.value)} maxLength={SHARED_LIMITS.names} list={`people-${item.id}`} autoComplete="off" dir={person ? "auto" : undefined} /></label>
       <datalist id={`people-${item.id}`}>{people.map((one) => <option key={one} value={one} />)}</datalist>
       <label><span>{W.due}</span><input type="date" value={due} onChange={(event) => setDue(event.target.value)} min="2020-01-01" max="2099-12-31" /></label>
       <label><span>{W.every}</span><select value={every} onChange={(event) => setEvery(event.target.value as Repeat | "")}><option value="">{W.never}</option>{REPEATS.map((one) => <option key={one} value={one}>{W[one]}</option>)}</select></label>
+      {every && <p className="ask-hint sl-wide">{W.turnsHint}</p>}
       {item.due && <a className="ask-text sl-calendar" href={`/l/${code}/calendar/${item.id}.ics`}>{W.calendar}</a>}
     </>}
     <div className="sl-wide">

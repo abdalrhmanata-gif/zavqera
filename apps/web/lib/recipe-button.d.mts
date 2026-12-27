@@ -1,6 +1,6 @@
-export const RECIPE_BUTTON_PATH: "/recipe-button";
 export const RECIPE_BUTTON_SOURCE: string;
 export const DEFAULT_COLOR: string;
+export const BUTTON_FILE: string;
 export const BUTTON_WORDS: Readonly<Record<string, [string, string]>>;
 export function listPage(lang: string): string;
 export function safeColor(color: unknown): string;
@@ -10,11 +10,3 @@ export function ingredientLines(text: string): string[];
 export function recipeLink(recipe: { title: string; items: string; lang: string }): string;
 export function recipeButtonHtml(recipe: { title: string; items: string; lang: string; color: string; text: string }): string;
 export function siteLine(look: { lang: string; color: string; text: string }): string;
-export const RECIPE_BUTTON: Readonly<{
-  metaTitle: string; metaDescription: string; eyebrow: string; title: string; fromList: string; lead: string;
-  lookTitle: string; lang: string; color: string; text: string; preview: string; previewHint: string; exampleTitle: string; exampleItems: string;
-  siteTitle: string; siteText: string; siteLabel: string; copyLine: string;
-  oneTitle: string; oneText: string; recipeName: string; ingredients: string; ingredientsHint: string; htmlLabel: string; linkLabel: string; copyHtml: string; copyLink: string; copied: string; copyFailed: string;
-  whereTitle: string; whereColumns: string[]; where: string[][]; whereNote: string;
-  questionsTitle: string; questions: [string, string][]; privacyLink: string; trademark: string;
-}>;

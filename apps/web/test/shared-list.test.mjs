@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, filledLink, isDone, isTrialHost, lastPlace, listInLink, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange } from "../lib/shared-list.mjs";
+import { SHARED_LANGUAGES, addChanges, addDays, applyChanges, cleanName, cleanText, codeInText, codesInHash, filledLink, isDone, isTrialHost, lastPlace, listInLink, newItemId, nextDue, parseSharedList, placeBeside, returnChange, sentChanges, setLink, sharedHomePath, sharedLink, tickChange, copyLink, cleanNames, namesIn, personOf, shareOut, turnsOf } from "../lib/shared-list.mjs";
 import { itemCalendar } from "../lib/shared-list-calendar.mjs";
 import { COUNTED_ROUTES } from "../lib/metrics-routes.mjs";
 import { PLANNER_SHARE, PLANNER_SHARE_PATH } from "../lib/planner-share.mjs";
@@ -41,6 +41,42 @@ test("a repeating item comes back on its next day", () => {
   assert.equal(isDone(rent, "2027-02-28"), false);
   assert.equal(tickChange(rent, false, "", "2027-02-01").due, "2027-02-01");
   assert.equal(addDays("2027-12-31", 1), "2028-01-01");
+});
+
+test("several names on something that comes back take turns, and a tick taken back gives the turn back", () => {
+  const item = { id: "aaaaaaaa", place: 1, text: "Bathroom", every: "week", due: "2027-01-09", person: "Sam, Alex, Priya" };
+  const list = { title: "x", items: [item], source: "web", lang: "en" };
+  assert.deepEqual(turnsOf(item), ["Sam", "Alex", "Priya"]);
+  assert.equal(personOf(item), "Sam");
+  const ticked = applyChanges(list, [tickChange(item, true, "Sam", "2027-01-09")]);
+  assert.equal(ticked.items[0].person, "Alex, Priya, Sam");
+  assert.equal(ticked.items[0].due, "2027-01-16");
+  assert.deepEqual(applyChanges(ticked, [tickChange(ticked.items[0], false, "", "2027-01-09")]).items[0], item);
+  // The same tick from two phones moves the turn once.
+  assert.equal(applyChanges(ticked, [tickChange(item, true, "Alex", "2027-01-09")]).items[0].person, "Alex, Priya, Sam");
+  // Three weeks, three people, and round again.
+  let now = list;
+  const did = ["2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30"].map((day) => { const who = personOf(now.items[0]); now = applyChanges(now, [tickChange(now.items[0], true, who, day)]); return who; });
+  assert.deepEqual(did, ["Sam", "Alex", "Priya", "Sam"]);
+});
+
+test("one name stays, names on something that happens once stay, and a comma in any language divides", () => {
+  assert.equal(turnsOf({ every: "week", person: "Sam" }), null);
+  assert.equal(turnsOf({ person: "Sam, Alex" }), null);
+  assert.equal("person" in tickChange({ id: "aaaaaaaa", person: "Sam, Alex" }, true, "", "2027-01-09"), false);
+  assert.deepEqual(namesIn("سامي، ليلى,نور ، "), ["سامي", "ليلى", "نور"]);
+  assert.deepEqual(namesIn("さくら、はると、さくら"), ["さくら", "はると"]);
+  assert.equal(cleanNames("Sam ,Alex,, https://bad.com"), "Sam, Alex");
+  const long = cleanNames(Array.from({ length: 30 }, (_, index) => `Name${index}`));
+  assert.ok(long.length <= 120 && /Name\d+$/.test(long));
+});
+
+test("the names are shared out so that each task starts with another person", () => {
+  const items = [{ id: "a", head: true }, { id: "b", every: "week" }, { id: "c", every: "week" }, { id: "d" }, { id: "e", every: "month" }];
+  assert.deepEqual(shareOut(items, ["Sam", "Alex"]).map((change) => [change.id, change.person]), [["b", "Sam, Alex"], ["c", "Alex, Sam"], ["e", "Sam, Alex"]]);
+  const sql = read("../../../supabase/migrations/20261226220000_shared_list_turns.sql");
+  assert.match(sql, /char_length\(person\) between 1 and 120/);
+  assert.match(sql, /char_length\(v_person\) > 120/);
 });
 
 test("a removed item can come back as it was, and an item moves one step", () => {
@@ -210,6 +246,19 @@ test("a list's page stays out of search engines and stores, and its worker stays
   const worker = read("../public/l/sw.js");
   assert.match(worker, /request\.method !== "GET"\) return/);
   assert.doesNotMatch(worker, /api\/lists/);
+});
+
+test("a copy for a post stays out of search engines, names nobody and gives no way to its list", () => {
+  assert.equal(copyLink("abcdefghijkm"), "https://zavqera.com/c/abcdefghijkm");
+  assert.match(read("../app/c/[code]/page.tsx"), /robots = \{ index: false, follow: false \}/);
+  assert.doesNotMatch(read("../app/sitemap.ts"), /\/c\//);
+  const sql = read("../../../supabase/migrations/20261226200000_list_copies.sql");
+  assert.ok(sql.includes("revoke all on private.list_copies from public, anon, authenticated;"));
+  assert.ok(sql.includes("alter table private.list_copies enable row level security;"));
+  const kept = sql.slice(sql.indexOf("select jsonb_agg("), sql.indexOf("into v_items"));
+  assert.doesNotMatch(kept, /person|due|done|who/, "names, dates and ticks stay behind");
+  const read_ = sql.slice(sql.indexOf("function public.read_list_copy"), sql.indexOf("function public.take_list_copy"));
+  assert.doesNotMatch(read_, /list_code/);
 });
 
 test("the database refuses what the page would not send", () => {

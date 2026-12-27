@@ -12,9 +12,11 @@ import { PROMISE_LABELS } from "./promises.mjs";
 import { ELON_LABELS } from "./elon-time.mjs";
 import { ASK_PATH } from "./ask.mjs";
 import type { AppLanguage } from "./i18n-core";
-import { LINK_TOOL_LANGUAGES, linkToolPath } from "./link-tools.mjs";
+import { LINK_TOOL_LANGUAGES, linkToolPath, recipeButtonPath } from "./link-tools.mjs";
 import { LINK_TOOL_WORDS } from "./link-tool-words.mjs";
 import { LIST_PATH } from "./live-list.mjs";
+import { READY_PAGES, readyListPath } from "./ready-lists.mjs";
+import { RECIPE_BUTTON_WORDS } from "./recipe-button-words.mjs";
 import { LIST_WORDS_BY_LANG } from "./shared-list-words/index.mjs";
 import type { ListLanguage } from "./shared-list-words/index.mjs";
 import { SHARED_LANGUAGES, sharedHomePath } from "./shared-list.mjs";
@@ -38,8 +40,8 @@ const FIXED: Record<string, ShareCard> = {
   "/features": card("Everything you need to know the work was done", ["Proof on every step", "Google, iPhone and Outlook calendars", "A report for your client"]),
   "/shared-list": card("A shared grocery list. One link, everyone's in.", ["Add, tick and change together", "Works without a connection too", "No app, no account"]),
   "/share-planner-plan-outside-organization": card("Share a Planner plan outside your organization", ["Four ways, side by side", "One needs no guest account"]),
+  "/ready-lists": card("Ready lists to take and share", ["Cleaning, chores, groceries, moving, packing, wedding", "One link for everyone", "No app, no account"]),
   "/live-checklist": card(LINK_TOOL_WORDS.en.list.title, LINK_TOOL_WORDS.en.list.points),
-  "/recipe-button": card("A shopping list button for your recipes", ["One line for the whole site", "The ingredients are filled in", "Free, no account"]),
   "/tools": card("Free tools that get work done, not just listed", ["Shared lists and checklists", "Duty rota and SOP generator", "No account"]),
   "/data": card("Numbers you can quote", ["Restaurant inspections", "Workplace injuries", "Missed deadlines and AI plans"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
@@ -94,6 +96,8 @@ function buildCards(): Map<string, ShareCard> {
     cards.set(linkToolPath(LIST_PATH, lang), card(list.title, list.points, lang));
     cards.set(linkToolPath(ASK_PATH, lang), card(ask.title, ask.points, lang));
   }
+  for (const [lang, W] of Object.entries(RECIPE_BUTTON_WORDS)) cards.set(recipeButtonPath(lang), card(W.title, W.points, lang));
+  for (const list of READY_PAGES) cards.set(readyListPath(list), card(list.page.title, ["Take your own copy", "One link for everyone", "No app, no account"]));
   for (const lang of TODO_MOVE_LANGUAGES) {
     const shown = inLetters(lang);
     cards.set(todoMovePath(lang), card(TODO_MOVE_WORDS[shown].title, [LIST_WORDS_BY_LANG[shown as ListLanguage].small], shown));

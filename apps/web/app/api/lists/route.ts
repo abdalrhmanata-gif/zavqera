@@ -54,5 +54,15 @@ export async function POST(request: Request) {
     const list = parseSharedList(data);
     return list ? answer({ list }) : answer({ error: (data as { error?: string }).error ?? "UNAVAILABLE" }, 400);
   }
+
+  // A copy nobody can change, made of a list; and a list of one's own, made of such a copy.
+  if (body.action === "copy" || body.action === "take") {
+    const { data, error } = body.action === "copy"
+      ? await client.rpc("create_list_copy", { p_code: body.code })
+      : await client.rpc("take_list_copy", { p_code: body.code, p_lang: isListLanguage(body.lang) ? body.lang : "en" });
+    if (error) return failed(error);
+    if (!data) return answer({ error: "NOT_FOUND" }, 404);
+    return isSharedCode(data.code) ? answer(data) : answer({ error: data.error ?? "UNAVAILABLE" }, data.error === "BUSY" ? 429 : 400);
+  }
   return answer({ error: "INVALID" }, 400);
 }

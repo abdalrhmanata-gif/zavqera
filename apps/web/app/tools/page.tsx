@@ -8,6 +8,7 @@ import { sharePicture } from "../../lib/share-cards";
 const GROUPS = [
   { name: "One link, no account", tools: [
     { href: "/shared-list", name: "Shared grocery list", text: "Groceries, chores or a plan. Send one link, everyone adds and ticks, no account." },
+    { href: "/ready-lists", name: "Ready lists", text: "Cleaning, chores, groceries, moving, packing: take your own copy and share it." },
     { href: "/live-checklist", name: "Shared checklist", text: "Write the steps, send one link. Everyone ticks, everyone sees it, no account." },
     { href: "/ask", name: "Send someone a task", text: "Write what you need, send one link and get the answer with proof." },
     { href: "/recipe-button", name: "Button for recipe sites", text: "Readers get your ingredients as a shopping list they can share." },

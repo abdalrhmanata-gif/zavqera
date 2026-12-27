@@ -1,7 +1,7 @@
 /*!
  * The shopping list button for recipe pages. https://zavqera.com/recipe-button
  *
- *   <script src="https://zavqera.com/recipe-button.js" defer></script>
+ *   <script src="https://button.zavqera.com/recipe-button.js" defer></script>
  *
  * Put it once on the whole site. It finds the ingredients on a recipe page and
  * puts a button under them. The button opens a shopping list with everything
@@ -57,7 +57,7 @@
 	const MOST_ITEMS = 300;
 	// "Ingredients" as food blogs write it above the list.
 	const INGREDIENT_WORDS = [
-		'ingredients', 'ingredient list', 'zutaten', 'ingrédients', 'ingredientes', 'ingredienti', 'ingrediënten',
+		'ingredients', 'ingredient list', 'zutaten', 'zutatenliste', 'ingrédients', 'ingredientes', 'ingredienti', 'ingrediënten',
 		'ingredienser', 'składniki', 'malzemeler', '材料', 'المقادير', 'المكونات', 'مكونات', 'مقادير',
 	];
 
@@ -96,25 +96,42 @@
 	}
 
 	/**
-	 * "Ingredients", "Zutaten für 4 Personen" and "Ingredients (serves 4)" give "".
+	 * "Ingredients", "Zutaten für 4 Personen", "Liste des ingrédients" and
+	 * "Los ingredientes que vamos a necesitar" give "".
 	 * "Ingredients for the icing" gives itself, the name of a part.
 	 * "Ingredient notes" and everything else give null.
 	 */
 	const FOR_WHAT = /^(for|für|pour|para|per|voor|til|till|för|dla|için)(\s|$)/;
+	const LEAD_IN = /^(?:(?:list|liste|lista)\s+(?:of|over|över|des|de|degli|di|dos)\s+|liste d['’]\s*|(?:the|die|les|los|gli|os)\s+)+/;
+	const NEEDED = /^(list$|liste$|.*(\bneed|necesi?t|necesar|necessar|nécess|besoin|faudra|faut|benötig|brauch|\bserv(e|ono)$))/;
+	// "Pour 4 personnes :" with the ingredients under it, and no word for them.
+	const SERVES = /^(?:pour|para|für|per|for|serves)\s+\p{N}+(?:\s*(?:à|a|o|ou|-|–|bis|to|or)\s*\p{N}+)?(?:\s+(?:personnes?|parts?|convives|personas|raciones|porciones|personen|portionen|persone|porzioni|people|persons|servings))?$/u;
+	const startsWithWord = ( small ) => INGREDIENT_WORDS.find( ( one ) => small === one || ( small.startsWith( one ) && /^[\s(,:–-]/.test( small.slice( one.length ) ) ) );
 	function ingredientPart( text ) {
-		const heading = line( text, 60 ).replace( /[:：]\s*$/, '' ).trim();
-		const small = heading.toLowerCase();
-		const word = INGREDIENT_WORDS.find( ( one ) => small === one || ( small.startsWith( one ) && /^[\s(:–-]/.test( small.slice( one.length ) ) ) );
+		const heading = line( text, 70 ).replace( /[:：]\s*$/, '' ).trim();
+		// "Potato soup with bacon - the ingredients"
+		const whole = heading.toLowerCase();
+		if ( SERVES.test( whole ) ) {
+			return '';
+		}
+		const end = /^.+\s[-–—|]\s+(\S.*)$/.exec( whole );
+		const small = ( end && startsWithWord( end[ 1 ].replace( LEAD_IN, '' ) ) ? end[ 1 ] : whole ).replace( LEAD_IN, '' );
+		const word = startsWithWord( small );
 		if ( ! word ) {
 			return null;
 		}
-		const rest = small.slice( word.length ).replace( /^[\s(:–-]+/, '' );
-		if ( ! rest || /\p{N}/u.test( rest ) ) {
+		const rest = small.slice( word.length ).replace( /^[\s(,:–-]+/, '' );
+		if ( ! rest || /\p{N}/u.test( rest ) || NEEDED.test( rest ) ) {
 			return '';
 		}
 		return FOR_WHAT.test( rest ) ? heading : null;
 	}
 	const isIngredientWord = ( text ) => null !== ingredientPart( text );
+	/** "Ingredients you need" often stands above a talk about them, and "Ingredients" above the list. "For 4 people" can stand above both. */
+	const isTalk = ( text ) => {
+		const small = line( text, 70 ).toLowerCase().replace( /[:：]\s*$/, '' ).trim();
+		return ( NEEDED.test( small ) || SERVES.test( small ) ) && '' === ingredientPart( text );
+	};
 
 	/* Recipes as the page tells them to search engines */
 
@@ -185,7 +202,7 @@
 		const fits = new Map();
 		const covered = new Map();
 		document.querySelectorAll( rowsAre ).forEach( ( row ) => {
-			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
+			if ( row.querySelector( rowsAre ) || row.closest( 'nav, footer, aside, #comments, .comments-area, .wp-block-comments, .zavqera-list' ) || taken.some( ( part ) => part.contains( row ) ) ) {
 				return;
 			}
 			const rowWords = words( textOf( row ) );
@@ -235,10 +252,17 @@
 	const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 	const level = ( heading ) => Number( heading.tagName.slice( 1 ) );
 
+	/** The box a post stands in. What comes after it is not the recipe. */
+	const POST_BOX = 'body, main, article, .post, .hentry, .entry-content, .post-body, .post-content, .wp-block-post-content';
+	const NOT_THE_POST = 'nav, footer, aside, #comments, .comments-area, .wp-block-comments';
+
 	/** Everything after a part of the page, up to the next heading that is as big. */
 	function partsAfter( start, size ) {
 		const parts = [];
 		for ( let next = start.nextElementSibling; next; next = next.nextElementSibling ) {
+			if ( next.matches( NOT_THE_POST ) ) {
+				break;
+			}
 			const other = next.matches( HEADINGS ) ? next : next.querySelector( HEADINGS );
 			if ( other && level( other ) <= size ) {
 				break;
@@ -248,15 +272,23 @@
 		return parts;
 	}
 
-	/** The ingredients among these parts: lists, or lines with a <br> between them. */
+	/** The ingredients among these parts, which end where the steps begin, also when that is no heading. */
 	function placeIn( parts ) {
+		const steps = parts.findIndex( ( part ) => startsSteps( clean( textOf( part ) ) ) );
+		return ( steps > 0 && ingredientsIn( parts.slice( 0, steps ) ) ) || ingredientsIn( parts );
+	}
+
+	/** Lists, or lines with a <br> between them. */
+	function ingredientsIn( parts ) {
 		const lists = parts.flatMap( ( part ) => part.matches( 'ul, ol' ) ? [ part ] : Array.from( part.querySelectorAll( 'ul, ol' ) ) );
 		if ( lists.reduce( ( sum, list ) => sum + list.querySelectorAll( 'li' ).length, 0 ) > 1 ) {
 			return { part: parts[ 0 ].parentElement, lists, rowsAre: LIST_ROWS };
 		}
 		const paragraphs = parts.flatMap( ( part ) => part.matches( 'p' ) ? [ part ] : Array.from( part.querySelectorAll( 'p' ) ) )
 			.filter( ( part ) => part.querySelector( 'br' ) || textOf( part ).length < 100 );
-		return linesOf( paragraphs ).length > 1 ? { paragraphs } : null;
+		const steps = paragraphs.findIndex( ( part ) => startsSteps( clean( textOf( part ) ) ) );
+		const before = steps < 0 ? paragraphs : paragraphs.slice( 0, steps );
+		return linesOf( before ).length > 1 ? { paragraphs: before } : null;
 	}
 
 	function recipesUnderHeadings() {
@@ -265,10 +297,16 @@
 			if ( ! isIngredientWord( heading.textContent ) ) {
 				return;
 			}
-			// Some plugins wrap the heading in a box or two of its own.
+			if ( heading.closest( NOT_THE_POST ) ) {
+				return;
+			}
+			// Some plugins wrap the heading in a box or two of its own, at most with a choice of servings beside it.
 			let place = null;
-			for ( let start = heading, turn = 0; ! place && turn < 4 && start && start !== document.body; start = start.parentElement, turn += 1 ) {
-				place = placeIn( partsAfter( start, level( heading ) ) );
+			let beside = 0;
+			for ( let start = heading, turn = 0; ! place && beside < 60 && turn < 4 && start && ! start.matches( POST_BOX ); start = start.parentElement, turn += 1 ) {
+				const parts = partsAfter( start, level( heading ) );
+				place = placeIn( parts );
+				beside += parts.reduce( ( sum, part ) => sum + clean( textOf( part ) ).length, 0 );
 			}
 			if ( place ) {
 				const last = found[ found.length - 1 ];
@@ -280,12 +318,16 @@
 				}
 			}
 		} );
+		const talks = found.filter( ( recipe ) => isTalk( recipe.heading.textContent ) && found.some( ( other ) =>
+			! isTalk( other.heading.textContent ) && postAround( other.heading ) === postAround( recipe.heading ) ) );
+		talks.forEach( ( recipe ) => found.splice( found.indexOf( recipe ), 1 ) );
 		// Several recipes in one post: each has the bigger heading above it as its name.
 		found.forEach( ( recipe ) => {
 			if ( found.filter( ( other ) => postAround( other.heading ) === postAround( recipe.heading ) ).length > 1 ) {
 				const above = Array.from( document.querySelectorAll( HEADINGS ) ).filter( ( heading ) => level( heading ) < level( recipe.heading ) &&
 					heading.compareDocumentPosition( recipe.heading ) & Node.DOCUMENT_POSITION_FOLLOWING ).pop();
-				recipe.title = above ? rowText( above ) : '';
+				const own = /^(.+)\s[-–—|]\s/.exec( rowText( recipe.heading ) );
+				recipe.title = own && ! isIngredientWord( own[ 1 ] ) ? own[ 1 ] : above ? rowText( above ) : '';
 			}
 		} );
 		return found;
@@ -299,10 +341,14 @@
 	// What stands above the steps.
 	const METHOD_WORDS = [
 		'method', 'directions', 'direction', 'instructions', 'preparation', 'procedure', 'steps', 'step 1', 'step by step', 'steps by steps', 'how to', 'to make', 'notes', 'nutrition',
-		'zubereitung', 'anleitung', 'so geht', 'préparation', 'étapes', 'preparación', 'elaboración', 'instrucciones', 'pasos', 'modo de prepar', 'modo de fazer', 'preparo',
+		'zubereitung', 'anleitung', 'so geht', 'so wird', 'arbeitsschritte', 'préparation', 'étapes', 'réalisation', 'déroulé', 'recette:', 'comment faire',
+		'preparación', 'elaboración', 'procedimiento', 'instrucciones', 'pasos', 'modo de prepar', 'modo de fazer', 'preparo', 'cómo se ', 'cómo hacer', 'como hacer',
+		// What stands above the pans.
+		'equipment', 'utensils', 'utensilien', 'zubehör', 'matériel', 'ustensiles', 'material', 'utensilios', 'attrezzatura',
 		'preparazione', 'procedimento', 'bereiding', 'werkwijze', 'fremgangsmåte', 'slik gjør du', 'sådan gør du', 'gör så här', 'tillagning', 'przygotowanie', 'wykonanie',
 		'yapılışı', 'hazırlanışı', '作り方', 'طريقة', 'الطريقة', 'التحضير',
 	];
+	const startsSteps = ( text ) => METHOD_WORDS.some( ( word ) => text.toLowerCase().startsWith( word ) );
 	const A_STEP = /^(preheat|heat|in an? |using|mix|combine|whisk|place|add|cook|melt|beat|stir|cut|set|line|grease|first|bring|pour|take|start|put)\s?.*\s\S+\s\S+/i;
 	const AMOUNT = /[\p{Nd}½⅓⅔¼¾⅛⅜⅝⅞]/u;
 
@@ -335,10 +381,12 @@
 				// Some editors write a line end as a line end and let the page show it.
 				if ( now && node.data.includes( '\n' ) && showsLineEnds( node ) ) {
 					now = null;
+				} else if ( now && around === block ) {
+					now.text += ' ';
 				}
 				continue;
 			}
-			if ( ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, .zavqera-list' ) || ! around.getClientRects().length ) {
+			if ( ! around || around.closest( 'script, style, noscript, textarea, select, nav, footer, aside, #comments, .comments-area, .wp-block-comments, .zavqera-list' ) || ! around.getClientRects().length ) {
 				continue;
 			}
 			if ( around !== block ) {
@@ -369,21 +417,25 @@
 			const first = /^([^:：]{4,20}?)\s*[:：]\s*(\S.*)$/.exec( start.text );
 			const sameLine = first && '' === ingredientPart( first[ 1 ] ) && AMOUNT.test( first[ 2 ].slice( 0, 3 ) ) ? first[ 2 ] : '';
 			const post = postAround( start.last.parentElement );
+			const box = start.last.parentElement.closest( POST_BOX );
 			if ( ( null === ingredientPart( start.text ) && ! sameLine ) || done.includes( post ) ) {
 				continue;
 			}
 			const items = sameLine ? [ sameLine ] : [];
+			// Some posts are typed as headings from the first line to the last.
+			const typedAs = start.block.closest( HEADINGS );
+			const allHeadings = typedAs && lines[ index + 1 ] && lines[ index + 1 ].block.closest( typedAs.tagName ) && AMOUNT.test( lines[ index + 1 ].text.slice( 0, 2 ) );
 			let last = start.last;
 			let next = index + 1;
 			for ( ; next < lines.length && items.length < 80; next += 1 ) {
 				const one = lines[ next ];
-				const small = one.text.toLowerCase();
+				const heading = one.block.closest( HEADINGS );
 				const part = ingredientPart( one.text );
 				if ( part ) {
 					items.push( part + ':' );
 					continue;
 				}
-				if ( null !== part || one.text.length > 120 || postAround( one.last.parentElement ) !== post || one.block.closest( HEADINGS ) || METHOD_WORDS.some( ( word ) => small.startsWith( word ) ) ||
+				if ( null !== part || one.text.length > 120 || postAround( one.last.parentElement ) !== post || ! box.contains( one.last ) || ( heading && ! allHeadings ) || startsSteps( one.text ) ||
 					/^1\s*[.)]\s*\p{L}/u.test( one.text ) || ( ! AMOUNT.test( one.text.slice( 0, 2 ) ) && ( A_STEP.test( one.text ) || /\s\S+\s\S+\s\S+\s\S+[.!]$/.test( one.text ) ) ) ) {
 					break;
 				}
@@ -407,11 +459,13 @@
 	function titleOf( recipe ) {
 		const inside = recipe.place ? ( recipe.place.lists || recipe.place.paragraphs )[ 0 ] : recipe.last && recipe.last.parentElement;
 		const post = inside && postAround( inside );
-		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) );
-		const before = headings.filter( ( heading ) => rowText( heading ) && ! isIngredientWord( heading.textContent ) &&
+		const headings = Array.from( ( post || document ).querySelectorAll( 'h1, h2, h3, .post-title, .entry-title' ) ).filter( ( heading ) =>
+			// Some themes put the category and the date in the same box as the title.
+			heading.getClientRects().length && ! heading.querySelector( 'h1, h2, h3, .post-title, .entry-title' ) );
+		const before = headings.filter( ( heading ) => rowText( heading ) && ! isIngredientWord( heading.textContent ) && ! heading.closest( 'nav, footer, aside, [role="navigation"]' ) &&
 			( ! inside || heading.compareDocumentPosition( inside ) & Node.DOCUMENT_POSITION_FOLLOWING ) );
-		const best = before.find( ( heading ) => 'H1' === heading.tagName || heading.matches( '.post-title, .entry-title' ) ) || before[ 0 ];
-		return best ? rowText( best ) : document.title;
+		const best = before.find( ( heading ) => 'H1' === heading.tagName || heading.matches( '.post-title, .entry-title' ) ) || ( post && before[ 0 ] );
+		return best ? rowText( best ) : document.title.split( /\s[|–—»]\s/ )[ 0 ];
 	}
 
 	/* The link */
@@ -458,7 +512,10 @@
 
 	function linkTo( recipe ) {
 		const onPage = recipe.place ? rowsOnPage( recipe.place ) : [];
-		const items = onPage.length ? onPage : recipe.items;
+		const rows = onPage.length ? onPage : recipe.items;
+		// Some people end every line with a full stop. A shopping list does not.
+		const stops = rows.filter( ( row ) => /\p{L}\.$/u.test( row ) ).length;
+		const items = stops > 2 && 2 * stops > rows.length ? rows.map( ( row ) => row.replace( /(\p{L})\.$/u, '$1' ) ) : rows;
 		return settings.page + '#title=' + encodeURIComponent( line( recipe.title || titleOf( recipe ), 90 ) ) +
 			'&items=' + items.slice( 0, MOST_ITEMS ).map( encodeURIComponent ).join( '%7C' );
 	}

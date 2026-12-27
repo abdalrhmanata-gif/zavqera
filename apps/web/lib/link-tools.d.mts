@@ -5,3 +5,6 @@ export declare const LINK_TOOL_LANGUAGES: readonly string[];
 export declare function sharedHomePath(lang: string): string;
 export declare function linkToolPath(path: string, lang: string): string;
 export declare function linkToolAddress(pathname: string, lang: string): string | null;
+export declare const RECIPE_BUTTON_PATH: "/recipe-button";
+export declare const RECIPE_BUTTON_LANGUAGES: readonly string[];
+export declare function recipeButtonPath(lang: string): string;
