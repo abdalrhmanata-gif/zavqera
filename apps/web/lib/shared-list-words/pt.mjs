@@ -4,6 +4,7 @@ export default {
   title: "Lista de compras compartilhada. Um link e todo mundo dentro.",
   lead: "Compras, tarefas de casa ou um plano. Quem abre o link pode adicionar, marcar e alterar itens.",
   small: "Grátis. Sem app e sem conta.",
+  saved: "Sua lista fica guardada no link dela, mesmo sem conta.",
   name: "Nome da lista",
   nameExample: "Compras",
   items: "Itens, um em cada linha",

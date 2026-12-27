@@ -4,6 +4,7 @@ export default {
   title: "Delt handleliste. Én lenke, alle er med.",
   lead: "Handleliste, husarbeid eller en plan. Den som åpner lenken, kan legge til, hake av og endre.",
   small: "Gratis. Ingen app, ingen konto.",
+  saved: "Listen din blir liggende lagret på lenken sin, også uten konto.",
   name: "Navn på listen",
   nameExample: "Handleliste",
   items: "Punkter, ett på hver linje",

@@ -4,6 +4,7 @@ export default {
   title: "Lista della spesa condivisa. Un link e ci siamo tutti.",
   lead: "La spesa, le faccende o un piano. Chi apre il link può aggiungere, spuntare e cambiare le voci.",
   small: "Gratis. Niente app, niente account.",
+  saved: "La tua lista resta salvata al suo link, anche senza account.",
   name: "Nome della lista",
   nameExample: "Spesa",
   items: "Voci, una per riga",

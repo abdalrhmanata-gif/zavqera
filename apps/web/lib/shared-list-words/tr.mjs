@@ -4,6 +4,7 @@ export default {
   title: "Ortak alışveriş listesi. Tek bağlantı, herkes içeride.",
   lead: "Alışveriş, ev işleri ya da bir plan. Bağlantıyı açan herkes ekleyebilir, işaretleyebilir ve değiştirebilir.",
   small: "Ücretsiz. Uygulama yok, hesap yok.",
+  saved: "Listen, hesabın olmasa da kendi bağlantısında kayıtlı kalır.",
   name: "Listenin adı",
   nameExample: "Alışveriş",
   items: "Maddeler, her satıra bir tane",

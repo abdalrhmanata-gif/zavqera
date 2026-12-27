@@ -4,6 +4,7 @@ export default {
   title: "Delad inköpslista. En länk, alla är med.",
   lead: "Inköp, hushållssysslor eller en plan. Den som öppnar länken kan lägga till, bocka av och ändra.",
   small: "Gratis. Ingen app, inget konto.",
+  saved: "Din lista ligger kvar på sin länk, även utan konto.",
   name: "Listans namn",
   nameExample: "Inköpslista",
   items: "Punkter, en på varje rad",

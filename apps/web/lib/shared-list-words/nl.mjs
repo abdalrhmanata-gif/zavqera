@@ -4,6 +4,7 @@ export default {
   title: "Gedeelde boodschappenlijst. Eén link, iedereen doet mee.",
   lead: "Boodschappen, klusjes of een plan. Wie de link opent, kan toevoegen, afvinken en wijzigen.",
   small: "Gratis. Geen app, geen account.",
+  saved: "Je lijst blijft bewaard op zijn link, ook zonder account.",
   name: "Naam van de lijst",
   nameExample: "Boodschappen",
   items: "Items, één per regel",

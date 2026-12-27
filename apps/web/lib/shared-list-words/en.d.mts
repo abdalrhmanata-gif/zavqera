@@ -4,6 +4,7 @@ declare const words: {
   title: string;
   lead: string;
   small: string;
+  saved: string;
   name: string;
   nameExample: string;
   items: string;

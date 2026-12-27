@@ -7,6 +7,7 @@ export default {
   title: "A shared grocery list. One link, everyone's in.",
   lead: "Shopping, chores or a plan. Whoever opens the link can add, tick and change items.",
   small: "Free. No app, no account.",
+  saved: "Your list stays saved at its link, even without an account.",
   name: "Name of the list",
   nameExample: "Groceries",
   items: "Items, one on each line",
