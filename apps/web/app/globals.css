@@ -2717,6 +2717,58 @@ html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; tex
 .is-framed .slap-stage { height:100svh; max-height:none; }
 @media (prefers-reduced-motion:reduce) { .slap-end { animation:none; } }
 
+/* The Daily Quit: a front page, in the paper's own colours in both themes. */
+.quit-page { color-scheme:light; width:100%; background:#ece6da; color:#171512; border-top:1px solid #171512; --q-ink:#171512; --q-red:#b3201a; --q-soft:#4d473c; }
+.quit-sheet { width:min(1080px, calc(100% - 36px)); margin:0 auto; padding:18px 0 48px; }
+.quit-page :is(h2, .quit-name, .quit-headline) { margin:0; font-family:var(--font-gloock), Georgia, "Times New Roman", serif; font-weight:400; letter-spacing:-.01em; text-wrap:balance; color:var(--q-ink); }
+.quit-page .quit-name { text-align:center; font-size:clamp(36px, 13.4vw, 124px); line-height:1; text-wrap:nowrap; }
+.quit-ears { display:flex; justify-content:space-between; gap:12px; margin:clamp(12px, 1.8vw, 20px) 0 0; padding:6px 2px; border-top:3px solid var(--q-ink); border-bottom:1px solid var(--q-ink); font-size:14px; color:var(--q-soft); }
+.quit-lead { display:grid; gap:30px; padding:24px 0 34px; }
+.quit-headline { font-size:clamp(36px, 12.4vw, 76px); line-height:1.02; }
+.quit-headline span { display:block; color:var(--q-red); text-wrap:nowrap; }
+.quit-page h1 { margin:16px 0 0; font-family:inherit; font-size:21px; line-height:1.35; font-weight:700; letter-spacing:0; color:var(--q-ink); text-wrap:pretty; }
+.quit-text { margin:8px 0 0; font-size:18px; line-height:1.5; max-width:46ch; }
+.quit-print { margin-top:20px; }
+.quit-button, .quit-second { display:flex; align-items:center; justify-content:center; min-height:54px; padding:12px 22px; border:2px solid var(--q-ink); border-radius:4px; font:inherit; font-size:18px; font-weight:700; cursor:pointer; }
+.quit-button { min-height:60px; font-size:20px; background:var(--q-red); border-color:var(--q-red); color:#fff; }
+.quit-button:hover { background:#8e1712; border-color:#8e1712; color:#fff; }
+.quit-second { background:transparent; color:var(--q-ink); }
+.quit-second:hover { background:var(--q-ink); color:#ece6da; }
+.quit-page :is(.quit-button, .quit-second, .quit-link, select):focus-visible { outline:3px solid var(--q-ink); outline-offset:3px; }
+.quit-print p { margin:10px 0 0; font-size:15px; line-height:1.45; color:var(--q-soft); min-height:2.9em; }
+.quit-front { margin:0; }
+.quit-page img { display:block; width:100%; height:auto; box-shadow:0 1px 2px rgba(23,21,18,.35), 0 14px 30px -12px rgba(23,21,18,.45); }
+.quit-more, .quit-columns, .quit-request { border-top:1px solid var(--q-ink); padding:24px 0 34px; }
+.quit-page h2 { font-size:32px; line-height:1.1; }
+.quit-page section > p { margin:8px 0 0; font-size:17px; line-height:1.5; max-width:60ch; }
+.quit-papers { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; margin-top:18px; }
+.quit-columns { display:grid; gap:34px; }
+.quit-date { display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin-top:16px; max-width:420px; }
+.quit-date label span { display:block; margin-bottom:4px; font-size:14px; font-weight:700; }
+:root .quit-page .quit-date select { color-scheme:light; width:100%; min-height:50px; padding:0 12px; border:2px solid var(--q-ink); border-radius:4px; background:#fbf8f1; color:var(--q-ink); font:inherit; font-size:17px; }
+.quit-date .quit-second, .quit-date p { grid-column:1 / -1; }
+.quit-date p { margin:0; font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.quit-link { display:inline-block; padding:8px 0; font-weight:700; color:var(--q-ink); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+.quit-link:hover { color:var(--q-red); }
+.quit-request blockquote { max-width:760px; margin:16px 0 0; padding:18px; background:#fbf8f1; border:1px solid var(--q-ink); font-size:16px; line-height:1.55; user-select:text; }
+.quit-request blockquote p { margin:0; max-width:70ch; }
+.quit-request blockquote p + p { margin-top:12px; }
+.quit-request .quit-copy { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin-top:16px; }
+.quit-request ul { margin:20px 0 0; padding-inline-start:20px; font-size:16px; line-height:1.5; }
+.quit-request li { margin:6px 0; }
+.quit-small { margin:0; padding-top:16px; border-top:3px solid var(--q-ink); font-size:14px; line-height:1.55; color:var(--q-soft); }
+@media (min-width:820px) {
+  .quit-sheet { padding-top:26px; }
+  .quit-lead { grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; padding:34px 0 44px; }
+  .quit-page h1 { font-size:24px; }
+  .quit-button { display:inline-flex; padding-inline:34px; }
+  .quit-more { display:grid; grid-template-columns:1fr 1.9fr; gap:4px 40px; align-content:start; }
+  .quit-more > * { grid-column:1; }
+  .quit-more .quit-papers { grid-column:2; grid-row:1 / span 3; margin-top:0; gap:24px; }
+  .quit-more > p { align-self:start; }
+  .quit-columns { grid-template-columns:1fr 1fr; gap:48px; }
+}
+
 /* "Ask someone": the request is the biggest thing on the page, the answers next. */
 .ask-page { max-width:600px; padding-top:28px; padding-bottom:56px; --a-done:#5fd0be; --a-on:#ffd166; --a-ink:#0f2f3a; }
 .ask-head h1 { margin:0; font-size:clamp(38px, 10vw, 58px); line-height:1.04; letter-spacing:-.035em; }
