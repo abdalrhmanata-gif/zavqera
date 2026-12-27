@@ -68,8 +68,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/favicon.ico", destination: "/icon.svg", permanent: true },
-      // The address in the film of 27 December 2026: short enough to type from a phone.
+      // The addresses in our short films: short enough to type from a phone.
       { source: "/clean", destination: "/ready-lists/house-cleaning-schedule?utm_source=film-clean", permanent: false },
+      { source: "/pack", destination: "/ready-lists?utm_source=film-pack#travel-packing-list", permanent: false },
     ];
   },
   async headers() {
