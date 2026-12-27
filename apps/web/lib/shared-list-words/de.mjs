@@ -4,6 +4,7 @@ export default {
   title: "Gemeinsame Einkaufsliste. Ein Link, alle dabei.",
   lead: "Einkauf, Haushalt oder ein Plan. Wer den Link öffnet, kann Einträge hinzufügen, abhaken und ändern.",
   small: "Kostenlos. Keine App, kein Konto.",
+  saved: "Deine Liste bleibt unter ihrem Link gespeichert, auch ohne Konto.",
   name: "Name der Liste",
   nameExample: "Einkauf",
   items: "Einträge, einer pro Zeile",

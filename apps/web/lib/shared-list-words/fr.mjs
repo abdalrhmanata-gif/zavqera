@@ -4,6 +4,7 @@ export default {
   title: "Liste de courses partagée. Un lien, tout le monde y est.",
   lead: "Les courses, les tâches de la maison ou un projet. Toute personne qui ouvre le lien peut ajouter, cocher et modifier.",
   small: "Gratuit. Sans appli, sans compte.",
+  saved: "Votre liste reste enregistrée à son lien, même sans compte.",
   name: "Nom de la liste",
   nameExample: "Courses",
   items: "Éléments, un par ligne",

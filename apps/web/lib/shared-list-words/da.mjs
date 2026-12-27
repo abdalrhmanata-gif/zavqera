@@ -4,6 +4,7 @@ export default {
   title: "Delt indkøbsliste. Ét link, alle er med.",
   lead: "Indkøb, huslige pligter eller en plan. Den, der åbner linket, kan tilføje, krydse af og ændre.",
   small: "Gratis. Ingen app, ingen konto.",
+  saved: "Din liste bliver gemt på sit link, også uden konto.",
   name: "Listens navn",
   nameExample: "Indkøbsliste",
   items: "Punkter, ét på hver linje",

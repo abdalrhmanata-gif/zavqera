@@ -4,6 +4,7 @@ export default {
   title: "Wspólna lista zakupów. Jeden link i wszyscy razem.",
   lead: "Zakupy, obowiązki domowe albo plan. Kto otworzy link, może dodawać, odhaczać i zmieniać pozycje.",
   small: "Za darmo. Bez aplikacji, bez konta.",
+  saved: "Lista pozostaje zapisana pod swoim linkiem, także bez konta.",
   name: "Nazwa listy",
   nameExample: "Zakupy",
   items: "Pozycje, każda w osobnym wierszu",

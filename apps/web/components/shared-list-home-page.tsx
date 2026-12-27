@@ -49,7 +49,7 @@ export function SharedListHomePage({ lang, path = sharedHomePath(lang) }: { lang
     <header className="ask-head move-head">
       <h1>{W.title}</h1>
       <p>{W.lead}</p>
-      <p className="ask-hint">{W.small}</p>
+      <p className="ask-hint">{W.small} {W.saved}</p>
     </header>
     <SharedListMaker words={W} lang={lang} via="web" />
     <SharedListChatGpt words={W} />
