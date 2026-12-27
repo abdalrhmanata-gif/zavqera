@@ -150,6 +150,10 @@ export const COUNTED_ROUTES = [
   "/shared-list/chatgpt",
   "/shared-list/made",
   "/shared-list/used",
+  // The first change by somebody who came by a link and did not make the list.
+  // Whoever has an assistant make a list opens it by a link too: that one says
+  // utm.chatgpt and the like.
+  "/shared-list/joined",
   // Everything is ticked: the list opened again, or a list of one's own.
   "/shared-list/again",
   "/shared-list/own",

@@ -10,7 +10,8 @@ const STORAGE = "zavqera-shared-lists";
 const COPY = "zavqera-shared-list:";
 /** The store of public/l/sw.js. */
 const PAGES = "zavqera-lists-1";
-export type KnownList = { code: string; title: string };
+/** `guest`: opened here by a link somebody sent, and nothing has been changed on it from here yet. */
+export type KnownList = { code: string; title: string; guest?: boolean };
 export type LocalCopy = { list: SharedList; waiting: Change[] };
 
 export function knownLists(): KnownList[] {
@@ -27,7 +28,10 @@ function write(lists: KnownList[]) {
   } catch { /* private mode: the link still works */ }
 }
 /** Puts lists at the top of the ones this browser knows, under the names they have now. */
-export const rememberLists = (lists: KnownList[]) => write([...lists, ...knownLists().filter((item) => !lists.some((list) => list.code === item.code))]);
+export function rememberLists(lists: KnownList[]) {
+  const before = knownLists();
+  write([...lists.map((list) => ({ ...before.find((item) => item.code === list.code), ...list })), ...before.filter((item) => !lists.some((list) => list.code === item.code))]);
+}
 export function forgetSharedList(code: string) {
   write(knownLists().filter((item) => item.code !== code));
   try { window.localStorage.removeItem(COPY + code); } catch { /* private mode */ }

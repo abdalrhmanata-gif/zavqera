@@ -187,8 +187,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong><code>zavqera-shared-lists</code></strong> and <strong><code>zavqera-shared-list:</code></strong> followed
-          by a list&apos;s code — set when you make or open a shared list. They hold the links and names of the last 40, and a
-          copy of each with the changes that are still to be sent, so that a list opens and can be changed without a
+          by a list&apos;s code — set when you make or open a shared list. They hold the links and names of the last 40, whether you
+          came by a link and have changed nothing yet, and a copy of each with the changes that are still to be sent, so that a list opens and can be changed without a
           connection. On those pages your browser also keeps the page itself and its code for the same reason (cache{" "}
           <code>zavqera-lists-1</code>). Remove a list under &ldquo;Your lists&rdquo;, or clear the site&apos;s data in your browser.
         </li>

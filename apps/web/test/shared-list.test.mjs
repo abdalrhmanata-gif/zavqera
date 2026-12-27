@@ -311,3 +311,14 @@ test("a shopper who says no to the name is not asked again at the next tick", ()
   assert.match(view, /if \(done && !name && !nameless\) setAsking/);
   assert.match(view, /if \(!who\) \{ setNameless\(true\); return; \}/);
 });
+
+test("a second person on a list is counted once, and the maker never", () => {
+  assert.ok(COUNTED_ROUTES.includes("/shared-list/joined"));
+  const view = readFileSync(new URL("../components/shared-list-view.tsx", import.meta.url), "utf8");
+  const client = readFileSync(new URL("../components/shared-list-client.ts", import.meta.url), "utf8");
+  // Making a list writes it down without the mark, before its page is opened.
+  assert.match(client, /rememberLists\(\[\{ code: made\.code, title: made\.title \?\? title \}\]\)/);
+  // Only a list this browser did not know gets the mark, and the first change takes it away.
+  assert.match(view, /known \? \{\} : \{ guest: true \}/);
+  assert.match(view, /if \(mine\?\.guest\) \{\s*rememberLists\(\[\{ \.\.\.mine, guest: undefined \}\]\);\s*countMoment\(`\$\{SHARED_PATH\}\/joined`\);/);
+});
