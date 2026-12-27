@@ -113,7 +113,11 @@ declare const words: {
   errorUnavailable: string;
   privacy: string;
   language: string;
+  accountSaved: string;
+  accountMissing: string;
   accountHint: string;
+  accountNoLink: string;
+  accountNotFound: string;
   accountEmpty: string;
   accountLink: string;
   accountAdd: string;

@@ -322,3 +322,16 @@ test("a second person on a list is counted once, and the maker never", () => {
   assert.match(view, /known \? \{\} : \{ guest: true \}/);
   assert.match(view, /if \(mine\?\.guest\) \{\s*rememberLists\(\[\{ \.\.\.mine, guest: undefined \}\]\);\s*countMoment\(`\$\{SHARED_PATH\}\/joined`\);/);
 });
+
+test("whoever presses Keep with an empty box is told what is missing", () => {
+  assert.equal(codeInText(""), null);
+  assert.equal(codeInText("https://zavqera.com/"), null);
+  assert.equal(codeInText("https://zavqera.com/l/r76ui2a7p2rt"), "r76ui2a7p2rt");
+  const page = read("../components/shared-list-account.tsx");
+  assert.match(page, /if \(code === null\) \{ setError\("accountNoLink"\); return; \}/);
+  // The box is rarely needed, so it is closed, and the page says that lists are kept by themselves.
+  assert.match(page, /<details className="sl-all">\s*<summary>\{W\.accountMissing\}/);
+  assert.match(page, /\{W\.accountSaved\}/);
+  // The way to the link names the button as it stands on the list.
+  for (const words of Object.values(LIST_WORDS_BY_LANG)) assert.ok(words.accountHint.includes("{copy}"));
+});

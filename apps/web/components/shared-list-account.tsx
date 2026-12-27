@@ -13,7 +13,7 @@ type AccountListsProps = { lists: { code: string; title: string; open: number }[
 export function AccountLists({ lists, failed, words: W }: AccountListsProps) {
   const [link, setLink] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(failed);
+  const [error, setError] = useState<"" | "accountNoLink" | "accountNotFound" | "errorUnavailable">(failed ? "errorUnavailable" : "");
   const brought = useRef(false);
 
   useEffect(() => {
@@ -22,15 +22,18 @@ export function AccountLists({ lists, failed, words: W }: AccountListsProps) {
     const missing = knownLists().map((item) => item.code).filter((code) => !lists.some((list) => list.code === code));
     if (!missing.length) return;
     setBusy(true);
-    void keepLists(missing).then((kept) => { setError(!kept); setBusy(false); });
+    void keepLists(missing).then((result) => { if (result === "failed") setError("errorUnavailable"); setBusy(false); });
   }, [failed, lists]);
 
   async function add(event: React.FormEvent) {
     event.preventDefault();
     const code = codeInText(link);
-    const kept = code !== null && await keepLists([code]);
-    setError(!kept);
-    if (kept) setLink("");
+    // Nothing pasted, or not a list's link: say what is missing, not "try again".
+    if (code === null) { setError("accountNoLink"); return; }
+    if (lists.some((list) => list.code === code)) { setError(""); setLink(""); return; }
+    const result = await keepLists([code]);
+    setError(result === "kept" ? "" : result === "none" ? "accountNotFound" : "errorUnavailable");
+    if (result === "kept") setLink("");
   }
 
   return <>
@@ -40,11 +43,16 @@ export function AccountLists({ lists, failed, words: W }: AccountListsProps) {
       <button type="button" className="ask-text" onClick={() => { forgetSharedList(list.code); void leaveList(list.code); }}>{W.accountLeave}</button>
     </li>)}</ul>
     <a className="ask-main" href={SHARED_PATH}>{W.own}</a>
-    <form className="ask-form" onSubmit={(event) => void add(event)}>
-      <p className="ask-hint">{W.accountHint}</p>
-      <label><span>{W.accountLink}</span><input value={link} onChange={(event) => setLink(event.target.value)} inputMode="url" autoComplete="off" placeholder="https://zavqera.com/l/…" dir="ltr" /></label>
-      <button type="submit" className="ask-second">{W.accountAdd}</button>
-      <p className="ask-error" role="alert">{error && W.errorUnavailable}</p>
-    </form>
+    <p className="ask-hint">{W.accountSaved}</p>
+    {error === "errorUnavailable" && <p className="ask-error" role="alert">{W.errorUnavailable}</p>}
+    <details className="sl-all">
+      <summary>{W.accountMissing}</summary>
+      <form className="ask-form" noValidate onSubmit={(event) => void add(event)}>
+        <p className="ask-hint">{fill(W.accountHint, { copy: W.copy })}</p>
+        <label><span>{W.accountLink}</span><input value={link} onChange={(event) => { setLink(event.target.value); setError(""); }} inputMode="url" autoComplete="off" placeholder="zavqera.com/l/…" dir="ltr" /></label>
+        <p className="ask-error" role="alert">{(error === "accountNoLink" || error === "accountNotFound") && W[error]}</p>
+        <button type="submit" className="ask-second">{W.accountAdd}</button>
+      </form>
+    </details>
   </>;
 }
