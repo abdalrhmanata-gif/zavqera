@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ROTA_EXAMPLE, buildRota, rotaAsPlan, rotaLines } from "../lib/rota.mjs";
+import { ROTA_EXAMPLE, buildRota, rotaAsList, rotaAsPlan, rotaLines } from "../lib/rota.mjs";
+import { applyChanges, personOf, tickChange } from "../lib/shared-list.mjs";
 
 test("lines become unique cleaned names, commas split too", () => {
   assert.deepEqual(rotaLines("- Sara\n2. Omar\nsara\nLena, Tom\n\n", 20), ["Sara", "Omar", "Lena", "Tom"]);
@@ -33,4 +34,19 @@ test("no people gives empty cells, a bad date gives no dates", () => {
   assert.deepEqual(rota.rows[0].cells, ["", ""]);
   assert.deepEqual(rota.dates, ["", ""]);
   assert.equal(rotaAsPlan(buildRota({ tasks: ["A", "B"], people: ["X"], periods: 1 }), "Week"), "# Week\n- A (X)\n- B (X)");
+});
+
+test("as a live list, the turns are those of the table", () => {
+  const people = ["Sara", "Omar", "Lena"];
+  const rota = buildRota({ tasks: ["Dishes", "Bins"], people, start: "2026-12-28", every: "week", periods: 4 });
+  const items = rotaAsList(rota, people, "week", "2026-12-27");
+  assert.deepEqual(items[1], { text: "Bins", every: "week", due: "2026-12-28", person: "Omar, Lena, Sara" });
+  let list = { title: "x", source: "web", lang: "en", items: items.map((item, index) => ({ ...item, id: `aaaaaaa${index}`, place: index })) };
+  rota.dates.forEach((day, week) => {
+    assert.deepEqual(list.items.map(personOf), rota.rows.map((row) => row.cells[week]));
+    list = applyChanges(list, list.items.map((item) => tickChange(item, true, "", day)));
+  });
+  assert.equal(rotaAsList(buildRota({ tasks: ["A"], people: ["Ann"], periods: 1 }), ["Ann"], "day", "2026-12-27")[0].person, "Ann");
+  // Nobody is dropped in silence: too many names, or a name the list would refuse.
+  assert.equal(rotaAsList(rota, Array.from({ length: 20 }, (_, index) => `Person number ${index}`), "day", "2026-12-27"), null);
 });
