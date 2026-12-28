@@ -20,4 +20,5 @@ test("it cites Trello's own pages, and every row fills the table", () => {
 
 test("the install link, once set, goes to Trello", () => {
   assert.ok(POWER_UP_URL === "" || POWER_UP_URL.startsWith("https://trello.com/power-ups/"));
+  for (const board of W.boards) assert.match(board.url, /^https:\/\/trello\.com\/b\/[A-Za-z0-9]{8}\/[a-z0-9-]+$/);
 });
