@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 100% Test for teams: how much of the project is your work?</title>
+<meta name="description" content="Everyone on the team answers alone. Only the total comes out. It is rarely 100.">
+<link rel="canonical" href="https://100.zavqera.com/work">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The 100% Test">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://100.zavqera.com/work">
+<meta property="og:title" content="How much of the project is your work?">
+<meta property="og:description" content="Everyone on the team answers alone. Only the total comes out. It is rarely 100.">
+<meta property="og:image" content="https://100.zavqera.com/og-work.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9d6f0">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body data-kind="work">
+<main>
+<h1 id="title">How much of the project is your work?</h1>
+<p id="sub">Everyone on the team answers alone. Only the total comes out.</p>
+<canvas id="house" class="drag" aria-hidden="true"></canvas>
+<section id="ask">
+<input id="slider" type="range" min="0" max="100" value="0" aria-labelledby="title">
+<div class="people" id="people"><span id="peopleText">How many of you are there?</span><span class="step"><button id="less" type="button">−</button><output id="size">2</output><button id="more" type="button">+</button></span></div>
+<button class="main" id="seal" type="button" disabled>Drag the foam up</button>
+<p class="small" id="two">With two of you, each can work out the other's number.</p>
+</section>
+<section id="wait" hidden>
+<button class="main" id="send" type="button"></button>
+<button class="plain" id="copy" type="button"></button>
+<p class="count" id="waiting" role="status"></p>
+<p class="small" id="waitText"></p>
+<button class="plain" id="without" type="button" hidden></button>
+</section>
+<section id="result" hidden>
+<p id="memory"></p>
+<p class="small" id="world" hidden></p>
+<button class="main" id="picture" type="button"></button>
+<button class="plain" id="tell" type="button"></button>
+<a class="plain" id="settle"></a>
+<h2 id="other"></h2>
+<div id="next"></div>
+<button class="plain" id="again" type="button"></button>
+</section>
+<section id="end" hidden><button class="main" id="fresh" type="button"></button></section>
+<p id="note" role="alert"></p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<footer><div>
+<p><span id="study">Two psychologists asked 37 couples in 1979. In 27 of them, the two answers came to more than there was. They had tried it with percentages first, but couples who compared their numbers ended up arguing.</span> <a id="studyLink" href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Negotiation_and_Conflict_Management/Ross_Sicoly_1979_Egocentric_biases.pdf" rel="noopener">Read the study</a></p>
+<p><a id="mode" href="/">Use it at home</a></p>
+<p class="low" id="kept">What is kept: the total and how many have answered, under a random code, for half a year. No names, no accounts, no cookies. Your own number is added to the total and not saved on its own. Until someone else answers, that total is only your number, and nobody is shown it. We count visits without knowing whose.</p>
+<select id="lang" aria-label="Language"><option value="en" selected>English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="nb">Norsk</option></select>
+<p class="low"><a id="by" href="https://zavqera.com/">Made by ZAVQERA, free shared lists</a></p>
+</div></footer>
+</body>
+</html>

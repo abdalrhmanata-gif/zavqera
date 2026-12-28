@@ -1,0 +1,9 @@
+{
+  "name": "zavqera-hundred",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "d1_databases": [{ "binding": "DB", "database_name": "zavqera-hundred", "database_id": "local" }],
+  "triggers": { "crons": ["17 3 * * 1"] },
+  "observability": { "enabled": true }
+}
