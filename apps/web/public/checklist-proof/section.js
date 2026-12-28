@@ -124,7 +124,7 @@
     proof.type = "text";
     proof.dir = "auto";
     proof.maxLength = core.PROOF_LENGTH;
-    proof.placeholder = w.proof + ": " + w.proofHint.toLowerCase();
+    proof.placeholder = w.proof + ": " + w.proofHint.charAt(0).toLowerCase() + w.proofHint.slice(1);
     proof.value = step.proof;
     proof.setAttribute("aria-label", w.proof + ": " + step.name);
     proof.addEventListener("keydown", function (event) { if (event.key === "Enter" && !event.isComposing) proof.blur(); });
