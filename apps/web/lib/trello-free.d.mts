@@ -11,6 +11,7 @@ export const TRELLO_FREE_PATH: string;
 export const POWER_UP_URL: string;
 export const TRELLO_FREE: AssignAnswer & {
   powerTitle: string; powerText: string; review: string; install: string;
+  boardsTitle: string; boardsText: string; boards: { name: string; url: string; text: string }[];
   pictures: { src: string; width: number; height: number; alt: string }[]; pictureNote: string;
   limitsTitle: string; limits: string[];
 };

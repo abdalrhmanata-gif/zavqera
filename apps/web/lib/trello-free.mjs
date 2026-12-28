@@ -35,6 +35,14 @@ export const TRELLO_FREE = {
   powerText: "It adds a section to every card. Paste a list, one step on each line. Then choose who does each step and when it is due, and add a note or link when it is done. If someone has no Trello, one link gives them the open steps as a shared list. The board button “Who does what” lists every step on the board, late ones first.",
   review: "Checklist Proof is in Trello's review and can't be installed yet. The link will be here when Trello releases it.",
   install: "Add Checklist Proof to Trello",
+  // Public template boards in ZAVQERA's Trello workspace. A copy brings the
+  // Power-Up and its steps along (tried on 28 December 2026).
+  boardsTitle: "Start from a ready board",
+  boardsText: "Free Trello boards with the steps already in place, Checklist Proof included. Press “Create board from template”, then choose who does each step and by when.",
+  boards: [
+    { name: "Project plan: who does what, by when", url: "https://trello.com/b/5yDMrUl9/project-plan-who-does-what-by-when", text: "Kick-off, plan, results, a weekly check and the handover. 25 steps." },
+    { name: "New employee: the first 90 days", url: "https://trello.com/b/g3B7cOMa/new-employee-the-first-90-days", text: "From before day one to the day 90 talk, for the manager, the buddy and the new colleague. 36 steps." },
+  ],
   pictures: [
     { src: "/checklist-proof/steps.gif", width: 960, height: 600, alt: "A list is pasted into a card. A step gets an owner and a due date, then it is ticked and a proof is written." },
     { src: "/checklist-proof/board.png", width: 1200, height: 750, alt: "The list Who does what: five steps from three cards, each with its owner and due date, two of them late." },
