@@ -12,6 +12,7 @@ export const ZAPIER_ACTIONS = Object.freeze({
   templates: ["GET", "list_templates"],
   "next-steps": ["GET", "get_next_steps"],
   mission: ["GET", "get_mission"],
+  steps: ["GET", "get_mission"],
   "create-mission": ["POST", "create_mission"],
   "create-mission-from-template": ["POST", "create_mission_from_template"],
   "add-steps": ["POST", "add_steps"],
@@ -24,9 +25,9 @@ export function isAction(name) {
 
 const text = (value) => (typeof value === "string" ? value.trim() : value === undefined || value === null ? "" : String(value).trim());
 
-/** Zapier sends lists as arrays, or as one text field with a step per line. */
+/** Zapier sends lists as arrays, or as one text field with a step per line. An older Zap can send both at once: one list item holding several lines. */
 export function lines(value) {
-  const items = Array.isArray(value) ? value : text(value).split(/\r?\n/);
+  const items = (Array.isArray(value) ? value : [value]).flatMap((item) => text(item).split(/\r?\n/));
   return items.map((item) => text(item).replace(/^[-*•\d.)\s]+/, "").trim()).filter(Boolean);
 }
 
@@ -42,6 +43,7 @@ export function toolArgs(action, input = {}) {
     case "next-steps":
       return { limit: 25 };
     case "mission":
+    case "steps":
       return { mission_id: text(input.mission_id) };
     case "create-mission": {
       const name = text(input.name);
@@ -98,6 +100,9 @@ export function shapeResult(action, structured, input = {}) {
       return (s.templates ?? []).map((t) => withId(t, "template_id"));
     case "next-steps":
       return (s.steps ?? []).map((step, index) => ({ id: step.step_id ?? String(index), ...step }));
+    // The dropdown in Complete Step: only steps that can still be completed.
+    case "steps":
+      return (s.mission?.steps ?? []).filter((step) => !["done", "cancelled"].includes(step.status)).map((step) => withId(step, "step_id"));
     default:
       return s.mission ? withId(s.mission, "mission_id") : s;
   }
