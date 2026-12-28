@@ -185,7 +185,7 @@ $("picture").onclick = async () => {
 function words() {
   document.documentElement.lang = lang;
   $("peopleText").textContent = w.people; $("two").textContent = w.two; $("less").ariaLabel = `${w.people} −`; $("more").ariaLabel = `${w.people} +`;
-  $("study").textContent = w.study; $("studyLink").textContent = w.studyLink; $("kept").textContent = w.kept; $("by").textContent = w.by; $("siteText").textContent = w.site; $("site").href = $("by").href = w.siteUrl;
+  $("study").textContent = w.study; $("studyLink").textContent = w.studyLink; $("kept").textContent = w.kept; $("by").textContent = w.by; $("siteText").textContent = w.site;
   $("mode").textContent = kind === "work" ? w.home_link : w.work_link; $("lang").value = lang;
 }
 $("mode").onclick = (event) => { event.preventDefault(); begin(kind === "work" ? "home" : "work", kind === "work" ? 2 : 4, "start"); words(); };
