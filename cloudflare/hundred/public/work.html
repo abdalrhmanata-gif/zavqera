@@ -26,32 +26,34 @@
 </head>
 <body data-kind="work">
 <main>
+<p id="badge" hidden></p>
 <h1 id="title">How much of the project is your work?</h1>
 <p id="sub">Everyone on the team answers alone. Only the total comes out.</p>
-<canvas id="house" class="drag" aria-hidden="true"></canvas>
+<div id="stage"><canvas id="house" class="drag" aria-hidden="true"></canvas><p id="bubble">Drag the foam up</p></div>
 <section id="ask">
 <input id="slider" type="range" min="0" max="100" value="0" aria-labelledby="title">
 <div class="people" id="people"><span id="peopleText">How many of you are there?</span><span class="step"><button id="less" type="button">−</button><output id="size">2</output><button id="more" type="button">+</button></span></div>
-<button class="main" id="seal" type="button" disabled>Drag the foam up</button>
+<button class="main" id="seal" type="button" disabled>Seal my number</button>
 <p class="small" id="two">With two of you, each can work out the other's number.</p>
 </section>
 <section id="wait" hidden>
 <button class="main" id="send" type="button"></button>
 <button class="plain" id="copy" type="button"></button>
+<div id="who" aria-hidden="true"></div>
 <p class="count" id="waiting" role="status"></p>
 <p class="small" id="waitText"></p>
 <button class="plain" id="without" type="button" hidden></button>
-<button class="plain" id="restart" type="button"></button>
+<button class="quiet" id="restart" type="button"></button>
 </section>
 <section id="result" hidden>
-<p id="memory"></p>
-<p class="small" id="world" hidden></p>
 <button class="main" id="picture" type="button"></button>
 <button class="plain" id="tell" type="button"></button>
+<p id="memory"></p>
+<p class="small" id="world" hidden></p>
 <a class="plain" id="settle"></a>
 <h2 id="other"></h2>
 <div id="next"></div>
-<button class="plain" id="again" type="button"></button>
+<button class="quiet" id="again" type="button"></button>
 </section>
 <section id="end" hidden><button class="main" id="fresh" type="button"></button></section>
 <a class="site" id="site" href="https://zavqera.com/" hidden><b>ZAVQERA</b><span id="siteText"></span></a>

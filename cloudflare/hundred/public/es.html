@@ -32,32 +32,34 @@
 </head>
 <body data-kind="home">
 <main>
+<p id="badge" hidden></p>
 <h1 id="title">¿Qué parte de las tareas de casa haces tú?</h1>
-<p id="sub">Cocinar, limpiar, lavar la ropa, sacar la basura. Lo que creas, con sinceridad.</p>
-<canvas id="house" class="drag" aria-hidden="true"></canvas>
+<p id="sub">Cocinar, limpiar, lavar la ropa, la basura. Cada uno responde en secreto y luego se suma.</p>
+<div id="stage"><canvas id="house" class="drag" aria-hidden="true"></canvas><p id="bubble">Sube la espuma con el dedo</p></div>
 <section id="ask">
 <input id="slider" type="range" min="0" max="100" value="0" aria-labelledby="title">
 <div class="people" id="people"><span id="peopleText">¿Cuántos sois?</span><span class="step"><button id="less" type="button">−</button><output id="size">2</output><button id="more" type="button">+</button></span></div>
-<button class="main" id="seal" type="button" disabled>Sube la espuma con el dedo</button>
+<button class="main" id="seal" type="button" disabled>Sellar mi número</button>
 <p class="small" id="two">Si sois dos, cada uno puede calcular el número del otro.</p>
 </section>
 <section id="wait" hidden>
 <button class="main" id="send" type="button"></button>
 <button class="plain" id="copy" type="button"></button>
+<div id="who" aria-hidden="true"></div>
 <p class="count" id="waiting" role="status"></p>
 <p class="small" id="waitText"></p>
 <button class="plain" id="without" type="button" hidden></button>
-<button class="plain" id="restart" type="button"></button>
+<button class="quiet" id="restart" type="button"></button>
 </section>
 <section id="result" hidden>
-<p id="memory"></p>
-<p class="small" id="world" hidden></p>
 <button class="main" id="picture" type="button"></button>
 <button class="plain" id="tell" type="button"></button>
+<p id="memory"></p>
+<p class="small" id="world" hidden></p>
 <a class="plain" id="settle"></a>
 <h2 id="other"></h2>
 <div id="next"></div>
-<button class="plain" id="again" type="button"></button>
+<button class="quiet" id="again" type="button"></button>
 </section>
 <section id="end" hidden><button class="main" id="fresh" type="button"></button></section>
 <a class="site" id="site" href="https://zavqera.com/" hidden><b>ZAVQERA</b><span id="siteText"></span></a>

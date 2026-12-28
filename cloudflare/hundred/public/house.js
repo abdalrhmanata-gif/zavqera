@@ -13,7 +13,7 @@ const SPILL = (() => {
   for (let i = 0; i < 26; i++) { const down = i / 25; list.push({ at: 0.12 + down * 0.26, x: 288 + down * 62 + random() * 10, y: 106 + down * 80 + random() * 8, r: 11 + random() * 10 }); }
   for (let i = 0; i < 12; i++) { const back = i / 11; list.push({ at: 0.12 + back * 0.1, x: 258 - back * 58, y: 78 - back * 22 + random() * 6, r: 12 + random() * 8 }); }
   for (let i = 0; i < 30; i++) { const down = i / 29; list.push({ at: 0.22 + down * 0.3, x: 200 - down * 146 + (random() - 0.5) * 8, y: 58 + down * 128 + (random() - 0.5) * 8, r: 11 + random() * 10 }); }
-  for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1, high = random() ** 1.5, far = random() * (1 - high * 0.8); list.push({ at: 0.16 + high * 0.7, x: side < 0 ? 70 - far * 84 : 330 + far * 84, y: 378 - high * 176, r: 13 + random() * 12 }); }
+  for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1, high = random() ** 1.5, far = random() * (1 - high * 0.8); list.push({ garden: true, at: 0.16 + high * 0.7, x: side < 0 ? 70 - far * 84 : 330 + far * 84, y: 378 - high * 176, r: 13 + random() * 12 }); }
   return list.sort((a, b) => a.at - b.at);
 })();
 const SURFACE = (() => { const random = noise(5); return Array.from({ length: 24 }, (_, i) => ({ x: 62 + i * 12.2, r: 11 + random() * 9, p: random() * 7 })); })();
@@ -62,8 +62,47 @@ function foam(c, level, t, calm) {
   for (const b of INSIDE) { const by = y + 22 + b.y * 320; if (by < FLOOR - 4) { bubble(c, b.x, by, b.r); c.stroke(); } }
 }
 
+/** One toothbrush of the two who live here. look -1 to 1, wide 0 to 1 (startled), lid 0 to 1 (shut), brow -1 to 1. */
+function brush(c, x, y, turn, colour, { look = 0, up = 0, wide = 0, lid = 0, brow = 0.3 } = {}) {
+  c.save(); c.translate(x, y); c.rotate(turn); c.scale(0.35, 0.35); c.lineJoin = c.lineCap = "round"; c.strokeStyle = NAVY; c.lineWidth = 10;
+  c.fillStyle = "#fff"; round(c, -46, -760, 92, 86, 10); c.fill(); c.stroke();
+  c.strokeStyle = EDGE; c.lineWidth = 6; c.beginPath(); for (let i = -26; i <= 26; i += 17) { c.moveTo(i, -748); c.lineTo(i, -684); } c.stroke();
+  c.strokeStyle = NAVY; c.lineWidth = 10; c.fillStyle = colour; c.beginPath(); c.moveTo(-60, -678); c.lineTo(60, -678); c.quadraticCurveTo(74, -678, 74, -660); c.lineTo(70, -500); c.quadraticCurveTo(64, -440, 34, -420); c.lineTo(30, 0); c.lineTo(-30, 0); c.lineTo(-34, -420); c.quadraticCurveTo(-64, -440, -70, -500); c.lineTo(-74, -660); c.quadraticCurveTo(-74, -678, -60, -678); c.closePath(); c.fill(); c.stroke();
+  for (const s of [-1, 1]) {
+    const r = 27 + wide * 9; c.fillStyle = "#fff"; c.beginPath(); c.ellipse(s * 32, -592, r, r * (1 - lid * 0.92), 0, 0, 7); c.fill(); c.lineWidth = 7; c.stroke();
+    if (lid < 0.8) { c.fillStyle = NAVY; bubble(c, s * 32 + look * 13, -592 - up * 12 * (1 - lid), 12 - wide * 2); c.fill(); }
+    c.lineWidth = 8; c.beginPath(); c.moveTo(s * 32 - 20, -642 - wide * 14 + brow * s * 8); c.lineTo(s * 32 + 20, -642 - wide * 14 - brow * s * 8); c.stroke();
+  }
+  c.beginPath(); if (wide > 0.5) { c.ellipse(0, -522, 15, 20, 0, 0, 7); c.fillStyle = NAVY; c.fill(); } else { c.moveTo(-18, -524); c.quadraticCurveTo(0, -518 + brow * 10, 18, -524); c.stroke(); }
+  c.restore();
+}
+/** How the two feel: watch (follow the foam), wait (look away, peek), over, exact, under. */
+function residents(c, mood, level, t, calm) {
+  const beat = (length, at, long) => !calm && (t % length) > at && (t % length) < at + long, sway = calm ? 0 : Math.sin(t / 600) * 0.025;
+  const face = {
+    watch: (s) => ({ look: -s * 0.9, up: level * 2 - 1, brow: 0.3, lid: beat(4300, s < 0 ? 3000 : 3300, 130) ? 1 : 0 }),
+    wait: (s) => { const peek = beat(4200, s < 0 ? 600 : 2600, 900); return { look: peek ? -s : s * 0.8, up: peek ? 0 : 0.8, brow: peek ? 0.6 : 0.1 }; },
+    over: (s) => ({ look: -s, up: 0, wide: 1, brow: -1 }),
+    exact: (s) => ({ look: -s, up: 0, lid: 0.5, brow: 0.9 }),
+    under: (s) => ({ look: beat(3600, 1800, 1300) ? s : -s * 0.6, up: -0.7, brow: -0.8 }),
+  }[mood];
+  const jump = mood === "over" && !calm ? Math.abs(Math.sin(t / 190)) * 5 : 0;
+  brush(c, 22, FLOOR - jump, -0.05 + sway, YELLOW, face(-1)); brush(c, 378, FLOOR - (jump ? 5 - jump : 0), 0.05 - sway, PINK, face(1));
+}
+/** The sealed answer: nobody can look inside. */
+function envelope(c, t, calm) {
+  c.save(); c.translate(200, 262); c.rotate(calm ? -0.05 : -0.05 + Math.sin(t / 500) * 0.03); c.strokeStyle = NAVY; c.lineWidth = 5; c.fillStyle = YELLOW;
+  round(c, -84, -54, 168, 112, 9); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-82, -50); c.lineTo(0, 16); c.lineTo(82, -50); c.stroke();
+  c.fillStyle = PINK; bubble(c, 0, 14, 25); c.fill(); c.stroke(); c.font = "400 32px Bagel, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = NAVY; c.fillText("?", 0, 16); c.restore();
+}
+/** The knob on the foam that says: pull me. */
+function knob(c, y, t, calm) {
+  c.save(); c.translate(200, y); c.strokeStyle = NAVY; c.lineWidth = 4; c.fillStyle = YELLOW; bubble(c, 0, 0, 27); c.fill(); c.stroke();
+  c.lineWidth = 6; const lift = calm ? 0 : Math.max(0, Math.sin(t / 380)) * 4; for (const d of [-8 - lift, 5 - lift]) { c.beginPath(); c.moveTo(-10, d + 5); c.lineTo(0, d - 5); c.lineTo(10, d + 5); c.stroke(); } c.restore();
+}
+
 /** level: 0 to 1 inside the house. spill: 0 to 1 outside it. */
-export function drawHouse(c, { level = 0, spill = 0, t = 0, calm = false, number = null, font = "Bagel" }) {
+export function drawHouse(c, { level = 0, spill = 0, t = 0, calm = false, number = null, font = "Bagel", mood = null, sealed = false, pull = false }) {
   c.save(); c.lineJoin = "round"; c.lineCap = "round";
   // Chimney first, the roof covers its foot.
   c.fillStyle = PINK; c.strokeStyle = NAVY; c.lineWidth = 4; c.fillRect(260, 88, 30, 60); c.strokeRect(260, 88, 30, 60); c.fillStyle = "#fff"; round(c, 254, 80, 42, 12, 3); c.fill(); c.stroke();
@@ -73,15 +112,21 @@ export function drawHouse(c, { level = 0, spill = 0, t = 0, calm = false, number
   c.beginPath(); c.moveTo(58, 194); c.lineTo(200, 66); c.lineTo(342, 194); c.strokeStyle = NAVY; c.lineWidth = 16; c.stroke(); c.strokeStyle = GREEN; c.lineWidth = 8; c.stroke();
   c.beginPath(); c.moveTo(-40, FLOOR + 2); c.lineTo(440, FLOOR + 2); c.strokeStyle = NAVY; c.lineWidth = 5; c.stroke();
   const out = SPILL.filter((b) => b.at < spill * 1.02);
-  for (const pass of [0, 1]) for (const b of out) {
+  if (mood && !out.length) residents(c, mood, level, t, calm);
+  for (const garden of [false, true]) { for (const pass of [0, 1]) for (const b of out) {
+    if (Boolean(b.garden) !== garden) continue;
     const r = b.r * Math.min(1, (spill - b.at) * 9 + 0.15), move = calm ? 0 : Math.sin(t / 800 + b.x) * 1.4;
     bubble(c, b.x + move, b.y, r + (pass ? 0 : 1.8)); c.fillStyle = pass ? FOAM : EDGE; c.fill();
     if (pass && r > 9) { c.beginPath(); c.arc(b.x + move, b.y, r * 0.62, 3.5, 4.6); c.strokeStyle = EDGE; c.lineWidth = 1.6; c.stroke(); }
   }
+  // The two stand in the garden foam up to their necks.
+  if (mood && !garden && out.length) residents(c, mood, level, t, calm); }
   const ride = (at, x, y, turn, draw) => { if (spill <= at) return; c.save(); c.translate(x, y + (calm ? 0 : Math.sin(t / 700 + x) * 2)); c.rotate(turn); const grow = Math.min(1, (spill - at) * 8); c.scale(grow, grow); c.strokeStyle = NAVY; c.lineWidth = 2.5; draw(); c.restore(); };
   ride(0.12, 262, 26, -0.35, () => { c.fillStyle = PINK; c.beginPath(); c.moveTo(-8, -24); c.lineTo(8, -24); c.lineTo(8, 2); c.quadraticCurveTo(22, 4, 22, 13); c.lineTo(0, 15); c.quadraticCurveTo(-8, 13, -8, 4); c.closePath(); c.fill(); c.stroke(); });
-  ride(0.36, 352, 168, 0.5, () => { c.fillStyle = "#fff"; c.beginPath(); c.ellipse(0, 0, 21, 7, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, 0, 11, 3, 0, 0, 7); c.stroke(); });
-  ride(0.55, 60, 168, -0.7, () => { c.fillStyle = GREEN; c.fillRect(-15, -10, 30, 20); c.strokeRect(-15, -10, 30, 20); c.fillStyle = YELLOW; c.fillRect(-15, -10, 30, 11); c.strokeRect(-15, -10, 30, 11); });
+  if (!mood) ride(0.36, 352, 168, 0.5, () => { c.fillStyle = "#fff"; c.beginPath(); c.ellipse(0, 0, 21, 7, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.ellipse(0, 0, 11, 3, 0, 0, 7); c.stroke(); });
+  if (!mood) ride(0.55, 60, 168, -0.7, () => { c.fillStyle = GREEN; c.fillRect(-15, -10, 30, 20); c.strokeRect(-15, -10, 30, 20); c.fillStyle = YELLOW; c.fillRect(-15, -10, 30, 11); c.strokeRect(-15, -10, 30, 11); });
+  if (sealed) envelope(c, t, calm);
+  if (pull) knob(c, FLOOR - (FLOOR - TOP) * level, t, calm);
   if (number !== null) {
     c.font = `400 ${String(number).length > 3 ? 88 : 104}px ${font}, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
     c.strokeStyle = "#fff"; c.lineWidth = 18; const text = number === "?" ? "?" : `${number}%`; c.strokeText(text, 200, 246); c.fillStyle = NAVY; c.fillText(text, 200, 246);
