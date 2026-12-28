@@ -56,3 +56,12 @@ test("the documented fields and limits are the real ones", () => {
   const all = JSON.stringify(DOCS);
   for (const value of [BOUNDS.name, BOUNDS.steps, BOUNDS.criteria]) assert.ok(all.includes(`${value}`), String(value));
 });
+
+test("the step dropdown lists the open steps, and lists or lines both work", () => {
+  const steps = [{ step_id: "1", title: "A", status: "done" }, { step_id: "2", title: "B", status: "not_started" }, { step_id: "3", title: "C", status: "cancelled" }];
+  assert.deepEqual(shapeResult("steps", { mission: { steps } }).map((s) => s.id), ["2"]);
+  assert.deepEqual(toolArgs("steps", { mission_id: " m " }), { mission_id: "m" });
+  assert.deepEqual(lines(["A\nB", "C"]), ["A", "B", "C"]);
+  assert.deepEqual(lines("A\nB"), ["A", "B"]);
+  assert.deepEqual(lines(undefined), []);
+});

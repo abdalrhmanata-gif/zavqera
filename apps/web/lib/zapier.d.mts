@@ -1,4 +1,4 @@
-export declare const ZAPIER_ACTIONS: Readonly<Record<"me" | "missions" | "find-mission" | "templates" | "next-steps" | "mission" | "create-mission" | "create-mission-from-template" | "add-steps" | "complete-step", readonly [string, string | null]>>;
+export declare const ZAPIER_ACTIONS: Readonly<Record<"me" | "missions" | "find-mission" | "templates" | "next-steps" | "mission" | "steps" | "create-mission" | "create-mission-from-template" | "add-steps" | "complete-step", readonly [string, string | null]>>;
 export declare function isAction(name: string): boolean;
 export declare function lines(value: unknown): string[];
 export declare function toolArgs(action: string, input?: Record<string, unknown>): Record<string, unknown>;
