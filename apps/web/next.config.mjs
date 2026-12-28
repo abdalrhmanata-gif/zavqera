@@ -31,7 +31,7 @@ const securityHeaders = [
 // only by Trello. They are plain files without a session, a cookie or a button
 // that does anything on zavqera.com. The rule above still sends
 // X-Frame-Options, which browsers ignore where frame-ancestors is given.
-const powerUpHeaders = [{ key: "Content-Security-Policy", value: "frame-ancestors https://trello.com https://*.trello.com" }];
+const powerUpHeaders = [{ key: "Content-Security-Policy", value: "script-src 'self' https://p.trellocdn.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://trello.com https://*.trello.com" }];
 
 // Slap the Quit may be shown by Bored Button, a site whose red button opens a
 // random page inside its own frame. Only this page: it has no form, no account

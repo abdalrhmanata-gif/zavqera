@@ -11,11 +11,16 @@
   var hint = document.getElementById("hint");
   var problem = document.getElementById("problem");
   var removed = document.getElementById("removed");
+  var send = document.getElementById("send");
+  var sendLink = document.getElementById("sendlink");
   var members = [];
+  var cardName = "";
   var drawn = "";
   add.placeholder = "+ " + w.add;
   add.setAttribute("aria-label", w.add);
   hint.textContent = w.addHint;
+  sendLink.textContent = w.send + " ↗";
+  document.getElementById("sendnote").textContent = w.sendNote;
 
   function make(tag, name, text) {
     var element = document.createElement(tag);
@@ -156,7 +161,7 @@
     // Trello asks for a new drawing after every change. The page is drawn
     // again only when what it shows is different, and never under the hands
     // of someone who is typing.
-    var state = JSON.stringify([steps, members.map(function (member) { return member.id; }), canWrite, day]);
+    var state = JSON.stringify([steps, members.map(function (member) { return member.id; }), canWrite, day, cardName]);
     if (state === drawn || (drawn && writing())) return resize();
     drawn = state;
     var at = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.at : "";
@@ -168,6 +173,9 @@
     if (back) back.focus();
     add.hidden = !canWrite;
     hint.hidden = !canWrite || steps.length > 0;
+    var away = core.listLink(cardName, steps, document.documentElement.lang);
+    if (away) sendLink.href = away;
+    send.hidden = !canWrite || !away;
     return resize();
   }
 
@@ -190,8 +198,9 @@
   });
 
   function show() {
-    return Promise.all([read(), t.board("members")]).then(function (all) {
+    return Promise.all([read(), t.board("members"), t.card("name")]).then(function (all) {
       members = (all[1].members || []).slice().sort(function (a, b) { return String(a.fullName).localeCompare(String(b.fullName)); });
+      cardName = (all[2] && all[2].name) || "";
       return draw(all[0]);
     }).catch(function () { problem.textContent = w.failed; return resize(); });
   }

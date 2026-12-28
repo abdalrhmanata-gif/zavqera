@@ -32,7 +32,7 @@ export const TRELLO_FREE = {
     ["Stays in Trello's own checklist", "No", "Yes", "No, it has its own section", "Yes"],
   ],
   powerTitle: "Checklist Proof, the free Power-Up",
-  powerText: "It adds a section to every card. Paste a list, one step on each line. Then choose who does each step and when it is due, and add a note or link when it is done. The board button “Who does what” lists every step on the board, late ones first.",
+  powerText: "It adds a section to every card. Paste a list, one step on each line. Then choose who does each step and when it is due, and add a note or link when it is done. If someone has no Trello, one link gives them the open steps as a shared list. The board button “Who does what” lists every step on the board, late ones first.",
   review: "Checklist Proof is in Trello's review and can't be installed yet. The link will be here when Trello releases it.",
   install: "Add Checklist Proof to Trello",
   pictures: [
@@ -53,7 +53,7 @@ export const TRELLO_FREE = {
   questions: [
     ["Why does Trello say the free plan has assignees and due dates?", "It has them, for whole cards. Items inside a checklist are a separate, paid feature."],
     ["Can one checklist item have two people?", "No. Trello allows one person per item, on paid plans too. Checklist Proof also has one owner for each step."],
-    ["Where does Checklist Proof keep my steps?", "In Trello, on the card. Nothing is sent to ZAVQERA, and you need no ZAVQERA account."],
+    ["Where does Checklist Proof keep my steps?", "In Trello, on the card. You need no ZAVQERA account. Step names reach ZAVQERA only if you choose to send them to someone without Trello and make the link there."],
   ],
   sourcesTitle: "Sources",
   sources: [

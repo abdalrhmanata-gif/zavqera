@@ -272,7 +272,9 @@ export default function PrivacyPage() {
         Checklist Proof adds steps to a Trello card, each with an owner, a due date and proof. What you write, and which
         board member owns a step, is kept by Trello as shared Power-Up data on the card, and can be read by everyone who
         can see that card. It is not sent to ZAVQERA: we have no copy of your boards, cards, names or notes, and we ask for no Trello account
-        access or token.
+        access or token. The exception is a link you press yourself, &quot;Send the open steps to someone without Trello&quot;: it
+        opens our shared list page with the card&apos;s name and the names of the open steps filled in. They are saved with us only
+        if you then make the list there. Owners, dates and proof are not copied.
       </p>
       <p>
         Its pages are plain files loaded from zavqera.com, so our hosting provider handles the technical data of each

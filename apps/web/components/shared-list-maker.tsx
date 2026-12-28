@@ -47,6 +47,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
     const fillIn = () => {
       const given = listInLink(window.location.hash, window.location.search);
       if (!given) return false;
+      const fromTrello = new URLSearchParams(window.location.search).get("utm_source") === "checklist-proof";
       window.history.replaceState(null, "", window.location.pathname);
       setFile(null);
       setText(given.items.join("\n"));
@@ -54,6 +55,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
       setTitle(given.title || W.nameExample);
       setFilled(true);
       countMoment(`${SHARED_PATH}/filled`);
+      if (fromTrello) countMoment(`${SHARED_PATH}/trello`);
       return true;
     };
     // The example on the page itself is such a link, and the page is already open.
