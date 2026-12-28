@@ -35,7 +35,7 @@
 [[headers]]
   for = "/checklist-proof/*"
   [headers.values]
-    Content-Security-Policy = "frame-ancestors https://trello.com https://*.trello.com"
+    Content-Security-Policy = "script-src 'self' https://p.trellocdn.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://trello.com https://*.trello.com"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 

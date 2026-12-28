@@ -6,8 +6,10 @@
 // not ask for one.
 //
 // Everything a team writes here is kept by Trello itself, on the card (shared
-// Power-Up data). Nothing is sent to zavqera.com: these are plain files, with
-// no server, account or token behind them.
+// Power-Up data). Nothing is sent to zavqera.com by itself: these are plain
+// files, with no server, account or token behind them. The one way out is a link
+// somebody presses, which opens our shared list with a copy of the open steps
+// after the #, a part of an address that browsers do not send to a server.
 //
 // Trello allows 4,096 characters for each card, so a step is short:
 //   [id, name, member id, "YYYY-MM-DD", 0 or 1, proof]
@@ -72,5 +74,17 @@
     try { var url = new URL(found[0]); return /^https?:$/.test(url.protocol) ? url.href : ""; } catch (error) { return ""; }
   }
 
-  root.ChecklistProof = { KEY: KEY, NAME_LENGTH: NAME_LENGTH, PROOF_LENGTH: PROOF_LENGTH, stepsOf: stepsOf, toSave: toSave, fits: fits, namesIn: namesIn, newStep: newStep, today: today, isLate: isLate, countOf: countOf, linkIn: linkIn };
+  /**
+   * For someone who has no Trello: our shared list, filled in with the names
+   * of the open steps. No owner, date or proof goes along.
+   */
+  var LIST_LANGUAGES = ["es", "pt", "fr", "de", "nb", "it", "nl", "pl", "sv", "tr", "ja"];
+  function listLink(title, steps, language) {
+    var names = steps.filter(function (step) { return !step.done; }).map(function (step) { return encodeURIComponent(step.name.replace(/\|/g, "/")); });
+    if (!names.length) return "";
+    var path = (LIST_LANGUAGES.indexOf(language) < 0 ? "" : "/" + language) + "/shared-list";
+    return "https://zavqera.com" + path + "?utm_source=checklist-proof#title=" + encodeURIComponent(words(title, 80)) + "&items=" + names.join("|");
+  }
+
+  root.ChecklistProof = { KEY: KEY, NAME_LENGTH: NAME_LENGTH, PROOF_LENGTH: PROOF_LENGTH, stepsOf: stepsOf, toSave: toSave, fits: fits, namesIn: namesIn, newStep: newStep, today: today, isLate: isLate, countOf: countOf, linkIn: linkIn, listLink: listLink };
 })(typeof self !== "undefined" ? self : globalThis);

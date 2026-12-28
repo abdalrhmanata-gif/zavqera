@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import test from "node:test";
 import nextConfig from "../next.config.mjs";
+import { listInLink, sharedHomePath } from "../lib/shared-list.mjs";
 
 // Checklist Proof, the Trello Power-Up in public/checklist-proof.
 const folder = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "checklist-proof");
@@ -44,6 +45,17 @@ test("late means open and past its day; today is not late", () => {
   assert.deepEqual([count.total, count.done, count.late, count.next.id], [3, 1, 1, "b"]);
 });
 
+test("the link for someone without Trello fills in our shared list, with the open names only", () => {
+  const steps = core.stepsOf([["a", "Milk | eggs & #1", "m1", "2026-12-01", 0, "secret"], ["b", "Done one", "", "", 1, ""], ["c", "Bread", "", "", 0, ""]]);
+  const link = new URL(core.listLink("Café: 1 & 2", steps, "es"));
+  assert.equal(link.origin + link.pathname, "https://zavqera.com/es/shared-list");
+  assert.deepEqual(listInLink(link.hash, link.search), { title: "Café: 1 & 2", items: ["Milk / eggs & #1", "Bread"] });
+  assert.doesNotMatch(link.href, /secret|m1|2026/);
+  assert.equal(new URL(core.listLink("x", steps, "ar")).pathname, "/shared-list");
+  assert.equal(core.listLink("x", core.stepsOf([["b", "Done", "", "", 1, ""]]), "en"), "");
+  for (const language of Object.keys(load("words.js").ChecklistProofWords.all).filter((code) => code !== "ar")) assert.equal(new URL(core.listLink("x", steps, language)).pathname, sharedHomePath(language), language);
+});
+
 test("data that is not ours cannot break the page or become a script link", () => {
   for (const odd of ["x", null, {}, [1], [[]], [["a"]], [["a", " "]], [[1, "x"]]]) assert.deepEqual(plain(core.stepsOf(odd)), []);
   assert.deepEqual(plain(core.stepsOf([["a", "x", 1, "tomorrow", "yes", {}]])), [{ id: "a", name: "x", owner: "", due: "", done: false, proof: "" }]);
@@ -68,7 +80,8 @@ test("every language has every word", () => {
   assert.equal(words.current({ getContext: () => ({ locale: "nb" }) }), "nb");
   assert.equal(words.pick("pt-BR"), "pt");
   assert.equal(words.pick("no"), "nb");
-  assert.equal(words.pick("ja"), "en");
+  assert.equal(words.pick("ja"), "ja");
+  assert.equal(words.pick("fi"), "en");
 });
 
 test("only Trello may frame these files, only Bored Button the hand game, and nobody the rest", async () => {
@@ -77,8 +90,8 @@ test("only Trello may frame these files, only Bored Button the hand game, and no
   const powerUp = rules.findIndex((rule) => rule.source === "/checklist-proof/:path*");
   // Where two rules name the same header, Next.js sends the later one.
   assert.ok(powerUp > everywhere);
-  assert.deepEqual(rules[powerUp].headers, [{ key: "Content-Security-Policy", value: "frame-ancestors https://trello.com https://*.trello.com" }]);
-  const loose = rules.filter((rule) => rule.headers.some((header) => header.key === "Content-Security-Policy" && !header.value.includes("'none'")));
+  assert.deepEqual(rules[powerUp].headers, [{ key: "Content-Security-Policy", value: "script-src 'self' https://p.trellocdn.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors https://trello.com https://*.trello.com" }]);
+  const loose = rules.filter((rule) => rule.headers.some((header) => header.key === "Content-Security-Policy" && !header.value.includes("frame-ancestors 'none'")));
   assert.deepEqual(loose.map((rule) => rule.source), ["/checklist-proof/:path*", "/slap-the-quit"]);
   assert.ok(rules.findIndex((rule) => rule.source === "/slap-the-quit") > everywhere);
 });
