@@ -83,7 +83,7 @@ function ask() {
 }
 function wait() {
   $("title").textContent = w.sealed; $("sub").textContent = w.sealedText;
-  $("send").textContent = w.send; $("copy").textContent = w.copy; $("without").textContent = w.without; $("waitText").textContent = w.waitText;
+  $("send").textContent = w.send; $("copy").textContent = w.copy; $("without").textContent = w.without; $("restart").textContent = w.start; $("waitText").textContent = w.waitText;
   $("waiting").textContent = fill(w.waiting, { n: home.n, s: home.size }); $("without").hidden = home.n < 2;
   show("wait"); Object.assign(view, { toLevel: 0, toSpill: 0, number: null }); wake();
 }
@@ -156,6 +156,7 @@ $("send").onclick = () => give(`${w[home.kind].invite} ${link()}`, $("send"), "s
 $("copy").onclick = () => { count("sent"); copy(link(), $("copy")); };
 $("tell").onclick = () => give(`${fill(w[home.kind].total, { t: home.total })} ${link()}`, $("tell"), "sent");
 $("again").onclick = () => begin(kind, 2, via === "start" ? "again" : "guest");
+$("restart").onclick = () => begin(kind, kind === "work" ? 4 : 2, "again");
 $("fresh").onclick = () => begin("home", 2, "guest");
 $("settle").onclick = () => count("settle");
 
