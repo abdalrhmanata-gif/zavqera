@@ -65,7 +65,7 @@ canvas.addEventListener("pointermove", (event) => { if (dragging) drag(event); }
 for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => { dragging = false; });
 
 // ---- what is on the page
-const show = (part) => { for (const id of ["ask", "wait", "result", "end"]) $(id).hidden = id !== part; $("note").textContent = ""; canvas.classList.toggle("drag", part === "ask"); };
+const show = (part) => { for (const id of ["ask", "wait", "result", "end"]) $(id).hidden = id !== part; $("site").hidden = part !== "wait" && part !== "result"; $("note").textContent = ""; canvas.classList.toggle("drag", part === "ask"); };
 const say = (text) => { $("note").textContent = text; };
 function setSize(value) {
   size = Math.max(2, Math.min(12, value)); $("size").textContent = size;
@@ -185,7 +185,7 @@ $("picture").onclick = async () => {
 function words() {
   document.documentElement.lang = lang;
   $("peopleText").textContent = w.people; $("two").textContent = w.two; $("less").ariaLabel = `${w.people} −`; $("more").ariaLabel = `${w.people} +`;
-  $("study").textContent = w.study; $("studyLink").textContent = w.studyLink; $("kept").textContent = w.kept; $("by").textContent = w.by;
+  $("study").textContent = w.study; $("studyLink").textContent = w.studyLink; $("kept").textContent = w.kept; $("by").textContent = w.by; $("siteText").textContent = w.site; $("site").href = $("by").href = w.siteUrl;
   $("mode").textContent = kind === "work" ? w.home_link : w.work_link; $("lang").value = lang;
 }
 $("mode").onclick = (event) => { event.preventDefault(); begin(kind === "work" ? "home" : "work", kind === "work" ? 2 : 4, "start"); words(); };

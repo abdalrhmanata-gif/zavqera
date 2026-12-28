@@ -65,6 +65,7 @@ ${work ? "" : [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="
 <button class="plain" id="again" type="button"></button>
 </section>
 <section id="end" hidden><button class="main" id="fresh" type="button"></button></section>
+<a class="site" id="site" href="https://zavqera.com/" hidden><b>ZAVQERA</b><span id="siteText"></span></a>
 <p id="note" role="alert"></p>
 <noscript><p>This page needs JavaScript.</p></noscript>
 </main>
