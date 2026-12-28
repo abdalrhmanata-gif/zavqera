@@ -35,6 +35,8 @@ const actions = {
     const id = newCode();
     await db.prepare("INSERT INTO homes (code, kind, size, n, sum, last, day, src, lang, via) VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?)")
       .bind(id, kind, size, pct, last, today(), oneOf(SOURCES, body.src), oneOf(LANGS, body.lang), oneOf(["start", "again", "guest"], body.via) ?? "start").run();
+    // The account has no timer, so about one start in 256 clears what is too old.
+    if (crypto.getRandomValues(new Uint8Array(1))[0] === 0) await db.prepare("DELETE FROM homes WHERE day < ?").bind(today(Date.now() - KEEP_DAYS * 86400000)).run();
     return json({ code: id, kind: body.kind, size, n: 1 });
   },
   async answer(db, body) {
@@ -92,8 +94,5 @@ export default {
       console.error(name, String(error));
       return wrong(503, "busy");
     }
-  },
-  async scheduled(event, env) {
-    await env.DB.prepare("DELETE FROM homes WHERE day < ?").bind(today(Date.now() - KEEP_DAYS * 86400000)).run();
   },
 };

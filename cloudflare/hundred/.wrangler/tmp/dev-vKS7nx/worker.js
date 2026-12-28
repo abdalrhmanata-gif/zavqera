@@ -34,6 +34,7 @@ var actions = {
     if (kind < 0 || size === null || pct === null || !last) return wrong(400, "input");
     const id = newCode();
     await db.prepare("INSERT INTO homes (code, kind, size, n, sum, last, day, src, lang, via) VALUES (?, ?, ?, 1, ?, ?, ?, ?, ?, ?)").bind(id, kind, size, pct, last, today(), oneOf(SOURCES, body.src), oneOf(LANGS, body.lang), oneOf(["start", "again", "guest"], body.via) ?? "start").run();
+    if (crypto.getRandomValues(new Uint8Array(1))[0] === 0) await db.prepare("DELETE FROM homes WHERE day < ?").bind(today(Date.now() - KEEP_DAYS * 864e5)).run();
     return json({ code: id, kind: body.kind, size, n: 1 });
   },
   async answer(db, body) {
@@ -92,9 +93,6 @@ var worker_default = {
       console.error(name, String(error));
       return wrong(503, "busy");
     }
-  },
-  async scheduled(event, env) {
-    await env.DB.prepare("DELETE FROM homes WHERE day < ?").bind(today(Date.now() - KEEP_DAYS * 864e5)).run();
   }
 };
 
@@ -145,7 +143,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-3bElcW/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-JjeNGy/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -177,7 +175,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-3bElcW/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-JjeNGy/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

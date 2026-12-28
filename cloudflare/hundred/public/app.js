@@ -34,9 +34,9 @@ const link = () => `https://${SITE}/${src === "test" ? "?s=test" : ""}#${code}`;
 // ---- the drawing
 const canvas = $("house"), pen = canvas.getContext("2d");
 function fit() { const width = canvas.clientWidth, ratio = Math.min(devicePixelRatio || 1, 3); canvas.width = width * ratio; canvas.height = width * 0.95 * ratio; }
-let moving = false;
+let moving = false, before = 0;
 function frame(t) {
-  const near = (from, to) => (calm ? to : from + (to - from) * 0.09);
+  const share = 1 - Math.exp(-Math.min(100, t - before) / 170), near = (from, to) => (calm ? to : from + (to - from) * share); before = t;
   view.level = near(view.level, view.toLevel);
   // The foam comes out only once the house is full.
   view.spill = view.toSpill && view.level < 0.97 ? 0 : near(view.spill, view.toSpill);
