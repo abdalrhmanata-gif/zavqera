@@ -78,7 +78,7 @@ function brush(c, x, y, turn, colour, { look = 0, up = 0, wide = 0, lid = 0, bro
 }
 /** How the two feel: watch (follow the foam), wait (look away, peek), over, exact, under. */
 function residents(c, mood, level, t, calm) {
-  const beat = (length, at, long) => !calm && (t % length) > at && (t % length) < at + long, sway = calm ? 0 : Math.sin(t / 600) * 0.025;
+  const beat = (length, at, long) => !calm && (t % length) > at && (t % length) < at + long, sway = calm ? 0 : Math.sin(t / 600) * 0.02;
   const face = {
     watch: (s) => ({ look: -s * 0.9, up: level * 2 - 1, brow: 0.3, lid: beat(4300, s < 0 ? 3000 : 3300, 130) ? 1 : 0 }),
     wait: (s) => { const peek = beat(4200, s < 0 ? 600 : 2600, 900); return { look: peek ? -s : s * 0.8, up: peek ? 0 : 0.8, brow: peek ? 0.6 : 0.1 }; },
@@ -87,7 +87,7 @@ function residents(c, mood, level, t, calm) {
     under: (s) => ({ look: beat(3600, 1800, 1300) ? s : -s * 0.6, up: -0.7, brow: -0.8 }),
   }[mood];
   const jump = mood === "over" && !calm ? Math.abs(Math.sin(t / 190)) * 5 : 0;
-  brush(c, 22, FLOOR - jump, -0.05 + sway, YELLOW, face(-1)); brush(c, 378, FLOOR - (jump ? 5 - jump : 0), 0.05 - sway, PINK, face(1));
+  brush(c, 27, FLOOR - jump, -0.035 + sway, YELLOW, face(-1)); brush(c, 373, FLOOR - (jump ? 5 - jump : 0), 0.035 - sway, PINK, face(1));
 }
 /** The sealed answer: nobody can look inside. */
 function envelope(c, t, calm) {
