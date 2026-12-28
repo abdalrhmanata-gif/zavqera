@@ -24,7 +24,7 @@ ${work ? "" : [...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:title" content="${safe(w[kind].q)}">
 <meta property="og:description" content="${safe(text)}">
-<meta property="og:image" content="${SITE}/og-${card}.png">
+<meta property="og:image" content="${SITE}/og-${card}.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
