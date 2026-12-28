@@ -2,11 +2,11 @@
 
 // /assign-trello-checklist-items: the answer to a question people keep asking
 // in Atlassian's community. Facts about Trello come from its own pages, read on
-// CHECKED. When Trello releases the Power-Up, set POWER_UP_URL: the page then
-// shows the button instead of saying that it is in review.
+// CHECKED. Trello released the Power-Up on 28 December 2026. With an empty
+// POWER_UP_URL the page says that it is in review instead of showing the button.
 
 export const TRELLO_FREE_PATH = "/assign-trello-checklist-items";
-export const POWER_UP_URL = "";
+export const POWER_UP_URL = "https://trello.com/power-ups/6b2b887ea17deb9bc05bf4a5/checklist-proof";
 
 export const TRELLO_FREE = {
   metaTitle: "Assign Trello checklist items on the free plan",
