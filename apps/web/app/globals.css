@@ -2822,6 +2822,8 @@ html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 .ask-turn p { margin:6px 0 16px; font-size:17px; }
 .ask-send { margin-top:26px; }
 .ask-send a:not(.ask-second) { color:var(--guide-link); text-decoration:underline; }
+.ask-tell { margin-top:6px; }
+.ask-tell > p { margin:0 0 14px; font-size:17px; line-height:1.45; }
 .ask-ready { margin:0 0 12px; font-size:19px; font-weight:750; }
 .ask-ways { display:flex; flex-wrap:wrap; gap:10px; }
 .ask-delete { margin-top:20px; padding-top:12px; border-top:1px solid var(--line); }

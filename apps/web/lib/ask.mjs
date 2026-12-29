@@ -31,6 +31,12 @@ export const askText = (value, max) => (typeof value === "string" ? value.replac
 /** The link to send. The private key is never part of it. */
 export const askLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}${ASK_PATH}/${code}`;
 
+/**
+ * The answer, ready to go back the way the question came. "#watch" opens the
+ * page on the answer, in any browser, for whoever asked.
+ */
+export const askAnswerText = ({ state, what, note, code }) => `${state}: ${what}${note ? `\n${note}` : ""}\n\n${askLink(code)}#watch`;
+
 export const ASK_WORDS = {
   lead: "Write what you need and send one link. They answer with one tap: on it, done, or can't.",
   small: "Free. No account for you or for them.",
@@ -54,6 +60,9 @@ export const ASK_WORDS = {
   send: "Send answer",
   back: "Back",
   sent: "{name} can see your answer.",
+  tellText: "No message goes to {name} by itself. Send your answer back the way the question came.",
+  tell: "Tell {name}",
+  copyAnswer: "Copy the answer",
   stateWaiting: "No answer yet",
   stateDoing: "On it|state",
   stateDone: "Done|answer",
@@ -68,6 +77,7 @@ export const ASK_WORDS = {
   copied: "Copied",
   copyFailed: "Copy the link by hand:",
   watch: "This page shows the answer as soon as it comes.",
+  whereAnswer: "The answer doesn't come by email. To find this page again, open zavqera.com/ask in this browser and look under \"Your requests\".",
   another: "Ask for something else",
   remove: "Delete this request",
   removeSure: "Yes, delete it for both of you",

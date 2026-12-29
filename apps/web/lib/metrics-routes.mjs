@@ -134,6 +134,7 @@ export const COUNTED_ROUTES = [
   "/ask",
   "/ask/made",
   "/ask/answered",
+  "/ask/told",
   "/ask/turn",
   // The live checklist: its own page, a list opened by its link, made, and
   // the first tick of a visit. A list's own address is never counted: its code

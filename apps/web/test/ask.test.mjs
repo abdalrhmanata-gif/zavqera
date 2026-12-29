@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ASKER_MAX, ASK_ERRORS, ASK_PATH, ASK_STATES, ASK_VIAS, ASK_WORDS as W, NOTE_MAX, PROOF_MAX, STATE_WORDS, WHAT_MAX, askLink, askText, isAskCode, isAskDay, isAskSecret, parseAsk } from "../lib/ask.mjs";
+import { ASKER_MAX, ASK_ERRORS, ASK_PATH, ASK_STATES, ASK_VIAS, ASK_WORDS as W, NOTE_MAX, PROOF_MAX, STATE_WORDS, WHAT_MAX, askAnswerText, askLink, askText, isAskCode, isAskDay, isAskSecret, parseAsk } from "../lib/ask.mjs";
 import { COUNTED_ROUTES, normaliseLinkSource, normaliseRoute } from "../lib/metrics-routes.mjs";
 import { umamiPageFor } from "../lib/umami.mjs";
 
@@ -32,7 +32,7 @@ test("a sent link holds the code and never the key", () => {
 });
 
 test("a request's own address is never counted", () => {
-  for (const path of ["", "/made", "/answered", "/turn"]) assert.ok(COUNTED_ROUTES.includes(ASK_PATH + path));
+  for (const path of ["", "/made", "/answered", "/told", "/turn"]) assert.ok(COUNTED_ROUTES.includes(ASK_PATH + path));
   assert.equal(normaliseRoute(`${ASK_PATH}/abcdefghjk23`), "other");
   assert.equal(umamiPageFor(`${ASK_PATH}/abcdefghjk23`), null);
   assert.equal(normaliseLinkSource("ask-addon"), "utm.ask-addon");
@@ -52,6 +52,21 @@ test("words, days and what the database returns", () => {
   assert.equal(parseAsk({ asker: "A", what: "B", state: "lost" }), null);
   assert.deepEqual(parseAsk({ asker: "A", what: "B", state: "done", note: "", due: "x" }), { asker: "A", what: "B", proof: null, due: null, state: "done", note: null, answeredAt: null });
   for (const code of ["INVALID", "LINK", "BUSY", "UNAVAILABLE", "ALREADY", "NOT_FOUND"]) assert.ok(ASK_ERRORS[code]);
+});
+
+test("the answer to send back opens on the answer and holds no key", () => {
+  const text = askAnswerText({ state: "Done", what: "Send me the signed lease", note: "Signed 12 January", code: "abcdefghjk23" });
+  assert.equal(text, "Done: Send me the signed lease\nSigned 12 January\n\nhttps://zavqera.com/ask/abcdefghjk23#watch");
+  assert.equal(askAnswerText({ state: "On it", what: "Call me", note: null, code: "abcdefghjk23" }), "On it: Call me\n\nhttps://zavqera.com/ask/abcdefghjk23#watch");
+});
+
+test("whoever answers is told that no message goes out by itself, and whoever asks where the answer comes", () => {
+  const view = read("../components/ask-view.tsx");
+  assert.match(view, /answered && <AskTell/);
+  assert.match(view, /W\.whereAnswer/);
+  assert.match(W.tellText, /\{name\}/);
+  // Nothing is sent by us: the three ways are the person's own apps.
+  assert.doesNotMatch(view.slice(view.indexOf("function AskTell"), view.indexOf("function AskDelete")), /callAsk|fetch\(/);
 });
 
 test("every word is there in all five other languages", () => {
