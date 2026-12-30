@@ -10,6 +10,10 @@ export const EDGE_STORE_URL = "https://microsoftedge.microsoft.com/addons/detail
 // again, and the pages say so.
 export const EDGE_SAVES_FILES = true;
 
+// Version 1.2.0 puts the buttons in Microsoft Copilot too. Set to true when
+// both stores have it live, and /copilot-to-pdf-word-excel says so.
+export const EXTENSION_IN_COPILOT = false;
+
 // Where the store shows its reviews, for the one-time "a review helps" note.
 export const CHROME_REVIEWS_URL = `${CHROME_STORE_URL}/reviews`;
 

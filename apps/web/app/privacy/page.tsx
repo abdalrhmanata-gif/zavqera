@@ -315,7 +315,9 @@ export default function PrivacyPage() {
       </p>
       <p>
         The free tool at <Link href="/tidy-paste">zavqera.com/tidy-paste</Link> cleans text in your own browser. The text is
-        not sent to us, unless you press &quot;Open them as a checklist&quot; there.
+        not sent to us, unless you press &quot;Open them as a checklist&quot; there. The same goes for the files made at{" "}
+        <Link href="/copilot-to-pdf-word-excel">zavqera.com/copilot-to-pdf-word-excel</Link>: your browser makes them. If
+        someone follows the &ldquo;Made with ZAVQERA&rdquo; line in one, we count a visit and the kind of file.
       </p>
     </section>
 

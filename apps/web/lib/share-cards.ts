@@ -45,6 +45,7 @@ const FIXED: Record<string, ShareCard> = {
   "/tools": card("Free tools that get work done, not just listed", ["Shared lists and checklists", "Duty rota and SOP generator", "No account"]),
   "/data": card("Numbers you can quote", ["Restaurant inspections", "Workplace injuries", "Missed deadlines and AI plans"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
+  "/copilot-to-pdf-word-excel": card("Save a Copilot answer as PDF, Word or Excel", ["Paste it, press one button", "Free, nothing is uploaded"]),
   "/tidy-paste": card("Paste an AI answer. Get a clean document.", ["No more ** and # in Google Docs or Word", "Free, nothing is uploaded"]),
   "/chatgpt-to-team-checklist": card("Turn a ChatGPT plan into a team checklist", ["Paste the plan", "One link everyone can tick", "Free, no account"]),
   "/checklist-app-with-photo-proof": card("A checklist app with photo proof, for small teams", ["A photo, note or link on every step", "The whole team is free"]),
