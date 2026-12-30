@@ -151,6 +151,7 @@ export const COUNTED_ROUTES = [
   "/shared-list/opened",
   "/shared-list/filled",
   "/shared-list/chatgpt",
+  "/live-checklist/chatgpt",
   // The filled-in list came from a card in Trello (Checklist Proof).
   "/shared-list/trello",
   "/shared-list/made",

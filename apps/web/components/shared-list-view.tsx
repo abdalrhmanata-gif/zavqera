@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CHATGPT_LISTS_URL } from "../lib/assistant-links.mjs";
 import { fill } from "../lib/i18n-core";
 import {
   REPEATS, SHARED_LIMITS, SHARED_PATH, addChanges, addDays, applyChanges, cleanName, cleanNames, cleanText, dayOf, isDone, lastPlace, lookAfter, namesIn, personOf, placeBeside, returnChange, shareOut, sharedLink, tickChange, turnsOf,
@@ -237,6 +238,7 @@ export function SharedListView({ code, initial, gone: goneAtFirst, words: W, lan
     <section className="ask-turn">
       <KeepLists words={W} />
       <a className="ask-main" href={`${SHARED_PATH}?from=list`}>{W.own}</a>
+      <a className="ask-second" href={CHATGPT_LISTS_URL} target="_blank" rel="noopener noreferrer" onClick={() => countMoment(`${SHARED_PATH}/chatgpt`)}>{W.chatgpt}</a>
     </section>
     <div className="ask-quiet">
       <p>{W.careful}</p>
