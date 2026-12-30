@@ -4,7 +4,7 @@
 // year or period, two sources, companies only. Reports and leaks don't count.
 // English on purpose (US-first); every word the page shows is here.
 
-export const RECEIPTS_CHECKED = "2026-12-14";
+export const RECEIPTS_CHECKED = "2026-12-30";
 export const RECEIPTS_YEAR = 2027;
 
 /** @type {import("./receipts-2027.d.mts").Promise2027[]} */
@@ -117,6 +117,39 @@ const PROMISES = [
     sources: [
       ["FLYING: delivery delayed to 2027", "https://www.flyingmag.com/boeing-delays-delivery-of-777x-again/"],
       ["BNN Bloomberg: nearly $5 billion charge", "https://www.bnnbloomberg.ca/business/2025/10/29/boeing-takes-near-us5-billion-hit-on-much-delayed-777x-program/"],
+    ],
+  },
+  {
+    id: "uber-lucid-nuro-bay-area",
+    company: "Uber",
+    item: "Driverless rides in the San Francisco Bay Area, with Lucid and Nuro",
+    promised: "Q1 2027 (Dara Khosrowshahi, 4 November 2026; first promised for 2026)",
+    due: "2027-03-31",
+    sources: [
+      ["Business Wire: driverless testing ahead of a Q1 2027 launch", "https://www.businesswire.com/news/home/20261124557985/en/Nuro-Lucid-and-Uber-Begin-Driverless-Testing-on-Public-Roads-in-the-San-Francisco-Bay-Area"],
+      ["Engadget: public launch in the first quarter of 2027", "https://www.engadget.com/2326365/uber-and-lucid-start-testing-fully-driverless-rides-for-their-robotaxis-in-san-francisco/"],
+    ],
+  },
+  {
+    id: "spacex-starmind",
+    company: "SpaceX",
+    item: "First Starmind AI computer in orbit, with Nvidia chips",
+    promised: "Q4 2027 (Elon Musk, 24 August 2026)",
+    due: "2027-12-31",
+    sources: [
+      ["Light Reading: orbital data centers to start in Q4 2027", "https://www.lightreading.com/satellite/with-nvidia-on-board-spacex-orbital-data-centers-to-hit-significant-scale-in-2028"],
+      ["The New Stack: first launch in the fourth quarter of 2027", "https://thenewstack.io/spacex-nvidia-orbital-ai/"],
+    ],
+  },
+  {
+    id: "lucid-cosmos",
+    company: "Lucid",
+    item: "Cosmos midsize electric SUV in production",
+    promised: "Second half of 2027 (Silvio Napoli, 9 November 2026; first promised for late 2026)",
+    due: "2027-12-31",
+    sources: [
+      ["InsideEVs: on track for the second half of 2027", "https://insideevs.com/news/815062/lucid-cosmos-tesla-model-y-production-on-track/"],
+      ["Electric Vehicles: Napoli on the third-quarter call", "https://eletric-vehicles.com/lucid/lucid-cosmos-in-crash-testing-as-ceo-says-launch-details-coming-in-q1-2027/"],
     ],
   },
 ];
