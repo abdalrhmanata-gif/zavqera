@@ -233,7 +233,7 @@ export const LINK_SOURCES = [
   "ask-addon", "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
   "facebook", "film-clean", "film-pack", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "recipe-button", "reddit", "resolutions-plugin", "shared-checklist", "skill",
-  "sheet", "slap-the-quit", "tidy-paste", "tiktok", "took-longer", "wordpress", "x", "youtube", "zapier",
+  "sheet", "slap-the-quit", "tidy-paste", "tiktok", "todo-mover", "took-longer", "wordpress", "x", "youtube", "zapier",
 ];
 
 /** "Proof_Report" → "utm.proof-report"; "chatgpt.com" → "utm.chatgpt"; unknown → null. */

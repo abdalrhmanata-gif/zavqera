@@ -365,6 +365,27 @@ export default function PrivacyPage() {
     </section>
 
     <section>
+      <h2>6f. Shared List Mover for Microsoft To Do, the browser extension</h2>
+      <p>
+        The extension adds one button to Microsoft To Do in your browser, on to-do.live.com and to-do.office.com. When
+        you press it, or the extension&rsquo;s icon, it reads the name of the open list and the names of its open items
+        from the page and shows them to you. It reads nothing at any other time, changes nothing in To Do, and does not
+        ask for your Microsoft account.
+      </p>
+      <p>
+        <strong>Copy as text</strong> and <strong>Save as a file</strong> happen inside your browser. Nothing is sent to
+        us. <strong>Open it as one shared link</strong> opens our shared list page with the names after &ldquo;#&rdquo;
+        in the address, a part that your browser does not send to any server. We receive the list only if you then press
+        the button on that page that makes it, and keep it like any other shared list. We count that the page was opened
+        from the extension.
+      </p>
+      <p>
+        The extension has no server of its own, sets no cookie and keeps nothing. What it reads is not sold or used for
+        advertising. It is not made by, or connected with, Microsoft.
+      </p>
+    </section>
+
+    <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>
         Some suggestions, such as the review of what you have written and the starter plans, come from rules in our

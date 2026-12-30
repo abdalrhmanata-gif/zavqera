@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/pl/shared-list"
+  },
+  "extDescription": {
+    "message": "Przenieś wspólną listę z Microsoft To Do i nie zgub nikogo: jeden link, bez konta. Albo skopiuj ją lub zapisz jako plik."
+  },
+  "button": {
+    "message": "Zachowaj wszystkich na tej liście"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "reading": {
+    "message": "Czytam listę…"
+  },
+  "noList": {
+    "message": "Nie ma tu otwartej listy. Zaloguj się do To Do, otwórz listę i naciśnij przycisk jeszcze raz."
+  },
+  "empty": {
+    "message": "Na tej liście nie ma otwartych pozycji."
+  },
+  "count": {
+    "message": "Otwarte pozycje: $1. Ukończone są pomijane."
+  },
+  "missing": {
+    "message": "To Do liczy ich o $1 więcej. Zamknij to okno, przewiń listę raz i spróbuj ponownie."
+  },
+  "more": {
+    "message": "Wspólna lista mieści 300 pozycji. Pominięte na końcu: $1."
+  },
+  "move": {
+    "message": "Otwórz jako wspólny link"
+  },
+  "next": {
+    "message": "Utwórz listę na następnej stronie i wyślij link. Każdy, kto go ma, może odhaczać i dodawać, bez konta."
+  },
+  "copy": {
+    "message": "Kopiuj jako tekst"
+  },
+  "copied": {
+    "message": "Skopiowano"
+  },
+  "notCopied": {
+    "message": "Kopiowanie się nie udało"
+  },
+  "save": {
+    "message": "Zapisz jako plik"
+  },
+  "stays": {
+    "message": "Przenoszone są tylko nazwy pozycji, bez kroków, notatek, dat i plików. W To Do nic się nie zmienia."
+  }
+}

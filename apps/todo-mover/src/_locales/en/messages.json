@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/shared-list"
+  },
+  "extDescription": {
+    "message": "Move a shared list out of Microsoft To Do and keep everyone on it: one link, no account. Or copy it, or save it as a file."
+  },
+  "button": {
+    "message": "Keep everyone on this list"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "reading": {
+    "message": "Reading the list…"
+  },
+  "noList": {
+    "message": "No list is open here. Sign in to To Do, open a list and press the button again."
+  },
+  "empty": {
+    "message": "This list has no open items."
+  },
+  "count": {
+    "message": "Open items: $1. Completed ones are left out."
+  },
+  "missing": {
+    "message": "To Do counts $1 more. Close this, scroll through the list once and try again."
+  },
+  "more": {
+    "message": "A shared list holds 300 items. Left out at the end: $1."
+  },
+  "move": {
+    "message": "Open it as one shared link"
+  },
+  "next": {
+    "message": "Make the list on the next page and send its link. Everyone who has the link can tick and add, without an account."
+  },
+  "copy": {
+    "message": "Copy as text"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "notCopied": {
+    "message": "Copying did not work"
+  },
+  "save": {
+    "message": "Save as a file"
+  },
+  "stays": {
+    "message": "Only the names of the items move. Steps, notes, dates and files do not. Nothing is changed in To Do."
+  }
+}
