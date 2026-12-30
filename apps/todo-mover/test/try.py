@@ -6,7 +6,7 @@ import sys, tempfile, pathlib, urllib.parse
 from playwright.sync_api import sync_playwright
 
 SRC = str(pathlib.Path(__file__).resolve().parents[1] / "src")
-PAGE = pathlib.Path(sys.argv[1]).read_text()
+PAGE = pathlib.Path(sys.argv[1]).read_text().replace("<style>", "<style nonce=t>").replace("<script>", "<script nonce=t>")
 OUT = pathlib.Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 
 def check(name, ok, seen=""):
@@ -20,7 +20,7 @@ with sync_playwright() as p:
             color_scheme="dark" if lang == "ar" else "light", args=[f"--disable-extensions-except={SRC}", f"--load-extension={SRC}", f"--lang={lang}"], env={"LANGUAGE": lang.split("-")[0], "HOME": tempfile.mkdtemp()})
         ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         errors = []
-        ctx.route("https://to-do.live.com/**", lambda r: r.fulfill(body=PAGE, content_type="text/html"))
+        ctx.route("https://to-do.live.com/**", lambda r: r.fulfill(body=PAGE, headers={"content-type": "text/html", "content-security-policy": "default-src 'none'; script-src 'nonce-t'; style-src 'nonce-t'; style-src-attr 'unsafe-inline'"}))
         ctx.route("https://zavqera.com/**", lambda r: r.fulfill(body="<title>z</title>", content_type="text/html"))
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -32,6 +32,7 @@ with sync_playwright() as p:
         main = page.locator("#zavqera-list-mover .main")
         main.wait_for(timeout=8000)
         page.screenshot(path=OUT / f"{lang}-panel.png")
+        check(f"{lang}: our style survives strict page rules", main.evaluate("e => getComputedStyle(e).backgroundColor") in ("rgb(8, 127, 120)", "rgb(6, 102, 96)"))
         items = page.locator("#zavqera-list-mover li").all_text_contents()
         check(f"{lang}: six open items, no completed one", len(items) == 6 and "Old thing" not in items, items)
         if lang == "en-US":

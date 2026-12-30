@@ -112,6 +112,7 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
     }
     if (wanted.length === 1) { window.location.assign(`/l/${code}`); return; }
     setBusy(false);
+    setFilled(false);
     setText("");
     setTitle("");
     setFile(null);
@@ -125,24 +126,33 @@ export function SharedListMaker({ words: W, lang, via }: MakerProps) {
     <label className="sl-file"><span>{file ? <bdi>{file.name}</bdi> : W.file}</span><input key={round} type="file" accept=".xlsx,.csv,.txt,.md,.tsv,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange={(event) => void choose(event.target.files?.[0])} /></label>
     {file && <p className="ask-hint">{W.fileHint} <button type="button" className="ask-text" onClick={() => { setFile(null); setRound(round + 1); }}>{W.cancel}</button></p>}
   </>;
+  const items = <label><span>{W.items}</span><textarea value={text} onChange={(event) => { setText(event.target.value); setFile(null); }} rows={6} placeholder={W.itemsExample} dir={text ? "auto" : undefined} disabled={Boolean(file)} /></label>;
+  const what = (file || text.trim()) && <div className="sl-found" role="status">
+    <p><strong>{all.length ? fill(W.found, { count: all.length }) : W.nothing}</strong></p>
+    {several && <div className="sl-choice" role="radiogroup">
+      <label><input type="radio" name="apart" checked={!apart} onChange={() => setApart(false)} /><span>{W.oneList}</span></label>
+      <label><input type="radio" name="apart" checked={apart} onChange={() => setApart(true)} /><span>{fill(W.manyLists, { count: found?.sections.length ?? 0 })}</span></label>
+    </div>}
+    {done > 0 && <label><input type="checkbox" checked={skipDone} onChange={(event) => setSkipDone(event.target.checked)} /><span>{fill(W.skipDone, { count: done })}</span></label>}
+    {inside > 0 && <label><input type="checkbox" checked={checks} onChange={(event) => setChecks(event.target.checked)} /><span>{fill(W.checks, { count: inside })}</span></label>}
+    {file && all.length > 0 && <ul>{lists.flatMap((list) => list.items).slice(0, 6).map((item, index) => <li key={index} className={item.head ? "sl-head" : undefined}><bdi>{item.text}</bdi></li>)}{all.length > 6 && <li aria-hidden="true">…</li>}</ul>}
+  </div>;
+  const naming = !(several && apart) && <label><span>{W.name}</span><input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={SHARED_LIMITS.title} placeholder={found?.title || W.nameExample} autoComplete="off" dir={title ? "auto" : undefined} /></label>;
+  const press = <>
+    <button type="submit" className="ask-main" aria-disabled={busy}>{busy ? W.working : lists.length > 1 ? fill(W.makeMany, { count: lists.length }) : W.make}</button>
+    <p className="ask-error" role="alert">{error}</p>
+  </>;
   return <>
     <form className="ask-form sl-form" onSubmit={(event) => void submit(event)}>
-      {via === "planner" && choice}
-      <label><span>{W.items}</span><textarea value={text} onChange={(event) => { setText(event.target.value); setFile(null); }} rows={6} placeholder={W.itemsExample} dir={text ? "auto" : undefined} disabled={Boolean(file)} /></label>
-      {via !== "planner" && choice}
-      {(file || text.trim()) && <div className="sl-found" role="status">
-        <p><strong>{all.length ? fill(W.found, { count: all.length }) : W.nothing}</strong></p>
-        {several && <div className="sl-choice" role="radiogroup">
-          <label><input type="radio" name="apart" checked={!apart} onChange={() => setApart(false)} /><span>{W.oneList}</span></label>
-          <label><input type="radio" name="apart" checked={apart} onChange={() => setApart(true)} /><span>{fill(W.manyLists, { count: found?.sections.length ?? 0 })}</span></label>
-        </div>}
-        {done > 0 && <label><input type="checkbox" checked={skipDone} onChange={(event) => setSkipDone(event.target.checked)} /><span>{fill(W.skipDone, { count: done })}</span></label>}
-        {inside > 0 && <label><input type="checkbox" checked={checks} onChange={(event) => setChecks(event.target.checked)} /><span>{fill(W.checks, { count: inside })}</span></label>}
-        {file && all.length > 0 && <ul>{lists.flatMap((list) => list.items).slice(0, 6).map((item, index) => <li key={index} className={item.head ? "sl-head" : undefined}><bdi>{item.text}</bdi></li>)}{all.length > 6 && <li aria-hidden="true">…</li>}</ul>}
-      </div>}
-      {!(several && apart) && <label><span>{W.name}</span><input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={SHARED_LIMITS.title} placeholder={found?.title || W.nameExample} autoComplete="off" dir={title ? "auto" : undefined} /></label>}
-      <button type="submit" className="ask-main" aria-disabled={busy}>{busy ? W.working : lists.length > 1 ? fill(W.makeMany, { count: lists.length }) : W.make}</button>
-      <p className="ask-error" role="alert">{error}</p>
+      {/* A list that came in the link is ready: the button stands in sight, and the items under it. */}
+      {filled ? <>{what}{naming}{press}{items}</> : <>
+        {via === "planner" && choice}
+        {items}
+        {via !== "planner" && choice}
+        {what}
+        {naming}
+        {press}
+      </>}
     </form>
     {(mine.length > 0 || added > 0) && <section className="ask-mine" id="your-lists">
       <h2>{W.mine}</h2>

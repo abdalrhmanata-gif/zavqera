@@ -48,7 +48,10 @@
   host.id = "zavqera-list-mover";
   host.dir = say("@@bidi_dir");
   const root = host.attachShadow({ mode: "open" });
-  root.append(make("style", "", STYLE));
+  // A sheet and not a <style>: To Do's own page rules may refuse a <style>.
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(STYLE);
+  root.adoptedStyleSheets = [sheet];
   const bar = make("button", "bar", say("button"));
   const panel = make("div", "panel");
   panel.setAttribute("role", "dialog");
