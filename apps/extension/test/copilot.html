@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Chat | Microsoft Copilot</title>
+<style>body{margin:0;font:16px/1.7 sans-serif}[role=feed]{height:520px;overflow:auto}.inner{position:relative}.turn{position:absolute;left:40px;width:760px}button{font:inherit}</style>
+<div role="feed"><div class="inner"></div></div>
+<script>
+// Built like copilot.com on 30 December 2026: each turn has a numbered place,
+// and only the turns near the screen are in the page.
+const N = Number(new URLSearchParams(location.search).get("n") || 1), H = 900;
+const feed = document.querySelector("[role=feed]"), inner = document.querySelector(".inner");
+inner.style.height = N * H + "px";
+const answer = (i) => `<div><h1>Coffee shop plan ${i}</h1><p>A <strong>short</strong> plan with a <a href="https://example.com/">link</a>.</p>
+<ol><li><p><strong>Research</strong> your market</p></li><li>Budget for rent<ul><li>Coffee machine</li></ul></li><li>Hire staff</li></ol>
+<div role="group" aria-label="Table content"><div><button>Copy table</button></div><table><thead><tr><th>Step</th><th>Cost</th></tr></thead><tbody><tr><td>Rent</td><td>1500</td></tr></tbody></table></div>
+<div><span style="display:none">rent = 1500\nprint(rent)</span><div role="group" aria-label="python code block"><div>Python</div><button>Copy code</button><div data-virtualized-code-find-root="true"><div role="textbox" aria-label="Code editor"><div data-line-index="0">rent = 1500</div></div></div></div></div>
+<p>End of ${i}</p></div>`;
+function draw() {
+  const from = Math.max(0, Math.floor((feed.scrollTop - 300) / H)), to = Math.min(N - 1, Math.floor((feed.scrollTop + feed.clientHeight + 300) / H));
+  inner.querySelectorAll(".turn").forEach((t) => { const i = Number(t.dataset.virtualizerIndex); if (i < from || i > to) t.remove(); });
+  for (let i = from; i <= to; i += 1) {
+    if (inner.querySelector(`[data-virtualizer-index="${i}"]`)) continue;
+    const turn = document.createElement("div");
+    turn.className = "turn"; turn.dataset.virtualizerIndex = i; turn.dataset.virtualizerKey = "k" + i; turn.style.top = i * H + "px";
+    turn.innerHTML = `<div data-testid="chatQuestion"><div role="article"><div data-testid="chatOutput">Question ${i}</div></div></div><div><div data-testid="markdown-reply">${answer(i)}</div></div>`;
+    inner.append(turn);
+  }
+}
+feed.addEventListener("scroll", () => setTimeout(draw, 30)); draw();
+</script>

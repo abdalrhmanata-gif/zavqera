@@ -242,8 +242,9 @@ export default function PrivacyPage() {
     <section>
       <h2>6a. The ZAVQERA browser extension</h2>
       <p>
-        The extension adds a row of buttons under answers on chatgpt.com, claude.ai and gemini.google.com, an item to
-        the right-click menu, and a toolbar window. It reads the text of an answer, the chat on the page, or the text
+        The extension adds a row of buttons under answers on chatgpt.com, claude.ai, gemini.google.com and, from
+        version 1.2, copilot.com, an item to the right-click menu, and a toolbar window. In a long Copilot chat it
+        scrolls through the chat once when you ask for all of it. It reads the text of an answer, the chat on the page, or the text
         you selected, only when you press one of these, and only on that page.
       </p>
       <p>
