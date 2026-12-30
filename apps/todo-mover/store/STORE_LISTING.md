@@ -1,6 +1,8 @@
 # Shared List Mover for Microsoft To Do: store listing
 
-Not handed in yet. Upload `dist/shared-list-mover-<version>.zip` (`build.sh`) after the privacy section 6f is live.
+Not handed in yet. Tried on a real To Do account on 30 December 2026 (Grid and List view, 75 of 75 items). Upload `dist/shared-list-mover-<version>.zip` (`build.sh`) after the privacy section 6f is live.
+
+- **Pictures:** `screenshot-1` to `-3` (1280×800), `small-promo-tile-440x280.png`, `store-icon-128.png`; made with `tool/store-pictures.py`.
 
 - **Name and summary:** from the package, in 14 languages.
 - **Category:** Productivity → Workflow & Planning (Edge: Productivity).
