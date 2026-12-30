@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ASK_ERRORS, ASK_PATH, ASK_WORDS as W, NOTE_MAX, STATE_WORDS, askLink } from "../lib/ask.mjs";
+import { ASK_ERRORS, ASK_PATH, ASK_WORDS as W, NOTE_MAX, STATE_WORDS, askAnswerText, askLink } from "../lib/ask.mjs";
 import type { Ask, AskState } from "../lib/ask.mjs";
+import { AskGmailButton } from "./ask-gmail-button";
 import { callAsk, forgetAsk, savedAsks } from "./ask-client";
 import { fill, useTranslate } from "./localized-text";
 import { countMoment } from "./page-metrics";
@@ -96,7 +97,7 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
     {stateBox}
     {ask.state === "done"
       ? <Link className="ask-main" href={ASK_PATH} prefetch={false}>{t(W.another)}</Link>
-      : <AskSend code={code} asker={ask.asker} waiting={ask.state === "waiting"} />}
+      : <AskSend code={code} asker={ask.asker} waiting={ask.state === "waiting"} own={Boolean(secret)} />}
     {secret && <AskDelete code={code} secret={secret} onGone={() => { forgetAsk(code); setGone(true); }} />}
   </section>;
 
@@ -107,6 +108,7 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
       {request}
       {(ask.state !== "waiting") && stateBox}
       {answered && <p className="ask-sent">{fill(t(W.sent), { name: ask.asker })}</p>}
+      {answered && <AskTell code={code} ask={ask} />}
       {open && !step && secret === null && <div className="ask-buttons">
         <button type="button" className="ask-yes" onClick={() => { setError(""); setStep("done"); }}><span aria-hidden="true">✓</span>{t(W.done)}</button>
         {ask.state !== "doing" && <button type="button" className="ask-onit" aria-disabled={busy} onClick={() => void reply("doing")}><span aria-hidden="true">→</span>{t(W.onIt)}</button>}
@@ -125,6 +127,7 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
       <h2>{t(W.turnTitle)}</h2>
       <p>{t(W.turnText)}</p>
       <a className="ask-main" href={`${ASK_PATH}?from=turn`} onClick={() => countMoment(`${ASK_PATH}/turn`)}>{t(W.turnButton)}</a>
+      <AskGmailButton className="ask-second" />
     </section>}
     <div className="ask-quiet">
       {open && <p>{t(W.careful)}</p>}
@@ -133,33 +136,56 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
   </>;
 }
 
-/** The link, ready to be passed on through the phone's own sheet or copied. */
-function AskSend({ code, asker, waiting }: { code: string; asker: string; waiting: boolean }) {
+/** Something to pass on, through the phone's own sheet, the clipboard, WhatsApp or email. */
+function AskWays({ code, message, subject, copyText, sendLabel, copyLabel, onUse }: { code: string; message: string; subject?: string; copyText: string; sendLabel: string; copyLabel: string; onUse?: () => void }) {
   const t = useTranslate();
   const [copied, setCopied] = useState<"yes" | "no" | null>(null);
   const [native, setNative] = useState(false);
-  const link = askLink(code);
-  const message = `${fill(t(W.message), { name: asker })} ${link}`;
   useEffect(() => { setNative(typeof navigator.share === "function"); }, []);
 
   async function copy() {
-    try { await navigator.clipboard.writeText(link); setCopied("yes"); } catch { setCopied("no"); }
+    try { await navigator.clipboard.writeText(copyText); setCopied("yes"); onUse?.(); } catch { setCopied("no"); }
   }
   async function send() {
-    try { await navigator.share({ text: message }); }
+    try { await navigator.share({ text: message }); onUse?.(); }
     catch (problem) { if (!(problem instanceof DOMException && problem.name === "AbortError")) await copy(); }
   }
+  return <>
+    <div className="ask-ways">
+      {native && <button type="button" className="ask-main" onClick={() => void send()}>{sendLabel}</button>}
+      <button type="button" className={native ? "ask-second" : "ask-main"} onClick={() => void copy()}><span aria-live="polite">{copied === "yes" ? t(W.copied) : copyLabel}</span></button>
+      <a className="ask-second" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" onClick={onUse}>{"WhatsApp"}</a>
+      <a className="ask-second" href={`mailto:?${subject ? `subject=${encodeURIComponent(subject)}&` : ""}body=${encodeURIComponent(message)}`} onClick={onUse}>{t("Email")}</a>
+    </div>
+    {copied === "no" && <p>{t(W.copyFailed)} <bdi dir="ltr">{askLink(code)}</bdi></p>}
+  </>;
+}
+
+/** The link to the request, for whoever made it. */
+function AskSend({ code, asker, waiting, own }: { code: string; asker: string; waiting: boolean; own: boolean }) {
+  const t = useTranslate();
+  const link = askLink(code);
   return <div className="ask-send">
     {waiting && <p className="ask-ready">{t(W.ready)}</p>}
-    <div className="ask-ways">
-      {native && <button type="button" className="ask-main" onClick={() => void send()}>{t(W.sendLink)}</button>}
-      <button type="button" className={native ? "ask-second" : "ask-main"} onClick={() => void copy()}><span aria-live="polite">{copied === "yes" ? t(W.copied) : t(W.copy)}</span></button>
-      <a className="ask-second" href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">{"WhatsApp"}</a>
-      <a className="ask-second" href={`mailto:?body=${encodeURIComponent(message)}`}>{t("Email")}</a>
-    </div>
-    {copied === "no" && <p>{t(W.copyFailed)} <bdi dir="ltr">{link}</bdi></p>}
-    <p className="ask-hint">{t(W.watch)}</p>
+    <AskWays code={code} message={`${fill(t(W.message), { name: asker })} ${link}`} copyText={link} sendLabel={t(W.sendLink)} copyLabel={t(W.copy)} />
+    <p className="ask-hint">{t(W.watch)}{own && <> {t(W.whereAnswer)}</>}</p>
     <p><Link href={ASK_PATH} prefetch={false}>{t(W.another)}</Link></p>
+  </div>;
+}
+
+/**
+ * The answer, for whoever just gave it. We don't know how the question
+ * reached them and hold no address, so they send it back themselves.
+ */
+function AskTell({ code, ask }: { code: string; ask: Ask }) {
+  const t = useTranslate();
+  const counted = useRef(false);
+  const state = t(STATE_WORDS[ask.state]);
+  const message = askAnswerText({ state, what: ask.what, note: ask.note, code });
+  return <div className="ask-send ask-tell">
+    <p>{fill(t(W.tellText), { name: ask.asker })}</p>
+    <AskWays code={code} message={message} subject={`${state}: ${ask.what}`} copyText={message} sendLabel={fill(t(W.tell), { name: ask.asker })} copyLabel={t(W.copyAnswer)}
+      onUse={() => { if (!counted.current) { counted.current = true; countMoment(`${ASK_PATH}/told`); } }} />
   </div>;
 }
 

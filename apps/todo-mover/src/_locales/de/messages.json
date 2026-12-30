@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/de/shared-list"
+  },
+  "extDescription": {
+    "message": "Eine geteilte Liste aus Microsoft To Do mitnehmen und alle behalten: ein Link, kein Konto. Oder kopieren, oder als Datei sichern."
+  },
+  "button": {
+    "message": "Alle auf dieser Liste behalten"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "reading": {
+    "message": "Die Liste wird gelesen…"
+  },
+  "noList": {
+    "message": "Hier ist keine Liste geöffnet. Melden Sie sich bei To Do an, öffnen Sie eine Liste und drücken Sie den Knopf noch einmal."
+  },
+  "empty": {
+    "message": "Diese Liste hat keine offenen Einträge."
+  },
+  "count": {
+    "message": "Offene Einträge: $1. Erledigte werden nicht übernommen."
+  },
+  "missing": {
+    "message": "To Do zählt $1 mehr. Schließen Sie dieses Fenster, scrollen Sie einmal durch die Liste und versuchen Sie es erneut."
+  },
+  "more": {
+    "message": "Eine geteilte Liste fasst 300 Einträge. Am Ende weggelassen: $1."
+  },
+  "move": {
+    "message": "Als geteilten Link öffnen"
+  },
+  "next": {
+    "message": "Erstellen Sie die Liste auf der nächsten Seite und verschicken Sie den Link. Wer ihn hat, kann abhaken und ergänzen, ohne Konto."
+  },
+  "copy": {
+    "message": "Als Text kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "notCopied": {
+    "message": "Kopieren hat nicht geklappt"
+  },
+  "save": {
+    "message": "Als Datei speichern"
+  },
+  "stays": {
+    "message": "Nur die Namen der Einträge werden übernommen, nicht Schritte, Notizen, Termine und Dateien. In To Do ändert sich nichts."
+  }
+}

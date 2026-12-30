@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/sv/shared-list"
+  },
+  "extDescription": {
+    "message": "Ta med en delad lista från Microsoft To Do och behåll alla: en länk, inget konto. Eller kopiera den, eller spara den som fil."
+  },
+  "button": {
+    "message": "Behåll alla på den här listan"
+  },
+  "close": {
+    "message": "Stäng"
+  },
+  "reading": {
+    "message": "Läser listan…"
+  },
+  "noList": {
+    "message": "Ingen lista är öppen här. Logga in på To Do, öppna en lista och tryck på knappen igen."
+  },
+  "empty": {
+    "message": "Den här listan har inga öppna punkter."
+  },
+  "count": {
+    "message": "Öppna punkter: $1. Slutförda följer inte med."
+  },
+  "missing": {
+    "message": "To Do räknar $1 till. Stäng det här, bläddra igenom listan en gång och försök igen."
+  },
+  "more": {
+    "message": "En delad lista rymmer 300 punkter. Utelämnade på slutet: $1."
+  },
+  "move": {
+    "message": "Öppna den som en delad länk"
+  },
+  "next": {
+    "message": "Skapa listan på nästa sida och skicka länken. Alla som har länken kan bocka av och lägga till, utan konto."
+  },
+  "copy": {
+    "message": "Kopiera som text"
+  },
+  "copied": {
+    "message": "Kopierat"
+  },
+  "notCopied": {
+    "message": "Det gick inte att kopiera"
+  },
+  "save": {
+    "message": "Spara som fil"
+  },
+  "stays": {
+    "message": "Bara namnen på punkterna följer med. Steg, anteckningar, datum och filer gör det inte. Inget ändras i To Do."
+  }
+}

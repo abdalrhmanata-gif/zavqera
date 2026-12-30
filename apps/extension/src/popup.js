@@ -17,6 +17,11 @@
     element.addEventListener("click", action);
     return element;
   }
+  /** doc is a document, or a function that reads one from the page. */
+  async function save(pressed, doc, format) {
+    pressed.disabled = true;
+    try { files.save(typeof doc === "function" ? await doc() : doc, format); } finally { pressed.disabled = false; }
+  }
   function section(title, doc, text, source) {
     var part = document.createElement("section");
     var heading = document.createElement("h2");
@@ -24,7 +29,7 @@
     var row = document.createElement("div");
     row.className = "row";
     [["pdf", "PDF"], ["docx", "Word"], ["xlsx", "Excel"]].forEach(function (pair) {
-      row.appendChild(button(pair[1], chrome.i18n.getMessage("saveAs", [pair[1]]), function () { files.save(doc, pair[0]); }));
+      row.appendChild(button(pair[1], chrome.i18n.getMessage("saveAs", [pair[1]]), function (event) { save(event.currentTarget, doc, pair[0]); }));
     });
     if (text) {
       var turn = button(chrome.i18n.getMessage("buttonLabel"), "", function () { chrome.tabs.create({ url: core.importUrl(text, source) }); });
@@ -52,14 +57,14 @@
     var source = core.sourceOf(host);
     var target = { tabId: tab.id };
     if (source !== "web") {
-      var chat = await chrome.tabs.sendMessage(tab.id, { zavqera: "chat" }).catch(function () { return null; });
+      var chat = await chrome.tabs.sendMessage(tab.id, { zavqera: "answers" }).catch(function () { return null; });
       if (!chat) {
         // The page was open before the extension was installed or updated.
         await chrome.scripting.insertCSS({ target: target, files: ["content.css"] });
         await chrome.scripting.executeScript({ target: target, files: ["core.js", "files.js", "content.js"] });
-        chat = await chrome.tabs.sendMessage(tab.id, { zavqera: "chat" });
+        chat = await chrome.tabs.sendMessage(tab.id, { zavqera: "answers" });
       }
-      if (chat && chat.answers) section(chrome.i18n.getMessage("wholeChat"), chat, "", source);
+      if (chat && chat.answers) section(chrome.i18n.getMessage("wholeChat"), function () { return chrome.tabs.sendMessage(tab.id, { zavqera: "chat" }); }, "", source);
     }
     await chrome.scripting.executeScript({ target: target, files: ["core.js"] });
     var picked = (await chrome.scripting.executeScript({ target: target, func: readSelection }))[0].result;

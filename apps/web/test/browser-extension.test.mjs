@@ -51,7 +51,7 @@ test("the extension asks for no more than it uses", () => {
   assert.deepEqual([...manifest.permissions].sort(), ["activeTab", "contextMenus", "scripting"]);
   assert.equal(manifest.host_permissions, undefined);
   const hosts = manifest.content_scripts.flatMap((script) => script.matches).sort();
-  assert.deepEqual(hosts, ["https://chat.openai.com/*", "https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*"]);
+  assert.deepEqual(hosts, ["https://chat.openai.com/*", "https://chatgpt.com/*", "https://claude.ai/*", "https://copilot.com/*", "https://gemini.google.com/*"]);
 });
 
 test("every message exists in every language, within the store's limits", () => {
@@ -65,7 +65,7 @@ test("every message exists in every language, within the store's limits", () => 
     assert.ok(messages.extName.message.length <= 75, `${language} name`);
     assert.ok(messages.extDescription.message.length <= 132, `${language} description`);
     assert.match(messages.saveAs.message, /\$1/, `${language} save as`);
-    for (const name of ["PDF", "Word", "Excel", "ChatGPT", "ZAVQERA"]) assert.ok(messages.extName.message.includes(name), `${language} name: ${name}`);
+    for (const name of ["PDF", "Word", "Excel", "ChatGPT", "Copilot"]) assert.ok(messages.extName.message.includes(name), `${language} name: ${name}`);
   }
 });
 
@@ -87,6 +87,8 @@ test("nothing usable opens the empty paste box, and the source is only a label",
   assert.equal(core.sourceOf("chatgpt.com"), "chatgpt");
   assert.equal(core.sourceOf("claude.ai"), "claude");
   assert.equal(core.sourceOf("gemini.google.com"), "gemini");
+  assert.equal(core.sourceOf("copilot.com"), "copilot");
+  assert.equal(core.sourceOf("notcopilot.com"), "web");
   assert.equal(core.sourceOf("example.com"), "web");
   assert.ok(core.encodeText("x".repeat(20000)).length < 11000);
 });

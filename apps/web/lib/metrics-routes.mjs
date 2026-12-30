@@ -83,6 +83,9 @@ export const COUNTED_ROUTES = [
   // The free cleaner, and a clean version copied from it.
   "/tidy-paste",
   "/tidy-paste/copied",
+  // A Copilot answer pasted, and a file saved from it.
+  "/copilot-to-pdf-word-excel",
+  "/copilot-to-pdf-word-excel/saved",
   // The button for recipe sites: the line for a whole site, or one button.
   "/recipe-button",
   "/recipe-button/site",
@@ -134,7 +137,9 @@ export const COUNTED_ROUTES = [
   "/ask",
   "/ask/made",
   "/ask/answered",
+  "/ask/told",
   "/ask/turn",
+  "/ask/gmail",
   // The live checklist: its own page, a list opened by its link, made, and
   // the first tick of a visit. A list's own address is never counted: its code
   // is what keeps it private.
@@ -148,6 +153,7 @@ export const COUNTED_ROUTES = [
   "/shared-list/opened",
   "/shared-list/filled",
   "/shared-list/chatgpt",
+  "/live-checklist/chatgpt",
   // The filled-in list came from a card in Trello (Checklist Proof).
   "/shared-list/trello",
   "/shared-list/made",
@@ -230,10 +236,10 @@ export function normaliseReferrer(referrer, selfHost) {
  * cannot invent rows or put a word about a person into the table.
  */
 export const LINK_SOURCES = [
-  "ask-addon", "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
+  "answer-file", "ask-addon", "assistant-link", "chatgpt", "checklist-proof", "chrome", "claude", "copilot", "devto", "dlecentral", "dles-gg", "done-link", "edge", "email", "etsy", "extension", "extension-file",
   "facebook", "film-clean", "film-pack", "gemini", "github", "google", "grok", "hackernews", "instagram", "linkedin", "mcp", "medium", "meta-ai", "mistral", "newsletter",
   "notion", "peerlist", "perplexity", "pinterest", "poe", "producthunt", "proof-report", "quits", "recipe-button", "reddit", "resolutions-plugin", "shared-checklist", "skill",
-  "sheet", "slap-the-quit", "tidy-paste", "tiktok", "took-longer", "wordpress", "x", "youtube", "zapier",
+  "sheet", "slap-the-quit", "tidy-paste", "tiktok", "todo-mover", "took-longer", "wordpress", "x", "youtube", "zapier",
 ];
 
 /** "Proof_Report" → "utm.proof-report"; "chatgpt.com" → "utm.chatgpt"; unknown → null. */

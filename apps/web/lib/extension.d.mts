@@ -1,6 +1,7 @@
 export declare const CHROME_STORE_URL: string | null;
 export declare const EDGE_STORE_URL: string | null;
 export declare const EDGE_SAVES_FILES: boolean;
+export declare const EXTENSION_IN_COPILOT: boolean;
 export declare const CHROME_REVIEWS_URL: string;
 export declare const EXTENSION_KEYS: { installed: string; uses: string; dismissed: string; reviewAsked: string };
 export declare const REVIEW_AFTER_USES: number;

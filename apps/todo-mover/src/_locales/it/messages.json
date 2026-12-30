@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/it/shared-list"
+  },
+  "extDescription": {
+    "message": "Porta una lista condivisa fuori da Microsoft To Do senza perdere nessuno: un link, senza account. Oppure copiala o salvala."
+  },
+  "button": {
+    "message": "Tieni tutti in questa lista"
+  },
+  "close": {
+    "message": "Chiudi"
+  },
+  "reading": {
+    "message": "Lettura della lista…"
+  },
+  "noList": {
+    "message": "Qui non è aperta nessuna lista. Accedi a To Do, apri una lista e premi di nuovo il pulsante."
+  },
+  "empty": {
+    "message": "Questa lista non ha voci aperte."
+  },
+  "count": {
+    "message": "Voci aperte: $1. Quelle completate restano fuori."
+  },
+  "missing": {
+    "message": "To Do ne conta altre $1. Chiudi questo riquadro, scorri la lista una volta e riprova."
+  },
+  "more": {
+    "message": "Una lista condivisa contiene 300 voci. Lasciate fuori, alla fine: $1."
+  },
+  "move": {
+    "message": "Aprila come link condiviso"
+  },
+  "next": {
+    "message": "Crea la lista nella pagina successiva e invia il link. Chi ha il link può spuntare e aggiungere, senza account."
+  },
+  "copy": {
+    "message": "Copia come testo"
+  },
+  "copied": {
+    "message": "Copiato"
+  },
+  "notCopied": {
+    "message": "Copia non riuscita"
+  },
+  "save": {
+    "message": "Salva come file"
+  },
+  "stays": {
+    "message": "Passano solo i nomi delle voci. Passaggi, note, date e file no. In To Do non cambia nulla."
+  }
+}

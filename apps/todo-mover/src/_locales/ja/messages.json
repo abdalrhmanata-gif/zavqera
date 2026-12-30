@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/ja/shared-list"
+  },
+  "extDescription": {
+    "message": "Microsoft To Do の共有リストを、メンバー全員そのままで移せます。リンク1つ、アカウント不要。テキストのコピーやファイル保存もできます。"
+  },
+  "button": {
+    "message": "全員そのままで、このリストを移す"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "reading": {
+    "message": "リストを読み込んでいます…"
+  },
+  "noList": {
+    "message": "リストが開かれていません。To Do にサインインしてリストを開き、もう一度ボタンを押してください。"
+  },
+  "empty": {
+    "message": "このリストに未完了の項目はありません。"
+  },
+  "count": {
+    "message": "未完了の項目：$1件。完了済みの項目は含まれません。"
+  },
+  "missing": {
+    "message": "To Do の表示より $1 件少なく読み込まれました。閉じてリストを一度最後までスクロールし、もう一度お試しください。"
+  },
+  "more": {
+    "message": "共有リストに入るのは300項目までです。末尾の $1 件は含まれません。"
+  },
+  "move": {
+    "message": "共有リンクとして開く"
+  },
+  "next": {
+    "message": "次のページでリストを作り、リンクを送ってください。リンクを受け取った人は、アカウントなしでチェックや追加ができます。"
+  },
+  "copy": {
+    "message": "テキストをコピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
+  "notCopied": {
+    "message": "コピーできませんでした"
+  },
+  "save": {
+    "message": "ファイルに保存"
+  },
+  "stays": {
+    "message": "移るのは項目名だけです。ステップ、メモ、日付、ファイルは移りません。To Do の内容は変わりません。"
+  }
+}

@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "ZAVQERA",
   "description": "__MSG_extDescription__",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "default_locale": "en",
   "homepage_url": "https://zavqera.com/extension",
   "icons": {
@@ -34,7 +34,8 @@
         "https://chatgpt.com/*",
         "https://chat.openai.com/*",
         "https://claude.ai/*",
-        "https://gemini.google.com/*"
+        "https://gemini.google.com/*",
+        "https://copilot.com/*"
       ],
       "js": [
         "core.js",

@@ -61,7 +61,7 @@ const NOT_STORED_WITH = [
 const OTHER_LANGUAGES = "ar|es|fr|de|nb";
 
 const CONTENT_PATHS = [
-  "/", "/features", "/pricing", "/ai", "/extension", "/chatgpt-to-team-checklist", "/checklist-app-with-photo-proof", "/tidy-paste", "/assign-trello-checklist-items", "/assign-planner-checklist-items", "/microsoft-to-do-shared-list", "/share-planner-plan-outside-organization", "/founding-teams", "/ask", "/live-checklist", "/recipe-button", "/ready-lists", "/ready-lists/:slug", "/tools", "/privacy", "/terms", "/integrations/zapier", "/integrations/zapier/api",
+  "/", "/features", "/pricing", "/ai", "/extension", "/chatgpt-to-team-checklist", "/checklist-app-with-photo-proof", "/tidy-paste", "/copilot-to-pdf-word-excel", "/assign-trello-checklist-items", "/assign-planner-checklist-items", "/microsoft-to-do-shared-list", "/share-planner-plan-outside-organization", "/founding-teams", "/ask", "/live-checklist", "/recipe-button", "/ready-lists", "/ready-lists/:slug", "/tools", "/privacy", "/terms", "/integrations/zapier", "/integrations/zapier/api",
   "/sop-generator", "/meeting-notes-to-action-items", "/work-completion-report", "/duty-rota-generator", "/raci-matrix-generator",
   "/month-end-close-calendar", "/excel-to-checklist", "/30-60-90-onboarding-plan", "/cost-of-missed-tasks-calculator", "/handover-template",
   "/data", "/deadlines", "/deadlines/leaderboard", "/took-longer", "/slap-the-quit", "/quit", "/quit/:slug",
