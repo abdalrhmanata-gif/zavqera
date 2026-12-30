@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import vm from "node:vm";
 import { SHARED_LANGUAGES, SHARED_LIMITS, SHARED_PATH, listInLink } from "../lib/shared-list.mjs";
+import { readImport } from "../lib/shared-list-import.mjs";
 import { normaliseLinkSource } from "../lib/metrics-routes.mjs";
 
 // The extension that takes a list out of Microsoft To Do (apps/todo-mover) and
@@ -57,4 +58,13 @@ test("it asks for no permission, runs on To Do only, and speaks the languages of
   const paths = readdirSync(`${src}_locales`).map((lang) => JSON.parse(read(`_locales/${lang}/messages.json`)).path.message);
   assert.deepEqual(new Set(paths), new Set([SHARED_PATH, ...SHARED_LANGUAGES.map((lang) => `/${lang}${SHARED_PATH}`)]));
   assert.doesNotMatch(read("panel.js") + read("reader.js"), /innerHTML|fetch\(|XMLHttpRequest|eval\(/);
+});
+
+test("a To Do list printed to a PDF is read without the browser's own lines", () => {
+  const sheet = (time, names, page) => [`${time} Family groceries - To Do`, ...names, `https://to-do.live.com/tasks/l-abc ${page}`].join("\n");
+  const found = readImport(`${sheet("30.12.2026, 09:58", ["Family groceries", "Milk", "Eggs 6/2"], "1/2")}\n${sheet("12/30/26, 9:58 AM", ["Bread"], "2/2")}`);
+  assert.equal(found.title, "Family groceries");
+  assert.deepEqual(found.sections[0].items.map((item) => item.text), ["Milk", "Eggs 6/2", "Bread"]);
+  // Without To Do's address it is somebody's own text.
+  assert.equal(readImport("Reply to Ann - To Do\nMilk").sections[0].items.length, 2);
 });
