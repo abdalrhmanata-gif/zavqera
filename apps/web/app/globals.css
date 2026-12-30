@@ -2686,7 +2686,7 @@ html[dir="rtl"] .feature-view li > span:nth-child(2) { unicode-bidi:isolate; tex
 .tidy-cleans th, .tidy-cleans td { white-space:normal; overflow-wrap:anywhere; }
 
 /* /copilot-to-pdf-word-excel: the same two sides, and the sheet that is printed. */
-.answer-tool .tidy-result th, .answer-tool .tidy-result td { border:1px solid #c4c7c5; padding:5px 8px; text-align:start; vertical-align:top; }
+.answer-tool .tidy-result th, .answer-tool .tidy-result td { border:1px solid #c4c7c5; padding:5px 8px; text-align:start; vertical-align:top; overflow-wrap:break-word; }
 .answer-tool .tidy-result table { border-collapse:collapse; }
 .answer-tool .tidy-result th, .answer-tool .tidy-result pre, .answer-tool .tidy-result code { background:#eef3f3; }
 .answer-tool .tidy-result pre { padding:8px; overflow:auto; }
