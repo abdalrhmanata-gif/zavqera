@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/nb/shared-list"
+  },
+  "extDescription": {
+    "message": "Ta med en delt liste ut av Microsoft To Do og behold alle: én lenke, ingen konto. Eller kopier den, eller lagre den som fil."
+  },
+  "button": {
+    "message": "Behold alle på denne listen"
+  },
+  "close": {
+    "message": "Lukk"
+  },
+  "reading": {
+    "message": "Leser listen…"
+  },
+  "noList": {
+    "message": "Ingen liste er åpen her. Logg på To Do, åpne en liste og trykk på knappen igjen."
+  },
+  "empty": {
+    "message": "Denne listen har ingen åpne punkter."
+  },
+  "count": {
+    "message": "Åpne punkter: $1. Fullførte blir ikke med."
+  },
+  "missing": {
+    "message": "To Do teller $1 til. Lukk dette, bla gjennom listen én gang og prøv igjen."
+  },
+  "more": {
+    "message": "En delt liste har plass til 300 punkter. Utelatt på slutten: $1."
+  },
+  "move": {
+    "message": "Åpne den som én delt lenke"
+  },
+  "next": {
+    "message": "Lag listen på neste side og send lenken. Alle som har lenken, kan krysse av og legge til, uten konto."
+  },
+  "copy": {
+    "message": "Kopier som tekst"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
+  "notCopied": {
+    "message": "Kopieringen gikk ikke"
+  },
+  "save": {
+    "message": "Lagre som fil"
+  },
+  "stays": {
+    "message": "Bare navnene på punktene blir med. Trinn, notater, datoer og filer blir ikke med. Ingenting endres i To Do."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/tr/shared-list"
+  },
+  "extDescription": {
+    "message": "Paylaşılan listeyi Microsoft To Do’dan çıkarın, kimseyi kaybetmeyin: tek bağlantı, hesap yok. Ya da kopyalayın, dosyaya kaydedin."
+  },
+  "button": {
+    "message": "Herkes bu listede kalsın"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "reading": {
+    "message": "Liste okunuyor…"
+  },
+  "noList": {
+    "message": "Burada açık bir liste yok. To Do’da oturum açın, bir liste açın ve düğmeye yeniden basın."
+  },
+  "empty": {
+    "message": "Bu listede açık öğe yok."
+  },
+  "count": {
+    "message": "Açık öğe: $1. Tamamlananlar alınmaz."
+  },
+  "missing": {
+    "message": "To Do $1 öğe daha sayıyor. Bunu kapatın, listeyi bir kez kaydırın ve yeniden deneyin."
+  },
+  "more": {
+    "message": "Paylaşılan liste 300 öğe alır. Sonda dışarıda kalan: $1."
+  },
+  "move": {
+    "message": "Tek bir paylaşım bağlantısı olarak aç"
+  },
+  "next": {
+    "message": "Listeyi sonraki sayfada oluşturun ve bağlantısını gönderin. Bağlantıyı alan herkes hesap açmadan işaretler ve ekler."
+  },
+  "copy": {
+    "message": "Metin olarak kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
+  "notCopied": {
+    "message": "Kopyalanamadı"
+  },
+  "save": {
+    "message": "Dosya olarak kaydet"
+  },
+  "stays": {
+    "message": "Yalnızca öğelerin adları taşınır. Adımlar, notlar, tarihler ve dosyalar taşınmaz. To Do’da hiçbir şey değişmez."
+  }
+}

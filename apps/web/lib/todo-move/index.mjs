@@ -19,7 +19,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do ends on June 30, 2027, and shared lists don't move by themselves. Paste yours here, send one link, and everyone is on it again. No app, no account.",
     howTitle: "How to move it",
     how: [
-      "In To Do, open the list, open its menu and choose Email list. Copy the text from that message. A list you type yourself works too.",
+      "In the To Do app on a computer, open the list, open its menu and choose Email list. Copy the text from that message. In the browser there is no Email list: choose Print list there, turn off steps and notes, save it as a PDF and copy the text from the PDF.",
       "Paste it above. Each line becomes an item, and you see how many were found. If some are missing (people have reported this with long lists), use Print list, save it as a PDF and copy the text from there. What was already ticked can stay behind.",
       "Send the link by WhatsApp, text or email. Whoever opens it can add and tick at once.",
     ],
@@ -47,7 +47,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do termina el 30 de junio de 2027 y las listas compartidas no se mueven solas. Pega la tuya aquí, envía un enlace y todos vuelven a estar dentro. Sin app y sin cuenta.",
     howTitle: "Cómo moverla",
     how: [
-      "En To Do, abre la lista, abre su menú y elige enviarla por correo. Copia el texto de ese mensaje. También sirve una lista escrita a mano.",
+      "En To Do, abre la lista, abre su menú y elige enviarla por correo. Copia el texto de ese mensaje. En el navegador no existe esa opción: ahí imprime la lista sin pasos ni notas, guárdala como PDF y copia el texto del PDF.",
       "Pégala arriba. Cada línea se convierte en un elemento y ves cuántos hay. Si falta alguno (hay quien lo ha contado con listas largas), imprime la lista, guárdala como PDF y copia el texto desde ahí. Lo que ya estaba marcado puede quedarse fuera.",
       "Envía el enlace por WhatsApp, SMS o correo. Quien lo abra puede añadir y marcar al momento.",
     ],
@@ -75,7 +75,7 @@ export const TODO_MOVE_WORDS = {
     lead: "O Microsoft To Do acaba em 30 de junho de 2027, e as listas compartilhadas não mudam sozinhas. Cole a sua aqui, envie um link e todos voltam a participar. Sem app e sem conta.",
     howTitle: "Como mover",
     how: [
-      "No To Do, abra a lista, abra o menu dela e escolha enviar por e-mail. Copie o texto dessa mensagem. Uma lista digitada por você também serve.",
+      "No To Do, abra a lista, abra o menu dela e escolha enviar por e-mail. Copie o texto dessa mensagem. No navegador essa opção não existe: lá, imprima a lista sem etapas nem notas, salve em PDF e copie o texto do PDF.",
       "Cole acima. Cada linha vira um item, e você vê quantos foram encontrados. Se faltar algum (há relatos disso com listas longas), imprima a lista, salve em PDF e copie o texto de lá. O que já estava marcado pode ficar para trás.",
       "Envie o link por WhatsApp, SMS ou e-mail. Quem abrir pode adicionar e marcar na hora.",
     ],
@@ -103,7 +103,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do s'arrête le 30 juin 2027, et les listes partagées ne suivent pas toutes seules. Collez la vôtre ici, envoyez un lien, et chacun la retrouve. Sans appli, sans compte.",
     howTitle: "Comment la déplacer",
     how: [
-      "Dans To Do, ouvrez la liste, puis son menu, et choisissez de l'envoyer par e-mail. Copiez le texte de ce message. Une liste tapée à la main convient aussi.",
+      "Dans To Do, ouvrez la liste, puis son menu, et choisissez de l'envoyer par e-mail. Copiez le texte de ce message. Dans le navigateur, ce choix n'existe pas : imprimez-y la liste sans étapes ni notes, enregistrez-la en PDF et copiez le texte du PDF.",
       "Collez-la ci-dessus. Chaque ligne devient un élément, et vous voyez combien il y en a. S'il en manque (cela a été signalé pour de longues listes), imprimez la liste, enregistrez-la en PDF et copiez le texte depuis ce fichier. Ce qui était déjà coché peut rester de côté.",
       "Envoyez le lien par WhatsApp, SMS ou e-mail. Toute personne qui l'ouvre peut ajouter et cocher aussitôt.",
     ],
@@ -131,7 +131,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do endet am 30. Juni 2027, und geteilte Listen ziehen nicht von selbst um. Füge deine hier ein, schick einen Link, und alle sind wieder dabei. Ohne App, ohne Konto.",
     howTitle: "So ziehst du um",
     how: [
-      "Öffne in To Do die Liste und ihr Menü und schick sie per E-Mail. Kopiere den Text aus dieser Nachricht. Eine selbst getippte Liste geht auch.",
+      "Öffne in To Do die Liste und ihr Menü und schick sie per E-Mail. Kopiere den Text aus dieser Nachricht. Im Browser gibt es das nicht: Druck die Liste dort ohne Schritte und Notizen als PDF und kopiere den Text aus dem PDF.",
       "Füge sie oben ein. Jede Zeile wird ein Eintrag, und du siehst, wie viele es sind. Fehlen welche (das wurde bei langen Listen berichtet), druck die Liste als PDF und kopiere den Text von dort. Was schon abgehakt war, kann zurückbleiben.",
       "Schick den Link per WhatsApp, SMS oder E-Mail. Wer ihn öffnet, kann sofort hinzufügen und abhaken.",
     ],
@@ -159,7 +159,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do chiude il 30 giugno 2027 e le liste condivise non si spostano da sole. Incolla la tua qui, manda un link e ci siete di nuovo tutti. Senza app e senza account.",
     howTitle: "Come spostarla",
     how: [
-      "In To Do apri la lista, apri il suo menu e scegli di inviarla per email. Copia il testo del messaggio. Va bene anche una lista scritta a mano.",
+      "In To Do apri la lista, apri il suo menu e scegli di inviarla per email. Copia il testo del messaggio. Nel browser questa scelta non c'è: lì stampa la lista senza passaggi e note, salvala come PDF e copia il testo dal PDF.",
       "Incollala qui sopra. Ogni riga diventa una voce e vedi quante sono. Se ne manca qualcuna (è stato segnalato con liste lunghe), stampa la lista, salvala come PDF e copia il testo da lì. Ciò che era già spuntato può restare indietro.",
       "Manda il link con WhatsApp, SMS o email. Chi lo apre può aggiungere e spuntare subito.",
     ],
@@ -187,7 +187,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do stopt op 30 juni 2027 en gedeelde lijsten verhuizen niet vanzelf. Plak de jouwe hier, stuur één link en iedereen doet weer mee. Zonder app en zonder account.",
     howTitle: "Zo verhuis je",
     how: [
-      "Open in To Do de lijst en het menu ervan en kies voor versturen per e-mail. Kopieer de tekst uit dat bericht. Een lijst die je zelf typt, werkt ook.",
+      "Open in To Do de lijst en het menu ervan en kies voor versturen per e-mail. Kopieer de tekst uit dat bericht. In de browser bestaat die keuze niet: druk de lijst daar zonder stappen en notities af als pdf en kopieer de tekst uit de pdf.",
       "Plak hem hierboven. Elke regel wordt een item, en je ziet hoeveel het er zijn. Ontbreken er een paar (dat is gemeld bij lange lijsten), druk de lijst dan af als pdf en kopieer de tekst daaruit. Wat al was afgevinkt, kan achterblijven.",
       "Stuur de link via WhatsApp, sms of e-mail. Wie hem opent, kan meteen toevoegen en afvinken.",
     ],
@@ -215,7 +215,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do kończy działanie 30 czerwca 2027, a udostępnione listy nie przenoszą się same. Wklej swoją tutaj, wyślij jeden link i znów wszyscy mają do niej dostęp. Bez aplikacji i bez konta.",
     howTitle: "Jak ją przenieść",
     how: [
-      "W To Do otwórz listę, a potem jej menu, i wybierz wysłanie e-mailem. Skopiuj tekst z tej wiadomości. Lista wpisana ręcznie też się nada.",
+      "W To Do otwórz listę, a potem jej menu, i wybierz wysłanie e-mailem. Skopiuj tekst z tej wiadomości. W przeglądarce nie ma tej opcji: wydrukuj tam listę bez kroków i notatek do PDF i skopiuj tekst z PDF.",
       "Wklej ją powyżej. Każdy wiersz stanie się pozycją, a Ty zobaczysz, ile ich jest. Jeśli czegoś brakuje (zgłaszano to przy długich listach), wydrukuj listę do PDF i skopiuj tekst stamtąd. To, co było już odhaczone, można pominąć.",
       "Wyślij link przez WhatsApp, SMS lub e-mail. Kto go otworzy, od razu może dodawać i odhaczać.",
     ],
@@ -243,7 +243,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do 30 Haziran 2027'de kapanıyor ve paylaşılan listeler kendiliğinden taşınmıyor. Listeni buraya yapıştır, tek bir bağlantı gönder, herkes yeniden içeride olsun. Uygulama yok, hesap yok.",
     howTitle: "Nasıl taşınır",
     how: [
-      "To Do'da listeyi aç, menüsünden listeyi e-postayla göndermeyi seç. O iletideki metni kopyala. Kendi yazdığın bir liste de olur.",
+      "To Do'da listeyi aç, menüsünden listeyi e-postayla göndermeyi seç. O iletideki metni kopyala. Tarayıcıda bu seçenek yok: orada listeyi adımlar ve notlar olmadan yazdır, PDF olarak kaydet ve metni PDF'ten kopyala.",
       "Yukarıya yapıştır. Her satır bir madde olur ve kaç tane bulunduğunu görürsün. Eksik varsa (uzun listelerde bildirilmiş), listeyi yazdırıp PDF olarak kaydet ve metni oradan kopyala. Zaten işaretlenmiş olanlar geride kalabilir.",
       "Bağlantıyı WhatsApp, SMS ya da e-postayla gönder. Açan herkes hemen ekleyip işaretleyebilir.",
     ],
@@ -271,7 +271,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke av seg selv. Lim inn din her, send én lenke, og alle er med igjen. Uten app og uten konto.",
     howTitle: "Slik flytter du den",
     how: [
-      "Åpne listen i To Do, åpne menyen og velg å sende den på e-post. Kopier teksten fra meldingen. En liste du skriver selv, går også fint.",
+      "Åpne listen i To Do, åpne menyen og velg å sende den på e-post. Kopier teksten fra meldingen. I nettleseren finnes ikke det valget: skriv ut listen der uten trinn og notater, lagre den som PDF og kopier teksten fra PDF-en.",
       "Lim den inn over. Hver linje blir et punkt, og du ser hvor mange det er. Mangler det noen (det er meldt om med lange lister), skriv ut listen som PDF og kopier teksten derfra. Det som alt var haket av, kan bli igjen.",
       "Send lenken på WhatsApp, SMS eller e-post. Den som åpner den, kan legge til og hake av med en gang.",
     ],
@@ -299,7 +299,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do upphör 30 juni 2027 och delade listor flyttar inte av sig själva. Klistra in din här, skicka en länk, så är alla med igen. Utan app och utan konto.",
     howTitle: "Så flyttar du den",
     how: [
-      "Öppna listan i To Do, öppna dess meny och välj att skicka den med e-post. Kopiera texten från meddelandet. En lista du skriver själv går också bra.",
+      "Öppna listan i To Do, öppna dess meny och välj att skicka den med e-post. Kopiera texten från meddelandet. I webbläsaren finns inte det valet: skriv ut listan där utan steg och anteckningar, spara den som PDF och kopiera texten från PDF-filen.",
       "Klistra in den ovan. Varje rad blir en punkt, och du ser hur många det är. Saknas några (det har rapporterats med långa listor), skriv ut listan som PDF och kopiera texten därifrån. Det som redan var avbockat kan stanna kvar.",
       "Skicka länken via WhatsApp, sms eller e-post. Den som öppnar den kan lägga till och bocka av direkt.",
     ],
@@ -327,7 +327,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke af sig selv. Indsæt din her, send ét link, og alle er med igen. Uden app og uden konto.",
     howTitle: "Sådan flytter du den",
     how: [
-      "Åbn listen i To Do, åbn dens menu, og vælg at sende den med e-mail. Kopiér teksten fra mailen. En liste, du selv skriver, kan også bruges.",
+      "Åbn listen i To Do, åbn dens menu, og vælg at sende den med e-mail. Kopiér teksten fra mailen. I browseren findes det valg ikke: udskriv listen der uden trin og noter, gem den som PDF, og kopiér teksten fra PDF'en.",
       "Indsæt den ovenfor. Hver linje bliver et punkt, og du kan se, hvor mange der er. Mangler der nogen (det er blevet meldt med lange lister), så udskriv listen som PDF, og kopiér teksten derfra. Det, der allerede var krydset af, kan blive tilbage.",
       "Send linket på WhatsApp, sms eller e-mail. Den, der åbner det, kan tilføje og krydse af med det samme.",
     ],
@@ -355,7 +355,7 @@ export const TODO_MOVE_WORDS = {
     lead: "Microsoft To Do は2027年6月30日に終了し、共有リストは自動では移りません。ここに貼り付けてリンクを1つ送れば、また全員で使えます。アプリも登録もいりません。",
     howTitle: "移し方",
     how: [
-      "To Do でリストを開き、メニューからメールで送信します。届いたメールの本文をコピーしてください。自分で入力したリストでもかまいません。",
+      "To Do でリストを開き、メニューからメールで送信します。届いたメールの本文をコピーしてください。ブラウザー版にはこのメニューがありません。その場合は、ステップとメモを外してリストを印刷し、PDFに保存して、PDFから文字をコピーしてください。",
       "上の欄に貼り付けます。1行が1つの項目になり、見つかった件数が表示されます。長いリストでは一部が抜けるという報告があります。足りないときは、リストを印刷してPDFに保存し、そこから文字をコピーしてください。完了済みのものは除くことができます。",
       "リンクを LINE や WhatsApp、メールで送ります。開いた人は、すぐに追加やチェックができます。",
     ],

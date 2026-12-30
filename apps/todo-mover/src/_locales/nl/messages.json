@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/nl/shared-list"
+  },
+  "extDescription": {
+    "message": "Neem een gedeelde lijst mee uit Microsoft To Do en houd iedereen erbij: één link, geen account. Of kopieer of bewaar hem."
+  },
+  "button": {
+    "message": "Houd iedereen op deze lijst"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "reading": {
+    "message": "De lijst wordt gelezen…"
+  },
+  "noList": {
+    "message": "Er is hier geen lijst open. Meld je aan bij To Do, open een lijst en druk nog eens op de knop."
+  },
+  "empty": {
+    "message": "Deze lijst heeft geen open items."
+  },
+  "count": {
+    "message": "Open items: $1. Voltooide items gaan niet mee."
+  },
+  "missing": {
+    "message": "To Do telt er $1 meer. Sluit dit, scrol één keer door de lijst en probeer het opnieuw."
+  },
+  "more": {
+    "message": "Een gedeelde lijst heeft plaats voor 300 items. Weggelaten aan het eind: $1."
+  },
+  "move": {
+    "message": "Open als één gedeelde link"
+  },
+  "next": {
+    "message": "Maak de lijst op de volgende pagina en stuur de link. Iedereen met de link kan afvinken en toevoegen, zonder account."
+  },
+  "copy": {
+    "message": "Kopieer als tekst"
+  },
+  "copied": {
+    "message": "Gekopieerd"
+  },
+  "notCopied": {
+    "message": "Kopiëren is niet gelukt"
+  },
+  "save": {
+    "message": "Bewaar als bestand"
+  },
+  "stays": {
+    "message": "Alleen de namen van de items gaan mee. Stappen, notities, datums en bestanden niet. In To Do verandert niets."
+  }
+}

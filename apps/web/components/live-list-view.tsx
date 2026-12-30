@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CHATGPT_PLUGIN_URL } from "../lib/assistant-links.mjs";
 import { LIST_ERRORS, LIST_NAME_MAX, LIST_NOTE_MAX, LIST_PATH, LIST_WORDS as W, listLink } from "../lib/live-list.mjs";
 import type { LiveList, LiveTick } from "../lib/live-list.mjs";
 import { callList, forgetList, saveName, savedLists, savedName } from "./live-list-client";
@@ -126,6 +127,7 @@ export function LiveListView({ code, initial, children }: { code: string; initia
       <h2>{t(W.loopTitle)}</h2>
       <p>{t(W.loopText)}</p>
       <a className="ask-main" href={`${LIST_PATH}?from=list`}>{t(W.loopNew)}</a>
+      <a className="ask-second" href={CHATGPT_PLUGIN_URL} target="_blank" rel="noopener noreferrer" onClick={() => countMoment(`${LIST_PATH}/chatgpt`)}>{t(W.loopChatgpt)}</a>
       <LiveListButton from={{ copy: code, via: "copy" }} label={W.loopCopy} className="ask-text live-again" />
     </section>
     {children}

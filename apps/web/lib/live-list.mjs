@@ -58,6 +58,7 @@ export const LIST_WORDS = {
   loopTitle: "Need a list of your own?",
   loopText: "It gets its own link. No account, about ten seconds.",
   loopNew: "Make your own list",
+  loopChatgpt: "Make it in ChatGPT",
   loopCopy: "Use these steps again, nothing ticked",
   saveTitle: "Want an owner and a date on each step?",
   saveText: "Save a copy in a free account and add owners, due dates and photos as proof. This page stays as it is.",
