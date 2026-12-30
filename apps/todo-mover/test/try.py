@@ -46,10 +46,10 @@ with sync_playwright() as p:
             check("file", d.value.suggested_filename == "Groceries.txt" and "- قهوة" in pathlib.Path(d.value.path()).read_text(), d.value.suggested_filename)
             main.focus(); page.keyboard.press("Escape")
             check("Escape closes, keys stay out of To Do", bar.is_visible() and "Escape" not in (page.evaluate("window.keys||[]")), page.evaluate("window.keys||[]"))
-            for n, c, text in [(130, None, "130"), (340, None, "40"), (6, 9, "3"), (0, None, "no open")]:
+            for n, c, text in [(130, None, "Open items: 130."), (340, None, "end: 40."), (6, 9, "counts 3 more"), (0, None, "no open"), ("130&view=list", None, "Open items: 130."), ("340&view=list", None, "end: 40.")]:
                 page.goto(f"https://to-do.live.com/tasks/?n={n}" + (f"&c={c}" if c else ""))
                 bar.click(); page.locator("#zavqera-list-mover .panel p").first.wait_for()
-                page.wait_for_function("() => !/Reading/.test(document.querySelector('#zavqera-list-mover').shadowRoot.querySelector('.panel').textContent)", timeout=20000)
+                page.wait_for_function("() => !/Reading/.test(document.querySelector('#zavqera-list-mover').shadowRoot.querySelector('.panel').textContent)", timeout=60000)
                 seen = page.locator("#zavqera-list-mover .panel").inner_text()
                 check(f"{n} items, menu says {c or n}", text in seen, seen[:200])
             page.evaluate("document.querySelector('.listTitle').textContent='Packing'"); page.wait_for_timeout(1200)

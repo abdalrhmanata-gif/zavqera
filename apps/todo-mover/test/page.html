@@ -3,12 +3,20 @@
 <nav><div class="listItem-container active"><span class="listItem-title">Groceries</span> <span class="listItem-count"></span></div></nav>
 <main><h2 class="listTitle">Groceries </h2><div class="chunkedScrollContainer"></div></main>
 <script>
-const q=new URLSearchParams(location.search), total=+(q.get('n')??6);
+// Built like To Do on 30 December 2026: ?view=list adds rows as it is scrolled,
+// the usual grid also takes away the rows that are out of sight.
+const q=new URLSearchParams(location.search), total=+(q.get('n')??6), grid=q.get('view')!=='list';
 const names=['Milk','Bread | rye','Olive oil & salt','قهوة','Eggs, 12','<b>Soap</b>'];
 const all=[...Array(total)].map((_,i)=>({t:names[i]??'Item '+(i+1),d:false})).concat([{t:'Old thing',d:true}]);
-const box=document.querySelector('.chunkedScrollContainer');let shown=0;
-const more=()=>{for(const x of all.slice(shown,shown+25)){const r=document.createElement('div');r.className='taskItem';r.innerHTML='<div class="taskItem-body"><span role="checkbox" aria-checked="'+x.d+'"></span><button class="taskItem-titleWrapper"><span class="taskItem-title"></span></button></div>';r.querySelector('.taskItem-title').textContent=x.t;box.append(r)}shown+=25};
-if(total>=0)more();box.addEventListener('scroll',()=>{if(shown<all.length&&box.scrollTop+box.clientHeight>box.scrollHeight-20)setTimeout(more,120)});
+const box=document.querySelector('.chunkedScrollContainer');
+function draw(x,i){const r=document.createElement('div');
+ if(grid){r.className='grid-row';r.style.cssText='position:absolute;height:40px;left:0;right:0;background:#fff;border-bottom:1px solid #eee;top:'+i*40+'px';
+  r.innerHTML='<div class="grid-cell" id="t'+i+'_markTaskAsComplete"><span role="checkbox" aria-checked="'+x.d+'"></span></div><div class="grid-cell titleColumnCell" id="t'+i+'_title"><div class="quickaction-cell"><div class="show-ellipsis"></div><div>Open details (Alt+I)</div></div></div>';r.querySelector('.show-ellipsis').textContent=x.t}
+ else{r.className='taskItem';r.innerHTML='<div class="taskItem-body"><span role="checkbox" aria-checked="'+x.d+'"></span><button class="taskItem-titleWrapper"><span class="taskItem-title"></span></button></div>';r.querySelector('.taskItem-title').textContent=x.t}
+ return r}
+if(grid){box.innerHTML='<div class="grid-container" style="position:relative;height:'+all.length*40+'px"></div>';const g=box.firstChild;
+ const show=()=>{const a=Math.max(0,Math.floor(box.scrollTop/40)-3);g.replaceChildren(...all.slice(a,a+16).map((x,i)=>draw(x,a+i)))};show();box.addEventListener('scroll',()=>setTimeout(show,30))}
+else{let n=0;const more=()=>{box.append(...all.slice(n,n+9).map(draw));n+=9};more();box.addEventListener('scroll',()=>{if(n<all.length&&box.scrollTop+box.clientHeight>box.scrollHeight-20)setTimeout(more,60)})}
 document.querySelector('.listItem-count').textContent=q.get('c')??total;
 addEventListener('keydown',e=>{(window.keys??=[]).push(e.key)});
 </script>

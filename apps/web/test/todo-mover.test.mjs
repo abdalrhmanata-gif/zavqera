@@ -11,7 +11,7 @@ import { normaliseLinkSource } from "../lib/metrics-routes.mjs";
 
 const src = fileURLToPath(new URL("../../todo-mover/src/", import.meta.url));
 const read = (path) => readFileSync(src + path, "utf8");
-const sandbox = { setTimeout };
+const sandbox = { setTimeout, getComputedStyle: () => ({ overflowY: "visible" }) };
 vm.runInNewContext(read("reader.js"), sandbox);
 const { readList, linkFor, textFor, fileName } = sandbox.toDoReader;
 
@@ -19,8 +19,7 @@ const node = (text) => ({ textContent: text });
 /** A To Do page as far as the reader looks at it. */
 function page({ title = "Groceries", rows, count }) {
   const items = rows.map(([text, done]) => ({
-    classList: { contains: () => false },
-    querySelector: (what) => (what === ".taskItem-title" ? node(text) : { getAttribute: () => String(Boolean(done)) }),
+    querySelector: (what) => (what === ".taskItem-title" ? node(text) : what.startsWith(".titleColumnCell") ? null : { getAttribute: () => String(Boolean(done)) }),
   }));
   const one = { ".listTitle": title && node(title), ".listItem-container.active .listItem-count": count === undefined ? null : node(String(count)) };
   return { querySelector: (what) => one[what] ?? null, querySelectorAll: () => items };

@@ -2,19 +2,26 @@
 // names of its open items. It reads the page only when it is asked to, and
 // changes nothing in it.
 //
-// To Do draws the top of a long list and adds rows as it is scrolled, so the
-// reader scrolls down until no more rows come, and then puts the list back
-// where it was. The number beside the list in To Do's own menu tells whether
-// everything was read.
+// To Do has two views, and neither holds a long list whole. "List" adds rows as
+// it is scrolled. "Grid", the usual one, also takes away the rows that are out
+// of sight. So the reader walks down the list, remembers every item it meets,
+// and then puts the list back where it was. The number beside the list in To
+// Do's own menu tells whether everything was read. Seen on 30 December 2026.
 globalThis.toDoReader = (() => {
   const LIMITS = { title: 90, text: 255, items: 300 };
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const clean = (value) => String(value ?? "").replace(/[\u0000-\u001f\u007f-\u009f\s]+/g, " ").trim();
   const cut = (value, max) => { const letters = [...clean(value)]; return letters.length <= max ? letters.join("") : `${letters.slice(0, max - 1).join("").trimEnd()}…`; };
 
-  const isTicked = (row) => row.querySelector('[role="checkbox"][aria-checked]')?.getAttribute("aria-checked") === "true" || row.classList.contains("completed");
-  const itemName = (row) => cut(row.querySelector(".taskItem-title")?.textContent, LIMITS.text);
-  const rowsIn = (page) => [...page.querySelectorAll(".taskItem")];
+  const ROW = ".grid-row, .taskItem";
+  const isTicked = (row) => row.querySelector('[role="checkbox"][aria-checked]')?.getAttribute("aria-checked") === "true";
+  /** The cell that holds the name in Grid has the item's own id, which stays when the row is drawn again. */
+  const nameCell = (row) => row.querySelector('.titleColumnCell[id$="_title"]');
+  const itemName = (row) => {
+    const cell = nameCell(row);
+    const name = cell ? cell.querySelector(".show-ellipsis") ?? cell.querySelector(".quickaction-cell") : row.querySelector(".taskItem-title");
+    return cut(name?.textContent, LIMITS.text);
+  };
 
   /** The name over the list, or beside it in the menu. */
   function listName(page) {
@@ -28,28 +35,50 @@ globalThis.toDoReader = (() => {
     return digits ? Number(digits) : null;
   }
 
-  async function scrollToEnd(page, pause) {
-    const box = page.querySelector(".chunkedScrollContainer");
-    if (!box) return () => {};
-    const before = box.scrollTop;
-    let same = 0;
-    for (let turn = 0, count = rowsIn(page).length; turn < 80 && same < 3; turn += 1) {
-      box.scrollTop = box.scrollHeight;
-      await wait(pause);
-      const now = rowsIn(page).length;
-      same = now === count ? same + 1 : 0;
-      count = now;
+  /** The part of the page that scrolls the list, or null when all of it is in sight. */
+  function scrollerOf(page) {
+    for (let box = page.querySelector(ROW)?.parentElement; box; box = box.parentElement) {
+      if (box.scrollHeight > box.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(box).overflowY)) return box;
     }
-    return () => { box.scrollTop = before; };
+    return null;
+  }
+
+  /** Every open item, in the order of the page. tell hears how many were met so far. */
+  async function openItems(page, pause, tell) {
+    const met = new Map();
+    const look = () => {
+      for (const row of page.querySelectorAll(ROW)) {
+        const name = itemName(row);
+        if (name) met.set(nameCell(row)?.id ?? row, isTicked(row) ? null : name);
+      }
+      return [...met.values()].filter(Boolean);
+    };
+    const box = scrollerOf(page);
+    if (!box) return look();
+    const before = box.scrollTop;
+    const shown = countShown(page);
+    box.scrollTop = 0;
+    await wait(pause);
+    let names = look();
+    // At the bottom the list may still be waiting for rows, so it gets a few more turns.
+    for (let still = 0; still < 6 && names.length !== shown; ) {
+      const place = box.scrollTop;
+      const known = met.size;
+      box.scrollTop = place + box.clientHeight * 0.8;
+      await wait(pause);
+      names = look();
+      tell(names.length);
+      still = met.size === known && box.scrollTop <= place + 1 ? still + 1 : 0;
+    }
+    box.scrollTop = before;
+    return names;
   }
 
   /** { title, items, more, missing } or null when no list is open. */
-  async function readList(page = document, pause = 200) {
+  async function readList(page = document, pause = 90, tell = () => {}) {
     const title = listName(page);
     if (!title) return null;
-    const putBack = await scrollToEnd(page, pause);
-    const names = rowsIn(page).filter((row) => !isTicked(row)).map(itemName).filter(Boolean);
-    putBack();
+    const names = await openItems(page, pause, tell);
     // Another list was opened while this one was being read.
     if (listName(page) !== title) return null;
     const shown = countShown(page);

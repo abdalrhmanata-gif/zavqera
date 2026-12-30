@@ -110,9 +110,12 @@
   }
 
   let reading = false;
+  /** The list the panel is about. */
+  let about = "";
   async function open() {
     if (reading) return;
     reading = true;
+    about = listName(document);
     if (!host.isConnected) document.body.append(host);
     bar.hidden = true;
     panel.hidden = false;
@@ -121,7 +124,7 @@
     wait.setAttribute("role", "status");
     panel.append(wait);
     try {
-      const list = await readList();
+      const list = await readList(document, 90, (met) => { wait.textContent = `${say("reading")} ${met}`; });
       if (panel.hidden) return;
       if (list) showList(list);
       else panel.lastChild.textContent = say("noList");
@@ -135,7 +138,7 @@
 
   // To Do shows a welcome page to a reader who is not signed in: no list, no button.
   const place = () => {
-    const signedIn = Boolean(document.querySelector(".listTitle, .taskItem, .listItem-container"));
+    const signedIn = Boolean(document.querySelector(".listTitle, .listItem-container"));
     if (signedIn && !host.isConnected) document.body.append(host);
     if (!signedIn && host.isConnected && panel.hidden) host.remove();
   };
@@ -143,10 +146,7 @@
   setInterval(place, 1500);
 
   // A panel about one list does not stay over another one.
-  let shown = "";
   setInterval(() => {
-    const now = listName(document);
-    if (now !== shown && !panel.hidden && !reading) { panel.hidden = true; bar.hidden = false; }
-    shown = now;
+    if (!panel.hidden && !reading && listName(document) !== about) { panel.hidden = true; bar.hidden = false; }
   }, 500);
 })();
