@@ -60,7 +60,7 @@ const DE: Record<string, string> = {
   "Your name":"Dein Name",
   "The same, inside Gmail™":"Dasselbe in Gmail™",
   "A free add-on puts your request and the three buttons into the email you are writing, and shows the answer beside your inbox. It can't read your mail.":"Ein kostenloses Add-on setzt deine Bitte und die drei Knöpfe in die E-Mail, die du schreibst, und zeigt die Antwort neben deinem Posteingang. Es kann deine E-Mails nicht lesen.",
-  "It is not in Google's store yet. We are asking Google to review it.":"Es ist noch nicht im Store von Google. Wir bitten Google um die Prüfung.",
+  "Add it to Gmail, free":"Kostenlos zu Gmail hinzufügen",
   "What the add-on does with your data":"Was das Add-on mit deinen Daten macht",
   "What do you need from them?":"Was brauchst du?",
   "For example: Send me the signed lease":"Zum Beispiel: Schick mir den unterschriebenen Mietvertrag",

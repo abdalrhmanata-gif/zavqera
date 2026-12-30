@@ -60,7 +60,7 @@ const NB: Record<string, string> = {
   "Your name":"Navnet ditt",
   "The same, inside Gmail™":"Det samme, i Gmail™",
   "A free add-on puts your request and the three buttons into the email you are writing, and shows the answer beside your inbox. It can't read your mail.":"Et gratis tillegg legger forespørselen og de tre knappene inn i e-posten du skriver, og viser svaret ved siden av innboksen. Det kan ikke lese e-posten din.",
-  "It is not in Google's store yet. We are asking Google to review it.":"Det ligger ikke i Googles butikk ennå. Vi ber Google om å gjennomgå det.",
+  "Add it to Gmail, free":"Legg den til i Gmail, gratis",
   "What the add-on does with your data":"Hva tillegget gjør med dataene dine",
   "What do you need from them?":"Hva trenger du fra dem?",
   "For example: Send me the signed lease":"For eksempel: Send meg den signerte leiekontrakten",

@@ -2818,6 +2818,7 @@ html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 .ask-state-done .ask-mark, .ask-state-doing .ask-mark { background:#fff; color:var(--a-ink); }
 .ask-sent { margin:12px 0 0; font-size:17px; }
 .ask-turn { margin-top:36px; padding:24px 20px; border-radius:24px; border:2px solid var(--ink); }
+.ask-turn .ask-main + .ask-second { margin-top:12px; }
 .ask-turn h2 { margin:0; font-size:26px; letter-spacing:-.01em; }
 .ask-turn p { margin:6px 0 16px; font-size:17px; }
 .ask-send { margin-top:26px; }
@@ -2835,7 +2836,7 @@ html[dir="rtl"] .ask-chosen span { transform:scaleX(-1); }
 .ask-gmail h2 { margin:0 0 6px; font-size:22px; }
 .ask-gmail p { margin:0 0 8px; }
 .ask-gmail bdi { font-weight:700; }
-.ask-gmail a { color:var(--guide-link); text-decoration:underline; }
+.ask-gmail a:not(.ask-main) { color:var(--guide-link); text-decoration:underline; }
 .ask-mine { margin-top:34px; padding-top:20px; border-top:1px solid var(--line); }
 .ask-mine h2 { margin:0 0 6px; font-size:19px; }
 .ask-mine ul { list-style:none; margin:0; padding:0; }

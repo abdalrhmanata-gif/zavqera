@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ASK_ERRORS, ASK_PATH, ASK_WORDS as W, NOTE_MAX, STATE_WORDS, askAnswerText, askLink } from "../lib/ask.mjs";
 import type { Ask, AskState } from "../lib/ask.mjs";
+import { AskGmailButton } from "./ask-gmail-button";
 import { callAsk, forgetAsk, savedAsks } from "./ask-client";
 import { fill, useTranslate } from "./localized-text";
 import { countMoment } from "./page-metrics";
@@ -126,6 +127,7 @@ export function AskView({ code, initial }: { code: string; initial: Ask }) {
       <h2>{t(W.turnTitle)}</h2>
       <p>{t(W.turnText)}</p>
       <a className="ask-main" href={`${ASK_PATH}?from=turn`} onClick={() => countMoment(`${ASK_PATH}/turn`)}>{t(W.turnButton)}</a>
+      <AskGmailButton className="ask-second" />
     </section>}
     <div className="ask-quiet">
       {open && <p>{t(W.careful)}</p>}

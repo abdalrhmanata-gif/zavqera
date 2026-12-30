@@ -136,6 +136,7 @@ export const COUNTED_ROUTES = [
   "/ask/answered",
   "/ask/told",
   "/ask/turn",
+  "/ask/gmail",
   // The live checklist: its own page, a list opened by its link, made, and
   // the first tick of a visit. A list's own address is never counted: its code
   // is what keeps it private.

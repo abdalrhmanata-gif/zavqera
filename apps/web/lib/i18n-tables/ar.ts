@@ -60,7 +60,7 @@ const AR: Record<string, string> = {
   "Your name":"اسمك",
   "The same, inside Gmail™":"الشيء نفسه داخل Gmail™\u200e",
   "A free add-on puts your request and the three buttons into the email you are writing, and shows the answer beside your inbox. It can't read your mail.":"إضافة مجانية تضع طلبك والأزرار الثلاثة في الرسالة التي تكتبها، وتعرض الإجابة بجانب بريدك الوارد. ولا تستطيع قراءة بريدك.",
-  "It is not in Google's store yet. We are asking Google to review it.":"ليست في متجر Google بعد. نطلب من Google مراجعتها.",
+  "Add it to Gmail, free":"أضفها إلى Gmail مجانًا",
   "What the add-on does with your data":"ماذا تفعل الإضافة ببياناتك",
   "What do you need from them?":"ماذا تحتاج منهم؟",
   "For example: Send me the signed lease":"مثال: أرسل لي عقد الإيجار الموقّع",

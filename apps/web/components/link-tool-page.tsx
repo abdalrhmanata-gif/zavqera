@@ -9,6 +9,7 @@ import { LIST_PATH, LIST_WORDS } from "../lib/live-list.mjs";
 import { sharePicture } from "../lib/share-cards";
 import { LIST_LANGUAGE_NAMES } from "../lib/shared-list-names.mjs";
 import { AskForm } from "./ask-form";
+import { AskGmailButton } from "./ask-gmail-button";
 import { LinkToolQuestions, LinkToolSchema, MoreLinkTools } from "./link-tool-parts";
 import { LiveListForm } from "./live-list-form";
 import { PageLanguage } from "./localized-text";
@@ -51,14 +52,14 @@ export function LinkToolPage({ tool, lang, address = linkToolPath(PATHS[tool], l
       <p className="ask-hint">{t(W.small)}</p>
     </header>
     <PageLanguage lang={lang}>{tool === "list" ? <LiveListForm /> : <AskForm />}</PageLanguage>
-    <LinkToolQuestions title={L.questions} questions={words.all} />
     {tool === "ask" && <section id="gmail" className="ask-gmail">
       <h2>{t(ASK_WORDS.gmailTitle)}</h2>
       <p><bdi lang="en">{ASK_ADDON.name}</bdi></p>
       <p>{t(ASK_WORDS.gmailText)}</p>
-      <p>{t(ASK_WORDS.gmailState)}</p>
+      <PageLanguage lang={lang}><AskGmailButton className="ask-main" /></PageLanguage>
       <p><Link href={ASK_ADDON.privacy} prefetch={false}>{t(ASK_WORDS.gmailPrivacy)}</Link></p>
     </section>}
+    <LinkToolQuestions title={L.questions} questions={words.all} />
     <MoreLinkTools lang={lang} here={PATHS[tool]} />
     <div className="ask-quiet">
       <p>{t(W.whoSees)}</p>
