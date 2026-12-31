@@ -101,7 +101,7 @@ Its one setting is removed. Lists that your readers made are theirs and stay.
 The button is a link to the shared list on zavqera.com, a service of ZAVQERA, the maker of this plugin. The list lives there, because several people have to see the same one.
 
 * **While a page is read:** nothing is sent. The plugin makes no request to zavqera.com or to anybody else, neither from your site nor from the reader's browser.
-* **When a reader presses the button:** their browser opens zavqera.com in a new tab, as with any link. The ingredients and the name of the recipe stand after the # in the address, a part that browsers keep to themselves. The address also says utm_source=wordpress. zavqera.com counts how many visits arrive with it in a day, as a number only: which blog or which reader is not in it. As with any link, the browser may say which site the reader came from.
+* **When a reader presses the button:** their browser opens zavqera.com in a new tab, as with any link. The ingredients and the name of the recipe stand after the # in the address, a part that browsers keep to themselves. The address also says utm_source=wordpress, and zavqera.com counts how many visits arrive with it. As with any link, the browser may also say which site the reader came from, and the visitor statistics of zavqera.com can show that site. They do not name the reader.
 * **When the reader then presses "Make the list" on zavqera.com:** the list is saved there, so that others can open it with the link.
 
 [Terms of use](https://zavqera.com/terms), [privacy policy](https://zavqera.com/privacy).
