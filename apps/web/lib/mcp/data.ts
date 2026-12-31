@@ -84,6 +84,18 @@ export function startWorkspace(client: SupabaseClient): Promise<string> {
   return workspace;
 }
 
+const DATE_ROWS = 1000;
+
+/** The dates of these Missions, or of every Mission the person may see. Errors come back in the results. */
+function readDates(client: SupabaseClient, missionIds?: string[]) {
+  const schedules = client.from("mission_schedules").select("mission_id, target_date");
+  const due = client.from("action_due_dates").select("mission_id, action_id, due_on, basis");
+  return Promise.all([
+    missionIds ? schedules.in("mission_id", missionIds) : schedules.limit(DATE_ROWS),
+    missionIds ? due.in("mission_id", missionIds) : due.limit(DATE_ROWS),
+  ]);
+}
+
 /** The tools' view of the person's workspace, built on the website's own repositories. */
 export function createMcpApi(client: SupabaseClient, userId: string, origin: string, source = "mcp", workspace?: Promise<string>): McpApi {
   // The repository ensures the person's workspace exists, which is a write;
@@ -93,6 +105,8 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
   let dates: ReturnType<typeof createPlanDatesRepository> | null = null;
   const planDates = () => (dates ??= createPlanDatesRepository(client));
 
+  let datesAhead: ReturnType<typeof readDates> | null = null;
+
   return {
     templates,
 
@@ -101,7 +115,10 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
     asks,
 
     async listMissions(options) {
-      return (await missions()).listMissions(options);
+      // A list is always followed by its dates; they are fetched with it.
+      const repository = await missions();
+      datesAhead = readDates(client);
+      return repository.listMissions(options);
     },
 
     async getMission(id) {
@@ -114,10 +131,14 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       if (!missionIds.length) return result;
       // Dates are never fatal: if they cannot be read, the Missions are
       // still shown, undated.
-      const [schedules, due] = await Promise.all([
-        client.from("mission_schedules").select("mission_id, target_date").in("mission_id", missionIds),
-        client.from("action_due_dates").select("mission_id, action_id, due_on, basis").in("mission_id", missionIds),
-      ]);
+      const ahead = datesAhead;
+      datesAhead = null;
+      let [schedules, due] = await (ahead ?? readDates(client, missionIds));
+      // The database sends at most 1,000 rows. If the dates of everything did
+      // not fit, ask again for these Missions only.
+      if (ahead && ((schedules.data?.length ?? 0) >= DATE_ROWS || (due.data?.length ?? 0) >= DATE_ROWS)) {
+        [schedules, due] = await readDates(client, missionIds);
+      }
       if (!schedules.error) {
         for (const row of (schedules.data ?? []) as { mission_id: string; target_date: string }[]) {
           if (result[row.mission_id]) result[row.mission_id].targetDate = row.target_date;
@@ -162,11 +183,13 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       });
     },
 
-    async setTargetDate(missionId, date) {
-      await (await planDates()).setTargetDate(missionId, date);
+    async setTargetDate(missionId, date, isNew) {
+      datesAhead = null;
+      await (await planDates()).setTargetDate(missionId, date, isNew);
     },
 
     async setStepDates(missionId, changes) {
+      datesAhead = null;
       await (await planDates()).setStepDates(missionId, changes);
     },
 

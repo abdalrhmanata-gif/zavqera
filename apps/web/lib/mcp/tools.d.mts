@@ -22,7 +22,7 @@ export type McpApi = {
   completeStep(input: McpStepChange): Promise<unknown>;
   setStepProof(input: McpStepChange): Promise<unknown>;
   updateStepStatus(input: { actionId: string; status: string; expectedVersion: number; missionId: string }): Promise<unknown>;
-  setTargetDate(missionId: string, date: string | null): Promise<void>;
+  setTargetDate(missionId: string, date: string | null, isNew?: boolean): Promise<void>;
   setStepDates(missionId: string, changes: { actionId: string; dueOn: string | null; basis: "law" | null }[]): Promise<void>;
   shareMission(mission: Mission): Promise<string | null>;
   stopSharing(missionId: string): Promise<boolean>;

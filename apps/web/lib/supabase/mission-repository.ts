@@ -274,10 +274,17 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
         .map((row) => toMission(row, row.mission_actions ?? []));
     },
     async getMission(id) {
-      const result = await supabase.from("missions").select(missionSelect).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+      // Asked for together: each read crosses to the database on its own, and
+      // row level security decides about each of them.
+      const [result, rest] = await Promise.all([
+        supabase.from("missions").select(missionSelect).eq("id", id).eq("workspace_id", workspaceId).maybeSingle(),
+        Promise.all([actionsFor(supabase, id), historyFor(supabase, id)]).then((value) => ({ value }), (error: unknown) => ({ error })),
+      ]);
       if (result.error) throw result.error;
       if (!result.data) return null;
-      return completeMission(result.data as MissionRow);
+      if ("error" in rest) throw rest.error;
+      const [actions, history] = rest.value;
+      return toMission(result.data as MissionRow, actions, history.verifications, history.outcomes, history.activity);
     },
     // A saved plan is created by a press the browser may repeat: a reload of
     // the page that saves it, the confirmation link opened twice. The same

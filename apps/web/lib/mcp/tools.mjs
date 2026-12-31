@@ -172,7 +172,7 @@ async function createFrom(context, { name, intent, criteria, steps, targetDate }
   let note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.`;
   if (targetDate) {
     try {
-      await context.api.setTargetDate(created.id, targetDate);
+      await context.api.setTargetDate(created.id, targetDate, true);
     } catch {
       note += " The target date could not be saved; set it with set_dates.";
     }

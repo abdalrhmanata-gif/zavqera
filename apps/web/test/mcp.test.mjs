@@ -372,9 +372,9 @@ test("reopen_step, reorder_steps and archive_mission change only what they say",
   assert.equal((actions.match(/revalidatePath\(`\/app\/missions\/\$\{missionId\}`\)/g) ?? []).length, 2, "staying on the page refreshes it instead of redirecting to itself");
 });
 
-test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {
+test("the route checks the token before any call that needs the account, answers notifications with 202, and has no session or stream", () => {
   const route = read("app/mcp/route.ts");
-  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);[\s\S]*?const client = clientForToken\(token\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return[\s\S]*?return respond\(payload, createMcpApi\(client, user\.id/, "no tool runs before the token is checked");
+  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);\s+if \(!tokenLooksCurrent\(token\)\) return unauthorized\(origin, EXPIRED\);[\s\S]*?if \(!needsAccount\(payload\)\) return respond\(payload, createPublicMcpApi\(origin, source\) as McpApi, origin\);[\s\S]*?const client = clientForToken\(token\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return[\s\S]*?return respond\(payload, createMcpApi\(client, user\.id/, "no tool runs before the token is checked");
   assert.match(route, /if \(needsAccount\(payload\)\) \{[\s\S]*?return unauthorized\(origin\);\s+\}/, "HTTP 401 is what starts sign-in in Claude");
   assert.match(route, /if \(!user\) return unauthorized\(origin, /);
   assert.match(route, /status: 401, headers: \{ \.\.\.BASE_HEADERS, "WWW-Authenticate": authChallenge\(origin, error\) \}/);
@@ -504,6 +504,14 @@ test("shared pages carry a report link and the terms forbid objectionable shared
   const terms = read("app/terms/page.tsx");
   assert.match(terms, /otherwise objectionable/);
   assert.match(terms, /We remove shared pages that\s+break these rules/);
+});
+
+test("a token that says it has expired, or is no token at all, is not current", async () => {
+  const { tokenLooksCurrent } = await import("../lib/mcp/identity.mjs");
+  const jwt = (claims) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
+  const now = Date.parse("2026-12-31T20:00:00Z");
+  assert.equal(tokenLooksCurrent(jwt({ exp: now / 1000 + 60 }), now), true);
+  for (const bad of [jwt({ exp: now / 1000 }), jwt({ exp: "soon" }), jwt({}), jwt(null), "opaque", "a.b.c", "", null, undefined]) assert.equal(tokenLooksCurrent(bad, now), false, String(bad));
 });
 
 test("the OpenAI plugin domain challenge is served as the bare token in plain text", () => {
