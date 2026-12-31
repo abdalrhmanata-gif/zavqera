@@ -90,13 +90,19 @@ export async function createPlanDatesRepository(client?: SupabaseClient) {
   }
 
   return {
-    async setTargetDate(missionId: string, targetDate: string | null) {
+    /** `isNew`: the Mission was made a moment ago, so it has no date to look for first. */
+    async setTargetDate(missionId: string, targetDate: string | null, isNew = false) {
       if (targetDate === null) {
         const result = await supabase.from("mission_schedules").delete().eq("mission_id", missionId);
         if (result.error) throw refusal(result.error);
         return;
       }
       if (!isPlanDate(targetDate)) throw new PlanDatesError("failed");
+      if (isNew) {
+        const created = await supabase.from("mission_schedules").insert({ mission_id: missionId, target_date: targetDate }).select("mission_id");
+        if (!created.error && created.data?.length) return;
+        if (created.error && created.error.code !== "23505") throw refusal(created.error);
+      }
       await updateOrInsert(
         () => supabase.from("mission_schedules").update({ target_date: targetDate }).eq("mission_id", missionId).select("mission_id"),
         () => supabase.from("mission_schedules").insert({ mission_id: missionId, target_date: targetDate }).select("mission_id"),

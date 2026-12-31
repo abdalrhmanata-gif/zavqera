@@ -78,3 +78,22 @@ export async function checkAccessToken({ supabaseUrl, apiKey, token, fallback, f
   }
   return "unavailable";
 }
+
+/**
+ * Whether a token says of itself that it is still good: a JWT whose `exp`
+ * lies ahead. This proves nothing about who sent it, so it opens nothing. It
+ * only decides whether a message that needs no account (connecting, listing
+ * the tools, the public tools) is worth answering: an expired token gets the
+ * 401 that makes the assistant renew it, and a good one is not carried across
+ * the Atlantic to be checked for something everybody may see.
+ */
+export function tokenLooksCurrent(token, now = Date.now()) {
+  const parts = typeof token === "string" ? token.split(".") : [];
+  if (parts.length !== 3) return false;
+  try {
+    const claims = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+    return typeof claims?.exp === "number" && claims.exp * 1000 > now;
+  } catch {
+    return false;
+  }
+}
