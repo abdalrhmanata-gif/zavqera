@@ -86,6 +86,7 @@ const ES: Record<string, string> = {
   "The answer doesn't come by email. To find this page again, open zavqera.com/ask in this browser and look under \"Your requests\".":"La respuesta no llega por correo. Para volver a esta página, abre zavqera.com/ask en este navegador y mira en «Tus peticiones».",
   "No answer yet":"Aún sin respuesta",
   "Can't do it":"No puede",
+  "No":"No", "Not sure yet":"Aún no lo sé", "Anything to add? (optional)":"¿Quieres añadir algo? (opcional)", "Your answer":"Tu respuesta", "I can't answer this":"No puedo responder a esto", "Answered":"Respondido", "Ask from ChatGPT":"Preguntar desde ChatGPT",
   "Who owes you an answer?":"¿De quién esperas una respuesta?",
   "Ask them the same way. It takes ten seconds and no account.":"Pídeselo de la misma forma. Diez segundos y sin cuenta.",
   "Send someone a task":"Enviar una tarea a alguien", "Ask someone":"Pedir algo a alguien",

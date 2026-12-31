@@ -4,8 +4,9 @@
 // require: reading tools are separate from writing tools, writes that change
 // or end something already saved are marked destructive, and nothing reaches
 // outside the person's own workspace except share_mission and
-// create_checklist_link, which publish a link and say so, and the four tools
-// for shared lists (list-tools.mjs), which belong to whoever has the link.
+// create_checklist_link, which publish a link and say so, the four tools for
+// shared lists (list-tools.mjs), which belong to whoever has the link, and the
+// two that ask other people something (ask-tools.mjs).
 //
 // The tools in PUBLIC_TOOLS work before sign-in: they touch no account. The
 // route lets them through and asks for sign-in at the first other call.
@@ -33,6 +34,7 @@ import {
   nextSteps,
   nextStepsText,
 } from "./format.mjs";
+import { ASK_TOOLS } from "./ask-tools.mjs";
 import { LIST_TOOLS } from "./list-tools.mjs";
 import { InvalidInput, annotations, ok, oneLine, refuse, requiredText } from "./tool-kit.mjs";
 
@@ -43,7 +45,7 @@ const SECURITY = Object.freeze([{ type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 const OPEN_SECURITY = Object.freeze([{ type: "noauth" }, { type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 
 /** The tools that need no account: nothing they do reads or changes one. */
-export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link", ...LIST_TOOLS.map((tool) => tool.name)]);
+export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link", ...LIST_TOOLS.map((tool) => tool.name), ...ASK_TOOLS.map((tool) => tool.name)]);
 
 export const BOUNDS = Object.freeze({
   name: 100,
@@ -208,6 +210,7 @@ export const TOOLS = [
     },
   },
   ...LIST_TOOLS.map((tool) => ({ ...tool })),
+  ...ASK_TOOLS.map((tool) => ({ ...tool })),
   {
     name: "list_missions",
     title: "List checklists and plans",

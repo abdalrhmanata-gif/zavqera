@@ -10,7 +10,7 @@ export const WHAT_MAX = 200;
 export const PROOF_MAX = 80;
 export const NOTE_MAX = 280;
 export const ASK_STATES = ["waiting", "doing", "done", "cannot"];
-/** Where a request was made: this page, by somebody who had just answered one, or in Google Workspace. */
+/** Where a request was made: this page, by somebody who had just answered one, in Google Workspace, or ("link") by an assistant for somebody. */
 export const ASK_VIAS = ["web", "turn", "studio", "gmail", "link"];
 
 const CODE = /^[a-z2-9]{12}$/;
@@ -28,14 +28,29 @@ export function isAskDay(value) {
 /** One line of text, or "" when there is nothing in it. */
 export const askText = (value, max) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
+/**
+ * How an assistant's request is answered. The link says it ("?k="), because it
+ * only chooses the words on the buttons: the answer stored is the same.
+ */
+export const ASK_KINDS = ["task", "yes_no", "text"];
+const KIND_MARKS = { task: "t", yes_no: "yn", text: "a" };
+/** The kind a link names, or null for a request made on the page or in Gmail. */
+export const askKind = (mark) => ASK_KINDS.find((kind) => KIND_MARKS[kind] === mark) ?? null;
+
 /** The link to send. The private key is never part of it. */
-export const askLink = (code, origin = "https://zavqera.com") => `${String(origin).replace(/\/+$/, "")}${ASK_PATH}/${code}`;
+export const askLink = (code, origin = "https://zavqera.com", kind = null) => `${String(origin).replace(/\/+$/, "")}${ASK_PATH}/${code}${kind ? `?k=${KIND_MARKS[kind]}` : ""}`;
+
+/** The code and the kind in a link somebody gave, or null. */
+export function askCodeInText(value) {
+  const found = typeof value === "string" ? /(?:^|\/ask\/)([a-z2-9]{12})(?:\?k=([a-z]+))?(?:[#&\s]|$)/.exec(value.trim()) : null;
+  return found ? { code: found[1], kind: askKind(found[2]) } : null;
+}
 
 /**
  * The answer, ready to go back the way the question came. "#watch" opens the
  * page on the answer, in any browser, for whoever asked.
  */
-export const askAnswerText = ({ state, what, note, code }) => `${state}: ${what}${note ? `\n${note}` : ""}\n\n${askLink(code)}#watch`;
+export const askAnswerText = ({ state, what, note, code, kind = null }) => `${state}: ${what}${note ? `\n${note}` : ""}\n\n${askLink(code, undefined, kind)}#watch`;
 
 export const ASK_WORDS = {
   lead: "Write what you need and send one link. They answer with one tap: on it, done, or can't.",
@@ -67,9 +82,17 @@ export const ASK_WORDS = {
   stateDoing: "On it|state",
   stateDone: "Done|answer",
   stateCannot: "Can't do it",
+  yes: "Yes",
+  notSure: "Not sure yet",
+  no: "No",
+  noteMore: "Anything to add? (optional)",
+  yourAnswer: "Your answer",
+  noAnswer: "I can't answer this",
+  stateAnswered: "Answered",
   turnTitle: "Who owes you an answer?",
   turnText: "Ask them the same way. It takes ten seconds and no account.",
   turnButton: "Ask someone",
+  turnChatgpt: "Ask from ChatGPT",
   ready: "Your link is ready. Send it.",
   message: "{name} needs one thing from you. You can answer with one tap, no account needed:",
   sendLink: "Send the link",
@@ -115,6 +138,14 @@ export const ASK_ERRORS = {
 };
 
 export const STATE_WORDS = { waiting: ASK_WORDS.stateWaiting, doing: ASK_WORDS.stateDoing, done: ASK_WORDS.stateDone, cannot: ASK_WORDS.stateCannot };
+const KIND_STATES = {
+  yes_no: { doing: ASK_WORDS.notSure, done: ASK_WORDS.yes, cannot: ASK_WORDS.no },
+  text: { done: ASK_WORDS.stateAnswered, cannot: ASK_WORDS.noAnswer },
+};
+/** An answer in the words its buttons had. */
+export const askStateWord = (state, kind = null) => (KIND_STATES[kind]?.[state] ?? STATE_WORDS[state]).split("|")[0];
+/** The same as a key for the page's own translations. */
+export const askStateKey = (state, kind = null) => KIND_STATES[kind]?.[state] ?? STATE_WORDS[state];
 
 /** What the database returned, in a shape a page can trust. */
 export function parseAsk(data) {
