@@ -2251,6 +2251,8 @@ html[dir="rtl"] .extension-demo-arrow { transform:scaleX(-1); }
 .resolution-receipt-item { font-weight:700; font-size:16px; }
 .resolution-receipt-sign { font-style:italic; }
 .resolution-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.resolution-chatgpt blockquote { margin:12px 0; padding:14px 16px; border:2px solid var(--line); border-radius:14px; font-size:17px; font-weight:600; line-height:1.5; user-select:all; }
+.resolution-chatgpt .ask-second { margin-top:6px; text-decoration:none; }
 @media print { .resolution-form, .resolution-actions, .resolution-page .best-section { display:none; } }
 
 /* Home: seasonal band */

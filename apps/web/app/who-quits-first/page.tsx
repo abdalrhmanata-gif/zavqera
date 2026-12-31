@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ResolutionChatGpt } from "../../components/resolution-chatgpt";
 import { QuitsJoin } from "../../components/quits-join";
 import { SITE_URL } from "../../lib/guides";
 import { readQuitTotals } from "../../lib/supabase/quits";
@@ -59,5 +60,6 @@ export default async function WhoQuitsFirstPage() {
       <h2>{L.planTitle}</h2>
       <p>{L.planText} <Link href="/resolutions" prefetch={false}>{L.planLink}</Link></p>
     </section>
+    <ResolutionChatGpt />
   </article>;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ResolutionChatGpt } from "../../components/resolution-chatgpt";
 import { ResolutionTool } from "../../components/resolution-tool";
 import { SITE_URL } from "../../lib/guides";
 import { RESOLUTION_KINDS, RESOLUTION_LABELS as L, isKind } from "../../lib/resolutions.mjs";
@@ -40,6 +41,8 @@ export default async function ResolutionsPage({ searchParams }: { searchParams: 
     </header>
 
     <ResolutionTool initial={initial} />
+
+    <ResolutionChatGpt />
 
     <section className="best-section">
       <h2>{L.companyTitle}</h2>

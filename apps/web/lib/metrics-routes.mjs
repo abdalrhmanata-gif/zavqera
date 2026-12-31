@@ -118,6 +118,8 @@ export const COUNTED_ROUTES = [
   "/deadlines",
   "/deadlines/leaderboard",
   "/resolutions",
+  // The way from the New Year pages to our plugin in ChatGPT.
+  "/resolutions/chatgpt",
   "/promises/2027",
   "/resolutions/r",
   // The daily game: opened, seven pairs finished, score shared.

@@ -42,3 +42,13 @@ test("the page explains itself", () => {
   assert.ok(L.metaDescription.length <= 160, `${L.metaDescription.length}`);
   assert.match(L.shareText("Run", 2027), /2027/);
 });
+
+test("the New Year pages lead to our plugin in ChatGPT, and the press is counted", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { normaliseRoute } = await import("../lib/metrics-routes.mjs");
+  for (const page of ["resolutions", "who-quits-first"]) {
+    assert.match(readFileSync(new URL(`../app/${page}/page.tsx`, import.meta.url), "utf8"), /<ResolutionChatGpt \/>/);
+  }
+  assert.match(L.chatgptAsk, /ZAVQERA checklist link/);
+  assert.equal(normaliseRoute("/resolutions/chatgpt"), "/resolutions/chatgpt");
+});
