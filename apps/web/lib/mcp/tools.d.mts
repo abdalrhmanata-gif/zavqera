@@ -1,3 +1,4 @@
+import type { McpAsks } from "./ask-tools.mjs";
 import type { McpSharedLists } from "./list-tools.mjs";
 import type { McpToolResult } from "./protocol.mjs";
 import type { Mission, MissionAction } from "../view-models";
@@ -33,9 +34,10 @@ export type McpApi = {
   removeStep(missionId: string, actionId: string): Promise<"removed" | "history" | "refused">;
   createPlanLink(plan: { title: string; steps: string[] }): Promise<McpPlanLink | null>;
   lists: McpSharedLists;
+  asks: McpAsks;
 };
 /** What the tools in PUBLIC_TOOLS need: nothing that belongs to a person. */
-export type McpPublicApi = Pick<McpApi, "templates" | "createPlanLink" | "lists">;
+export type McpPublicApi = Pick<McpApi, "templates" | "createPlanLink" | "lists" | "asks">;
 export type McpToolContext = { api: McpApi; origin: string; today: string };
 
 export declare const TOOL_SCOPES: readonly string[];

@@ -86,6 +86,7 @@ const AR: Record<string, string> = {
   "The answer doesn't come by email. To find this page again, open zavqera.com/ask in this browser and look under \"Your requests\".":"الإجابة لا تصل بالبريد. لتجد هذه الصفحة لاحقًا، افتح zavqera.com/ask في هذا المتصفح وانظر تحت «طلباتك».",
   "No answer yet":"لا إجابة بعد",
   "Can't do it":"لا يستطيع",
+  "No":"لا", "Not sure yet":"لست متأكدًا بعد", "Anything to add? (optional)":"هل تريد إضافة شيء؟ (اختياري)", "Your answer":"إجابتك", "I can't answer this":"لا أستطيع الإجابة عن هذا", "Answered":"تمت الإجابة", "Ask from ChatGPT":"اسأل من ChatGPT",
   "Who owes you an answer?":"من الذي تنتظر منه إجابة؟",
   "Ask them the same way. It takes ten seconds and no account.":"اطلب منه بالطريقة نفسها. عشر ثوانٍ وبلا حساب.",
   "Send someone a task":"أرسل مهمة لشخص", "Ask someone":"اطلب من شخص",

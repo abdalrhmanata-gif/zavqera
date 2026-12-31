@@ -54,8 +54,8 @@ test("a page that reads a query parameter on the server has it in its key", () =
   const pages = readdirSync(app, { recursive: true }).filter((name) => name.endsWith("page.tsx") && !/^(app|auth|oauth)\//.test(name));
   const reading = pages.filter((name) => /searchParams/.test(readFileSync(new URL(name.replaceAll("[", "%5B").replaceAll("]", "%5D"), app), "utf8"))).map((name) => `/${name.replace(/\/?page\.tsx$/, "")}`);
   const listed = PUBLIC_PAGES.filter((page) => page.reads.length).map((page) => page.source);
-  // /resolutions/r is a personal receipt and is never kept.
-  assert.deepEqual(reading.filter((path) => path !== "/resolutions/r").sort(), listed.sort());
+  // /resolutions/r is a personal receipt and /ask/[code] one person's request: never kept.
+  assert.deepEqual(reading.filter((path) => path !== "/resolutions/r" && path !== "/ask/[code]").sort(), listed.sort());
 });
 
 test("every kept address always answers with the same key", () => {

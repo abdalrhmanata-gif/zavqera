@@ -86,6 +86,7 @@ const NB: Record<string, string> = {
   "The answer doesn't come by email. To find this page again, open zavqera.com/ask in this browser and look under \"Your requests\".":"Svaret kommer ikke på e-post. For å finne denne siden igjen, åpner du zavqera.com/ask i denne nettleseren og ser under «Forespørslene dine».",
   "No answer yet":"Ikke noe svar ennå",
   "Can't do it":"Kan ikke",
+  "No":"Nei", "Not sure yet":"Ikke sikker ennå", "Anything to add? (optional)":"Noe å legge til? (valgfritt)", "Your answer":"Svaret ditt", "I can't answer this":"Jeg kan ikke svare på dette", "Answered":"Besvart", "Ask from ChatGPT":"Spør fra ChatGPT",
   "Who owes you an answer?":"Hvem venter du på svar fra?",
   "Ask them the same way. It takes ten seconds and no account.":"Spør på samme måte. Det tar ti sekunder, uten konto.",
   "Send someone a task":"Send noen en oppgave", "Ask someone":"Spør noen",
