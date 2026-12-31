@@ -413,7 +413,11 @@ export default function PrivacyPage() {
         An assistant can also make a link to a plan without an account. The link then opens a shared checklist, described
         next, or carries the plan itself, and is saved to no account. When you ask it to, an assistant can make a shared
         list as well, and read, add to and tick one whose link you give it. What it reads is the whole list: the items,
-        the people and dates on them, and the names of those who ticked.
+        the people and dates on them, and the names of those who ticked. It can also put a question to other people for
+        you: we then keep the question, the name you gave for yourself, and the day and the proof if you gave them,
+        together with the answer and its note. The names of the people you ask are used to label their links and are not
+        kept by us. Everyone who has such a link can read the question and the answer. We send no message. A
+        request is deleted 60 days after its last change, or earlier when you send us its link at {LEGAL.privacyEmail}.
       </p>
       <p id="shared-checklists">
         <strong>Shared checklists.</strong> A list made on our Shared checklist page, from a plan you pasted, or by an
