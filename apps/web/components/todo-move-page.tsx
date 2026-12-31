@@ -6,6 +6,7 @@ import { sharePicture } from "../lib/share-cards";
 import { LIST_WORDS_BY_LANG, isListLanguage } from "../lib/shared-list-words/index.mjs";
 import { sharedHomePath } from "../lib/shared-list.mjs";
 import { TODO_MOVE_LANGUAGES, TODO_MOVE_SOURCES, TODO_MOVE_WORDS, todoMovePath } from "../lib/todo-move/index.mjs";
+import { TODO_MOVER_STORES, TODO_MOVER_WORDS } from "../lib/todo-move/extension.mjs";
 import { SharedListMaker } from "./shared-list-maker";
 
 export const todoMoveAlternates = () => ({
@@ -30,6 +31,8 @@ export function todoMoveMetadata(lang: string): Metadata {
 export function TodoMovePage({ lang }: { lang: string }) {
   const W = TODO_MOVE_WORDS[lang];
   if (!isListLanguage(lang)) return null;
+  const mover = TODO_MOVER_WORDS[lang];
+  const stores = (["edge", "chrome"] as const).filter((store) => TODO_MOVER_STORES[store]);
   return <div className="container ask-page list-maker-page" lang={lang} dir="ltr">
     <header className="ask-head move-head">
       <h1>{W.title}</h1>
@@ -37,6 +40,11 @@ export function TodoMovePage({ lang }: { lang: string }) {
     </header>
     <SharedListMaker words={LIST_WORDS_BY_LANG[lang]} lang={lang} via="todo" />
     <article className="move-text">
+      {mover && stores.length > 0 && <section>
+        <h2>{mover.title}</h2>
+        <p>{mover.text}</p>
+        <p className="move-stores">{stores.map((store) => <a key={store} className="button" href={TODO_MOVER_STORES[store] ?? undefined} rel="noopener">{mover[store]}</a>)}</p>
+      </section>}
       <h2>{W.howTitle}</h2>
       <ol>{W.how.map((line) => <li key={line}>{line}</li>)}</ol>
       <h2>{W.factsTitle}</h2>
