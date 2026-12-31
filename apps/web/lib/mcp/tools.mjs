@@ -159,25 +159,21 @@ async function readMission(api, id) {
 async function detailOf(context, id, note) {
   // Both reads run as the person, so asking for the dates first gives nothing away.
   const [mission, allDates] = await Promise.all([readMission(context.api, id), context.api.datesFor([id])]);
-  const dates = allDates[id];
+  return shown(context, mission, allDates[id], note);
+}
+
+function shown(context, mission, dates, note) {
   const detail = missionDetail(mission, dates, context.origin, context.today);
   return ok(`${note ? `${note}\n\n` : ""}${missionDetailText(detail)}`, { mission: detail });
 }
 
 async function createFrom(context, { name, intent, criteria, steps, targetDate }) {
   const objective = composeMissionObjective({ name, intent: safeIntent(intent), criteria });
-  const existing = await context.api.findRecentMission(objective, RECENT_DUPLICATE_MINUTES);
-  if (existing) return detailOf(context, existing, "This Mission was already saved a moment ago, so no copy was made.");
-  const created = await context.api.createMission({ objective, actions: steps });
-  let note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.`;
-  if (targetDate) {
-    try {
-      await context.api.setTargetDate(created.id, targetDate, true);
-    } catch {
-      note += " The target date could not be saved; set it with set_dates.";
-    }
-  }
-  return detailOf(context, created.id, note);
+  // One call saves the plan with its steps and date and hands it back.
+  const saved = await context.api.savePlan({ objective, steps, targetDate: targetDate ?? null, recentMinutes: RECENT_DUPLICATE_MINUTES });
+  if (saved.existingId) return detailOf(context, saved.existingId, "This Mission was already saved a moment ago, so no copy was made.");
+  const note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.${saved.dateSaved ? "" : " The target date could not be saved; set it with set_dates."}`;
+  return shown(context, saved.mission, { targetDate: saved.targetDate, dueDates: {} }, note);
 }
 
 export const TOOLS = [

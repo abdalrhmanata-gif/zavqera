@@ -8,6 +8,8 @@ export type McpMissionDates = { targetDate: string | null; dueDates: Record<stri
 export type McpTemplate = { id: string; title: string; description: string; intent: string; criteria: string[]; actions: string[] };
 export type McpStepChange = { actionId: string; expectedVersion: number; evidenceNote?: string | null; evidenceUrl?: string | null; missionId: string };
 
+export type McpSavedPlan = { existingId: string } | { existingId?: undefined; mission: Mission; targetDate: string | null; dateSaved: boolean };
+
 export type McpPlanLink = { url: string; expiresInDays: number | null };
 
 /** Everything the tools need from the person's workspace. Every call runs with their own token. */
@@ -16,13 +18,13 @@ export type McpApi = {
   listMissions(options?: { archived?: boolean }): Promise<Mission[]>;
   getMission(id: string): Promise<Mission | null>;
   datesFor(missionIds: string[]): Promise<Record<string, McpMissionDates>>;
-  findRecentMission(objective: string, withinMinutes: number): Promise<string | null>;
-  createMission(input: { objective: string; actions: string[] }): Promise<Mission>;
+  /** Saves a plan, or names the same plan saved within the last `recentMinutes`. */
+  savePlan(input: { objective: string; steps: string[]; targetDate: string | null; recentMinutes: number }): Promise<McpSavedPlan>;
   addSteps(missionId: string, titles: string[]): Promise<MissionAction[]>;
   completeStep(input: McpStepChange): Promise<unknown>;
   setStepProof(input: McpStepChange): Promise<unknown>;
   updateStepStatus(input: { actionId: string; status: string; expectedVersion: number; missionId: string }): Promise<unknown>;
-  setTargetDate(missionId: string, date: string | null, isNew?: boolean): Promise<void>;
+  setTargetDate(missionId: string, date: string | null): Promise<void>;
   setStepDates(missionId: string, changes: { actionId: string; dueOn: string | null; basis: "law" | null }[]): Promise<void>;
   shareMission(mission: Mission): Promise<string | null>;
   stopSharing(missionId: string): Promise<boolean>;

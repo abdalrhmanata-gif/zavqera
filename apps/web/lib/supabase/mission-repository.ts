@@ -117,6 +117,14 @@ function toMission(row: MissionRow, actions: ActionRow[] = [], verifications: Mi
   };
 }
 
+/** What the database's save_plan answers: the new Mission with its steps, or the id of the same plan saved a moment ago. */
+export function savedPlan(data: unknown): { existingId: string } | { existingId?: undefined; mission: Mission; targetDate: string | null; dateSaved: boolean } {
+  const answer = (data ?? {}) as { existing_id?: string; mission?: MissionRow; actions?: ActionRow[]; target_date?: string | null; date_saved?: boolean };
+  if (typeof answer.existing_id === "string") return { existingId: answer.existing_id };
+  if (!answer.mission?.id) throw new Error("The plan was not saved.");
+  return { mission: toMission(answer.mission, answer.actions ?? []), targetDate: answer.target_date ?? null, dateSaved: answer.date_saved === true };
+}
+
 export async function ownedWorkspace(supabase: SupabaseClient): Promise<string> {
   // Workspace creation must go through the database's atomic bootstrap RPC.
   // It creates or repairs the owner's membership and provisions the bounded

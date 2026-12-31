@@ -49,15 +49,16 @@ function fakeApi() {
     async listMissions() { return [...missions.values()]; },
     async getMission(id) { return missions.get(id) ?? null; },
     async datesFor(ids) { return Object.fromEntries(ids.map((id) => [id, dates[id] ?? { targetDate: null, dueDates: {} }])); },
-    async findRecentMission(objective) { calls.push(["findRecent", objective]); return [...missions.values()].find((m) => m.objective === objective)?.id ?? null; },
-    async createMission({ objective, actions }) {
-      calls.push(["create", objective, actions]);
+    async savePlan({ objective, steps: actions, targetDate }) {
+      const existing = [...missions.values()].find((m) => m.objective === objective)?.id;
+      if (existing) return { existingId: existing };
+      calls.push(["create", objective, actions, targetDate]);
       created += 1;
       const id = `33333333-3333-4333-8333-33333333333${created}`;
       const made = mission(id, objective.split("\n")[0], actions.map((title, index) => action(`cccccccc-cccc-4ccc-8ccc-ccccccccccc${index}`, title)));
       made.objective = objective;
       missions.set(id, made);
-      return made;
+      return { mission: made, targetDate, dateSaved: true };
     },
     async addSteps(missionId, titles) { calls.push(["addSteps", missionId, titles]); return []; },
     async completeStep(input) { calls.push(["complete", input]); },
@@ -182,7 +183,9 @@ test("create_mission saves the plan the assistant wrote, once, with a target dat
   assert.match(objective, /^Move to Berlin now\n\nMove to Berlin in March/, "the name is one line, so the stored shape stays readable");
   assert.match(objective, /Success criteria:\nRegistered at the Bürgeramt$/);
   assert.deepEqual(steps, ["Find a flat", "Register the address"], "blank steps are dropped");
-  assert.ok(api.calls.some((call) => call[0] === "target" && call[2] === "2027-03-31"));
+  assert.equal(api.calls.find((call) => call[0] === "create")[3], "2027-03-31");
+  assert.equal(result.structuredContent.mission.target_date, "2027-03-31");
+  assert.equal(result.structuredContent.mission.steps.length, 2, "the answer carries the steps and their ids");
   assert.match(result.content[0].text, /Saved as a new checklist with 2 steps/);
 
   const again = await run(api, "create_mission", { name: "Move to Berlin now", intent: "Move to Berlin in March and be registered on time.", success_criteria: ["Registered at the Bürgeramt"], steps: ["Find a flat", "Register the address"] });
@@ -200,6 +203,24 @@ test("create_mission saves the plan the assistant wrote, once, with a target dat
     assert.equal(refused.isError, true);
     assert.match(refused.content[0].text, pattern);
   }
+});
+
+test("a plan whose date was refused is still saved, and the answer says so", async () => {
+  const api = fakeApi();
+  const save = api.savePlan;
+  api.savePlan = async (input) => ({ ...(await save(input)), targetDate: null, dateSaved: false });
+  const result = await run(api, "create_mission", { name: "X", intent: "A goal written as a sentence.", steps: ["One"], target_date: "2027-03-31" });
+  assert.equal(result.isError, undefined);
+  assert.match(result.content[0].text, /Saved as a new checklist with 1 step\. The target date could not be saved; set it with set_dates\./);
+});
+
+test("save_plan runs as the person, for signed-in people only, and saves a plan whole or not at all", () => {
+  const sql = read("../../supabase/migrations/20261231210000_save_plan.sql");
+  assert.match(sql, /security invoker/);
+  assert.doesNotMatch(sql.replace(/--.*$/gm, ""), /security definer/i, "row level security decides, as for the separate statements");
+  assert.match(sql, /revoke all on function public\.save_plan\(text, text\[\], date, integer\) from public, anon;/);
+  assert.match(sql, /pg_advisory_xact_lock/, "the same plan sent twice at once is saved once");
+  assert.match(read("lib/mcp/data.ts"), /client\.rpc\("save_plan"/);
 });
 
 test("create_mission_from_template uses ZAVQERA's template and says which ids exist", async () => {

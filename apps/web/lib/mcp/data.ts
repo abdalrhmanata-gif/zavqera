@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { supabasePublishableKey, supabaseUrl } from "../supabase/config";
-import { missionRepositoryFor, ownedWorkspace } from "../supabase/mission-repository";
+import { missionRepositoryFor, ownedWorkspace, savedPlan } from "../supabase/mission-repository";
 import { createPlanDatesRepository } from "../supabase/plan-dates-repository";
 import type { MissionRepository } from "../mission-repository";
 import { missionTemplates } from "../mission-templates";
@@ -153,13 +153,10 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       return result;
     },
 
-    async findRecentMission(objective, withinMinutes) {
-      const repository = await missions();
-      return repository.findRecentMission ? repository.findRecentMission(objective, withinMinutes) : null;
-    },
-
-    async createMission(input) {
-      return (await missions()).createMission!(input);
+    async savePlan({ objective, steps, targetDate, recentMinutes }) {
+      const saved = await client.rpc("save_plan", { p_objective: objective, p_steps: steps, p_target_date: targetDate, p_recent_minutes: recentMinutes });
+      if (saved.error) throw saved.error;
+      return savedPlan(saved.data);
     },
 
     async addSteps(missionId, titles) {
@@ -183,9 +180,9 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       });
     },
 
-    async setTargetDate(missionId, date, isNew) {
+    async setTargetDate(missionId, date) {
       datesAhead = null;
-      await (await planDates()).setTargetDate(missionId, date, isNew);
+      await (await planDates()).setTargetDate(missionId, date);
     },
 
     async setStepDates(missionId, changes) {
