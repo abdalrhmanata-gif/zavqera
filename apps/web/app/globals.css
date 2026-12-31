@@ -3032,6 +3032,8 @@ section.move-text p { overflow-wrap:anywhere; }
 .move-text p { margin:0 0 10px; }
 .move-text li { margin:8px 0; }
 .move-text a { color:var(--guide-link); text-decoration:underline; }
+.move-stores { display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; }
+.move-text .move-stores a { color:var(--white); text-decoration:none; }
 .best-section.list-maker-page { width:auto; margin-inline:0; padding-block:0; }
 @media print {
   .list-page :is(.sl-more, .sl-tools, .sl-people, .sl-offline, .sl-finished, .ask-send, .sl-copy, .sl-finish, .sl-home, .sl-undo, .ask-turn, .ask-quiet, .sl-foot) { display:none !important; }

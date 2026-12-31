@@ -6,6 +6,8 @@ import vm from "node:vm";
 import { SHARED_LANGUAGES, SHARED_LIMITS, SHARED_PATH, listInLink } from "../lib/shared-list.mjs";
 import { readImport } from "../lib/shared-list-import.mjs";
 import { normaliseLinkSource } from "../lib/metrics-routes.mjs";
+import { TODO_MOVE_LANGUAGES } from "../lib/todo-move/index.mjs";
+import { TODO_MOVER_STORES, TODO_MOVER_WORDS } from "../lib/todo-move/extension.mjs";
 
 // The extension that takes a list out of Microsoft To Do (apps/todo-mover) and
 // the shared list page agree on the link, and it asks for as little as it says.
@@ -67,4 +69,15 @@ test("a To Do list printed to a PDF is read without the browser's own lines", ()
   assert.deepEqual(found.sections[0].items.map((item) => item.text), ["Milk", "Eggs 6/2", "Bread"]);
   // Without To Do's address it is somebody's own text.
   assert.equal(readImport("Reply to Ann - To Do\nMilk").sections[0].items.length, 2);
+});
+
+test("the page says where to get it, in each of its languages, and only in a store that has it", () => {
+  assert.deepEqual(Object.keys(TODO_MOVER_WORDS), TODO_MOVE_LANGUAGES);
+  for (const words of Object.values(TODO_MOVER_WORDS)) {
+    for (const one of [words.title, words.text, words.edge, words.chrome]) assert.ok(one.length > 5);
+    assert.match(words.text, /Shared List Mover/);
+    assert.match(words.edge, /Edge/);
+    assert.match(words.chrome, /Chrome/);
+  }
+  for (const url of Object.values(TODO_MOVER_STORES)) if (url) assert.match(url, /^https:\/\/(microsoftedge\.microsoft\.com\/addons|chromewebstore\.google\.com)\/detail\//);
 });

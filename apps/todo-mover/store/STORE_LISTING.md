@@ -1,6 +1,6 @@
 # Shared List Mover for Microsoft To Do: store listing
 
-Not handed in yet. Tried on a real To Do account on 30 December 2026 (Grid and List view, 75 of 75 items). Upload `dist/shared-list-mover-<version>.zip` (`build.sh`) after the privacy section 6f is live.
+Edge: listing filled in 14 languages on 30 December 2026 (texts in `descriptions.json`), product 01ccd817-2d31-450f-b748-f30b86df3e8f. Tried on a real To Do account on 30 December 2026 (Grid and List view, 75 of 75 items). Upload `dist/shared-list-mover-<version>.zip` (`build.sh`) after the privacy section 6f is live.
 
 - **Pictures:** `screenshot-1` to `-3` (1280×800), `small-promo-tile-440x280.png`, `store-icon-128.png`; made with `tool/store-pictures.py`.
 
