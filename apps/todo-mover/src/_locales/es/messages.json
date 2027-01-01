@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/es/shared-list"
+  },
+  "extDescription": {
+    "message": "Saca una lista compartida de Microsoft To Do sin perder a nadie: un enlace, sin cuenta. O cópiala o guárdala como archivo."
+  },
+  "button": {
+    "message": "Mantener a todos en esta lista"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "reading": {
+    "message": "Leyendo la lista…"
+  },
+  "noList": {
+    "message": "Aquí no hay ninguna lista abierta. Inicia sesión en To Do, abre una lista y pulsa el botón otra vez."
+  },
+  "empty": {
+    "message": "Esta lista no tiene elementos pendientes."
+  },
+  "count": {
+    "message": "Elementos pendientes: $1. Los completados no se incluyen."
+  },
+  "missing": {
+    "message": "To Do cuenta $1 más. Cierra esto, recorre la lista una vez y vuelve a intentarlo."
+  },
+  "more": {
+    "message": "Una lista compartida admite 300 elementos. Fuera quedan, al final: $1."
+  },
+  "move": {
+    "message": "Abrirla como enlace compartido"
+  },
+  "next": {
+    "message": "Crea la lista en la página siguiente y envía su enlace. Quien tenga el enlace puede marcar y añadir, sin cuenta."
+  },
+  "copy": {
+    "message": "Copiar como texto"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
+  "notCopied": {
+    "message": "No se pudo copiar"
+  },
+  "save": {
+    "message": "Guardar como archivo"
+  },
+  "stays": {
+    "message": "Solo pasan los nombres de los elementos. Los pasos, notas, fechas y archivos no. En To Do no cambia nada."
+  }
+}

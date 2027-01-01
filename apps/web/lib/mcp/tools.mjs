@@ -4,8 +4,9 @@
 // require: reading tools are separate from writing tools, writes that change
 // or end something already saved are marked destructive, and nothing reaches
 // outside the person's own workspace except share_mission and
-// create_checklist_link, which publish a link and say so, and the four tools
-// for shared lists (list-tools.mjs), which belong to whoever has the link.
+// create_checklist_link, which publish a link and say so, the four tools for
+// shared lists (list-tools.mjs), which belong to whoever has the link, and the
+// two that ask other people something (ask-tools.mjs).
 //
 // The tools in PUBLIC_TOOLS work before sign-in: they touch no account. The
 // route lets them through and asks for sign-in at the first other call.
@@ -33,6 +34,7 @@ import {
   nextSteps,
   nextStepsText,
 } from "./format.mjs";
+import { ASK_TOOLS } from "./ask-tools.mjs";
 import { LIST_TOOLS } from "./list-tools.mjs";
 import { InvalidInput, annotations, ok, oneLine, refuse, requiredText } from "./tool-kit.mjs";
 
@@ -43,7 +45,7 @@ const SECURITY = Object.freeze([{ type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 const OPEN_SECURITY = Object.freeze([{ type: "noauth" }, { type: "oauth2", scopes: [...TOOL_SCOPES] }]);
 
 /** The tools that need no account: nothing they do reads or changes one. */
-export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link", ...LIST_TOOLS.map((tool) => tool.name)]);
+export const PUBLIC_TOOLS = Object.freeze(["list_templates", "create_checklist_link", ...LIST_TOOLS.map((tool) => tool.name), ...ASK_TOOLS.map((tool) => tool.name)]);
 
 export const BOUNDS = Object.freeze({
   name: 100,
@@ -157,25 +159,21 @@ async function readMission(api, id) {
 async function detailOf(context, id, note) {
   // Both reads run as the person, so asking for the dates first gives nothing away.
   const [mission, allDates] = await Promise.all([readMission(context.api, id), context.api.datesFor([id])]);
-  const dates = allDates[id];
+  return shown(context, mission, allDates[id], note);
+}
+
+function shown(context, mission, dates, note) {
   const detail = missionDetail(mission, dates, context.origin, context.today);
   return ok(`${note ? `${note}\n\n` : ""}${missionDetailText(detail)}`, { mission: detail });
 }
 
 async function createFrom(context, { name, intent, criteria, steps, targetDate }) {
   const objective = composeMissionObjective({ name, intent: safeIntent(intent), criteria });
-  const existing = await context.api.findRecentMission(objective, RECENT_DUPLICATE_MINUTES);
-  if (existing) return detailOf(context, existing, "This Mission was already saved a moment ago, so no copy was made.");
-  const created = await context.api.createMission({ objective, actions: steps });
-  let note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.`;
-  if (targetDate) {
-    try {
-      await context.api.setTargetDate(created.id, targetDate);
-    } catch {
-      note += " The target date could not be saved; set it with set_dates.";
-    }
-  }
-  return detailOf(context, created.id, note);
+  // One call saves the plan with its steps and date and hands it back.
+  const saved = await context.api.savePlan({ objective, steps, targetDate: targetDate ?? null, recentMinutes: RECENT_DUPLICATE_MINUTES });
+  if (saved.existingId) return detailOf(context, saved.existingId, "This Mission was already saved a moment ago, so no copy was made.");
+  const note = `Saved as a new checklist with ${steps.length} step${steps.length === 1 ? "" : "s"}.${saved.dateSaved ? "" : " The target date could not be saved; set it with set_dates."}`;
+  return shown(context, saved.mission, { targetDate: saved.targetDate, dueDates: {} }, note);
 }
 
 export const TOOLS = [
@@ -208,6 +206,7 @@ export const TOOLS = [
     },
   },
   ...LIST_TOOLS.map((tool) => ({ ...tool })),
+  ...ASK_TOOLS.map((tool) => ({ ...tool })),
   {
     name: "list_missions",
     title: "List checklists and plans",

@@ -27,6 +27,7 @@ const GROUPS = [
   ] },
   { name: "Bring it from another app", tools: [
     { href: "/chatgpt-to-team-checklist", name: "ChatGPT plan to team checklist", text: "Paste a plan and get a checklist your team can tick, with one link." },
+    { href: "/copilot-to-pdf-word-excel", name: "Copilot answer to PDF, Word or Excel", text: "Paste an answer and save it as a file, with its headings, lists and tables." },
     { href: "/tidy-paste", name: "Tidy Paste", text: "Paste an AI answer and copy it into Google Docs or Word without the ** and #." },
     { href: "/excel-to-checklist", name: "Excel to checklist", text: "Paste rows from a spreadsheet and get a checklist with owners and dates." },
     { href: "/microsoft-to-do-shared-list", name: "Moving from Microsoft To Do", text: "Paste a shared To Do list and get everyone back on it with one link." },

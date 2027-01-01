@@ -156,6 +156,11 @@ const namesIn = (sheets) => new Map(sheets.flatMap((rows) => rows.filter((row) =
  * when there is nothing in it. A single name above everything is the title.
  */
 export function readImport(source, { monthFirst: habit = false } = {}) {
+  const printed = typeof source === "string" ? fromPrint(source) : null;
+  if (printed) {
+    const read = readImport(printed.text, { monthFirst: habit });
+    return read && { ...read, title: cleanText(printed.title, SHARED_LIMITS.title) || read.title };
+  }
   const sheets = typeof source === "string" ? [splitRows(source)] : source;
   const opaque = (table) => table.sections.filter((section) => OPAQUE.test(section.name)).length;
   // Planner in Teams writes the tasks twice: once with numbers for buckets and people, once with their names.
@@ -174,6 +179,23 @@ export function readImport(source, { monthFirst: habit = false } = {}) {
   if (sections.length > 1 && sections[0].name && !sections[0].items.length) return { title: sections[0].name, sections: sections.slice(1), planner: false };
   if (sections.length === 1) return { title: sections[0].name, sections: [{ name: "", items: sections[0].items }], planner: false };
   return { title: "", sections, planner: false };
+}
+
+/**
+ * A To Do list printed to a PDF by a browser. Each sheet has a line of the
+ * browser's own over it (the time and "Groceries - To Do") and one under it
+ * (the address and 1/2). They are not items, and they tell the list's name.
+ */
+const PRINT_NAME = /^(?:(\d[\d./-]*,? ?\d{1,2}[:.]\d{2}(?: ?[AP]M)?)\s+)?(.{1,90}) - To Do$/i;
+const PRINT_ADDRESS = /^https:\/\/to-do\.(?:live|office)\.com\/\S*(?:\s+\d+\/\d+)?$/;
+const PRINT_REST = /^(?:\d[\d./-]*,? ?\d{1,2}[:.]\d{2}(?: ?[AP]M)?|\d{1,3}\/\d{1,3})$/i;
+export function fromPrint(text) {
+  const lines = text.split(/\r?\n/).map((line) => line.trim());
+  if (!lines.some((line) => PRINT_ADDRESS.test(line))) return null;
+  const title = lines.map((line) => PRINT_NAME.exec(line)?.[2]).find(Boolean) ?? "";
+  const kept = lines.filter((line) => line && !PRINT_ADDRESS.test(line) && !PRINT_NAME.test(line) && !PRINT_REST.test(line));
+  if (title && kept[0] === title) kept.shift();
+  return { title, text: kept.join("\n") };
 }
 
 /** What somebody chose to bring: { apart, done, checks } → lists of at most 300 items, each with its name. */

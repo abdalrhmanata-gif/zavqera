@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.abdalrhmanata-gif/zavqera",
   "title": "ZAVQERA",
-  "description": "Make a shared list or a checklist link from the chat, or save it with steps, dates and proof.",
-  "version": "1.2.0",
+  "description": "Make shared lists, ask people and see who answered, or save steps with dates and proof.",
+  "version": "1.3.0",
   "websiteUrl": "https://zavqera.com/ai",
   "icons": [
     {

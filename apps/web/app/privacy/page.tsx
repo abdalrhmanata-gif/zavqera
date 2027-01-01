@@ -242,8 +242,9 @@ export default function PrivacyPage() {
     <section>
       <h2>6a. The ZAVQERA browser extension</h2>
       <p>
-        The extension adds a row of buttons under answers on chatgpt.com, claude.ai and gemini.google.com, an item to
-        the right-click menu, and a toolbar window. It reads the text of an answer, the chat on the page, or the text
+        The extension adds a row of buttons under answers on chatgpt.com, claude.ai, gemini.google.com and, from
+        version 1.2, copilot.com, an item to the right-click menu, and a toolbar window. In a long Copilot chat it
+        scrolls through the chat once when you ask for all of it. It reads the text of an answer, the chat on the page, or the text
         you selected, only when you press one of these, and only on that page.
       </p>
       <p>
@@ -314,7 +315,9 @@ export default function PrivacyPage() {
       </p>
       <p>
         The free tool at <Link href="/tidy-paste">zavqera.com/tidy-paste</Link> cleans text in your own browser. The text is
-        not sent to us, unless you press &quot;Open them as a checklist&quot; there.
+        not sent to us, unless you press &quot;Open them as a checklist&quot; there. The same goes for the files made at{" "}
+        <Link href="/copilot-to-pdf-word-excel">zavqera.com/copilot-to-pdf-word-excel</Link>: your browser makes them. If
+        someone follows the &ldquo;Made with ZAVQERA&rdquo; line in one, we count a visit and the kind of file.
       </p>
     </section>
 
@@ -365,6 +368,27 @@ export default function PrivacyPage() {
     </section>
 
     <section>
+      <h2>6f. Shared List Mover for Microsoft To Do, the browser extension</h2>
+      <p>
+        The extension adds one button to Microsoft To Do in your browser, on to-do.live.com and to-do.office.com. When
+        you press it, or the extension&rsquo;s icon, it reads the name of the open list and the names of its open items
+        from the page and shows them to you. It reads nothing at any other time, changes nothing in To Do, and does not
+        ask for your Microsoft account.
+      </p>
+      <p>
+        <strong>Copy as text</strong> and <strong>Save as a file</strong> happen inside your browser. Nothing is sent to
+        us. <strong>Open it as one shared link</strong> opens our shared list page with the names after &ldquo;#&rdquo;
+        in the address, a part that your browser does not send to any server. We receive the list only if you then press
+        the button on that page that makes it, and keep it like any other shared list. We count that the page was opened
+        from the extension.
+      </p>
+      <p>
+        The extension has no server of its own, sets no cookie and keeps nothing. What it reads is not sold or used for
+        advertising. It is not made by, or connected with, Microsoft.
+      </p>
+    </section>
+
+    <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>
         Some suggestions, such as the review of what you have written and the starter plans, come from rules in our
@@ -389,7 +413,11 @@ export default function PrivacyPage() {
         An assistant can also make a link to a plan without an account. The link then opens a shared checklist, described
         next, or carries the plan itself, and is saved to no account. When you ask it to, an assistant can make a shared
         list as well, and read, add to and tick one whose link you give it. What it reads is the whole list: the items,
-        the people and dates on them, and the names of those who ticked.
+        the people and dates on them, and the names of those who ticked. It can also put a question to other people for
+        you: we then keep the question, the name you gave for yourself, and the day and the proof if you gave them,
+        together with the answer and its note. The names of the people you ask are used to label their links and are not
+        kept by us. Everyone who has such a link can read the question and the answer. We send no message. A
+        request is deleted 60 days after its last change, or earlier when you send us its link at {LEGAL.privacyEmail}.
       </p>
       <p id="shared-checklists">
         <strong>Shared checklists.</strong> A list made on our Shared checklist page, from a plan you pasted, or by an

@@ -117,6 +117,14 @@ function toMission(row: MissionRow, actions: ActionRow[] = [], verifications: Mi
   };
 }
 
+/** What the database's save_plan answers: the new Mission with its steps, or the id of the same plan saved a moment ago. */
+export function savedPlan(data: unknown): { existingId: string } | { existingId?: undefined; mission: Mission; targetDate: string | null; dateSaved: boolean } {
+  const answer = (data ?? {}) as { existing_id?: string; mission?: MissionRow; actions?: ActionRow[]; target_date?: string | null; date_saved?: boolean };
+  if (typeof answer.existing_id === "string") return { existingId: answer.existing_id };
+  if (!answer.mission?.id) throw new Error("The plan was not saved.");
+  return { mission: toMission(answer.mission, answer.actions ?? []), targetDate: answer.target_date ?? null, dateSaved: answer.date_saved === true };
+}
+
 export async function ownedWorkspace(supabase: SupabaseClient): Promise<string> {
   // Workspace creation must go through the database's atomic bootstrap RPC.
   // It creates or repairs the owner's membership and provisions the bounded
@@ -274,10 +282,17 @@ export async function missionRepositoryFor(supabase: SupabaseClient, userId: str
         .map((row) => toMission(row, row.mission_actions ?? []));
     },
     async getMission(id) {
-      const result = await supabase.from("missions").select(missionSelect).eq("id", id).eq("workspace_id", workspaceId).maybeSingle();
+      // Asked for together: each read crosses to the database on its own, and
+      // row level security decides about each of them.
+      const [result, rest] = await Promise.all([
+        supabase.from("missions").select(missionSelect).eq("id", id).eq("workspace_id", workspaceId).maybeSingle(),
+        Promise.all([actionsFor(supabase, id), historyFor(supabase, id)]).then((value) => ({ value }), (error: unknown) => ({ error })),
+      ]);
       if (result.error) throw result.error;
       if (!result.data) return null;
-      return completeMission(result.data as MissionRow);
+      if ("error" in rest) throw rest.error;
+      const [actions, history] = rest.value;
+      return toMission(result.data as MissionRow, actions, history.verifications, history.outcomes, history.activity);
     },
     // A saved plan is created by a press the browser may repeat: a reload of
     // the page that saves it, the confirmation link opened twice. The same

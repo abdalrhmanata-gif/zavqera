@@ -49,15 +49,16 @@ function fakeApi() {
     async listMissions() { return [...missions.values()]; },
     async getMission(id) { return missions.get(id) ?? null; },
     async datesFor(ids) { return Object.fromEntries(ids.map((id) => [id, dates[id] ?? { targetDate: null, dueDates: {} }])); },
-    async findRecentMission(objective) { calls.push(["findRecent", objective]); return [...missions.values()].find((m) => m.objective === objective)?.id ?? null; },
-    async createMission({ objective, actions }) {
-      calls.push(["create", objective, actions]);
+    async savePlan({ objective, steps: actions, targetDate }) {
+      const existing = [...missions.values()].find((m) => m.objective === objective)?.id;
+      if (existing) return { existingId: existing };
+      calls.push(["create", objective, actions, targetDate]);
       created += 1;
       const id = `33333333-3333-4333-8333-33333333333${created}`;
       const made = mission(id, objective.split("\n")[0], actions.map((title, index) => action(`cccccccc-cccc-4ccc-8ccc-ccccccccccc${index}`, title)));
       made.objective = objective;
       missions.set(id, made);
-      return made;
+      return { mission: made, targetDate, dateSaved: true };
     },
     async addSteps(missionId, titles) { calls.push(["addSteps", missionId, titles]); return []; },
     async completeStep(input) { calls.push(["complete", input]); },
@@ -123,7 +124,7 @@ test("every tool meets the directories' rules: name, title, description, annotat
   assert.equal(hints.share_mission.openWorldHint, true, "sharing publishes a public link");
   assert.deepEqual(
     Object.keys(hints).filter((name) => hints[name].openWorldHint).sort(),
-    ["add_to_shared_list", "create_checklist_link", "create_shared_list", "get_shared_list", "share_mission", "tick_shared_list"],
+    ["add_to_shared_list", "ask_people", "create_checklist_link", "create_shared_list", "get_answers", "get_shared_list", "share_mission", "tick_shared_list"],
     "a link anyone can open is outside the private workspace; nothing else is",
   );
 });
@@ -182,7 +183,9 @@ test("create_mission saves the plan the assistant wrote, once, with a target dat
   assert.match(objective, /^Move to Berlin now\n\nMove to Berlin in March/, "the name is one line, so the stored shape stays readable");
   assert.match(objective, /Success criteria:\nRegistered at the Bürgeramt$/);
   assert.deepEqual(steps, ["Find a flat", "Register the address"], "blank steps are dropped");
-  assert.ok(api.calls.some((call) => call[0] === "target" && call[2] === "2027-03-31"));
+  assert.equal(api.calls.find((call) => call[0] === "create")[3], "2027-03-31");
+  assert.equal(result.structuredContent.mission.target_date, "2027-03-31");
+  assert.equal(result.structuredContent.mission.steps.length, 2, "the answer carries the steps and their ids");
   assert.match(result.content[0].text, /Saved as a new checklist with 2 steps/);
 
   const again = await run(api, "create_mission", { name: "Move to Berlin now", intent: "Move to Berlin in March and be registered on time.", success_criteria: ["Registered at the Bürgeramt"], steps: ["Find a flat", "Register the address"] });
@@ -200,6 +203,24 @@ test("create_mission saves the plan the assistant wrote, once, with a target dat
     assert.equal(refused.isError, true);
     assert.match(refused.content[0].text, pattern);
   }
+});
+
+test("a plan whose date was refused is still saved, and the answer says so", async () => {
+  const api = fakeApi();
+  const save = api.savePlan;
+  api.savePlan = async (input) => ({ ...(await save(input)), targetDate: null, dateSaved: false });
+  const result = await run(api, "create_mission", { name: "X", intent: "A goal written as a sentence.", steps: ["One"], target_date: "2027-03-31" });
+  assert.equal(result.isError, undefined);
+  assert.match(result.content[0].text, /Saved as a new checklist with 1 step\. The target date could not be saved; set it with set_dates\./);
+});
+
+test("save_plan runs as the person, for signed-in people only, and saves a plan whole or not at all", () => {
+  const sql = read("../../supabase/migrations/20261231210000_save_plan.sql");
+  assert.match(sql, /security invoker/);
+  assert.doesNotMatch(sql.replace(/--.*$/gm, ""), /security definer/i, "row level security decides, as for the separate statements");
+  assert.match(sql, /revoke all on function public\.save_plan\(text, text\[\], date, integer\) from public, anon;/);
+  assert.match(sql, /pg_advisory_xact_lock/, "the same plan sent twice at once is saved once");
+  assert.match(read("lib/mcp/data.ts"), /client\.rpc\("save_plan"/);
 });
 
 test("create_mission_from_template uses ZAVQERA's template and says which ids exist", async () => {
@@ -285,7 +306,7 @@ test("OAuth discovery points at the project's Supabase Auth and a 401 says where
 
 test("only connecting, listing and the public tools work without a token; every other tool asks for sign-in", () => {
   const call = (name) => ({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: {} } });
-  assert.deepEqual([...PUBLIC_TOOLS].sort(), ["add_to_shared_list", "create_checklist_link", "create_shared_list", "get_shared_list", "list_templates", "tick_shared_list"], "adding a public tool is a decision, not an accident");
+  assert.deepEqual([...PUBLIC_TOOLS].sort(), ["add_to_shared_list", "ask_people", "create_checklist_link", "create_shared_list", "get_answers", "get_shared_list", "list_templates", "tick_shared_list"], "adding a public tool is a decision, not an accident");
   for (const tool of TOOLS) assert.equal(needsAccount(call(tool.name)), !PUBLIC_TOOLS.includes(tool.name), tool.name);
   for (const method of ["initialize", "ping", "tools/list", "resources/list", "prompts/list", "notifications/initialized"]) assert.equal(needsAccount({ jsonrpc: "2.0", id: 1, method }), false, method);
   assert.equal(needsAccount([call("list_templates"), call("list_missions")]), true, "one private call in a batch is enough");
@@ -372,9 +393,9 @@ test("reopen_step, reorder_steps and archive_mission change only what they say",
   assert.equal((actions.match(/revalidatePath\(`\/app\/missions\/\$\{missionId\}`\)/g) ?? []).length, 2, "staying on the page refreshes it instead of redirecting to itself");
 });
 
-test("the route checks a token whenever one is sent, answers notifications with 202, and has no session or stream", () => {
+test("the route checks the token before any call that needs the account, answers notifications with 202, and has no session or stream", () => {
   const route = read("app/mcp/route.ts");
-  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);[\s\S]*?const client = clientForToken\(token\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return[\s\S]*?return respond\(payload, createMcpApi\(client, user\.id/, "no tool runs before the token is checked");
+  assert.match(route, /if \(!token\) return answerWithoutToken\(request, origin, source\);\s+if \(!tokenLooksCurrent\(token\)\) return unauthorized\(origin, EXPIRED\);[\s\S]*?if \(!needsAccount\(payload\)\) return respond\(payload, createPublicMcpApi\(origin, source\) as McpApi, origin\);[\s\S]*?const client = clientForToken\(token\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return[\s\S]*?return respond\(payload, createMcpApi\(client, user\.id/, "no tool runs before the token is checked");
   assert.match(route, /if \(needsAccount\(payload\)\) \{[\s\S]*?return unauthorized\(origin\);\s+\}/, "HTTP 401 is what starts sign-in in Claude");
   assert.match(route, /if \(!user\) return unauthorized\(origin, /);
   assert.match(route, /status: 401, headers: \{ \.\.\.BASE_HEADERS, "WWW-Authenticate": authChallenge\(origin, error\) \}/);
@@ -504,6 +525,14 @@ test("shared pages carry a report link and the terms forbid objectionable shared
   const terms = read("app/terms/page.tsx");
   assert.match(terms, /otherwise objectionable/);
   assert.match(terms, /We remove shared pages that\s+break these rules/);
+});
+
+test("a token that says it has expired, or is no token at all, is not current", async () => {
+  const { tokenLooksCurrent } = await import("../lib/mcp/identity.mjs");
+  const jwt = (claims) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
+  const now = Date.parse("2026-12-31T20:00:00Z");
+  assert.equal(tokenLooksCurrent(jwt({ exp: now / 1000 + 60 }), now), true);
+  for (const bad of [jwt({ exp: now / 1000 }), jwt({ exp: "soon" }), jwt({}), jwt(null), "opaque", "a.b.c", "", null, undefined]) assert.equal(tokenLooksCurrent(bad, now), false, String(bad));
 });
 
 test("the OpenAI plugin domain challenge is served as the bare token in plain text", () => {

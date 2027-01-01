@@ -15,3 +15,4 @@ export declare function checkAccessToken(input: {
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
 }): Promise<TokenCheck>;
+export declare function tokenLooksCurrent(token: string | null | undefined, now?: number): boolean;

@@ -27,6 +27,7 @@ export const SERVER_INFO = Object.freeze({
 export const SERVER_INSTRUCTIONS = [
   "ZAVQERA stores the person's checklists and plans, each called a Mission: a goal, optional success criteria, ordered steps, proof recorded on finished steps, and optional due dates.",
   "It also makes two kinds of links that need no account: live checklists, whose steps anyone with the link can tick, and shared lists (groceries, packing, chores), where anyone with the link can also add and change items.",
+  "It can also put one question to other people: each of them gets a link and answers without an account, and the answers can be read here. ZAVQERA sends no messages.",
   "Mission and step ids are UUIDs that appear in ZAVQERA's results.",
 ].join(" ");
 

@@ -1,12 +1,13 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { supabasePublishableKey, supabaseUrl } from "../supabase/config";
-import { missionRepositoryFor, ownedWorkspace } from "../supabase/mission-repository";
+import { missionRepositoryFor, ownedWorkspace, savedPlan } from "../supabase/mission-repository";
 import { createPlanDatesRepository } from "../supabase/plan-dates-repository";
 import type { MissionRepository } from "../mission-repository";
 import { missionTemplates } from "../mission-templates";
 import { publicMissionSnapshot, shareIdOrNull } from "../mission-share.mjs";
 import type { DueDate } from "../plan-dates.mjs";
 import type { McpApi, McpMissionDates, McpPlanLink, McpPublicApi } from "./tools.mjs";
+import { asks } from "./asks";
 import { sharedLists } from "./shared-lists";
 import { listSource } from "../live-list.mjs";
 import { encodePlan } from "../pasted-plan-codec.mjs";
@@ -65,11 +66,11 @@ async function planLink(client: SupabaseClient, origin: string, source: string, 
   return code ? { url: `${origin}/try?from=assistant&utm_source=${source}&plan=${code}`, expiresInDays: null } : null;
 }
 
-/** For a request without a token: the templates, plan links and shared lists, and no way to reach an account. */
+/** For a request without a token: the templates, plan links, shared lists and requests, and no way to reach an account. */
 export function createPublicMcpApi(origin: string, source: string): McpPublicApi {
   if (!supabaseUrl || !supabasePublishableKey) throw new Error("Supabase is not configured.");
   const client = createClient(supabaseUrl, supabasePublishableKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-  return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan), lists: sharedLists(source) };
+  return { templates, createPlanLink: (plan) => planLink(client, origin, source, plan), lists: sharedLists(source), asks };
 }
 
 /**
@@ -83,6 +84,18 @@ export function startWorkspace(client: SupabaseClient): Promise<string> {
   return workspace;
 }
 
+const DATE_ROWS = 1000;
+
+/** The dates of these Missions, or of every Mission the person may see. Errors come back in the results. */
+function readDates(client: SupabaseClient, missionIds?: string[]) {
+  const schedules = client.from("mission_schedules").select("mission_id, target_date");
+  const due = client.from("action_due_dates").select("mission_id, action_id, due_on, basis");
+  return Promise.all([
+    missionIds ? schedules.in("mission_id", missionIds) : schedules.limit(DATE_ROWS),
+    missionIds ? due.in("mission_id", missionIds) : due.limit(DATE_ROWS),
+  ]);
+}
+
 /** The tools' view of the person's workspace, built on the website's own repositories. */
 export function createMcpApi(client: SupabaseClient, userId: string, origin: string, source = "mcp", workspace?: Promise<string>): McpApi {
   // The repository ensures the person's workspace exists, which is a write;
@@ -92,14 +105,20 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
   let dates: ReturnType<typeof createPlanDatesRepository> | null = null;
   const planDates = () => (dates ??= createPlanDatesRepository(client));
 
+  let datesAhead: ReturnType<typeof readDates> | null = null;
+
   return {
     templates,
 
     createPlanLink: (plan) => planLink(client, origin, source, plan),
     lists: sharedLists(source),
+    asks,
 
     async listMissions(options) {
-      return (await missions()).listMissions(options);
+      // A list is always followed by its dates; they are fetched with it.
+      const repository = await missions();
+      datesAhead = readDates(client);
+      return repository.listMissions(options);
     },
 
     async getMission(id) {
@@ -112,10 +131,14 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       if (!missionIds.length) return result;
       // Dates are never fatal: if they cannot be read, the Missions are
       // still shown, undated.
-      const [schedules, due] = await Promise.all([
-        client.from("mission_schedules").select("mission_id, target_date").in("mission_id", missionIds),
-        client.from("action_due_dates").select("mission_id, action_id, due_on, basis").in("mission_id", missionIds),
-      ]);
+      const ahead = datesAhead;
+      datesAhead = null;
+      let [schedules, due] = await (ahead ?? readDates(client, missionIds));
+      // The database sends at most 1,000 rows. If the dates of everything did
+      // not fit, ask again for these Missions only.
+      if (ahead && ((schedules.data?.length ?? 0) >= DATE_ROWS || (due.data?.length ?? 0) >= DATE_ROWS)) {
+        [schedules, due] = await readDates(client, missionIds);
+      }
       if (!schedules.error) {
         for (const row of (schedules.data ?? []) as { mission_id: string; target_date: string }[]) {
           if (result[row.mission_id]) result[row.mission_id].targetDate = row.target_date;
@@ -130,13 +153,10 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
       return result;
     },
 
-    async findRecentMission(objective, withinMinutes) {
-      const repository = await missions();
-      return repository.findRecentMission ? repository.findRecentMission(objective, withinMinutes) : null;
-    },
-
-    async createMission(input) {
-      return (await missions()).createMission!(input);
+    async savePlan({ objective, steps, targetDate, recentMinutes }) {
+      const saved = await client.rpc("save_plan", { p_objective: objective, p_steps: steps, p_target_date: targetDate, p_recent_minutes: recentMinutes });
+      if (saved.error) throw saved.error;
+      return savedPlan(saved.data);
     },
 
     async addSteps(missionId, titles) {
@@ -161,10 +181,12 @@ export function createMcpApi(client: SupabaseClient, userId: string, origin: str
     },
 
     async setTargetDate(missionId, date) {
+      datesAhead = null;
       await (await planDates()).setTargetDate(missionId, date);
     },
 
     async setStepDates(missionId, changes) {
+      datesAhead = null;
       await (await planDates()).setStepDates(missionId, changes);
     },
 

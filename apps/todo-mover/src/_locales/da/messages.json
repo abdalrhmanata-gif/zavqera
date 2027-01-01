@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Shared List Mover for Microsoft To Do"
+  },
+  "path": {
+    "message": "/da/shared-list"
+  },
+  "extDescription": {
+    "message": "Tag en delt liste med fra Microsoft To Do og behold alle: ét link, ingen konto. Eller kopiér den, eller gem den som fil."
+  },
+  "button": {
+    "message": "Behold alle på denne liste"
+  },
+  "close": {
+    "message": "Luk"
+  },
+  "reading": {
+    "message": "Læser listen…"
+  },
+  "noList": {
+    "message": "Der er ingen åben liste her. Log på To Do, åbn en liste, og tryk på knappen igen."
+  },
+  "empty": {
+    "message": "Denne liste har ingen åbne punkter."
+  },
+  "count": {
+    "message": "Åbne punkter: $1. Fuldførte kommer ikke med."
+  },
+  "missing": {
+    "message": "To Do tæller $1 mere. Luk dette, rul listen igennem én gang, og prøv igen."
+  },
+  "more": {
+    "message": "En delt liste har plads til 300 punkter. Udeladt til sidst: $1."
+  },
+  "move": {
+    "message": "Åbn den som ét delt link"
+  },
+  "next": {
+    "message": "Lav listen på næste side, og send linket. Alle, der har linket, kan krydse af og tilføje, uden konto."
+  },
+  "copy": {
+    "message": "Kopiér som tekst"
+  },
+  "copied": {
+    "message": "Kopieret"
+  },
+  "notCopied": {
+    "message": "Kopieringen lykkedes ikke"
+  },
+  "save": {
+    "message": "Gem som fil"
+  },
+  "stays": {
+    "message": "Kun navnene på punkterne kommer med. Trin, noter, datoer og filer gør ikke. Intet ændres i To Do."
+  }
+}

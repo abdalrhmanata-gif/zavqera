@@ -1,3 +1,4 @@
+import type { McpAsks } from "./ask-tools.mjs";
 import type { McpSharedLists } from "./list-tools.mjs";
 import type { McpToolResult } from "./protocol.mjs";
 import type { Mission, MissionAction } from "../view-models";
@@ -7,6 +8,8 @@ export type McpMissionDates = { targetDate: string | null; dueDates: Record<stri
 export type McpTemplate = { id: string; title: string; description: string; intent: string; criteria: string[]; actions: string[] };
 export type McpStepChange = { actionId: string; expectedVersion: number; evidenceNote?: string | null; evidenceUrl?: string | null; missionId: string };
 
+export type McpSavedPlan = { existingId: string } | { existingId?: undefined; mission: Mission; targetDate: string | null; dateSaved: boolean };
+
 export type McpPlanLink = { url: string; expiresInDays: number | null };
 
 /** Everything the tools need from the person's workspace. Every call runs with their own token. */
@@ -15,8 +18,8 @@ export type McpApi = {
   listMissions(options?: { archived?: boolean }): Promise<Mission[]>;
   getMission(id: string): Promise<Mission | null>;
   datesFor(missionIds: string[]): Promise<Record<string, McpMissionDates>>;
-  findRecentMission(objective: string, withinMinutes: number): Promise<string | null>;
-  createMission(input: { objective: string; actions: string[] }): Promise<Mission>;
+  /** Saves a plan, or names the same plan saved within the last `recentMinutes`. */
+  savePlan(input: { objective: string; steps: string[]; targetDate: string | null; recentMinutes: number }): Promise<McpSavedPlan>;
   addSteps(missionId: string, titles: string[]): Promise<MissionAction[]>;
   completeStep(input: McpStepChange): Promise<unknown>;
   setStepProof(input: McpStepChange): Promise<unknown>;
@@ -33,9 +36,10 @@ export type McpApi = {
   removeStep(missionId: string, actionId: string): Promise<"removed" | "history" | "refused">;
   createPlanLink(plan: { title: string; steps: string[] }): Promise<McpPlanLink | null>;
   lists: McpSharedLists;
+  asks: McpAsks;
 };
 /** What the tools in PUBLIC_TOOLS need: nothing that belongs to a person. */
-export type McpPublicApi = Pick<McpApi, "templates" | "createPlanLink" | "lists">;
+export type McpPublicApi = Pick<McpApi, "templates" | "createPlanLink" | "lists" | "asks">;
 export type McpToolContext = { api: McpApi; origin: string; today: string };
 
 export declare const TOOL_SCOPES: readonly string[];

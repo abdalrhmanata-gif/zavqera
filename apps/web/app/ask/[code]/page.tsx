@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AskView } from "../../../components/ask-view";
-import { ASK_PATH, ASK_WORDS as W, isAskCode } from "../../../lib/ask.mjs";
+import { ASK_PATH, ASK_WORDS as W, askKind, isAskCode } from "../../../lib/ask.mjs";
 import { SITE_URL } from "../../../lib/guides";
 import { getTranslate } from "../../../lib/i18n-server";
 import { readAsk } from "../../../lib/supabase/ask";
@@ -27,12 +27,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AskedPage({ params }: { params: Promise<{ code: string }> }) {
-  const { code } = await params;
+export default async function AskedPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<{ k?: string | string[] }> }) {
+  const [{ code }, { k }] = await Promise.all([params, searchParams]);
   const [ask, t] = await Promise.all([isAskCode(code) ? readAsk(code) : null, getTranslate()]);
   return <div className="container ask-page">
     {ask && ask !== "unavailable"
-      ? <AskView code={code} initial={ask} />
+      ? <AskView code={code} initial={ask} kind={askKind(k)} />
       : <section className="ask-card">
         <h1>{t(ask ? W.errorUnavailable : W.goneTitle)}</h1>
         {!ask && <p>{t(W.goneText)}</p>}

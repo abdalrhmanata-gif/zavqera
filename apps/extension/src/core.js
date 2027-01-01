@@ -38,6 +38,7 @@
     if (/(^|\.)chatgpt\.com$|(^|\.)chat\.openai\.com$/.test(hostname)) return "chatgpt";
     if (/(^|\.)claude\.ai$/.test(hostname)) return "claude";
     if (/(^|\.)gemini\.google\.com$/.test(hostname)) return "gemini";
+    if (/(^|\.)copilot\.com$/.test(hostname)) return "copilot";
     return "web";
   }
 
@@ -79,8 +80,11 @@
         }
         return;
       }
+      var code = copilotCode(node);
+      if (code !== null) { flush(); code.split("\n").forEach(function (line) { if (line.trim()) lines.push(line); }); return; }
       if (BLOCKS.test(tag)) { flush(); childrenOf(node, depth); flush(); return; }
       childrenOf(node, depth);
+      if (tag === "TD" || tag === "TH") current += " ";
     }
     function childrenOf(node, depth) {
       for (var child = node.firstChild; child; child = child.nextSibling) walk(child, depth);
@@ -109,6 +113,17 @@
 
   function plain(runs) {
     return runs.map(function (run) { return run.br ? "\n" : run.t; }).join("").trim();
+  }
+
+  /**
+   * Copilot draws code in an editor of its own and keeps the text of it in a
+   * hidden span just before. The box around both, or null for anything else.
+   */
+  function copilotCode(node) {
+    if (node.tagName !== "DIV" || !node.querySelector) return null;
+    var text = node.firstElementChild;
+    if (!text || text.tagName !== "SPAN" || !text.nextElementSibling || !text.nextElementSibling.querySelector("[data-virtualized-code-find-root]")) return null;
+    return text.textContent.replace(/\n+$/, "");
   }
 
   /** Code keeps its lines; the "Copy code" bar above it is left out. */
@@ -175,6 +190,12 @@
       if (tag === "BR") { runs.push({ t: "", br: true }); return; }
       if (tag === "HR") { flush(); blocks.push({ type: "hr" }); return; }
       if (/^H[1-6]$/.test(tag)) { flush(); within({ type: "h", level: Number(tag[1]) }, node, depth, {}); return; }
+      var drawn = copilotCode(node);
+      if (drawn !== null) {
+        flush();
+        if (drawn.trim()) blocks.push({ type: "code", text: drawn });
+        return;
+      }
       if (tag === "PRE" || node.hasAttribute("data-code-block") || tag === "CODE-BLOCK") {
         flush();
         var code = codeText(node);

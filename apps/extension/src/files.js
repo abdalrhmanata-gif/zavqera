@@ -146,7 +146,7 @@
 
     var skip = doc.blocks[0] && doc.blocks[0].type === "h" && core.titleOf(doc.blocks) === doc.title ? 1 : 0;
     var body = paragraph([{ t: doc.title }], { style: "Title" }) + doc.blocks.slice(skip).map(block).join("") +
-      paragraph([{ t: CREDIT, a: HOME + "word" }], { style: "Credit" });
+      (doc.credit === false ? "" : paragraph([{ t: CREDIT, a: HOME + "word" }], { style: "Credit" }));
     var documentXml = HEAD + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="' + RELS + '"><w:body>' + body +
       '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1300" w:bottom="1300" w:left="1300" w:header="700" w:footer="700" w:gutter="0"/></w:sectPr></w:body></w:document>';
     return zip({
@@ -225,8 +225,8 @@
         (sheet.header ? '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' : "") + "</sheetView></sheetViews><cols>" +
         sheet.widths.map(function (width, at) { return '<col min="' + (at + 1) + '" max="' + (at + 1) + '" width="' + width + '" customWidth="1"/>'; }).join("") + "</cols><sheetData>" +
         sheet.rows.map(function (row, at) { return '<row r="' + (at + 1) + '">' + row.map(function (text, i) { return cell(text, i, at + 1, sheet.header && at === 0 ? 1 : 2); }).join("") + "</row>"; }).join("") +
-        '<row r="' + credit + '">' + cell(CREDIT, 0, credit, 3) + '</row></sheetData><hyperlinks><hyperlink ref="A' + credit + '" r:id="rId1"/></hyperlinks></worksheet>';
-      files["xl/worksheets/_rels/sheet" + (index + 1) + ".xml.rels"] = relationships([["rId1", "hyperlink", HOME + "excel", true]]);
+        (doc.credit === false ? "</sheetData></worksheet>" : '<row r="' + credit + '">' + cell(CREDIT, 0, credit, 3) + '</row></sheetData><hyperlinks><hyperlink ref="A' + credit + '" r:id="rId1"/></hyperlinks></worksheet>');
+      if (doc.credit !== false) files["xl/worksheets/_rels/sheet" + (index + 1) + ".xml.rels"] = relationships([["rId1", "hyperlink", HOME + "excel", true]]);
     });
     files["xl/workbook.xml"] = HEAD + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + RELS + '"><sheets>' + sheets.map(function (sheet, index) { return '<sheet name="' + xml(sheet.title) + '" sheetId="' + (index + 1) + '" r:id="rId' + (index + 1) + '"/>'; }).join("") + "</sheets></workbook>";
     files["xl/_rels/workbook.xml.rels"] = relationships(sheets.map(function (sheet, index) { return ["rId" + (index + 1), "worksheet", "worksheets/sheet" + (index + 1) + ".xml"]; }).concat([["styles", "styles", "styles.xml"]]));
