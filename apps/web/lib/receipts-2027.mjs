@@ -4,7 +4,7 @@
 // year or period, two sources, companies only. Reports and leaks don't count.
 // English on purpose (US-first); every word the page shows is here.
 
-export const RECEIPTS_CHECKED = "2026-12-30";
+export const RECEIPTS_CHECKED = "2027-01-01";
 export const RECEIPTS_YEAR = 2027;
 
 /** @type {import("./receipts-2027.d.mts").Promise2027[]} */

@@ -9,7 +9,7 @@
 // - "due" is the last day of the promised period (ISO), so counters are
 //   computed, never typed by hand.
 
-export const PROMISES_CHECKED = "2026-12-08";
+export const PROMISES_CHECKED = "2027-01-01";
 
 export const PROMISE_STATUSES = ["on_time", "late_delivered", "late", "missed", "cancelled", "open"];
 
@@ -188,9 +188,10 @@ export const trackedPromises = [
     title: "One million paid rides per week by the end of 2026",
     promised: "End of 2026",
     due: "2026-12-31",
-    status: "open",
-    outcome: "More than 925,000 rides in one week in mid-December, up from 500,000 paid rides a week in March. Waymo reported that on 22 December, without saying how many were paid. Result due 31 December 2026.",
+    status: "late",
+    outcome: "Not reached in any figure Waymo had published by 1 January 2027. Its latest, from 22 December: more than 925,000 rides in one week, without saying how many were paid. It was 500,000 paid rides a week in March.",
     sources: [
+      ["Learn My EV: just short of the 1 million goal", "https://www.learnmyev.com/post/waymo-2026-year-in-review-15-cities-7000-robotaxis-925000-weekly-rides"],
       ["Waymo: more than 925,000 rides last week", "https://waymo.com/blog/2026/12/2026-year-in-review/"],
       ["TechCrunch: 500,000 paid rides a week in March", "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/"],
       ["TechCrunch: the 1 million weekly trips goal", "https://techcrunch.com/2025/11/03/waymos-robotaxi-expansion-accelerates-with-3-new-cities"],
@@ -203,9 +204,10 @@ export const trackedPromises = [
     title: "First uncrewed Starship to Mars at the end of 2026",
     promised: "End of 2026 (Elon Musk, 2024 and May 2025, with 50-50 odds)",
     due: "2026-12-31",
-    status: "open",
-    outcome: "In January 2026 Musk said going to Mars this year would be a distraction. Result due 31 December 2026.",
+    status: "missed",
+    outcome: "No Starship left for Mars in the late-2026 launch window. SpaceX put the Moon first in February 2026, and its Mars page now says cargo flights start no earlier than 2028.",
     sources: [
+      ["Space and Sky: no Starship left in the 2026 window", "https://spaceandsky.com/spacex-mars-mission-when-starship-could-go/"],
       ["Al Jazeera: 50-50 chance by late 2026", "https://www.aljazeera.com/news/2025/5/30/musk-says-50-50-chance-of-sending-uncrewed-starship-to-mars-by-late-2026"],
       ["MarketWatch: Mars this year would be a distraction", "https://www.morningstar.com/news/marketwatch/20260107182/why-elon-musk-now-says-it-would-be-a-distraction-for-spacex-to-go-to-mars-this-year"],
     ],
@@ -383,8 +385,8 @@ export const trackedPromises = [
     title: "First OpenAI device shown in 2026",
     promised: "2026 (May 2025); unveil in the second half of 2026 (January 2026)",
     due: "2026-12-31",
-    status: "open",
-    outcome: "On 11 December 2026 OpenAI told Fortune it will not show the device this year. Result due 31 December 2026.",
+    status: "late",
+    outcome: "Not shown in 2026. On 11 December OpenAI told Fortune that the first look moves to 2027.",
     sources: [
       ["Fortune: no reveal in 2026", "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"],
       ["Axios: on track to unveil in H2 2026", "https://axios.com/2026/01/19/openai-device-2026-lehane-jony-ive"],
@@ -397,9 +399,10 @@ export const trackedPromises = [
     title: "Robotaxi rides in London in 2026",
     promised: "2026 (October 2025)",
     due: "2026-12-31",
-    status: "open",
-    outcome: "Autonomous testing in London began in April 2026. No public rides as of 8 December. Result due 31 December 2026.",
+    status: "late",
+    outcome: "No public rides by 31 December 2026. Waymo has tested in London since April and still needs approval from the UK government and Transport for London.",
     sources: [
+      ["AVwhere: no public Waymo rides on 31 December 2026", "https://avwhere.com/cities/gb-england-london/"],
       ["London Robotaxi: status on 8 December 2026", "https://www.londonrobotaxi.co.uk/research/waymo-london-status"],
       ["TechCrunch: London in 2026", "https://techcrunch.com/2025/10/15/waymo-plans-to-launch-a-robotaxi-service-in-london-in-2026"],
       ["TechCrunch: testing begins", "https://techcrunch.com/2026/04/14/london-gets-closer-to-its-first-robotaxi-service-as-waymo-begins-testing/"],
@@ -496,8 +499,9 @@ export const trackedPromises = [
     promised: "End of 2025 (Elon Musk, March 2025)",
     due: "2025-12-31",
     status: "late",
-    outcome: "The target moved to 2026; as of November 2026 no first human implant date had been announced.",
+    outcome: "No human implant yet. On 22 December 2026 Musk said Blindsight was ready for its first one and waiting for FDA approval.",
     sources: [
+      ["Benzinga: ready, awaiting FDA approval", "https://www.benzinga.com/node/64397270"],
       ["Business Today: first implant by end of 2025", "https://www.businesstoday.in/technology/news/story/elon-musks-neuralink-targets-first-blindsight-implant-in-a-human-by-end-of-2025-470083-2025-04-01"],
       ["Drug Development: status in November 2026", "https://drug-dev.com/neuralinks-blindsight-vision-implant-faces-questions-over-clinical-readiness-and-human-trials/"],
     ],
@@ -600,6 +604,11 @@ export function promiseSummary(entries = trackedPromises, today = new Date()) {
   return { decided: past.length, onTime, lateShipped, notShipped: past.length - onTime - lateShipped, medianLateDays: median, open: entries.length - past.length };
 }
 
+/** The promises that came due on the last day of 2026, for the verdict on the page. */
+export function verdict2026(entries = trackedPromises) {
+  return entries.filter((entry) => entry.due === "2026-12-31" && entry.status !== "open");
+}
+
 /** Open promises first (their clocks are running), then the newest promised date first. */
 export function sortedPromises(entries = trackedPromises) {
   return [...entries].sort((a, b) => Number(b.status === "open") - Number(a.status === "open") || b.due.localeCompare(a.due));
@@ -624,6 +633,9 @@ export const PROMISE_LABELS = {
   checked: "Checked on",
   scoreboard: "The scoreboard",
   summary: (s) => `Of ${s.decided} promises whose date has passed, ${s.onTime} shipped on time, ${s.lateShipped} shipped late (a median of ${s.medianLateDays} days late) and ${s.notShipped} have not shipped.${s.open === 0 ? "" : s.open === 1 ? " 1 is still open." : ` ${s.open} are still open.`}`,
+  verdictTitle: "The 2026 verdict",
+  verdictText: (v) => `${v.length} promises came due on 31 December 2026. ${v.filter((entry) => entry.status === "on_time").length || "None"} of them arrived on time.`,
+  verdictFair: "If a company later publishes a figure or a date that changes a result, we correct it within 24 hours.",
   filterAll: "All",
   filterLabel: "Show",
   company: "Company",
