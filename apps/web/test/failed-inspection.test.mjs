@@ -62,7 +62,7 @@ test("the last day for proof is seven days after the inspection, and a passed on
 test("Chicago: the inspector's instruction, without the paragraph numbers", () => {
   const text = "48. WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; TEST STRIPS - Comments: NOTED NO TEST KIT ON SITE. INSTRUCTED TO PROVIDE A TEST KIT ON SITE. PRIORITY FOUNDATION VIOLATION #7-38-005. CITATION ISSUED. | 38. INSECTS, RODENTS, & ANIMALS NOT PRESENT - Comments: OBSERVED A 1/2 INCH GAP | UNDER THE DOOR. MUST MAKE DOORS RODENT PROOF. | 22. PROPER COLD HOLDING TEMPERATURES - Comments: OBSERVED CHICKEN AT 52F. MANAGEMENT INSTRUCTED TO KEEP TCS FOODS AT 41F OR BELOW.";
   const items = chicagoItems(text);
-  assert.deepEqual(items.map((item) => item.fix.en), ["Dishwashing and test strips: Provide a test kit on site", "Pests: Must make doors rodent proof", "Cold holding: Keep TCS foods at 41 °F or below"]);
+  assert.deepEqual(items.map((item) => item.fix.en), ["Dishwashing and test strips: Provide a test kit on site", "Pests: Make doors rodent proof", "Cold holding: Keep TCS foods at 41 °F or below"]);
   assert.deepEqual(items.map((item) => item.critical), [true, false, false]);
   assert.equal(chicagoOrder("FLOORS DIRTY IN REAR."), "Floors dirty in rear");
   assert.deepEqual(chicagoItems(undefined), []);

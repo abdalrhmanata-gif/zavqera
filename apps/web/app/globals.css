@@ -3076,3 +3076,6 @@ section.move-text p { overflow-wrap:anywhere; }
 .fix-items summary { min-height:32px; color:var(--muted); font-size:15px; cursor:pointer; }
 .fix-items details p { margin:4px 0 0; color:var(--muted); font-size:15px; line-height:1.5; overflow-wrap:anywhere; }
 .fix-result > .ask-second { margin-top:14px; }
+.fix-page .best-table { min-width:0; }
+.fix-page .best-table :is(td, th) { padding:10px; white-space:normal; }
+.fix-page .best-table td { font-size:15px; }

@@ -208,7 +208,8 @@ export function chicagoOrder(comment) {
   const sentences = text.split(/(?<=[.;])\s+/).map((part) => part.replace(/^[\s.,;:#-]+|[\s.,;:#-]+$/g, "")).filter((part) => part.length > 3);
   const orders = sentences.filter((part) => ORDER.test(part)).map((part) => part.slice(part.search(ORDER)).replace(ORDER, ""));
   const musts = sentences.filter((part) => /\b(?:MUST|SHALL|NEEDS? TO|NEED(?:S|ED)?)\b/i.test(part) && !ORDER.test(part));
-  return calm([...orders, ...musts].filter((part) => part.length > 3).join(". ") || sentences[0] || "");
+  // "MUST REPAIR THE GASKET" is an order already; on a list it is "Repair the gasket".
+  return calm([...orders, ...musts.map((part) => part.replace(/^(?:MUST|SHALL)\s+/i, ""))].filter((part) => part.length > 3).join(". ") || sentences[0] || "");
 }
 
 export function chicagoItems(violations) {
