@@ -10,7 +10,7 @@
 
 import { trackedPromises } from "./promises.mjs";
 
-export const ELON_CHECKED = "2026-12-09";
+export const ELON_CHECKED = "2027-01-01";
 const DAY = 86400000;
 
 // Entries already on /promises, with the date each promise was made.

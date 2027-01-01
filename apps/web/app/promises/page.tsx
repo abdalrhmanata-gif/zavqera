@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PromiseTracker } from "../../components/promise-tracker";
 import { SITE_URL } from "../../lib/guides";
-import { PROMISES_CHECKED, PROMISE_LABELS as L, trackedPromises } from "../../lib/promises.mjs";
+import { PROMISES_CHECKED, PROMISE_LABELS as L, trackedPromises, verdict2026 } from "../../lib/promises.mjs";
 import { ELON_LABELS } from "../../lib/elon-time.mjs";
 import { RECEIPTS_LABELS } from "../../lib/receipts-2027.mjs";
 import { sharePicture } from "../../lib/share-cards";
@@ -30,6 +30,7 @@ export default function PromisesPage() {
     creator: { "@type": "Organization", name: "ZAVQERA", url: SITE_URL },
     isBasedOn: trackedPromises.flatMap((entry) => entry.sources.map(([, href]) => href)),
   };
+  const verdict = verdict2026();
   return <article className="guide-page data-page promise-page" lang="en" dir="ltr">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <header className="guide-header">
@@ -41,6 +42,15 @@ export default function PromisesPage() {
       <p><Link href="/promises/2027">{RECEIPTS_LABELS.promisesLink}</Link></p>
       <p><Link href="/promises/elon-time">{ELON_LABELS.trackerLink}</Link></p>
     </header>
+
+    <section className="best-section">
+      <h2>{L.verdictTitle}</h2>
+      <p>{L.verdictText(verdict)}</p>
+      <ul>
+        {verdict.map((entry) => <li key={entry.id}><a href={`#${entry.id}`}><strong>{entry.company}:</strong> {entry.title}</a>. {L.status[entry.status]}. {entry.outcome}</li>)}
+      </ul>
+      <p>{L.verdictFair}</p>
+    </section>
 
     <PromiseTracker />
 
