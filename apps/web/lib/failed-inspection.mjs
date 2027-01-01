@@ -229,7 +229,8 @@ export function chicagoItems(violations) {
     const [, number, title, comment] = match;
     const name = CHICAGO_NAMES[Number(number)] ?? calm(title);
     const order = comment ? chicagoOrder(comment) : "";
-    const fix = order ? `${name}: ${order}` : name;
+    // As long as a step may be; the city's own words stand in full under it.
+    const fix = clip(order ? `${name}: ${order}` : name, 140);
     return { code: number, critical: /PRIORITY/i.test(comment ?? ""), fix: { en: fix, es: fix }, said: comment ? calm(comment) : calm(title), cureBy: null };
   }).filter(Boolean);
 }
