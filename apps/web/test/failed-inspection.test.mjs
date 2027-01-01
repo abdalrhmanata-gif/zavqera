@@ -67,6 +67,7 @@ test("Chicago: the inspector's instruction, without the paragraph numbers", () =
   assert.equal(chicagoOrder("FLOORS DIRTY IN REAR."), "Floors dirty in rear");
   // An order that names nothing takes along what the inspector saw; nothing is said twice, no code numbers.
   assert.equal(chicagoOrder("6-501.13: OBSERVED FOOD DEBRIS UNDER THE COOKING LINE. INSTRUCTED TO CLEAN AND MAINTAIN. INSTRUCTED TO CLEAN AND MAINTAIN."), "Clean and maintain. Observed food debris under the cooking line");
+  assert.equal(chicagoOrder("NO ALLERGEN TRAINING CERTIFICATE, INSTRUCTED TO OBTAIN."), "Obtain. No allergen training certificate");
   assert.deepEqual(chicagoItems(undefined), []);
   const visits = [{ results: "No Entry", inspection_date: "2026-12-30T00:00:00.000" }, { license_: "12", dba_name: "EXAMPLE GRILL", address: "1 W MAIN ST ", zip: "60601", results: "Fail", inspection_date: "2026-12-11T00:00:00.000", violations: text }];
   const result = lastInspection("chicago", visits);

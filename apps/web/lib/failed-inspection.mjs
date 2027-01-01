@@ -200,7 +200,7 @@ export function calm(text) {
 }
 
 /** Words that order something without naming it. */
-const BARE = /\b(?:detail(?:ed)?|deep|clean(?:ed)?|saniti[sz]ed?|maintain(?:ed)?|install(?:ed)?|provided?|repair(?:ed)?|replaced?|correct(?:ed)?|remove|discard|store|properly|comply|with|requirements?|and|or|to|be|at|all|times?|the|same|said|listed|mentioned|above|area|areas|items?|it|them|in|good|condition)\b|[^\p{L}\p{N}]/giu;
+const BARE = /\b(?:detail(?:ed)?|deep|clean(?:ed)?|saniti[sz]ed?|maintain(?:ed)?|install(?:ed)?|provided?|repair(?:ed)?|replaced?|correct(?:ed)?|remove|discard|store|properly|comply|with|requirements?|and|or|to|be|at|all|times?|the|same|increase|obtain|repaint|accurate|ones?|maintan|said|listed|mentioned|above|area|areas|items?|it|them|in|good|condition)\b|[^\p{L}\p{N}]/giu;
 
 /** What the inspector told them to do, out of the comment; otherwise what was seen. */
 export function chicagoOrder(comment) {
@@ -216,7 +216,8 @@ export function chicagoOrder(comment) {
   // "MUST REPAIR THE GASKET" is an order already; on a list it is "Repair the gasket".
   const told = [...new Set([...orders, ...musts.map((part) => part.replace(/^(?:MUST|SHALL)\s+/i, ""))].map((part) => part.trim()).filter((part) => part.length > 3))];
   // "Clean and maintain" does not say what: then what the inspector saw goes with it.
-  const seen = sentences.find((part) => !ORDER.test(part) && !musts.includes(part));
+  // It stands in a sentence of its own, or in front of the order in the same one.
+  const seen = sentences.find((part) => !ORDER.test(part) && !musts.includes(part)) ?? sentences.filter((part) => ORDER.test(part)).map((part) => part.slice(0, part.search(ORDER)).replace(/\b(?:MANAGEMENT|MANAGER|PIC|PERSON IN CHARGE)\s*$/i, "").replace(/[\s,;:.-]+$/, "")).find((part) => part.length > 8);
   if (told.length && seen && !told.join(" ").replace(BARE, "").trim()) told.push(seen);
   return calm(told.join(". ") || sentences[0] || "");
 }
