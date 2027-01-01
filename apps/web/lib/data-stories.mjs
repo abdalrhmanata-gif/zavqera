@@ -397,7 +397,7 @@ const nycStory = {
   meaning: [
     "A quarter of today's A grades took a second visit, and pests show up in nearly a third of first inspections. Most of what costs points can be checked every day: pest signs, temperatures, cleaning, and who did each check.",
   ],
-  cta: { title: "Free kitchen cleaning schedule", text: "Daily, weekly and monthly tasks, each with an owner and a photo as proof. Show the record to an inspector with one link.", button: "Open the schedule", href: "/checklists/kitchen-cleaning-schedule" },
+  cta: { title: "14 points or more? Get your fix list", text: "Type your restaurant's name. Every violation from the last inspection becomes one thing to fix, in English or Spanish, with one person who does it. Free, no account.", button: "Find my inspection", href: "/failed-health-inspection" },
   method: [
     "Source: NYC Department of Health and Mental Hygiene, Restaurant Inspection Results, on NYC Open Data. Extract dated 1 December 2026, read on 2 December 2026.",
     "The dataset holds active restaurants only, with inspections from up to three years before each one's latest. Restaurants that closed are not in it.",
@@ -460,7 +460,7 @@ const chicagoStory = {
   ],
   meaningTitle: "What this means if you run a restaurant",
   meaning: ["Nearly half of failed inspections involve pests, and a complaint visit is far more likely to fail than a routine one. Daily checks with a named owner, and a record of them, catch most of this before an inspector or a customer does."],
-  cta: { title: "Free restaurant opening and closing checklist", text: "Every step has an owner and the proof to keep, from fridge temperatures to pest checks. Repeat it every day.", button: "Open the checklist", href: "/checklists/restaurant-opening-closing-checklist" },
+  cta: { title: "Did your restaurant fail? Get its fix list", text: "Type the name. Every violation from the last inspection becomes one thing to fix, with one person who does it. Free, no account.", button: "Find my inspection", href: "/failed-health-inspection" },
   method: [
     "Source: Chicago Department of Public Health, Food Inspections, on the Chicago Data Portal, read on 2 December 2026.",
     "Facility type \"Restaurant\" only, inspection dates from 1 January 2024 to 1 December 2026, except the yearly table, which starts in 2021.",

@@ -150,6 +150,11 @@ export const COUNTED_ROUTES = [
   "/live-checklist/opened",
   "/live-checklist/made",
   "/live-checklist/ticked",
+  // The fix list after a health inspection: opened, a restaurant looked up, a
+  // list made. Never which restaurant.
+  "/failed-health-inspection",
+  "/failed-health-inspection/looked",
+  "/failed-health-inspection/made",
   // The shared list: where it is made, a list opened by its link, made, and
   // the first change of a visit. A list's own address is never counted.
   "/shared-list",

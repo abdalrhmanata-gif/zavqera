@@ -12,7 +12,7 @@ export const LIST_NAME_MAX = 40;
 export const LIST_NOTE_MAX = 140;
 export const LIST_TITLE_MAX = 90;
 /** Where a list was made on our own pages; an assistant's own name stands there for the others. */
-export const LIST_VIAS = ["web", "list", "copy", "try", "library"];
+export const LIST_VIAS = ["web", "list", "copy", "try", "library", "inspection"];
 
 /**
  * Where a list came from, as it is kept with the list. Our own tries have a
