@@ -199,6 +199,9 @@ export function calm(text) {
   return lower.replace(/(^|[.!?]\s+)(\p{L})/gu, (_, before, letter) => before + letter.toUpperCase());
 }
 
+/** Words that order something without naming it. */
+const BARE = /\b(?:detail(?:ed)?|deep|clean(?:ed)?|saniti[sz]ed?|maintain(?:ed)?|install(?:ed)?|provided?|repair(?:ed)?|replaced?|correct(?:ed)?|remove|discard|store|properly|comply|with|requirements?|and|or|to|be|at|all|times?|the|same|said|listed|mentioned|above|area|areas|items?|it|them|in|good|condition)\b|[^\p{L}\p{N}]/giu;
+
 /** What the inspector told them to do, out of the comment; otherwise what was seen. */
 export function chicagoOrder(comment) {
   const text = squeeze(comment)
@@ -214,7 +217,7 @@ export function chicagoOrder(comment) {
   const told = [...new Set([...orders, ...musts.map((part) => part.replace(/^(?:MUST|SHALL)\s+/i, ""))].map((part) => part.trim()).filter((part) => part.length > 3))];
   // "Clean and maintain" does not say what: then what the inspector saw goes with it.
   const seen = sentences.find((part) => !ORDER.test(part) && !musts.includes(part));
-  if (told.length && told.join(" ").length < 32 && seen) told.push(seen);
+  if (told.length && seen && !told.join(" ").replace(BARE, "").trim()) told.push(seen);
   return calm(told.join(". ") || sentences[0] || "");
 }
 
