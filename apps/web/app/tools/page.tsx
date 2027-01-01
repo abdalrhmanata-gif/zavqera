@@ -15,6 +15,7 @@ const GROUPS = [
   ] },
   { name: "For teams and repeated work", tools: [
     { href: "/checklists", name: "Ready-made checklists", text: "Printable checklists for common jobs, downloadable for Excel." },
+    { href: "/failed-health-inspection", name: "Fix list after a health inspection", text: "New York and Chicago: type the restaurant's name and get every violation as a to-do list." },
     { href: "/sop-generator", name: "SOP generator", text: "Paste how a job is done and get a clear step-by-step procedure." },
     { href: "/meeting-notes-to-action-items", name: "Meeting notes to action items", text: "Paste meeting notes and get each action with its owner and due date." },
     { href: "/duty-rota-generator", name: "Duty rota generator", text: "Tasks and people in, a fair rotating rota out." },

@@ -388,6 +388,20 @@ export default function PrivacyPage() {
       </p>
     </section>
 
+    <section id="health-inspection">
+      <h2>6g. The fix list after a restaurant health inspection</h2>
+      <p>
+        On this page you type the name of a restaurant in New York City or Chicago. Your browser sends that name straight
+        to the city&rsquo;s open data service (data.cityofnewyork.us or data.cityofchicago.org), which therefore also
+        receives the technical data of the request, such as your IP address. The name does not pass through our servers.
+        We count that a restaurant was looked up, not which one.
+      </p>
+      <p>
+        The result reaches us only when you press the button that makes the list. The list then holds the name of the
+        restaurant, the things to fix and the names you wrote beside them, and is kept like any other live checklist.
+      </p>
+    </section>
+
     <section>
       <h2>7. Artificial intelligence and automated decisions</h2>
       <p>

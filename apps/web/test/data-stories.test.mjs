@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { AI_TEST, CHICAGO, FDA, NYC, OSHA, SEC, STORY_ROUTES, dataStories } from "../lib/data-stories.mjs";
+import { INSPECTION_PATH } from "../lib/failed-inspection.mjs";
 import { COUNTED_ROUTES, CHECKLIST_SLUGS } from "../lib/metrics-routes.mjs";
 
 const near = (a, b, tol = 0.15) => Math.abs(a - b) <= tol;
@@ -44,7 +45,7 @@ test("every story has limits, sources, a short title and a real checklist link",
     assert.ok(story.sources.length >= 2, story.slug);
     for (const [, href] of story.sources) assert.match(href, /^https:\/\/(www\.|a816-health\.)?(nyc\.gov|data\.cityofnewyork\.us|codelibrary\.amlegal\.com|data\.cityofchicago\.org|osha\.gov|datadashboard\.fda\.gov|fda\.gov|efts\.sec\.gov|chatgpt\.com|claude\.ai|gemini\.google\.com)\//, href);
     const slug = story.cta.href.replace("/checklists/", "");
-    assert.ok(story.cta.href === "/try" || CHECKLIST_SLUGS.includes(slug), `${story.slug} links to ${story.cta.href}`);
+    assert.ok(["/try", INSPECTION_PATH].includes(story.cta.href) || CHECKLIST_SLUGS.includes(slug), `${story.slug} links to ${story.cta.href}`);
   }
 });
 

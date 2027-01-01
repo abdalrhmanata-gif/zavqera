@@ -42,6 +42,7 @@ const FIXED: Record<string, ShareCard> = {
   "/share-planner-plan-outside-organization": card("Share a Planner plan outside your organization", ["Four ways, side by side", "One needs no guest account"]),
   "/ready-lists": card("Ready lists to take and share", ["Cleaning, chores, groceries, moving, packing, wedding", "One link for everyone", "No app, no account"]),
   "/live-checklist": card(LINK_TOOL_WORDS.en.list.title, LINK_TOOL_WORDS.en.list.points),
+  "/failed-health-inspection": card("Failed your health inspection? Here is your fix list.", ["Type the restaurant's name", "One violation, one fix, one person", "New York City and Chicago, free"]),
   "/tools": card("Free tools that get work done, not just listed", ["Shared lists and checklists", "Duty rota and SOP generator", "No account"]),
   "/data": card("Numbers you can quote", ["Restaurant inspections", "Workplace injuries", "Missed deadlines and AI plans"]),
   "/extension": card("Save any ChatGPT, Claude or Gemini answer as PDF, Word or Excel", ["Free browser extension"]),
