@@ -108,11 +108,12 @@ export const NYC_FIXES = {
 // that reads backwards, so the lines cited most have a plain name here.
 const CHICAGO_NAMES = {
   1: "Person in charge", 2: "City sanitation certificate", 3: "Employee health policy", 5: "Vomit and diarrhea clean-up kit",
-  6: "Eating and drinking", 8: "Hand washing", 10: "Hand sinks", 15: "Food kept apart and covered", 16: "Surfaces that touch food",
-  21: "Hot holding", 22: "Cold holding", 23: "Date labels", 25: "Notice for raw food", 36: "Thermometers", 37: "Food labels", 38: "Pests",
-  40: "Clothing and hair", 41: "Wiping cloths", 47: "Worn surfaces", 48: "Dishwashing and test strips", 49: "Cleaning equipment and shelves",
-  51: "Plumbing", 53: "Toilets", 54: "Garbage", 55: "Floors, walls and ceilings", 56: "Ventilation and light", 57: "Food handler training",
-  58: "Allergen training",
+  6: "Eating and drinking", 8: "Hand washing", 10: "Hand sinks", 14: "Shellfish tags and fish records", 15: "Food kept apart and covered", 16: "Surfaces that touch food",
+  21: "Hot holding", 22: "Cold holding", 23: "Date labels", 25: "Notice for raw food", 27: "Food additives", 28: "Chemicals", 29: "Special processes (HACCP)",
+  32: "Permit for a special process", 33: "Cooling food", 35: "Thawing food", 36: "Thermometers", 37: "Food labels", 38: "Pests",
+  39: "Food kept clean in storage", 40: "Clothing and hair", 41: "Wiping cloths", 43: "Utensils in use", 44: "Clean dishes and utensils", 45: "Single-use items", 47: "Worn surfaces", 48: "Dishwashing and test strips", 49: "Cleaning equipment and shelves",
+  50: "Hot and cold water", 51: "Plumbing", 52: "Waste water", 53: "Toilets", 54: "Garbage", 55: "Floors, walls and ceilings", 56: "Ventilation and light", 57: "Food handler training",
+  58: "Allergen training", 59: "Still open from last time", 60: "Still open from last time", 61: "Summary report on display", 62: "No smoking",
 };
 
 /** What the city's inspectors cited most in 2026, for the page itself. */
@@ -204,12 +205,17 @@ export function chicagoOrder(comment) {
     .replace(/#?\s*\b7-\d\d-\d{3}(?:\s*\([a-z0-9-]+\))*/gi, " ")
     .replace(/\b(?:NO )?CITATIONS?\b(?: #?\d+)?(?: WAS| WERE)? ISSUED\b[^.]*\.?/gi, " ")
     .replace(/\b(?:PRIORITY FOUNDATION|PRIORITY|CORE)(?: VIOLATION)?\b\s*[.:#]*/gi, " ")
+    .replace(/(^|[.\s])\d{1,2}-\d{3}\.\d{1,3}[a-z]?(?:\([a-z0-9]+\))*\s*[:.,-]?\s*/gi, "$1")
     .replace(/\s+/g, " ").trim();
   const sentences = text.split(/(?<=[.;])\s+/).map((part) => part.replace(/^[\s.,;:#-]+|[\s.,;:#-]+$/g, "")).filter((part) => part.length > 3);
   const orders = sentences.filter((part) => ORDER.test(part)).map((part) => part.slice(part.search(ORDER)).replace(ORDER, ""));
   const musts = sentences.filter((part) => /\b(?:MUST|SHALL|NEEDS? TO|NEED(?:S|ED)?)\b/i.test(part) && !ORDER.test(part));
   // "MUST REPAIR THE GASKET" is an order already; on a list it is "Repair the gasket".
-  return calm([...orders, ...musts.map((part) => part.replace(/^(?:MUST|SHALL)\s+/i, ""))].filter((part) => part.length > 3).join(". ") || sentences[0] || "");
+  const told = [...new Set([...orders, ...musts.map((part) => part.replace(/^(?:MUST|SHALL)\s+/i, ""))].map((part) => part.trim()).filter((part) => part.length > 3))];
+  // "Clean and maintain" does not say what: then what the inspector saw goes with it.
+  const seen = sentences.find((part) => !ORDER.test(part) && !musts.includes(part));
+  if (told.length && told.join(" ").length < 32 && seen) told.push(seen);
+  return calm(told.join(". ") || sentences[0] || "");
 }
 
 export function chicagoItems(violations) {
