@@ -57,3 +57,11 @@ test("the headline still reads well when no promise is open", async () => {
   assert.doesNotMatch(PROMISE_LABELS.summary(s), /still open/);
   assert.match(PROMISE_LABELS.summary({ ...s, open: 1 }), /1 is still open/);
 });
+
+test("the 2026 verdict covers every promise due on 31 December 2026", async () => {
+  const { PROMISE_LABELS, verdict2026 } = await import("../lib/promises.mjs");
+  const v = verdict2026();
+  assert.equal(v.length, trackedPromises.filter((entry) => entry.due === "2026-12-31").length);
+  assert.ok(v.every((entry) => !/Result due/.test(entry.outcome)));
+  assert.match(PROMISE_LABELS.verdictText(v), /^\d+ promises came due/);
+});
