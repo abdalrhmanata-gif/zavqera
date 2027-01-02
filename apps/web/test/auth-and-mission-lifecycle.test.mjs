@@ -167,7 +167,7 @@ test("an auth form pressed before its script runs never puts the password in the
   const forms = [...form.matchAll(/<form className="form-grid"[^>]*>/g)].map((match) => match[0]);
   assert.equal(forms.length, 3, "sign-in/up, forgot and reset forms");
   for (const tag of forms) assert.match(tag, /method="post"/);
-  const submits = [...form.matchAll(/<button className="button" type="submit" disabled=\{([^}]*)\}>/g)].map((match) => match[1]);
+  const submits = [...form.matchAll(/<button className=(?:"button"|\{[^}]*\}) type="submit" disabled=\{([^}]*)\}>/g)].map((match) => match[1]);
   assert.equal(submits.length, 3);
   for (const condition of submits) assert.match(condition, /!hydrated/);
 });
