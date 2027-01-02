@@ -1,5 +1,5 @@
 export type TodoMoveWords = {
-  metaTitle: string; metaDescription: string; title: string; lead: string; howTitle: string; how: string[]; factsTitle: string; facts: string[];
+  metaTitle: string; metaDescription: string; title: string; lead: string; moversTitle: string; movers: string; howTitle: string; how: string[]; factsTitle: string; facts: string[];
   limitsTitle: string; limits: string; questionsTitle: string; questions: [string, string][]; source: string; trademark: string;
 };
 export declare const TODO_MOVE_LANGUAGES: readonly string[];
