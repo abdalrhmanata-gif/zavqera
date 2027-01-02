@@ -542,3 +542,25 @@ test("the OpenAI plugin domain challenge is served as the bare token in plain te
   assert.match(route, /"Content-Type": "text\/plain; charset=utf-8"/);
   assert.doesNotMatch(route, /\.json\(|JSON\.stringify|redirect\(/);
 });
+
+test("at /mcp/signed-in nothing is answered and no tool runs before sign-in, and /mcp is unchanged", async () => {
+  const { authChallenge, protectedResourceMetadata, MCP_SIGNED_IN_PATH } = await import("../lib/mcp/http.mjs");
+  const { callsTool, signedInToolDescriptors, toolDescriptors } = await import("../lib/mcp/tools.mjs");
+  const route = read("app/mcp/signed-in/route.ts");
+  assert.match(route, /if \(!token\) return unauthorized\(origin\);\s+if \(!tokenLooksCurrent\(token\)\) return unauthorized\(origin, EXPIRED\);[\s\S]*?await userForToken\(client, token\)[\s\S]*?if \(!user\) return unauthorized\(origin, EXPIRED\);[\s\S]*?createMcpApi\([\s\S]*?handleMcpPayload\(/);
+  assert.doesNotMatch(route, /createPublicMcpApi|needsAccount/);
+  const open = toolDescriptors();
+  const closed = signedInToolDescriptors();
+  assert.deepEqual(closed.map((tool) => tool.name), open.map((tool) => tool.name));
+  for (const tool of closed) {
+    assert.deepEqual(tool.securitySchemes.map((one) => one.type), ["oauth2"], tool.name);
+    assert.deepEqual(tool._meta.securitySchemes, tool.securitySchemes, tool.name);
+  }
+  assert.ok(open.find((tool) => tool.name === "create_shared_list").securitySchemes.some((one) => one.type === "noauth"), "/mcp still works before sign-in");
+  const origin = "https://zavqera.com";
+  assert.match(authChallenge(origin, undefined, MCP_SIGNED_IN_PATH), /resource_metadata="https:\/\/zavqera\.com\/\.well-known\/oauth-protected-resource\/mcp\/signed-in"/);
+  assert.match(authChallenge(origin), /oauth-protected-resource\/mcp"/);
+  assert.equal(protectedResourceMetadata({ origin, supabaseUrl: "https://x.supabase.co", path: MCP_SIGNED_IN_PATH }).resource, "https://zavqera.com/mcp/signed-in");
+  assert.equal(callsTool({ method: "initialize" }), false);
+  assert.equal(callsTool([{ method: "initialize" }, { method: "tools/call", params: {} }]), true);
+});
