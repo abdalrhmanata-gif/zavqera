@@ -8,8 +8,8 @@
 export const CHECKLIST_CHROME_ES = {
   dir: "ltr",
   indexTitle: "Checklists para el trabajo que repites",
-  indexMetaTitle: "Checklists gratis para negocios, con prueba en cada paso",
-  indexMetaDescription: "Checklists gratis para la apertura y el cierre del restaurante, el plan de limpieza y la limpieza de apartamentos turísticos, con prueba en cada paso.",
+  indexMetaTitle: "Checklist gratis para negocios: PDF, Excel y online",
+  indexMetaDescription: "Listas de verificación listas para usar: abrir y cerrar el restaurante, limpieza de cocina y baños, apartamento turístico. Para imprimir, en Excel u online.",
   indexLead: "Abrir y cerrar el local, el plan de limpieza, preparar el apartamento entre huéspedes: los mismos pasos cada vez, y alguien preguntará si se hicieron. Cada checklist dice qué guardar como prueba en cada paso. Guárdala con un clic, márcala con la prueba y conserva el registro.",
   indexNote: "Gratis. Sin tarjeta. Pensadas para equipos pequeños que llevan estos procesos ellos mismos.",
   checklistsLabel: "Checklists",
