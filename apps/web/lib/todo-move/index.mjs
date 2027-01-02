@@ -17,6 +17,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do ends on June 30, 2027 and shared lists don't move by themselves. Paste yours, send one link, and everyone is on it again. Free, no account.",
     title: "Move a shared Microsoft To Do list, with everyone on it",
     lead: "Microsoft To Do ends on June 30, 2027, and shared lists don't move by themselves. Paste yours here, send one link, and everyone is on it again. No app, no account.",
+    moversTitle: "Already using a tool that moves To Do?",
+    movers: "The moving tools we looked at on December 30, 2026 carry the tasks, but not the people: you invite everyone again in the new app, or the list becomes a private copy. Move your own lists with the tool. For the shared one, copy its items, paste them above and send everyone the link.",
     howTitle: "How to move it",
     how: [
       "In the To Do app on a computer, open the list, open its menu and choose Email list. Copy the text from that message. In the browser there is no Email list: choose Print list there, turn off steps and notes, save it as a PDF and copy the text from the PDF.",
@@ -45,6 +47,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do termina el 30 de junio de 2027 y las listas compartidas no se mueven solas. Pega la tuya, envía un enlace y todos vuelven a estar dentro.",
     title: "Mueve una lista compartida de Microsoft To Do, con todos dentro",
     lead: "Microsoft To Do termina el 30 de junio de 2027 y las listas compartidas no se mueven solas. Pega la tuya aquí, envía un enlace y todos vuelven a estar dentro. Sin app y sin cuenta.",
+    moversTitle: "¿Ya usas una herramienta para mover To Do?",
+    movers: "Las herramientas que miramos el 30 de diciembre de 2026 llevan las tareas, pero no a las personas: hay que volver a invitar a todos en la app nueva, o la lista queda como copia privada. Mueve tus listas propias con la herramienta. De la compartida, copia los elementos, pégalos arriba y envía el enlace a todos.",
     howTitle: "Cómo moverla",
     how: [
       "En To Do, abre la lista, abre su menú y elige enviarla por correo. Copia el texto de ese mensaje. En el navegador no existe esa opción: ahí imprime la lista sin pasos ni notas, guárdala como PDF y copia el texto del PDF.",
@@ -73,6 +77,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "O Microsoft To Do acaba em 30 de junho de 2027 e as listas compartilhadas não mudam sozinhas. Cole a sua, envie um link e todos voltam a participar.",
     title: "Mova uma lista compartilhada do Microsoft To Do, com todo mundo junto",
     lead: "O Microsoft To Do acaba em 30 de junho de 2027, e as listas compartilhadas não mudam sozinhas. Cole a sua aqui, envie um link e todos voltam a participar. Sem app e sem conta.",
+    moversTitle: "Já usa uma ferramenta para mover o To Do?",
+    movers: "As ferramentas que vimos em 30 de dezembro de 2026 levam as tarefas, mas não as pessoas: é preciso convidar todos de novo no app novo, ou a lista vira uma cópia privada. Mova as suas próprias listas com a ferramenta. Da compartilhada, copie os itens, cole acima e envie o link a todos.",
     howTitle: "Como mover",
     how: [
       "No To Do, abra a lista, abra o menu dela e escolha enviar por e-mail. Copie o texto dessa mensagem. No navegador essa opção não existe: lá, imprima a lista sem etapas nem notas, salve em PDF e copie o texto do PDF.",
@@ -101,6 +107,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do s'arrête le 30 juin 2027 et les listes partagées ne suivent pas toutes seules. Collez la vôtre, envoyez un lien, et chacun la retrouve.",
     title: "Déplacer une liste partagée Microsoft To Do, avec tout le monde",
     lead: "Microsoft To Do s'arrête le 30 juin 2027, et les listes partagées ne suivent pas toutes seules. Collez la vôtre ici, envoyez un lien, et chacun la retrouve. Sans appli, sans compte.",
+    moversTitle: "Vous utilisez déjà un outil pour quitter To Do ?",
+    movers: "Les outils que nous avons regardés le 30 décembre 2026 emportent les tâches, mais pas les personnes : il faut réinviter tout le monde dans la nouvelle appli, ou la liste devient une copie privée. Déplacez vos propres listes avec l'outil. Pour la liste partagée, copiez ses éléments, collez-les ci-dessus et envoyez le lien à tous.",
     howTitle: "Comment la déplacer",
     how: [
       "Dans To Do, ouvrez la liste, puis son menu, et choisissez de l'envoyer par e-mail. Copiez le texte de ce message. Dans le navigateur, ce choix n'existe pas : imprimez-y la liste sans étapes ni notes, enregistrez-la en PDF et copiez le texte du PDF.",
@@ -129,6 +137,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do endet am 30. Juni 2027, und geteilte Listen ziehen nicht von selbst um. Einfügen, einen Link schicken, und alle sind wieder dabei.",
     title: "Eine geteilte Microsoft To Do-Liste umziehen, mit allen, die dabei sind",
     lead: "Microsoft To Do endet am 30. Juni 2027, und geteilte Listen ziehen nicht von selbst um. Füge deine hier ein, schick einen Link, und alle sind wieder dabei. Ohne App, ohne Konto.",
+    moversTitle: "Du nutzt schon ein Werkzeug für den Umzug?",
+    movers: "Die Werkzeuge, die wir am 30. Dezember 2026 angesehen haben, nehmen die Aufgaben mit, aber nicht die Leute: Du lädst alle in der neuen App neu ein, oder die Liste wird eine private Kopie. Zieh deine eigenen Listen mit dem Werkzeug um. Bei der geteilten kopierst du die Einträge, fügst sie oben ein und schickst allen den Link.",
     howTitle: "So ziehst du um",
     how: [
       "Öffne in To Do die Liste und ihr Menü und schick sie per E-Mail. Kopiere den Text aus dieser Nachricht. Im Browser gibt es das nicht: Druck die Liste dort ohne Schritte und Notizen als PDF und kopiere den Text aus dem PDF.",
@@ -157,6 +167,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do chiude il 30 giugno 2027 e le liste condivise non si spostano da sole. Incolla la tua, manda un link e ci siete di nuovo tutti.",
     title: "Sposta una lista condivisa di Microsoft To Do, con tutti dentro",
     lead: "Microsoft To Do chiude il 30 giugno 2027 e le liste condivise non si spostano da sole. Incolla la tua qui, manda un link e ci siete di nuovo tutti. Senza app e senza account.",
+    moversTitle: "Usi già uno strumento per spostare To Do?",
+    movers: "Gli strumenti che abbiamo guardato il 30 dicembre 2026 portano con sé le attività, ma non le persone: bisogna invitare di nuovo tutti nella nuova app, oppure la lista diventa una copia privata. Sposta le tue liste con lo strumento. Di quella condivisa copia le voci, incollale qui sopra e manda il link a tutti.",
     howTitle: "Come spostarla",
     how: [
       "In To Do apri la lista, apri il suo menu e scegli di inviarla per email. Copia il testo del messaggio. Nel browser questa scelta non c'è: lì stampa la lista senza passaggi e note, salvala come PDF e copia il testo dal PDF.",
@@ -185,6 +197,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do stopt op 30 juni 2027 en gedeelde lijsten verhuizen niet vanzelf. Plak de jouwe, stuur één link en iedereen doet weer mee.",
     title: "Verhuis een gedeelde Microsoft To Do-lijst, met iedereen erbij",
     lead: "Microsoft To Do stopt op 30 juni 2027 en gedeelde lijsten verhuizen niet vanzelf. Plak de jouwe hier, stuur één link en iedereen doet weer mee. Zonder app en zonder account.",
+    moversTitle: "Gebruik je al een hulpmiddel om To Do te verhuizen?",
+    movers: "De hulpmiddelen die we op 30 december 2026 bekeken, nemen de taken mee, maar niet de mensen: je nodigt iedereen opnieuw uit in de nieuwe app, of de lijst wordt een privékopie. Verhuis je eigen lijsten met het hulpmiddel. Kopieer van de gedeelde lijst de items, plak ze hierboven en stuur iedereen de link.",
     howTitle: "Zo verhuis je",
     how: [
       "Open in To Do de lijst en het menu ervan en kies voor versturen per e-mail. Kopieer de tekst uit dat bericht. In de browser bestaat die keuze niet: druk de lijst daar zonder stappen en notities af als pdf en kopieer de tekst uit de pdf.",
@@ -213,6 +227,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do kończy działanie 30 czerwca 2027, a udostępnione listy nie przenoszą się same. Wklej swoją, wyślij link i znów wszyscy mają do niej dostęp.",
     title: "Przenieś udostępnioną listę z Microsoft To Do razem ze wszystkimi",
     lead: "Microsoft To Do kończy działanie 30 czerwca 2027, a udostępnione listy nie przenoszą się same. Wklej swoją tutaj, wyślij jeden link i znów wszyscy mają do niej dostęp. Bez aplikacji i bez konta.",
+    moversTitle: "Używasz już narzędzia do przenoszenia To Do?",
+    movers: "Narzędzia, które sprawdziliśmy 30 grudnia 2026, przenoszą zadania, ale nie ludzi: w nowej aplikacji trzeba zaprosić wszystkich od nowa albo lista staje się prywatną kopią. Własne listy przenieś narzędziem. Z udostępnionej skopiuj pozycje, wklej je powyżej i wyślij wszystkim link.",
     howTitle: "Jak ją przenieść",
     how: [
       "W To Do otwórz listę, a potem jej menu, i wybierz wysłanie e-mailem. Skopiuj tekst z tej wiadomości. W przeglądarce nie ma tej opcji: wydrukuj tam listę bez kroków i notatek do PDF i skopiuj tekst z PDF.",
@@ -241,6 +257,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do 30 Haziran 2027'de kapanıyor ve paylaşılan listeler kendiliğinden taşınmıyor. Yapıştır, tek bağlantı gönder, herkes yeniden içeride.",
     title: "Paylaşılan Microsoft To Do listeni herkesle birlikte taşı",
     lead: "Microsoft To Do 30 Haziran 2027'de kapanıyor ve paylaşılan listeler kendiliğinden taşınmıyor. Listeni buraya yapıştır, tek bir bağlantı gönder, herkes yeniden içeride olsun. Uygulama yok, hesap yok.",
+    moversTitle: "To Do'yu taşıyan bir araç mı kullanıyorsun?",
+    movers: "30 Aralık 2026'da baktığımız araçlar görevleri taşıyor ama kişileri taşımıyor: yeni uygulamada herkesi yeniden davet etmen gerekiyor ya da liste özel bir kopyaya dönüşüyor. Kendi listelerini araçla taşı. Paylaşılan listenin maddelerini kopyala, yukarıya yapıştır ve bağlantıyı herkese gönder.",
     howTitle: "Nasıl taşınır",
     how: [
       "To Do'da listeyi aç, menüsünden listeyi e-postayla göndermeyi seç. O iletideki metni kopyala. Tarayıcıda bu seçenek yok: orada listeyi adımlar ve notlar olmadan yazdır, PDF olarak kaydet ve metni PDF'ten kopyala.",
@@ -269,6 +287,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke av seg selv. Lim inn din, send én lenke, og alle er med igjen. Gratis, uten konto.",
     title: "Flytt en delt Microsoft To Do-liste, med alle som er på den",
     lead: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke av seg selv. Lim inn din her, send én lenke, og alle er med igjen. Uten app og uten konto.",
+    moversTitle: "Bruker du allerede et verktøy for å flytte To Do?",
+    movers: "Verktøyene vi så på 30. desember 2026, tar med oppgavene, men ikke folkene: Du må invitere alle på nytt i den nye appen, eller så blir listen en privat kopi. Flytt dine egne lister med verktøyet. Fra den delte kopierer du punktene, limer dem inn over og sender alle lenken.",
     howTitle: "Slik flytter du den",
     how: [
       "Åpne listen i To Do, åpne menyen og velg å sende den på e-post. Kopier teksten fra meldingen. I nettleseren finnes ikke det valget: skriv ut listen der uten trinn og notater, lagre den som PDF og kopier teksten fra PDF-en.",
@@ -297,6 +317,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do upphör 30 juni 2027 och delade listor flyttar inte av sig själva. Klistra in din, skicka en länk, så är alla med igen. Gratis, utan konto.",
     title: "Flytta en delad Microsoft To Do-lista, med alla som är på den",
     lead: "Microsoft To Do upphör 30 juni 2027 och delade listor flyttar inte av sig själva. Klistra in din här, skicka en länk, så är alla med igen. Utan app och utan konto.",
+    moversTitle: "Använder du redan ett verktyg för att flytta To Do?",
+    movers: "Verktygen vi tittade på den 30 december 2026 tar med uppgifterna men inte personerna: du får bjuda in alla igen i den nya appen, eller så blir listan en privat kopia. Flytta dina egna listor med verktyget. Kopiera punkterna från den delade listan, klistra in dem ovan och skicka länken till alla.",
     howTitle: "Så flyttar du den",
     how: [
       "Öppna listan i To Do, öppna dess meny och välj att skicka den med e-post. Kopiera texten från meddelandet. I webbläsaren finns inte det valet: skriv ut listan där utan steg och anteckningar, spara den som PDF och kopiera texten från PDF-filen.",
@@ -325,6 +347,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke af sig selv. Indsæt din, send ét link, og alle er med igen. Gratis, uden konto.",
     title: "Flyt en delt Microsoft To Do-liste, med alle, der er på den",
     lead: "Microsoft To Do slutter 30. juni 2027, og delte lister flytter ikke af sig selv. Indsæt din her, send ét link, og alle er med igen. Uden app og uden konto.",
+    moversTitle: "Bruger du allerede et værktøj til at flytte To Do?",
+    movers: "De værktøjer, vi så på den 30. december 2026, tager opgaverne med, men ikke personerne: Du skal invitere alle igen i den nye app, eller listen bliver en privat kopi. Flyt dine egne lister med værktøjet. Fra den delte liste kopierer du punkterne, indsætter dem ovenfor og sender linket til alle.",
     howTitle: "Sådan flytter du den",
     how: [
       "Åbn listen i To Do, åbn dens menu, og vælg at sende den med e-mail. Kopiér teksten fra mailen. I browseren findes det valg ikke: udskriv listen der uden trin og noter, gem den som PDF, og kopiér teksten fra PDF'en.",
@@ -353,6 +377,8 @@ export const TODO_MOVE_WORDS = {
     metaDescription: "Microsoft To Do は2027年6月30日に終了し、共有リストは自動では移りません。貼り付けてリンクを1つ送れば、また全員で使えます。無料、登録不要。",
     title: "Microsoft To Do の共有リストを、みんなと一緒に引っ越す",
     lead: "Microsoft To Do は2027年6月30日に終了し、共有リストは自動では移りません。ここに貼り付けてリンクを1つ送れば、また全員で使えます。アプリも登録もいりません。",
+    moversTitle: "To Do の移行ツールをもう使っていますか？",
+    movers: "2026年12月30日に確認した移行ツールでは、タスクは移せますが、参加者は移りません。新しいアプリで全員を招待し直すか、リストが自分だけのコピーになります。自分だけのリストはツールで移してください。共有リストは項目をコピーして上に貼り付け、リンクを全員に送ってください。",
     howTitle: "移し方",
     how: [
       "To Do でリストを開き、メニューからメールで送信します。届いたメールの本文をコピーしてください。ブラウザー版にはこのメニューがありません。その場合は、ステップとメモを外してリストを印刷し、PDFに保存して、PDFから文字をコピーしてください。",

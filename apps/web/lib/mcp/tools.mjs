@@ -666,6 +666,16 @@ export function needsAccount(payload) {
   });
 }
 
+/** Whether a request body calls any tool at all. */
+export function callsTool(payload) {
+  return (Array.isArray(payload) ? payload : [payload]).some((message) => message && typeof message === "object" && message.method === "tools/call");
+}
+
+/** The descriptors for the address where every tool asks for sign-in. */
+export function signedInToolDescriptors() {
+  return toolDescriptors().map((tool) => ({ ...tool, securitySchemes: SECURITY, _meta: { securitySchemes: SECURITY } }));
+}
+
 /** What tools/list returns: the descriptors, without the code. */
 export function toolDescriptors() {
   return TOOLS.map(({ name, title, description, inputSchema, annotations: hints, securitySchemes }) => ({

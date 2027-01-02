@@ -148,8 +148,8 @@ export function elonSummary(today) {
 }
 
 export const ELON_LABELS = {
-  metaTitle: "Elon Time: how late are Musk's deadlines?",
-  metaDescription: "Every dated public promise Elon Musk made that we could source twice, from Falcon Heavy to robotaxis: how much longer each took than he said.",
+  metaTitle: "Elon Time: how late are Elon Musk's promises?",
+  metaDescription: "Elon Musk's deadlines next to what happened, from Falcon Heavy to robotaxis and Optimus: how many times longer each promise took. Two sources for each.",
   eyebrow: "ZAVQERA Promise Tracker",
   title: "Elon Time: how much longer do Musk's deadlines take?",
   lead: "\"Elon Time\" is the joke that a Musk date needs a multiplier. We checked it: every dated public promise from Elon Musk and his companies that we could confirm with two sources, from the first Falcon Heavy to Tesla's robotaxis.",

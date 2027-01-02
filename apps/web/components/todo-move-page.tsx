@@ -45,6 +45,8 @@ export function TodoMovePage({ lang }: { lang: string }) {
         <p>{mover.text}</p>
         <p className="move-stores">{stores.map((store) => <a key={store} className="button" href={TODO_MOVER_STORES[store] ?? undefined} rel="noopener">{mover[store]}</a>)}</p>
       </section>}
+      <h2>{W.moversTitle}</h2>
+      <p>{W.movers}</p>
       <h2>{W.howTitle}</h2>
       <ol>{W.how.map((line) => <li key={line}>{line}</li>)}</ol>
       <h2>{W.factsTitle}</h2>

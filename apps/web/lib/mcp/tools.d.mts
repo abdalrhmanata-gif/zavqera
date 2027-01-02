@@ -45,6 +45,8 @@ export type McpToolContext = { api: McpApi; origin: string; today: string };
 export declare const TOOL_SCOPES: readonly string[];
 export declare const PUBLIC_TOOLS: readonly string[];
 export declare function needsAccount(payload: unknown): boolean;
+export declare function callsTool(payload: unknown): boolean;
+export declare function signedInToolDescriptors(): ReturnType<typeof toolDescriptors>;
 export declare const BOUNDS: Readonly<Record<string, number>>;
 export declare const TOOLS: { name: string; title: string; description: string; inputSchema: Record<string, unknown>; annotations: Record<string, unknown> }[];
 export declare function toolDescriptors(): Record<string, unknown>[];

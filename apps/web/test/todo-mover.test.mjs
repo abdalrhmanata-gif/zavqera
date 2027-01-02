@@ -6,7 +6,7 @@ import vm from "node:vm";
 import { SHARED_LANGUAGES, SHARED_LIMITS, SHARED_PATH, listInLink } from "../lib/shared-list.mjs";
 import { readImport } from "../lib/shared-list-import.mjs";
 import { normaliseLinkSource } from "../lib/metrics-routes.mjs";
-import { TODO_MOVE_LANGUAGES } from "../lib/todo-move/index.mjs";
+import { TODO_MOVE_LANGUAGES, TODO_MOVE_WORDS } from "../lib/todo-move/index.mjs";
 import { TODO_MOVER_STORES, TODO_MOVER_WORDS } from "../lib/todo-move/extension.mjs";
 
 // The extension that takes a list out of Microsoft To Do (apps/todo-mover) and
@@ -80,4 +80,11 @@ test("the page says where to get it, in each of its languages, and only in a sto
     assert.match(words.chrome, /Chrome/);
   }
   for (const url of Object.values(TODO_MOVER_STORES)) if (url) assert.match(url, /^https:\/\/(microsoftedge\.microsoft\.com\/addons|chromewebstore\.google\.com)\/detail\//);
+});
+
+test("every language says what the moving tools leave behind, and when we looked", () => {
+  for (const lang of TODO_MOVE_LANGUAGES) {
+    assert.ok(TODO_MOVE_WORDS[lang].moversTitle, lang);
+    assert.match(TODO_MOVE_WORDS[lang].movers, /2026/, lang);
+  }
 });

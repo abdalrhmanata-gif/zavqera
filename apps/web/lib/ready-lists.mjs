@@ -187,12 +187,12 @@ export const READY_LISTS = Object.freeze([
     text: "For host and cleaner, from the open window to the message at the end.",
     sections: [
       { name: "When you arrive", items: ["Open the windows", "Look for damage and things left behind, and take photos", "Start the laundry: sheets, covers, towels"] },
-      { name: "Kitchen", items: ["Empty and wipe the fridge", "Wash the dishes, and check the ones in the cabinets", "Stovetop, microwave, coffee maker and counters", "Empty the trash and put in new bags"] },
+      { name: "Kitchen", items: ["Empty and wipe the fridge", "Wash the dishes, and check the ones in the cabinets", "Stovetop, microwave, coffee maker and counters", "Photos of the microwave, coffee maker and oven, with the doors open", "Empty the trash and put in new bags"] },
       { name: "Bathroom", items: ["Toilet, shower and sink", "Hair out of the drains and off the floor", "Mirror and faucets without marks", "Fresh towels"] },
       { name: "Bedrooms", items: ["Check mattress protectors and pillows for stains", "Make the beds with fresh linen", "Look under the beds and in the drawers"] },
       { name: "Every room", items: ["Dust, also lamps, remote controls and light switches", "Vacuum and mop, also under the sofa"] },
       { name: "Restock", items: ["Toilet paper, soap and shampoo", "Coffee, tea, dish soap and dishwasher tablets", "Trash bags"] },
-      { name: "Before you lock up", items: ["Thermostat and lights as the host wants them", "Windows closed, keys in their place", "A photo of every room", "Tell the host: done, what is broken, what is running low"] },
+      { name: "Before you lock up", items: ["Thermostat and lights as the host wants them", "Windows closed, keys in their place", "A photo of every room", "On the way out: a photo of the locked door and the thermostat", "Send the host a few photos, keep the rest by property and date", "Tell the host: done, what is broken, what is running low"] },
     ],
   },
 ]);
