@@ -1755,6 +1755,7 @@ html[dir="rtl"] .action-proof-text > * { unicode-bidi: normal; }
 .auth-form { display:grid; gap:16px; }
 .google-button { width:100%; min-height:48px; gap:10px; font-size:15px; }
 .google-mark { width:18px; height:18px; flex:none; }
+.google-first .google-mark { box-sizing:content-box; padding:5px; border-radius:6px; background:#fff; }
 .auth-divider { display:flex; align-items:center; gap:12px; margin:0; color:var(--muted); font-size:13px; }
 .auth-divider::before, .auth-divider::after { content:""; flex:1; height:1px; background:var(--line); }
 .check-email { padding:22px; border:1px solid var(--line); border-radius:12px; background:var(--white); }

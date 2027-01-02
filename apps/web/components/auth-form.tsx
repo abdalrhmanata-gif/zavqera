@@ -123,7 +123,7 @@ function GoogleMark() {
  * One press instead of a password and a confirmation email. Shown only when
  * the provider is switched on in Supabase (see lib/auth/providers.ts).
  */
-function ContinueWithGoogle({ nextPath, onError }: { nextPath: string; onError: (message: string) => void }) {
+function ContinueWithGoogle({ nextPath, first, onError }: { nextPath: string; first: boolean; onError: (message: string) => void }) {
   const [loading, setLoading] = useState(false);
   async function start() {
     setLoading(true);
@@ -139,7 +139,7 @@ function ContinueWithGoogle({ nextPath, onError }: { nextPath: string; onError: 
       onError("Google sign-in did not finish. Try again, or use your email and a password.");
     }
   }
-  return <button className="button button-quiet google-button" type="button" onClick={start} disabled={loading}>
+  return <button className={`button google-button${first ? " google-first" : " button-quiet"}`} type="button" onClick={start} disabled={loading}>
     <GoogleMark /> {loading ? <LocalizedText en="Opening Google…" /> : <LocalizedText en="Continue with Google" />}
   </button>;
 }
@@ -154,6 +154,9 @@ export function AuthForm({ mode, google = false }: { mode: "sign-in" | "sign-up"
   const [sentTo, setSentTo] = useState("");
   const [unconfirmed, setUnconfirmed] = useState("");
   const hydrated = useHydrated();
+  // Sent here by an assistant: everybody who got through since December pressed
+  // Google, so that is the strong button, not the one for a password they don't have.
+  const googleFirst = google && nextPath.startsWith("/oauth/consent?");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -210,7 +213,7 @@ export function AuthForm({ mode, google = false }: { mode: "sign-in" | "sign-up"
 
   return <div className="auth-form">
     {google && <>
-      <ContinueWithGoogle nextPath={nextPath} onError={setError} />
+      <ContinueWithGoogle nextPath={nextPath} first={googleFirst} onError={setError} />
       <p className="auth-divider"><span><LocalizedText en="or with your email" /></span></p>
     </>}
     <form className="form-grid" method="post" onSubmit={submit} noValidate>
@@ -225,7 +228,7 @@ export function AuthForm({ mode, google = false }: { mode: "sign-in" | "sign-up"
       </div>
       <FormError message={error || confirmationError} />
       {unconfirmed && <ResendConfirmation email={unconfirmed} nextPath={nextPath} waitFirst={false} />}
-      <button className="button" type="submit" disabled={loading || !hydrated}>
+      <button className={googleFirst ? "button button-quiet" : "button"} type="submit" disabled={loading || !hydrated}>
         {loading ? <LocalizedText en="Working…" /> : mode === "sign-in" ? <LocalizedText en="Sign in" /> : <LocalizedText en="Create account" />}
       </button>
     </form>
